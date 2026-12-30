@@ -399,6 +399,36 @@ namespace TreeDataGrid.Controls.A
         }
     }
 
+    public class TreeDataGridRowNumberColumn : TreeDataGridColumn
+    {
+        public int StartIndex { get; set; } = 1;
+        public string StringFormat { get; set; } = "{0}";
+        public CultureInfo Culture { get; set; } = CultureInfo.CurrentCulture;
+        public TextAlignment TextAlignment { get; set; } = TextAlignment.Right;
+        public TextTrimming TextTrimming { get; set; } = TextTrimming.None;
+        public TextWrapping TextWrapping { get; set; } = TextWrapping.NoWrap;
+
+        internal override IColumn<object> CreateUntypedColumn()
+        {
+            var options = new TextColumnOptions<object>
+            {
+                StringFormat = StringFormat,
+                Culture = Culture,
+                TextAlignment = TextAlignment,
+                TextTrimming = TextTrimming,
+                TextWrapping = TextWrapping,
+                IsTextSearchEnabled = false,
+            };
+            PopulateCommonOptions(options);
+            options.CanUserSortColumn ??= false;
+
+            return new RowNumberColumn<object>(Header ?? "#", Width, options, StartIndex)
+            {
+                IsVisible = IsVisible,
+            };
+        }
+    }
+
     public class TreeDataGridHierarchicalExpanderColumn : TreeDataGridColumn
     {
         private object? _sampleModel;

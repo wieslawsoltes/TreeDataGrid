@@ -56,7 +56,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             get => _value;
             set
             {
-                if (SetAndRaise(ValueProperty, ref _value, value) && Model is ITextCell cell)
+                if (SetAndRaise(ValueProperty, ref _value, value) && Model is ITextCell cell && cell is not IRowNumberCell)
                 {
                     if (!_modelValueChanging)
                         cell.Text = _value;
@@ -78,12 +78,21 @@ namespace TreeDataGrid.Controls.A.Primitives
             int columnIndex,
             int rowIndex)
         {
-            Value = (model as ITextCell)?.Text;
+            Value = model is IRowNumberCell rowNumberCell
+                ? rowNumberCell.FormatRowIndex(rowIndex)
+                : (model as ITextCell)?.Text;
             TextTrimming = (model as ITextCell)?.TextTrimming ?? TextTrimming.CharacterEllipsis;
             TextWrapping = (model as ITextCell)?.TextWrapping ?? TextWrapping.NoWrap;
             TextAlignment = (model as ITextCell)?.TextAlignment ?? TextAlignment.Left;
             base.Realize(factory, selection, model, columnIndex, rowIndex);
             SubscribeToModelChanges();
+        }
+
+        protected override void OnRowIndexChanged(int oldRowIndex, int newRowIndex)
+        {
+            base.OnRowIndexChanged(oldRowIndex, newRowIndex);
+            if (Model is IRowNumberCell rowNumberCell)
+                Value = rowNumberCell.FormatRowIndex(newRowIndex);
         }
 
         public override void Unrealize()
@@ -94,7 +103,9 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         protected override void UpdateValue()
         {
-            Value = (Model as ITextCell)?.Text;
+            Value = Model is IRowNumberCell rowNumberCell
+                ? rowNumberCell.FormatRowIndex(RowIndex)
+                : (Model as ITextCell)?.Text;
         }
 
         protected override void OnApplyTemplate(TemplateAppliedEventArgs e)

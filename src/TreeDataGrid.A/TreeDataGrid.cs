@@ -46,6 +46,25 @@ namespace TreeDataGrid.Controls.A
         public static readonly StyledProperty<ICommand?> ResetSortCommandProperty =
             AvaloniaProperty.Register<TreeDataGrid, ICommand?>(nameof(ResetSortCommand));
 
+        public static readonly AttachedProperty<bool> IgnoreRowActivationProperty =
+            AvaloniaProperty.RegisterAttached<TreeDataGrid, AvaloniaObject, bool>(
+                "IgnoreRowActivation",
+                defaultValue: false,
+                inherits: true);
+
+        public static readonly StyledProperty<TreeDataGridRowActivationGestures> RowActivationGesturesProperty =
+            AvaloniaProperty.Register<TreeDataGrid, TreeDataGridRowActivationGestures>(
+                nameof(RowActivationGestures),
+                TreeDataGridRowActivationGestures.Default);
+
+        public static readonly StyledProperty<ICommand?> RowActivationCommandProperty =
+            AvaloniaProperty.Register<TreeDataGrid, ICommand?>(nameof(RowActivationCommand));
+
+        public static readonly RoutedEvent<TreeDataGridRowActivatedEventArgs> RowActivatedEvent =
+            RoutedEvent.Register<TreeDataGrid, TreeDataGridRowActivatedEventArgs>(
+                nameof(RowActivated),
+                RoutingStrategies.Bubble);
+
         public static readonly RoutedEvent<TreeDataGridColumnSortingEventArgs> ColumnSortingEvent =
             RoutedEvent.Register<TreeDataGrid, TreeDataGridColumnSortingEventArgs>(
                 nameof(ColumnSorting),
@@ -127,6 +146,8 @@ namespace TreeDataGrid.Controls.A
         public TreeDataGrid()
         {
             AddHandler(TreeDataGridColumnHeader.ClickEvent, OnClick);
+            AddHandler(TappedEvent, OnRowTapped);
+            AddHandler(DoubleTappedEvent, OnRowDoubleTapped);
             AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
             InitializeV12Support();
         }
@@ -178,6 +199,32 @@ namespace TreeDataGrid.Controls.A
         {
             get => GetValue(ResetSortCommandProperty);
             set => SetValue(ResetSortCommandProperty, value);
+        }
+
+        public TreeDataGridRowActivationGestures RowActivationGestures
+        {
+            get => GetValue(RowActivationGesturesProperty);
+            set => SetValue(RowActivationGesturesProperty, value);
+        }
+
+        public ICommand? RowActivationCommand
+        {
+            get => GetValue(RowActivationCommandProperty);
+            set => SetValue(RowActivationCommandProperty, value);
+        }
+
+        public static bool GetIgnoreRowActivation(AvaloniaObject element)
+        {
+            if (element is null)
+                throw new ArgumentNullException(nameof(element));
+            return element.GetValue(IgnoreRowActivationProperty);
+        }
+
+        public static void SetIgnoreRowActivation(AvaloniaObject element, bool value)
+        {
+            if (element is null)
+                throw new ArgumentNullException(nameof(element));
+            element.SetValue(IgnoreRowActivationProperty, value);
         }
 
         public IColumns? Columns
@@ -283,6 +330,12 @@ namespace TreeDataGrid.Controls.A
         {
             add => AddHandler(ColumnSortingEvent, value!);
             remove => RemoveHandler(ColumnSortingEvent, value!);
+        }
+
+        public event EventHandler<TreeDataGridRowActivatedEventArgs>? RowActivated
+        {
+            add => AddHandler(RowActivatedEvent, value!);
+            remove => RemoveHandler(RowActivatedEvent, value!);
         }
 
         public event CancelEventHandler? SelectionChanging;
@@ -554,6 +607,142 @@ namespace TreeDataGrid.Controls.A
         {
             base.OnKeyDown(e);
             _selection?.OnKeyDown(this, e);
+
+            if (!e.Handled &&
+                e.Key == Key.Enter &&
+                RowActivationGestures.HasFlag(TreeDataGridRowActivationGestures.Enter) &&
+                _presentation is not null)
+            {
+                TryGetRow(e.Source as Control, out var row);
+                if (ShouldSuppressRowActivation(e.Source, row))
+                    return;
+
+                var rowIndex = row?.RowIndex ??
+                    (_presentation.SelectedIndexes is { Count: > 0 } selected
+                        ? _presentation.Rows.ModelIndexToRowIndex(selected[0])
+                        : -1);
+
+                if (rowIndex >= 0 &&
+                    RaiseRowActivated(rowIndex, row ?? TryGetRow(rowIndex), TreeDataGridRowActivationTrigger.Enter))
+                {
+                    e.Handled = true;
+                }
+            }
+        }
+
+        internal void OnKeyboardNavigationRowChanged(int rowIndex)
+        {
+            if (RowActivationGestures.HasFlag(TreeDataGridRowActivationGestures.KeyboardNavigation) &&
+                rowIndex >= 0)
+            {
+                RaiseRowActivated(rowIndex, TryGetRow(rowIndex), TreeDataGridRowActivationTrigger.KeyboardNavigation);
+            }
+        }
+
+        private void OnRowTapped(object? sender, TappedEventArgs e)
+        {
+            if (e.Handled || !RowActivationGestures.HasFlag(TreeDataGridRowActivationGestures.Tap))
+                return;
+
+            TryActivateRowFromPointerEvent(e, TreeDataGridRowActivationTrigger.Tap);
+        }
+
+        private void OnRowDoubleTapped(object? sender, TappedEventArgs e)
+        {
+            if (e.Handled || !RowActivationGestures.HasFlag(TreeDataGridRowActivationGestures.DoubleTap))
+                return;
+
+            TryActivateRowFromPointerEvent(e, TreeDataGridRowActivationTrigger.DoubleTap);
+        }
+
+        private void TryActivateRowFromPointerEvent(RoutedEventArgs e, TreeDataGridRowActivationTrigger trigger)
+        {
+            if (_presentation is null ||
+                e.Source is not Control sourceControl ||
+                !TryGetRow(sourceControl, out var row) ||
+                !ReferenceEquals(row.Rows, Rows) ||
+                !ReferenceEquals(row.FindAncestorOfType<TreeDataGrid>(), this))
+            {
+                return;
+            }
+
+            if (ShouldSuppressRowActivation(e.Source, row))
+                return;
+
+            if (RaiseRowActivated(row.RowIndex, row, trigger))
+                e.Handled = true;
+        }
+
+        private bool RaiseRowActivated(int rowIndex, TreeDataGridRow? row, TreeDataGridRowActivationTrigger trigger)
+        {
+            if (_presentation is null || rowIndex < 0 || rowIndex >= _presentation.Rows.Count)
+                return false;
+
+            var model = _presentation.Rows[rowIndex].Model;
+            var modelIndex = _presentation.Rows.RowIndexToModelIndex(rowIndex);
+            var route = BuildEventRoute(RowActivatedEvent);
+            var command = RowActivationCommand;
+
+            if (!route.HasHandlers && command is null)
+                return false;
+
+            var args = new TreeDataGridRowActivatedEventArgs(
+                RowActivatedEvent,
+                row ?? (object)this,
+                row,
+                rowIndex,
+                modelIndex,
+                model,
+                trigger);
+
+            if (route.HasHandlers)
+                RaiseEvent(args);
+
+            if (!args.Handled && command is not null && command.CanExecute(model))
+            {
+                command.Execute(model);
+                return true;
+            }
+
+            return route.HasHandlers || args.Handled;
+        }
+
+        private bool ShouldSuppressRowActivation(object? eventSource, TreeDataGridRow? row)
+        {
+            if (row is not null && GetIgnoreRowActivation(row))
+                return true;
+
+            for (var current = eventSource as Visual;
+                current is not null && !ReferenceEquals(current, row) && !ReferenceEquals(current, this);
+                current = current.GetVisualParent())
+            {
+                if (GetIgnoreRowActivation(current))
+                    return true;
+
+                if (current is TreeDataGridCell { IsEditing: true })
+                    return true;
+
+                if (IsInteractiveCellDescendant(current))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static bool IsInteractiveCellDescendant(Visual visual)
+        {
+            return visual is Button or
+                TextBox or
+                SelectingItemsControl or
+                Slider or
+                ScrollBar or
+                NumericUpDown or
+                DatePicker or
+                TimePicker or
+                CalendarDatePicker or
+                AutoCompleteBox or
+                MenuBase or
+                Thumb;
         }
 
         protected override void OnKeyUp(KeyEventArgs e)

@@ -313,7 +313,14 @@ namespace TreeDataGrid.Controls.A.Primitives
         {
             if (RowIndex == -1)
                 throw new InvalidOperationException("Cell is not realized.");
+            var oldIndex = RowIndex;
             RowIndex = index;
+            if (oldIndex != index)
+                OnRowIndexChanged(oldIndex, index);
+        }
+
+        protected virtual void OnRowIndexChanged(int oldRowIndex, int newRowIndex)
+        {
         }
 
         internal void UpdateSelection(ITreeDataGridSelectionInteraction? selection)
