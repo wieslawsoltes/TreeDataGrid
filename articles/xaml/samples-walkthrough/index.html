@@ -191,6 +191,8 @@
 <li><code>RowActivationGestures</code> + <code>RowActivationCommand</code> with interactive button/checkbox and <code>TreeDataGrid.IgnoreRowActivation=&quot;True&quot;</code> tap isolation</li>
 <li>Live toggles for <code>AreAlternatingRowsEnabled</code>, <code>GridLinesVisibility</code>, and <code>ShowSelectionHighlight</code></li>
 </ul>
+<h2 id="disabled-cells-tab">Disabled Cells Tab</h2>
+<p><code>Views/DisabledCellsPage.axaml</code> demonstrates conditional per-cell disabling using both code-behind sources (<code>IsEnabledSelector</code> and <code>IsEnabledBinding</code> on <code>TextColumn</code> and <code>CheckBoxColumn</code>) and declarative XAML columns (<code>TreeDataGridTextColumn.IsEnabledBinding</code> and <code>TreeDataGridCheckBoxColumn.IsEnabledBinding</code>), including live row-type switching and lock toggles.</p>
 <h2 id="per-grid-template-resources">Per-Grid Template Resources</h2>
 <p>Sample tabs define <code>TreeDataGrid.Resources</code> with keyed templates:</p>
 <pre><code class="language-xml">&lt;TreeDataGrid.Resources&gt;
