@@ -70,6 +70,11 @@ $requiredFiles = @(
     (Join-Path $docRoot 'articles/advanced/diagnostics-and-testing/index.html'),
     (Join-Path $docRoot 'articles/reference/package-and-assembly/index.html'),
     (Join-Path $docRoot 'articles/reference/api-coverage-index/index.html'),
+    (Join-Path $docRoot 'articles/reference/namespace-controls-a/index.html'),
+    (Join-Path $docRoot 'articles/reference/namespace-presentation/index.html'),
+    (Join-Path $docRoot 'articles/reference/namespace-abstractions/index.html'),
+    (Join-Path $docRoot 'articles/reference/namespace-abstractions-models/index.html'),
+    (Join-Path $docRoot 'articles/reference/namespace-abstractions-selection/index.html'),
     (Join-Path $docRoot 'articles/reference/lunet-docs-pipeline/index.html'),
     (Join-Path $docRoot 'articles/reference/license/index.html'),
     (Join-Path $docRoot 'articles/build-and-package/index.html'),
@@ -131,9 +136,30 @@ if (-not $missingTrademarkLegend) {
     throw 'Generated site footer is missing the Avalonia trademark legend.'
 }
 
+$stalePreMigrationRefs = Find-GeneratedHtmlMatches -Pattern 'TreeDataGrid\.Controls\.Avalonia|avares://Avalonia\.Controls\.TreeDataGrid|TreeDataGridCore' -Paths $htmlFiles
+if ($stalePreMigrationRefs) {
+    $joinedStaleRefs = $stalePreMigrationRefs -join "`n"
+    throw "Generated docs contain stale pre-migration package, namespace, or theme URI references.`n$joinedStaleRefs"
+}
+
 $treeDataGridApiPage = Join-Path $docRoot 'api/TreeDataGrid.Controls.A.TreeDataGrid/index.html'
 if (-not (Test-Path $treeDataGridApiPage)) {
     throw "Expected TreeDataGrid API page is missing: $treeDataGridApiPage"
+}
+
+$abstractionsApiPage = Join-Path $docRoot 'api/TreeDataGrid.Abstractions/index.html'
+if (-not (Test-Path $abstractionsApiPage)) {
+    throw "Expected TreeDataGrid.Abstractions API page is missing: $abstractionsApiPage"
+}
+
+$abstractionsSourceApiPage = Join-Path $docRoot 'api/TreeDataGrid.Abstractions.FlatTreeDataGridSource-1/index.html'
+if (-not (Test-Path $abstractionsSourceApiPage)) {
+    throw "Expected FlatTreeDataGridSource API page is missing: $abstractionsSourceApiPage"
+}
+
+$presentationApiPage = Join-Path $docRoot 'api/TreeDataGrid.Controls.A.Presentation/index.html'
+if (-not (Test-Path $presentationApiPage)) {
+    throw "Expected TreeDataGrid.Controls.A.Presentation API page is missing: $presentationApiPage"
 }
 
 $missingAvaloniaLink = Find-GeneratedHtmlMatches -Pattern 'https://api-docs.avaloniaui.net/docs/Avalonia.Controls.Control/' -Paths @($treeDataGridApiPage) -Fixed

@@ -1,17 +1,15 @@
 ﻿using System;
 using System.Linq;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
-using Avalonia.Controls.Templates;
-using Avalonia.Input;
-using Avalonia.Interactivity;
-using Avalonia.LogicalTree;
-using Avalonia.VisualTree;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
+using Avalonia.Input;
+using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Selection;
 
 namespace TreeDataGrid.Controls.A.Primitives
 {

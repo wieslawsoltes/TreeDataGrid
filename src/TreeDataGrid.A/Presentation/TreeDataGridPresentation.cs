@@ -1,14 +1,11 @@
 using System;
-using System.Linq;
 using System.Collections.Generic;
 using System.ComponentModel;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
+using System.Linq;
 using Avalonia.Input;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Selection;
 using Core = global::TreeDataGrid.Abstractions;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A.Presentation
 {

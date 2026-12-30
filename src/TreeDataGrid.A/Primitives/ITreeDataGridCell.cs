@@ -1,9 +1,5 @@
 ﻿using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Selection;
 using TreeDataGrid.Controls.A.Selection;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 
 namespace TreeDataGrid.Controls.A.Primitives
 {

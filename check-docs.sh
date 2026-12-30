@@ -47,6 +47,11 @@ test -f "${DOC_ROOT}/articles/xaml/samples-walkthrough/index.html"
 test -f "${DOC_ROOT}/articles/advanced/diagnostics-and-testing/index.html"
 test -f "${DOC_ROOT}/articles/reference/package-and-assembly/index.html"
 test -f "${DOC_ROOT}/articles/reference/api-coverage-index/index.html"
+test -f "${DOC_ROOT}/articles/reference/namespace-controls-a/index.html"
+test -f "${DOC_ROOT}/articles/reference/namespace-presentation/index.html"
+test -f "${DOC_ROOT}/articles/reference/namespace-abstractions/index.html"
+test -f "${DOC_ROOT}/articles/reference/namespace-abstractions-models/index.html"
+test -f "${DOC_ROOT}/articles/reference/namespace-abstractions-selection/index.html"
 test -f "${DOC_ROOT}/articles/reference/lunet-docs-pipeline/index.html"
 test -f "${DOC_ROOT}/articles/reference/license/index.html"
 test -f "${DOC_ROOT}/articles/build-and-package/index.html"
@@ -89,9 +94,32 @@ if ! search_generated_fixed 'Avalonia is a registered trademark of AvaloniaUI' "
     exit 1
 fi
 
+if search_generated_regex 'TreeDataGrid\.Controls\.Avalonia|avares://Avalonia\.Controls\.TreeDataGrid|TreeDataGridCore' "${DOC_ROOT}" >/dev/null; then
+    echo "Generated docs contain stale pre-migration package, namespace, or theme URI references."
+    exit 1
+fi
+
 TREE_DATAGRID_API_PAGE="${DOC_ROOT}/api/TreeDataGrid.Controls.A.TreeDataGrid/index.html"
 if ! test -f "${TREE_DATAGRID_API_PAGE}"; then
     echo "Expected TreeDataGrid API page is missing: ${TREE_DATAGRID_API_PAGE}"
+    exit 1
+fi
+
+ABSTRACTIONS_API_PAGE="${DOC_ROOT}/api/TreeDataGrid.Abstractions/index.html"
+if ! test -f "${ABSTRACTIONS_API_PAGE}"; then
+    echo "Expected TreeDataGrid.Abstractions API page is missing: ${ABSTRACTIONS_API_PAGE}"
+    exit 1
+fi
+
+ABSTRACTIONS_SOURCE_API_PAGE="${DOC_ROOT}/api/TreeDataGrid.Abstractions.FlatTreeDataGridSource-1/index.html"
+if ! test -f "${ABSTRACTIONS_SOURCE_API_PAGE}"; then
+    echo "Expected FlatTreeDataGridSource API page is missing: ${ABSTRACTIONS_SOURCE_API_PAGE}"
+    exit 1
+fi
+
+PRESENTATION_API_PAGE="${DOC_ROOT}/api/TreeDataGrid.Controls.A.Presentation/index.html"
+if ! test -f "${PRESENTATION_API_PAGE}"; then
+    echo "Expected TreeDataGrid.Controls.A.Presentation API page is missing: ${PRESENTATION_API_PAGE}"
     exit 1
 fi
 

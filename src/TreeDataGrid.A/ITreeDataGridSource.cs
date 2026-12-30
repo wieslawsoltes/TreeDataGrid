@@ -1,12 +1,9 @@
-﻿using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
-using Avalonia.Input;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using Avalonia;
-using Avalonia.Controls;
+using Avalonia.Input;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Selection;
 
 namespace TreeDataGrid.Controls.A
 {

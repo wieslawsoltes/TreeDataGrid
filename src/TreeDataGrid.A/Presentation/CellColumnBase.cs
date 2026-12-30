@@ -3,14 +3,11 @@
 // This base owns view layout only; sorting and row identity belong to Core.
 using System;
 using System.ComponentModel;
-using Avalonia.Controls.Utils;
-using TreeDataGrid.Controls.A.Utils;
 using Avalonia.Controls;
 using TreeDataGrid.Controls.A.Models;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using TreeDataGrid.Controls.A.Presentation;
+using TreeDataGrid.Controls.A.Utils;
 using CoreModels = TreeDataGrid.Abstractions.Models;
-using Avalonia;
 
 namespace TreeDataGrid.Controls.A.Presentation
 {

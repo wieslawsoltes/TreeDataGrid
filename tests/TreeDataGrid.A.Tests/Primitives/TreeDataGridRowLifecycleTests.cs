@@ -1,10 +1,6 @@
 using System.Collections.Generic;
-using Avalonia.Controls.Primitives;
 using TreeDataGrid.Controls.A.Primitives;
 using Xunit;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 
 namespace TreeDataGrid.A.Tests.Primitives
 {

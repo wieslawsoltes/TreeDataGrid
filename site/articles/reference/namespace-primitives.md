@@ -31,6 +31,7 @@ These groups reflect how visual controls compose with presenter infrastructure.
 ### Factory and Reuse
 
 - [TreeDataGridElementFactory](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory)
+- [TreeDataGridRowUnrealizeReason](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRowUnrealizeReason)
 
 ## Guidance
 
@@ -50,6 +51,7 @@ Use this namespace for advanced theming and control customization. For normal us
 | <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
 | <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridPresenterBase`1> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
 | <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRowUnrealizeReason> | Enum | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
 | <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
 | <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
 | <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |

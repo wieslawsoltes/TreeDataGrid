@@ -17,7 +17,9 @@ Use these groups to navigate the model-layer API by responsibility.
 - [`ColumnBase<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase`1)
 - [`ColumnBase<TModel,TValue>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase`2)
 - [IColumns](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumns)
+- [`ColumnListBase<TColumn>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnListBase`1)
 - [`ColumnList<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnList`1)
+- [IColumnMeasurementOptions](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumnMeasurementOptions)
 - [IUpdateColumnLayout](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IUpdateColumnLayout)
 
 ### Built-In Column Types and Options
@@ -36,6 +38,7 @@ Use these groups to navigate the model-layer API by responsibility.
 - [ICell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ICell)
 - [ITextCell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextCell)
 - [IExpanderCell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCell)
+- [IExpanderCellPresentation](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCellPresentation)
 - [CheckBoxCell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxCell)
 - [`TextCell<T>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TextCell`1)
 - [TemplateCell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateCell)
@@ -46,6 +49,7 @@ Use these groups to navigate the model-layer API by responsibility.
 - [IRow](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow)
 - [`IRow<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow`1)
 - [IRows](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRows)
+- [ITreeDataGridRows](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITreeDataGridRows)
 - [IIndentedRow](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IIndentedRow)
 - [IModelIndexableRow](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IModelIndexableRow)
 - [IExpander](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpander)
@@ -82,6 +86,7 @@ Use these groups to navigate the model-layer API by responsibility.
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxColumnOptions`1> | Class | [guides/column-checkbox.md](../guides/column-checkbox.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase`1> | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase`2> | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnListBase`1> | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnList`1> | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnOptions`1> | Class | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.DragInfo> | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
@@ -93,9 +98,11 @@ Use these groups to navigate the model-layer API by responsibility.
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ICellOptions> | Interface | [guides/editing-and-begin-edit-gestures.md](../guides/editing-and-begin-edit-gestures.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn`1> | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn> | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumnMeasurementOptions> | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumns> | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpander> | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCell> | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCellPresentation> | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderColumn`1> | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderRow`1> | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderRowController`1> | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
@@ -108,6 +115,7 @@ Use these groups to navigate the model-layer API by responsibility.
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextCell> | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextCellOptions> | Interface | [guides/editing-and-begin-edit-gestures.md](../guides/editing-and-begin-edit-gestures.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextSearchableColumn`1> | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITreeDataGridRows> | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IUpdateColumnLayout> | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs`1> | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs> | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |

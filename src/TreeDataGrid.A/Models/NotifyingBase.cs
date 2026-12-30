@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A.Models
 {

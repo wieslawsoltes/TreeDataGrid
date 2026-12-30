@@ -1,8 +1,6 @@
 using System;
 using System.Linq.Expressions;
 using System.Reflection;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A
 {

@@ -4,8 +4,6 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A.Models
 {

@@ -1,21 +1,17 @@
-using TreeDataGrid.Controls.A.Presentation;
 // Copyright (c) Wiesław Šoltés. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
 using Avalonia.VisualTree;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Automation.Peers;
+using TreeDataGrid.Controls.A.Presentation;
+using TreeDataGrid.Controls.A.Primitives;
+using TreeDataGrid.Controls.A.Selection;
 
 namespace TreeDataGrid.Controls.A.Automation.Peers;
 

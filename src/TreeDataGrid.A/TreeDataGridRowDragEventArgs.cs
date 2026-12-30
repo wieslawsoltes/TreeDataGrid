@@ -1,9 +1,6 @@
-﻿using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
-using Avalonia.Input;
+﻿using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia;
-using Avalonia.Controls;
+using TreeDataGrid.Controls.A.Primitives;
 
 namespace TreeDataGrid.Controls.A
 {

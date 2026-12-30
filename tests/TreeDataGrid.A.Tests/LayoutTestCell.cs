@@ -1,7 +1,4 @@
 ﻿using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 
 namespace TreeDataGrid.A.Tests
 {

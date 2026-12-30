@@ -2,11 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq.Expressions;
+using Avalonia.Controls;
 using TreeDataGrid.Controls.A.Experimental.Data;
 using TreeDataGrid.Controls.A.Experimental.Data.Core;
-using Avalonia.Reactive;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {

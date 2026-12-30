@@ -1,13 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using Avalonia.Input;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Presentation;
-using Avalonia.Controls.Selection;
 using TreeDataGrid.Controls.A.Selection;
-using Avalonia.Input;
-using Avalonia;
-using Avalonia.Controls;
 namespace TreeDataGrid.Controls.A.Adapters
 {
     // Compatibility goes from the old source API into the control's presentation contract.

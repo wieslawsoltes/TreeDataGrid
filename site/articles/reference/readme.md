@@ -29,11 +29,15 @@ Reference is the orientation layer over TreeDataGrid's generated API. Use it whe
 - [Namespace TreeDataGrid.Controls.A.Converters](namespace-converters/)
 - [Namespace TreeDataGrid.Controls.A.Models](namespace-models/)
 - [Namespace TreeDataGrid.Controls.A.Models.TreeDataGrid](namespace-models-treedatagrid/)
+- [Namespace TreeDataGrid.Controls.A.Presentation](namespace-presentation/)
 - [Namespace TreeDataGrid.Controls.A.Selection](namespace-selection/)
 - [Namespace TreeDataGrid.Controls.A.Primitives](namespace-primitives/)
 - [Namespace TreeDataGrid.Controls.A.Data.Core.Parsers](namespace-data-core-parsers/)
 - [Namespace TreeDataGrid.Controls.A.Experimental.Data](namespace-experimental-data/)
 - [Namespace TreeDataGrid.Controls.A.Experimental.Data.Core](namespace-experimental-data-core/)
+- [Namespace TreeDataGrid.Abstractions](namespace-abstractions/)
+- [Namespace TreeDataGrid.Abstractions.Models](namespace-abstractions-models/)
+- [Namespace TreeDataGrid.Abstractions.Selection](namespace-abstractions-selection/)
 
 ## How to navigate the API efficiently
 

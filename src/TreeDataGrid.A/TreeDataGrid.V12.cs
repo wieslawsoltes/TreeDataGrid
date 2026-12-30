@@ -3,12 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
-using Avalonia.Collections;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
-using Avalonia.Metadata;
 using Avalonia;
-using Avalonia.Controls;
+using Avalonia.Metadata;
+using TreeDataGrid.Controls.A.Selection;
 
 namespace TreeDataGrid.Controls.A
 {

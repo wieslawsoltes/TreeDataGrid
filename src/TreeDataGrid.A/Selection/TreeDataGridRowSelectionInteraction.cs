@@ -1,18 +1,13 @@
-using Core = global::TreeDataGrid.Abstractions;
-using TreeDataGrid.Controls.A.Adapters;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
-using Avalonia.Input;
-using Avalonia.Input.Platform;
-using Avalonia.VisualTree;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Selection;
+using Avalonia.Controls.Presenters;
+using Avalonia.Input;
+using Avalonia.VisualTree;
+using TreeDataGrid.Controls.A.Adapters;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Primitives;
+using Core = global::TreeDataGrid.Abstractions;
 
 namespace TreeDataGrid.Controls.A.Selection
 {

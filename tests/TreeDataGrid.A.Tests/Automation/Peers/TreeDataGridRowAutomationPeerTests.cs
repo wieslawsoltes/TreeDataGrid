@@ -5,22 +5,18 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
-using Avalonia.Controls.Automation.Peers;
-using TreeDataGrid.Controls.A.Automation.Peers;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
+using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
-using Xunit;
-using Avalonia.Controls;
 using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Automation.Peers;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Primitives;
+using TreeDataGrid.Controls.A.Selection;
+using Xunit;
 
 namespace TreeDataGrid.A.Tests.Automation.Peers
 {

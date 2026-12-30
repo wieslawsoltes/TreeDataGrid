@@ -1,8 +1,5 @@
-﻿using Avalonia.Controls.Primitives;
+﻿using Avalonia.Controls;
 using TreeDataGrid.Controls.A.Primitives;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 
 namespace TreeDataGrid.A.Tests
 {

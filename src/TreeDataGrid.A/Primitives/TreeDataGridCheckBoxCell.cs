@@ -1,15 +1,11 @@
 ﻿using System;
 using System.ComponentModel;
+using Avalonia;
 using Avalonia.Automation.Peers;
-using Avalonia.Controls.Automation.Peers;
+using Avalonia.Input;
 using TreeDataGrid.Controls.A.Automation.Peers;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Selection;
 using TreeDataGrid.Controls.A.Selection;
-using Avalonia.Input;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 
 namespace TreeDataGrid.Controls.A.Primitives
 {

@@ -30,6 +30,7 @@ All `site/...` and `src/...` paths in this file are relative to `$TREE_DATAGRID_
 - `site/articles/readme.md`
 - `site/articles/reference/api-coverage-index.md`
 - `src/TreeDataGrid.A/obj/Release/*/TreeDataGrid.A.api.json`
+- `src/TreeDataGrid.Abstractions/obj/Release/*/TreeDataGrid.Abstractions.api.json`
 
 Start from these files before opening lower-level pages.
 
@@ -65,6 +66,7 @@ Use this matrix to choose article sources before coding.
 | Custom rows/columns pipeline | `site/articles/advanced/custom-rows-columns-pipeline.md` | ``TreeDataGrid.Controls.A.Models.TreeDataGrid.SortableRowsBase`2``, ``TreeDataGrid.Controls.A.Models.TreeDataGrid.AnonymousSortableRows`1`` |
 | Typed binding internals | `site/articles/advanced/typed-binding.md` | ``TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`1``, ``TreeDataGrid.Controls.A.Experimental.Data.Core.TypedBindingExpression`2`` |
 | Diagnostics/testing strategy | `site/articles/advanced/diagnostics-and-testing.md`, `site/articles/guides/troubleshooting.md` | `TreeDataGrid.Controls.A.TreeDataGrid`, `TreeDataGrid.Controls.A.ITreeDataGridSource` |
+| Framework-neutral `Model` and presentation | `docs/framework-neutral-core.md`, `site/articles/reference/namespace-abstractions.md`, `site/articles/reference/namespace-presentation.md` | ``TreeDataGrid.Abstractions.FlatTreeDataGridSource`1``, ``TreeDataGrid.Controls.A.Presentation.TreeDataGridPresentation`1`` |
 
 ## Namespace Reference Pages
 
@@ -72,10 +74,17 @@ Load namespace reference pages when the task spans many related symbols:
 
 - `site/articles/reference/namespace-controls-a.md`
 - `site/articles/reference/namespace-models-treedatagrid.md`
+- `site/articles/reference/namespace-presentation.md`
 - `site/articles/reference/namespace-selection.md`
 - `site/articles/reference/namespace-primitives.md`
-- `site/articles/reference/namespace-experimental.md`
-- `site/articles/reference/namespace-converters-and-models.md`
+- `site/articles/reference/namespace-converters.md`
+- `site/articles/reference/namespace-models.md`
+- `site/articles/reference/namespace-data-core-parsers.md`
+- `site/articles/reference/namespace-experimental-data.md`
+- `site/articles/reference/namespace-experimental-data-core.md`
+- `site/articles/reference/namespace-abstractions.md`
+- `site/articles/reference/namespace-abstractions-models.md`
+- `site/articles/reference/namespace-abstractions-selection.md`
 
 Use `site/articles/reference/api-coverage-index.md` to map any public type to a primary article.
 

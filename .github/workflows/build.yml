@@ -87,7 +87,7 @@ jobs:
       - name: Test
         run: dotnet test -c Release --no-build --logger trx --results-directory artifacts/test
 
-      - name: Enforce neutral Core dependencies
+      - name: Enforce neutral Abstractions dependencies
         run: python3 build/check-neutral-dependencies.py
 
       - name: Upload test results

@@ -1,6 +1,5 @@
-using Avalonia.Data;
 using Avalonia;
-using Avalonia.Controls;
+using Avalonia.Data;
 
 namespace TreeDataGrid.Controls.A
 {

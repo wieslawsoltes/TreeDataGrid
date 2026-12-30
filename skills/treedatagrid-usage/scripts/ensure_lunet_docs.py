@@ -13,11 +13,22 @@ REQUIRED_MARKERS = (
     "site/config.scriban",
     "site/articles/readme.md",
     "src/TreeDataGrid.A/TreeDataGrid.A.csproj",
+    "src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj",
 )
 
-PREFERRED_API_JSON = (
-    "src/TreeDataGrid.A/obj/Release/net8.0/"
-    "TreeDataGrid.A.api.json"
+PREFERRED_API_JSONS = (
+    (
+        "TreeDataGrid.A",
+        "src/TreeDataGrid.A/obj/Release/net8.0/TreeDataGrid.A.api.json",
+        "src/TreeDataGrid.A/obj/Release",
+        "*/TreeDataGrid.A.api.json",
+    ),
+    (
+        "TreeDataGrid.Abstractions",
+        "src/TreeDataGrid.Abstractions/obj/Release/net8.0/TreeDataGrid.Abstractions.api.json",
+        "src/TreeDataGrid.Abstractions/obj/Release",
+        "*/TreeDataGrid.Abstractions.api.json",
+    ),
 )
 
 
@@ -44,28 +55,29 @@ def _is_valid_docs_root(docs_root: pathlib.Path) -> bool:
     return not _missing_markers(docs_root)
 
 
-def _find_api_json(
+def _find_api_jsons(
     docs_root: pathlib.Path,
     explicit_api_json: str | None,
-) -> pathlib.Path:
+) -> list[pathlib.Path]:
     if explicit_api_json:
-        return pathlib.Path(explicit_api_json).expanduser().resolve()
+        return [pathlib.Path(explicit_api_json).expanduser().resolve()]
 
-    preferred = docs_root / PREFERRED_API_JSON
-    if preferred.exists():
-        return preferred
+    results: list[pathlib.Path] = []
+    for _, preferred_rel, release_rel, glob_pattern in PREFERRED_API_JSONS:
+        preferred = docs_root / preferred_rel
+        if preferred.exists():
+            results.append(preferred)
+            continue
 
-    release_dir = docs_root / "src" / "TreeDataGrid.A" / "obj" / "Release"
-    candidates = list(release_dir.glob("*/TreeDataGrid.A.api.json"))
-    candidates.sort(
-        key=lambda path: (path.stat().st_mtime if path.exists() else 0, str(path)),
-        reverse=True,
-    )
+        release_dir = docs_root / release_rel
+        candidates = list(release_dir.glob(glob_pattern))
+        candidates.sort(
+            key=lambda path: (path.stat().st_mtime if path.exists() else 0, str(path)),
+            reverse=True,
+        )
+        results.append(candidates[0] if candidates else preferred)
 
-    if candidates:
-        return candidates[0]
-
-    return preferred
+    return results
 
 
 def _candidate_roots() -> list[pathlib.Path]:
@@ -147,15 +159,15 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--api-json",
         help=(
-            "Path to generated API JSON file. Defaults to the latest "
-            "src/TreeDataGrid.A/obj/Release/*/"
-            "TreeDataGrid.A.api.json under docs root."
+            "Path to a specific generated API JSON file. Defaults to both "
+            "src/TreeDataGrid.A/obj/Release/*/TreeDataGrid.A.api.json and "
+            "src/TreeDataGrid.Abstractions/obj/Release/*/TreeDataGrid.Abstractions.api.json."
         ),
     )
     parser.add_argument(
         "--build-api",
         action="store_true",
-        help="Run Lunet build when API JSON file is missing.",
+        help="Run Lunet build when any required API JSON file is missing.",
     )
     parser.add_argument(
         "--print-export",
@@ -178,20 +190,22 @@ def main() -> int:
         )
         return 2
 
-    api_json = _find_api_json(docs_root, args.api_json)
+    api_jsons = _find_api_jsons(docs_root, args.api_json)
+    missing = [path for path in api_jsons if not path.exists()]
 
-    if args.build_api and not api_json.exists():
+    if args.build_api and missing:
         try:
             _build_api_docs(docs_root)
         except Exception as exc:  # pragma: no cover - process wrapper
             print(f"Failed to build Lunet API docs: {exc}", file=sys.stderr)
             return 2
-        api_json = _find_api_json(docs_root, args.api_json)
+        api_jsons = _find_api_jsons(docs_root, args.api_json)
+        missing = [path for path in api_jsons if not path.exists()]
 
-    if args.build_api and not api_json.exists():
+    if args.build_api and missing:
         print(
-            "Lunet API JSON was not generated. "
-            "Expected src/TreeDataGrid.A/obj/Release/*/TreeDataGrid.A.api.json.",
+            "Lunet API JSON was not generated. Missing: "
+            + ", ".join(str(path) for path in missing),
             file=sys.stderr,
         )
         return 2

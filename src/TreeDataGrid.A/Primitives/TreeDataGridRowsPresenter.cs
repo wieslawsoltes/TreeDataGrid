@@ -1,16 +1,13 @@
-using IRow = global::TreeDataGrid.Abstractions.Models.IRow;
 using System;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
-using Avalonia.Controls.Utils;
-using TreeDataGrid.Controls.A.Utils;
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.VisualTree;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Selection;
+using TreeDataGrid.Controls.A.Utils;
+using IRow = global::TreeDataGrid.Abstractions.Models.IRow;
 
 namespace TreeDataGrid.Controls.A.Primitives
 {

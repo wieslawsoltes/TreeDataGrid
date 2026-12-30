@@ -1,11 +1,9 @@
 using System;
-using System.ComponentModel;
 using System.Linq.Expressions;
+using Avalonia.Controls;
+using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Templates;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A
 {

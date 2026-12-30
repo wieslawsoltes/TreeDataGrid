@@ -1,6 +1,5 @@
 using System;
 using System.Reactive.Disposables;
-using Avalonia;
 
 namespace TreeDataGrid.Controls.A.Experimental.Data
 {

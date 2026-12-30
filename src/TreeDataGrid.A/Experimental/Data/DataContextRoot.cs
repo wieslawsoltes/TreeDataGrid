@@ -1,5 +1,5 @@
-﻿using TreeDataGrid.Controls.A.Experimental.Data.Core;
-using Avalonia;
+﻿using Avalonia;
+using TreeDataGrid.Controls.A.Experimental.Data.Core;
 
 #nullable enable
 

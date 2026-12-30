@@ -1,7 +1,6 @@
-﻿using System;
-using TreeDataGrid.Controls.A.Experimental.Data.Core;
+﻿using Avalonia;
 using Avalonia.VisualTree;
-using Avalonia;
+using TreeDataGrid.Controls.A.Experimental.Data.Core;
 
 #nullable enable
 

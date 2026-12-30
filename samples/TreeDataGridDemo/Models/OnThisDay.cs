@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
+﻿using System.IO;
 using System.Threading.Tasks;
-using TreeDataGrid.Controls.A.Models;
 using Avalonia.Media.Imaging;
+using TreeDataGrid.Controls.A.Models;
 
 namespace TreeDataGridDemo.Models
 {

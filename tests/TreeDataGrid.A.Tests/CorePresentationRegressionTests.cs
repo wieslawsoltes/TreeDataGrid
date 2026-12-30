@@ -2,14 +2,12 @@ using System;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using Avalonia.Headless.XUnit;
+using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Presentation;
-using Avalonia.Headless.XUnit;
-using Core = global::TreeDataGrid.Abstractions;
 using Xunit;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
+using Core = global::TreeDataGrid.Abstractions;
 
 namespace TreeDataGrid.A.Tests;
 public class CorePresentationRegressionTests

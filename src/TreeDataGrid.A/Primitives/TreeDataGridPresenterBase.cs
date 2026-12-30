@@ -4,19 +4,16 @@ using System.Collections.Specialized;
 using System.Data;
 using System.Diagnostics;
 using System.Linq;
-using Avalonia.Controls.Presenters;
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.Utils;
-using TreeDataGrid.Controls.A.Utils;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Logging;
 using Avalonia.LogicalTree;
-using Avalonia.Rendering;
 using Avalonia.VisualTree;
+using TreeDataGrid.Controls.A.Utils;
 using CollectionExtensions = TreeDataGrid.Controls.A.Models.TreeDataGrid.CollectionExtensions;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 
 namespace TreeDataGrid.Controls.A.Primitives
 {

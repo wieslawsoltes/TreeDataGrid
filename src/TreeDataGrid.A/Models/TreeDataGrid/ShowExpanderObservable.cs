@@ -3,11 +3,9 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
-using TreeDataGrid.Controls.A.Experimental.Data.Core;
 using Avalonia.Data;
 using TreeDataGrid.Controls.A.Experimental.Data;
-using Avalonia;
-using Avalonia.Controls;
+using TreeDataGrid.Controls.A.Experimental.Data.Core;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {

@@ -6,14 +6,13 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Runtime.InteropServices;
 using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using ReactiveUI;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Selection;
 using TreeDataGridDemo.Models;
 
 namespace TreeDataGridDemo.ViewModels

@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:tdg="https://github.com/wieslawsoltes/TreeDataGrid"
+             x:Class="TreeDataGrid.A.PackageSmoke.SmokeView"
+             x:CompileBindings="False">
+  <tdg:TreeDataGrid Name="SmokeGrid">
+    <tdg:TreeDataGridTextColumn Header="Name" Binding="{Binding Name}" />
+  </tdg:TreeDataGrid>
+</UserControl>

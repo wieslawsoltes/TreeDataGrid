@@ -2,15 +2,10 @@
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 
 using Avalonia.Automation.Peers;
-using Avalonia.Controls.Automation.Peers;
-using TreeDataGrid.Controls.A.Automation.Peers;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
 using Avalonia.Headless.XUnit;
+using TreeDataGrid.Controls.A.Automation.Peers;
+using TreeDataGrid.Controls.A.Primitives;
 using Xunit;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 
 namespace TreeDataGrid.A.Tests.Automation.Peers
 {

@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Avalonia.Controls.Selection;
 using TreeDataGrid.Controls.A.Selection;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A
 {

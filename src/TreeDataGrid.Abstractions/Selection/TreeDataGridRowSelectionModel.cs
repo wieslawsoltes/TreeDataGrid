@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
-using System.Linq;
 using System.Collections.Generic;
+using System.Linq;
 namespace TreeDataGrid.Abstractions.Selection
 {
     public class TreeDataGridRowSelectionModel<TModel> : TreeSelectionModelBase<TModel>, ITreeDataGridRowSelectionModel<TModel> where TModel : class

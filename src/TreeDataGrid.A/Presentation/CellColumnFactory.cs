@@ -2,8 +2,6 @@ using System;
 using TreeDataGrid.Controls.A.Adapters;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Core = global::TreeDataGrid.Abstractions;
-using Avalonia;
-using Avalonia.Controls;
 namespace TreeDataGrid.Controls.A.Presentation
 {
     internal sealed class CellColumnFactory<TModel> : Core.Models.IColumnVisitor<TModel, ICellColumn<TModel>> where TModel : class

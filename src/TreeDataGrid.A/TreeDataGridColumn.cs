@@ -1,13 +1,12 @@
 using System;
 using System.Collections;
 using System.Linq;
-using Avalonia.Data;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Templates;
-using Avalonia.Metadata;
-using Avalonia.Media;
-using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
+using Avalonia.Data;
+using Avalonia.Media;
+using Avalonia.Metadata;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 namespace TreeDataGrid.Controls.A
 {

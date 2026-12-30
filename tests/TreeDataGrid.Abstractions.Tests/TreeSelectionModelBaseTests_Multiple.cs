@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
-using System.Collections.ObjectModel;
 using TreeDataGrid.Abstractions.Selection;
 using TreeDataGrid.Abstractions.Tests.Collections;
 using TreeDataGrid.Abstractions.Utils;

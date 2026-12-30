@@ -1,13 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Primitives;
 
 namespace TreeDataGridBenchmarks;
 

@@ -1487,9 +1487,11 @@ namespace TreeDataGrid.Abstractions.Tests
         }
 
         [Fact]
-        public void Core_has_no_Avalonia_assembly_references()
+        public void Abstractions_has_no_UI_assembly_references()
         {
-            Assert.DoesNotContain(typeof(FlatTreeDataGridSource<>).Assembly.GetReferencedAssemblies(), a => a.Name!.Contains("Avalonia", StringComparison.OrdinalIgnoreCase));
+            var referencedAssemblies = typeof(FlatTreeDataGridSource<>).Assembly.GetReferencedAssemblies();
+            Assert.DoesNotContain(referencedAssemblies, a => a.Name!.Contains("Avalonia", StringComparison.OrdinalIgnoreCase));
+            Assert.DoesNotContain(referencedAssemblies, a => string.Equals(a.Name, "TreeDataGrid.A", StringComparison.OrdinalIgnoreCase));
         }
 
         [Fact]

@@ -1,28 +1,24 @@
 ﻿using System;
-using TreeDataGrid.Controls.A.Presentation;
-using TreeDataGrid.Controls.A.Adapters;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Avalonia;
 using Avalonia.Automation.Peers;
-using Avalonia.Controls.Automation.Peers;
-using TreeDataGrid.Controls.A.Automation.Peers;
+using Avalonia.Controls;
 using Avalonia.Controls.Documents;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
 using Avalonia.Controls.Shapes;
-using Avalonia.Controls.Utils;
-using TreeDataGrid.Controls.A.Utils;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Avalonia;
-using Avalonia.Controls;
+using TreeDataGrid.Controls.A.Automation.Peers;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Presentation;
+using TreeDataGrid.Controls.A.Primitives;
+using TreeDataGrid.Controls.A.Selection;
+using TreeDataGrid.Controls.A.Utils;
 
 namespace TreeDataGrid.Controls.A
 {

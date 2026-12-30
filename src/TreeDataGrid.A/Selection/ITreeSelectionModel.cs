@@ -4,9 +4,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using Avalonia.Controls;
-using Avalonia;
-using Avalonia.Controls.Selection;
 
 namespace TreeDataGrid.Controls.A.Selection
 {

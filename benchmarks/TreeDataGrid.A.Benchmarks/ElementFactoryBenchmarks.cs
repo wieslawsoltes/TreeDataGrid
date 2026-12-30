@@ -1,9 +1,7 @@
 using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
+using TreeDataGrid.Controls.A.Primitives;
 
 namespace TreeDataGridBenchmarks;
 

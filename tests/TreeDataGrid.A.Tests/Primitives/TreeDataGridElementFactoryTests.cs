@@ -1,12 +1,9 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
 using Avalonia.Headless.XUnit;
+using TreeDataGrid.Controls.A.Primitives;
 using Xunit;
-using Avalonia;
 
 namespace TreeDataGrid.A.Tests.Primitives
 {

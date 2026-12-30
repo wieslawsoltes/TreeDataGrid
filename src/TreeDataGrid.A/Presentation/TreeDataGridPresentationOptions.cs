@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Core = global::TreeDataGrid.Abstractions;
-using Avalonia;
-using Avalonia.Controls;
 namespace TreeDataGrid.Controls.A.Presentation
 {
     public interface ITreeDataGridPresentationOptions

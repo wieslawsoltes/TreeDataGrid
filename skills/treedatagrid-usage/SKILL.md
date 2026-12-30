@@ -1,6 +1,6 @@
 ---
 name: treedatagrid-usage
-description: Implement, troubleshoot, and review TreeDataGrid usage in this repository by grounding work in Lunet articles (`site/articles/**`) and generated API data (`src/TreeDataGrid.A/obj/Release/*/TreeDataGrid.A.api.json`). Use when tasks involve TreeDataGrid setup, flat or hierarchical sources, columns/cells/rows, selection, editing, drag and drop, XAML themes/templates, performance/primitives internals, or public API lookup.
+description: Implement, troubleshoot, and review TreeDataGrid usage in this repository by grounding work in Lunet articles (`site/articles/**`) and generated API data (`src/TreeDataGrid.A/obj/Release/*/TreeDataGrid.A.api.json` and `src/TreeDataGrid.Abstractions/obj/Release/*/TreeDataGrid.Abstractions.api.json`). Use when tasks involve TreeDataGrid setup, flat or hierarchical sources, columns/cells/rows, selection, editing, drag and drop, XAML themes/templates, performance/primitives internals, or public API lookup.
 ---
 
 # TreeDataGrid Usage
@@ -95,9 +95,14 @@ python3 "${CODEX_HOME:-$HOME/.codex}/skills/treedatagrid-usage/scripts/find_lune
 - `site/articles/reference/api-coverage-index.md`
 - `site/articles/reference/namespace-controls-a.md`
 - `site/articles/reference/namespace-models-treedatagrid.md`
+- `site/articles/reference/namespace-presentation.md`
 - `site/articles/reference/namespace-selection.md`
 - `site/articles/reference/namespace-primitives.md`
+- `site/articles/reference/namespace-abstractions.md`
+- `site/articles/reference/namespace-abstractions-models.md`
+- `site/articles/reference/namespace-abstractions-selection.md`
 - `src/TreeDataGrid.A/obj/Release/*/TreeDataGrid.A.api.json`
+- `src/TreeDataGrid.Abstractions/obj/Release/*/TreeDataGrid.Abstractions.api.json`
 - `references/lunet-navigation.md`
 
 ## Resources

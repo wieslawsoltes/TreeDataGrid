@@ -1,20 +1,15 @@
-using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Linq;
-using TreeDataGrid.Controls.A.Presentation;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
-using Avalonia.Headless.XUnit;
-using Avalonia.Input;
-using Avalonia.Input.Raw;
-using Avalonia.Styling;
-using Core = global::TreeDataGrid.Abstractions;
-using Xunit;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless.XUnit;
+using Avalonia.Input;
 using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Presentation;
+using TreeDataGrid.Controls.A.Primitives;
+using Xunit;
+using Core = global::TreeDataGrid.Abstractions;
 using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 namespace TreeDataGrid.A.Tests

@@ -1,9 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Core = global::TreeDataGrid.Abstractions;
-using Avalonia;
 using Avalonia.Controls;
+using Core = global::TreeDataGrid.Abstractions;
 
 namespace TreeDataGrid.Controls.A.Adapters
 {

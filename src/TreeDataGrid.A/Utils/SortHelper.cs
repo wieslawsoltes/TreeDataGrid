@@ -8,9 +8,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Utils;
 
 namespace TreeDataGrid.Controls.A.Utils
 {
