@@ -102,7 +102,7 @@ public partial class TreeDataGridColumnHeader
         if (!IsHeaderRefreshCurrent(realization, refresh, model, owner)) return;
         Content = header;
         if (!IsHeaderRefreshCurrent(realization, refresh, model, owner)) return;
-        var template = (model as CellColumn)?.HeaderTemplate;
+        var template = model?.HeaderTemplate;
         if (!IsHeaderRefreshCurrent(realization, refresh, model, owner)) return;
         if (template is not null) ContentTemplate = template;
         else ClearValue(ContentTemplateProperty);

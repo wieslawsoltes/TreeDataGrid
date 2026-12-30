@@ -38,6 +38,8 @@
     <Compile Include="../TreeDataGridDemo/Models/Person.cs" Link="Models/Person.cs" />
     <Compile Include="../TreeDataGridDemo/Models/DragDropItem.cs" Link="Models/DragDropItem.cs" />
     <Compile Include="../TreeDataGridDemo/Models/TemplateColumnItem.cs" Link="Models/TemplateColumnItem.cs" />
+    <Compile Include="../TreeDataGridDemo/Models/ShowcaseTaskItem.cs" Link="Models/ShowcaseTaskItem.cs" />
+    <Compile Include="../TreeDataGridDemo/Models/AssaySample.cs" Link="Models/AssaySample.cs" />
     <Compile Include="../TreeDataGridDemo/Models/OnThisDay.cs" Link="Models/OnThisDay.cs" />
     <Compile Include="../TreeDataGridDemo/Models/OnThisDayJsonSerializerContext.cs" Link="Models/OnThisDayJsonSerializerContext.cs" />
     <Content Include="../TreeDataGridDemo/Assets/file.png" Link="Assets/file.png" />

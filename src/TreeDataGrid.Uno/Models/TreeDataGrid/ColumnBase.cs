@@ -186,6 +186,8 @@ public abstract class ColumnBase<TModel, TValue> : ColumnBase<TModel> where TMod
         _inferredSortMemberPath = string.IsNullOrWhiteSpace(inferredSortMemberPath) ? null : inferredSortMemberPath;
     }
 
+    protected string? InferredSortMemberPath => _inferredSortMemberPath;
+
     public override string? SortMemberPath
     {
         get => Options.SortMemberPath ?? _inferredSortMemberPath;

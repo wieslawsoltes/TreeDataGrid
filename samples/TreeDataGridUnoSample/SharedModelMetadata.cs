@@ -17,3 +17,12 @@ public partial class FileTreeNodeModel { }
 
 [Bindable]
 public partial class Country { }
+
+[Bindable]
+public sealed partial class ShowcaseCategoryInfo { }
+
+[Bindable]
+public sealed partial class ShowcaseTaskItem { }
+
+[Bindable]
+public partial class AssaySample { }

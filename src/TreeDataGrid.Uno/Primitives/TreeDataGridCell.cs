@@ -195,7 +195,14 @@ public partial class TreeDataGridCell : Control
         }
     }
 
-    internal virtual void UpdateIndexes(int row, int column) { RowIndex = row; ColumnIndex = column; }
+    internal virtual void UpdateIndexes(int row, int column)
+    {
+        var oldRow = RowIndex;
+        RowIndex = row;
+        ColumnIndex = column;
+        if (oldRow != row) OnRowIndexChanged(oldRow, row);
+    }
+    protected virtual void OnRowIndexChanged(int oldRowIndex, int newRowIndex) { }
 
     public virtual void Realize(CellColumn column, CellValue value, IRow row, int columnIndex, int rowIndex, DataTemplate? template, DataTemplate? editingTemplate = null)
     {

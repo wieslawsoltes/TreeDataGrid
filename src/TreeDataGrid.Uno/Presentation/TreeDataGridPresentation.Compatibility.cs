@@ -20,6 +20,7 @@ public abstract partial class TreeDataGridPresentation
     public virtual bool IsSorted => Model.IsSorted;
     public virtual bool HasRowSelection => Model.Selection is ITreeDataGridRowSelectionModel;
     public virtual bool CanSelectMultiple => Model.Selection is ITreeDataGridRowSelectionModel { SingleSelect: false };
+    public virtual object? SelectedItem => (Model.Selection as ITreeDataGridRowSelectionModel)?.SelectedItem;
     public virtual IReadOnlyList<object?>? SelectedItems => (Model.Selection as ITreeDataGridRowSelectionModel)?.SelectedItems;
     public virtual IReadOnlyList<IndexPath>? SelectedIndexes => (Model.Selection as ITreeDataGridRowSelectionModel)?.SelectedIndexes;
     public virtual ITreeDataGridSelectionInteraction? SelectionInteraction =>

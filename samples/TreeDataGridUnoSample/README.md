@@ -2,7 +2,8 @@
 
 This sample uses `TreeDataGrid.Uno` with actual `TreeDataGrid.Abstractions` sources.
 It does not reference Avalonia UI. The default launch opens `Demo/MainWindow`, the Uno
-counterpart of `samples/TreeDataGridDemo/MainWindow.axaml`: the same eight tabs, the same
+counterpart of `samples/TreeDataGridDemo/MainWindow.axaml`: the same ten tabs
+(plus the Uno-only `Custom Cell Rendering` tab), the same
 view models (ported to Core sources and Uno columns) and the same shared models. Avalonia
 style selectors map to native API: `TreeDataGridRow:nth-child(2n)` is
 `AlternatingRowBackground`, and the bold last column uses `CellPrepared`/`CellClearing`.

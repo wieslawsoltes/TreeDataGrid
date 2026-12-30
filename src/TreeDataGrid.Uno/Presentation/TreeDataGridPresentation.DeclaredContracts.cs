@@ -14,6 +14,8 @@ public sealed partial class TreeDataGridPresentation<TModel> where TModel : clas
     public override bool IsHierarchical => base.IsHierarchical;
     public override bool IsSorted => base.IsSorted;
     public override bool CanSelectMultiple => base.CanSelectMultiple;
+    public override bool HasRowSelection => base.HasRowSelection;
+    public override object? SelectedItem => base.SelectedItem;
     public override IReadOnlyList<object?>? SelectedItems => base.SelectedItems;
     public override ITreeDataGridSelectionInteraction? SelectionInteraction => base.SelectionInteraction;
 
@@ -31,4 +33,9 @@ public sealed partial class TreeDataGridPresentation<TModel> where TModel : clas
 
     public override bool SortBy(IColumn column, ListSortDirection direction) => base.SortBy(column, direction);
     public override bool SortBy(IReadOnlyList<TreeDataGridSortDescription> descriptions) => base.SortBy(descriptions);
+    public override void ClearSort() => base.ClearSort();
+    public override void ClearSelection() => base.ClearSelection();
+    public override void SelectBatch(IReadOnlyList<global::TreeDataGrid.Abstractions.IndexPath> indexes) => base.SelectBatch(indexes);
+    public override global::TreeDataGrid.Abstractions.IndexPath FindModelIndex(object? model) => base.FindModelIndex(model);
+    public override void ExpandAncestors(global::TreeDataGrid.Abstractions.IndexPath indexPath) => base.ExpandAncestors(indexPath);
 }

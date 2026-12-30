@@ -64,5 +64,6 @@ public interface IUpdateColumnLayout : IColumn
     double CellMeasured(double width, int rowIndex);
     void CalculateStarWidth(double availableWidth, double totalStars);
     bool CommitActualWidth();
+    bool CommitActualWidth(double widthOverride) => CommitActualWidth();
     void SetWidth(GridLength width);
 }

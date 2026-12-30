@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
@@ -13,6 +14,9 @@ using TreeDataGrid.Abstractions;
 using TreeDataGrid.Controls.Uno;
 using TreeDataGrid.Controls.Uno.Models.TreeDataGrid;
 using TreeDataGrid.Controls.Uno.Primitives;
+using TreeDataGridDemo.Models;
+using TreeDataGridUnoSample.Demo.ViewModels;
+using TreeDataGridUnoSample.Demo.Views;
 using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;
 using GridUnitType = Microsoft.UI.Xaml.GridUnitType;
 
@@ -53,7 +57,8 @@ internal static class MasterFeatureRuntimeChecks
             await VerifyHierarchicalScrollIntoViewAsync(grid);
             await VerifyDisabledCellsAndLiveToggleAsync(grid);
             await VerifyRecycledExpanderTemplateMeasureAsync(grid, textTemplate);
-            Console.WriteLine("UNO_RUNTIME_MASTER_FEATURES_PASSED: declarative-sort, live-metadata, row-numbers, fit-to-viewport, two-way-selection, scroll-into-view, row-activation, visuals, disabled-cells, recycled-expander-measure");
+            await VerifyDemoPagesAsync(page);
+            Console.WriteLine("UNO_RUNTIME_MASTER_FEATURES_PASSED: declarative-sort, live-metadata, row-numbers, fit-to-viewport, two-way-selection, scroll-into-view, row-activation, visuals, disabled-cells, recycled-expander-measure, demo-pages");
         }
         finally
         {
@@ -335,6 +340,98 @@ internal static class MasterFeatureRuntimeChecks
         Check(textBlock!.DesiredSize.Width > widthShort && textBlock.ActualWidth > widthShort,
             $"Recycled expander template text remained clipped (short={widthShort}, desired={textBlock.DesiredSize.Width}, actual={textBlock.ActualWidth}).");
         grid.Model = null;
+    }
+
+    private static async Task VerifyDemoPagesAsync(MainPage page)
+    {
+        var savedContent = page.Content;
+        try
+        {
+            // 1. DeclarativeShowcasePage (XAML SortDescriptions, RowNumberColumn, CellStyle, StringFormat, live Header/IsVisible, Two-Way Selection)
+            var showcaseVm = new DeclarativeShowcasePageViewModel();
+            var showcasePage = new DeclarativeShowcasePage { DataContext = showcaseVm };
+            page.Content = showcasePage;
+            await Settle(showcasePage.Grid);
+
+            var sg = showcasePage.Grid;
+            Check(sg.Presentation is not null && sg.Presentation.IsSorted, "DeclarativeShowcasePage initial multi-sort did not apply.");
+            Check(sg.Rows!.Count == 250, $"DeclarativeShowcasePage expected 250 rows, got {sg.Rows.Count}.");
+            var firstItem = (ShowcaseTaskItem)sg.Rows[0].Model!;
+            Check(firstItem.IsPinned, "DeclarativeShowcasePage first row should be pinned (IsPinned DESC).");
+
+            // Verify CellStyle keeps default template AND applies SemiBold on Owner column.
+            var ownerCell = (TreeDataGridTextCell)sg.TryGetCell(3, 0)!;
+            Check(ownerCell.FontWeight.Weight == FontWeights.SemiBold.Weight,
+                $"DeclarativeShowcasePage Owner cell did not apply CellStyle FontWeight (got {ownerCell.FontWeight.Weight}).");
+            var ownerText = ShowcaseRuntimeChecks.Descendants(ownerCell).OfType<TextBlock>()
+                .FirstOrDefault(t => t.Name == "PART_Text");
+            Check(ownerText is not null && ownerText.ActualWidth > 0 && ownerText.Text == firstItem.Owner,
+                $"DeclarativeShowcasePage Owner cell template lost after CellStyle (text='{ownerText?.Text}', width={ownerText?.ActualWidth}).");
+
+            // Verify StringFormat="{}{0}%" on Progress % column.
+            var pctCell = (TreeDataGridTextCell)sg.TryGetCell(6, 0)!;
+            Check(pctCell.Value == $"{firstItem.Progress}%", $"DeclarativeShowcasePage Progress % format mismatch: '{pctCell.Value}'.");
+
+            // Verify live Header & IsVisible updates and Empty ItemsSource keeps headers.
+            var presBefore = sg.Presentation;
+            showcaseVm.ToggleOwnerHeader();
+            showcaseVm.ShowCategoryColumn = false;
+            await Settle(sg);
+            Check(ReferenceEquals(sg.Presentation, presBefore) && sg.Columns!.Count == 7 && Equals(sg.Columns[3].Header, "Assigned Engineer"),
+                "DeclarativeShowcasePage live column metadata update failed.");
+            showcaseVm.ShowCategoryColumn = true;
+            await Settle(sg);
+            Check(sg.Columns!.Count == 8, "DeclarativeShowcasePage restoring Category column failed.");
+
+            showcaseVm.SelectTopThree();
+            await Settle(sg);
+            Check(showcaseVm.SelectedTasks.Count == 3 && sg.RowSelection!.SelectedIndexes.Count == 3,
+                $"DeclarativeShowcasePage SelectTopThree failed (vm={showcaseVm.SelectedTasks.Count}, grid={sg.RowSelection?.SelectedIndexes.Count}).");
+
+            showcaseVm.UseEmptyItemsSource = true;
+            await Settle(sg);
+            Check(sg.Presentation is not null && sg.Rows!.Count == 0 && sg.Columns!.Count == 8,
+                "DeclarativeShowcasePage empty ItemsSource did not keep column headers.");
+            showcaseVm.UseEmptyItemsSource = false;
+            await Settle(sg);
+            Check(sg.Rows!.Count == 250, "DeclarativeShowcasePage restoring ItemsSource failed.");
+
+            // 2. DisabledCellsPage (both CodeBehindGrid and DeclarativeGrid)
+            var disabledVm = new DisabledCellsPageViewModel();
+            var disabledPage = new DisabledCellsPage { DataContext = disabledVm };
+            page.Content = disabledPage;
+            await Settle(disabledPage.CodeBehindTreeDataGrid);
+            await Settle(disabledPage.DeclarativeTreeDataGrid);
+
+            var cbg = disabledPage.CodeBehindTreeDataGrid;
+            var dg = disabledPage.DeclarativeTreeDataGrid;
+            Check(cbg.Rows!.Count == 8 && dg.Rows!.Count == 8, "DisabledCellsPage grids did not realize 8 rows.");
+            // Sample row 0: Marker enabled, QC enabled.
+            Check(((TreeDataGridCell)cbg.TryGetCell(3, 0)!).IsEnabled, "DisabledCellsPage code-behind Sample Marker should be enabled.");
+            Check(((TreeDataGridCell)dg.TryGetCell(3, 0)!).IsEnabled, "DisabledCellsPage declarative Sample Marker should be enabled.");
+            // Control row 2: Marker disabled, Threshold/QC enabled.
+            Check(!((TreeDataGridCell)cbg.TryGetCell(3, 2)!).IsEnabled, "DisabledCellsPage code-behind Control Marker should be disabled.");
+            Check(((TreeDataGridCell)cbg.TryGetCell(4, 2)!).IsEnabled, "DisabledCellsPage code-behind Control Threshold should be enabled.");
+            Check(!((TreeDataGridCell)dg.TryGetCell(3, 2)!).IsEnabled, "DisabledCellsPage declarative Control Marker should be disabled.");
+            Check(((TreeDataGridCell)dg.TryGetCell(4, 2)!).IsEnabled, "DisabledCellsPage declarative Control QC should be enabled.");
+            // Blank row 4: Marker, Threshold, QC all disabled.
+            Check(!((TreeDataGridCell)cbg.TryGetCell(3, 4)!).IsEnabled && !((TreeDataGridCell)cbg.TryGetCell(4, 4)!).IsEnabled && !((TreeDataGridCell)cbg.TryGetCell(5, 4)!).IsEnabled,
+                "DisabledCellsPage code-behind Blank cells should be disabled.");
+            Check(!((TreeDataGridCell)dg.TryGetCell(3, 4)!).IsEnabled && !((TreeDataGridCell)dg.TryGetCell(4, 4)!).IsEnabled,
+                "DisabledCellsPage declarative Blank cells should be disabled.");
+
+            // Live lock toggle disables Control row Threshold & QC immediately.
+            disabledVm.LockControlRows = true;
+            await Settle(cbg);
+            await Settle(dg);
+            Check(!((TreeDataGridCell)cbg.TryGetCell(4, 2)!).IsEnabled && !((TreeDataGridCell)dg.TryGetCell(4, 2)!).IsEnabled,
+                "DisabledCellsPage LockControlRows=true did not disable Control cells live.");
+        }
+        finally
+        {
+            page.Content = savedContent;
+            await Settle(page.Grid);
+        }
     }
 
     private static async Task Settle(TreeDataGridControl grid)

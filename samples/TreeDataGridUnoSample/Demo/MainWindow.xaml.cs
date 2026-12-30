@@ -23,6 +23,8 @@ namespace TreeDataGridUnoSample.Demo
         // These view models are internal, so Uno cannot generate binding accessors for
         // them. Keep the properties the pages bind to in trimmed browser builds.
         [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(MainWindowViewModel))]
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(DeclarativeShowcasePageViewModel))]
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(DisabledCellsPageViewModel))]
         [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(CountriesPageViewModel))]
         [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(WikipediaPageViewModel))]
         [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(DragDropPageViewModel))]
@@ -33,8 +35,8 @@ namespace TreeDataGridUnoSample.Demo
             InitializeComponent();
             DataContext = ViewModel = new MainWindowViewModel();
 
-            // The Avalonia demo opens on Countries (TabItem IsSelected="True").
-            tabs.SelectedIndex = int.TryParse(Environment.GetEnvironmentVariable("TDG_START_TAB"), out var startTab) ? startTab : 2;
+            // The Avalonia demo opens on Countries (TabItem IsSelected="True", index 4).
+            tabs.SelectedIndex = int.TryParse(Environment.GetEnvironmentVariable("TDG_START_TAB"), out var startTab) ? startTab : 4;
 
             _realizedCountTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
             _realizedCountTimer.Tick += (_, _) => UpdateRealizedCount();
@@ -125,13 +127,14 @@ namespace TreeDataGridUnoSample.Demo
         {
             var (treeDataGrid, textBlock) = tabs.SelectedIndex switch
             {
+                0 => (declarativeShowcasePage.Grid, declarativeShowcasePage.RealizedCountTextBlock),
                 // As in Avalonia, the People selection text also has the realized-count class.
-                1 => (peopleXamlGrid, peopleSelectionText),
-                2 => (countries, countriesRealizedCount),
-                4 => (bringIntoViewNonUniformRowsGrid, bringIntoViewRealizedCount),
-                5 => (fileViewer, filesRealizedCount),
-                6 => (wikipedia, wikipediaRealizedCount),
-                7 => (dragDrop, dragDropRealizedCount),
+                3 => (peopleXamlGrid, peopleSelectionText),
+                4 => (countries, countriesRealizedCount),
+                6 => (bringIntoViewNonUniformRowsGrid, bringIntoViewRealizedCount),
+                7 => (fileViewer, filesRealizedCount),
+                8 => (wikipedia, wikipediaRealizedCount),
+                9 => (dragDrop, dragDropRealizedCount),
                 _ => ((global::TreeDataGrid.Controls.Uno.TreeDataGrid?)null, (TextBlock?)null),
             };
             var rows = treeDataGrid?.RowsPresenter;

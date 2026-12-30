@@ -98,6 +98,14 @@ public abstract class CellColumnBase<TModel> : NotifyingBase, ICellColumn<TModel
             GridUnitType.Star => _starWidth,
             _ => throw new NotSupportedException(),
         };
+        return CommitActualWidthCore(width);
+    }
+
+    bool IUpdateColumnLayout.CommitActualWidth(double widthOverride) =>
+        CommitActualWidthCore(CoerceActualWidth(widthOverride));
+
+    private bool CommitActualWidthCore(double width)
+    {
         var previous = ActualWidth;
         ActualWidth = width;
         _starWidthWasConstrained = false;

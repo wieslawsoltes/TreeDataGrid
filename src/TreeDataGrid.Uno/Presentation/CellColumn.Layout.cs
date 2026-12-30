@@ -45,6 +45,12 @@ public abstract partial class CellColumn : IUpdateColumnLayout, IColumnMeasureme
         _starWidthWasConstrained = false;
         return changed;
     }
+    public virtual bool CommitActualWidth(double widthOverride)
+    {
+        var changed = SetActualWidth(ConstrainWidth(widthOverride));
+        _starWidthWasConstrained = false;
+        return changed;
+    }
     public virtual void SetWidth(GridLength width) =>
         Model.Width = new global::TreeDataGrid.Abstractions.GridLength(width.Value, (global::TreeDataGrid.Abstractions.GridUnitType)width.GridUnitType);
     internal virtual bool SetActualWidth(double width)

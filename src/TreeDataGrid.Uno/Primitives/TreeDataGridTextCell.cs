@@ -63,11 +63,10 @@ public partial class TreeDataGridTextCell : TreeDataGridCell
         finally { --_synchronizing; }
         base.Realize(column, value, row, columnIndex, rowIndex, template, editingTemplate);
     }
-    internal override void UpdateIndexes(int row, int column)
+    protected override void OnRowIndexChanged(int oldRowIndex, int newRowIndex)
     {
-        var previousRow = RowIndex;
-        base.UpdateIndexes(row, column);
-        if (previousRow != row && (ViewModel is IRowNumberCell || Model is IRowNumberCell))
+        base.OnRowIndexChanged(oldRowIndex, newRowIndex);
+        if (ViewModel is IRowNumberCell || Model is IRowNumberCell)
             UpdateValue();
     }
     protected override void UpdateValue()

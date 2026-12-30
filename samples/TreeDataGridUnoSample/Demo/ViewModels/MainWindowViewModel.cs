@@ -5,6 +5,8 @@ namespace TreeDataGridUnoSample.Demo.ViewModels
     /// <summary>Uno counterpart of the Avalonia demo's MainWindowViewModel.</summary>
     internal class MainWindowViewModel
     {
+        private DeclarativeShowcasePageViewModel? _declarativeShowcase;
+        private DisabledCellsPageViewModel? _disabledCells;
         private CountriesPageViewModel? _countries;
         private CountriesPageViewModel? _findDisplayedRowIndex;
         private CountriesPageViewModel? _bringIntoViewNonUniformRows;
@@ -13,6 +15,16 @@ namespace TreeDataGridUnoSample.Demo.ViewModels
         private DragDropPageViewModel? _dragDrop;
         private PeopleXamlPageViewModel? _peopleXaml;
         private TemplateColumnBugPageViewModel? _templateColumnBug;
+
+        public DeclarativeShowcasePageViewModel DeclarativeShowcase
+        {
+            get => _declarativeShowcase ??= new DeclarativeShowcasePageViewModel();
+        }
+
+        public DisabledCellsPageViewModel DisabledCells
+        {
+            get => _disabledCells ??= new DisabledCellsPageViewModel();
+        }
 
         public CountriesPageViewModel Countries
         {

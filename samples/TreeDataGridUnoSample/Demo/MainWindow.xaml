@@ -22,6 +22,14 @@
   </Page.Resources>
 
   <TabView x:Name="tabs" VerticalAlignment="Stretch" IsAddTabButtonVisible="False" CanDragTabs="False" CanReorderTabs="False" TabWidthMode="SizeToContent">
+    <TabViewItem IsClosable="False" Header="Declarative Showcase">
+      <views:DeclarativeShowcasePage x:Name="declarativeShowcasePage" DataContext="{Binding DeclarativeShowcase}" />
+    </TabViewItem>
+
+    <TabViewItem IsClosable="False" Header="Disabled Cells">
+      <views:DisabledCellsPage x:Name="disabledCellsPage" DataContext="{Binding DisabledCells}" />
+    </TabViewItem>
+
     <TabViewItem IsClosable="False" Header="Template Column Reuse">
       <views:TemplateColumnBugPage DataContext="{Binding TemplateColumnBug}" />
     </TabViewItem>

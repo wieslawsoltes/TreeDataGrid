@@ -23,16 +23,16 @@ namespace TreeDataGridDemo
         {
             var vm = (MainWindowViewModel)window.DataContext!;
             var tabs = window.FindControl<TabControl>("tabs")!;
-            var names = new[] { "template", "people", "countries", "find", "bringintoview", "files", "wikipedia", "dragdrop" };
+            var names = new[] { "showcase", "disabled", "template", "people", "countries", "find", "bringintoview", "files", "wikipedia", "dragdrop" };
 
             await Task.Delay(1500);
             for (var i = 0; i < names.Length; ++i)
             {
                 tabs.SelectedIndex = i;
-                await Step($"tab{i}-{names[i]}", i == 6 ? 15000 : 1500);
+                await Step($"tab{i}-{names[i]}", i == 8 ? 15000 : 1500);
             }
 
-            tabs.SelectedIndex = 2;
+            tabs.SelectedIndex = 4;
             var countries = vm.Countries.Source;
             ((ITreeDataGridSource)countries).SortBy(countries.Columns[1], ListSortDirection.Descending);
             await Step("countries-sort-desc");
@@ -57,7 +57,7 @@ namespace TreeDataGridDemo
             await Step("countries-edit-text");
             await CancelEditAsync(countriesGrid, 1, 1);
 
-            tabs.SelectedIndex = 1;
+            tabs.SelectedIndex = 3;
             var people = window.FindControl<TreeDataGridControl>("peopleXamlGrid")!;
             people.RowSelection!.Select(new IndexPath(0));
             people.RowSelection.Select(new IndexPath(2));
@@ -65,12 +65,12 @@ namespace TreeDataGridDemo
             ((global::TreeDataGrid.Abstractions.Models.IExpander)people.Rows![0]).IsExpanded = false;
             await Step("people-collapse");
 
-            tabs.SelectedIndex = 7;
+            tabs.SelectedIndex = 9;
             var dragDrop = (HierarchicalTreeDataGridSource<Models.DragDropItem>)vm.DragDrop.Source;
             dragDrop.Expand(new IndexPath(0));
             await Step("dragdrop-expand");
 
-            tabs.SelectedIndex = 5;
+            tabs.SelectedIndex = 7;
             var files = window.FindControl<TreeDataGridControl>("fileViewer")!;
             await Task.Delay(500);
             ((global::TreeDataGrid.Abstractions.Models.IExpander)files.Rows![1]).IsExpanded = true;
@@ -79,13 +79,13 @@ namespace TreeDataGridDemo
             await Step("files-flat");
             vm.Files.FlatList = false;
 
-            tabs.SelectedIndex = 3;
+            tabs.SelectedIndex = 5;
             await Task.Delay(500);
             var list = SelectedTabContent(tabs).GetLogicalDescendants<ListBox>("displayedRowCountryList");
             list!.SelectedIndex = 150;
             await Step("find-select");
 
-            tabs.SelectedIndex = 4;
+            tabs.SelectedIndex = 6;
             await Task.Delay(500);
             var bringList = SelectedTabContent(tabs).GetLogicalDescendants<ListBox>(null);
             bringList!.SelectedIndex = 150;
