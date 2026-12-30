@@ -1,7 +1,11 @@
-[![NuGet Avalonia](https://img.shields.io/nuget/v/TreeDataGrid.Controls.Avalonia.svg)](https://www.nuget.org/packages/TreeDataGrid.Controls.Avalonia/)
-[![NuGet compatibility](https://img.shields.io/nuget/v/TreeDataGrid.svg)](https://www.nuget.org/packages/TreeDataGrid/)
+# `TreeDataGrid` (`release/11.x` — End of Life / Deprecated)
 
-# `TreeDataGrid` for Avalonia
+> **Deprecated:** The `11.x` release line (legacy `TreeDataGrid`, `TreeDataGrid.Controls.Avalonia`, and `TreeDataGrid.Core` packages) is end-of-life and no longer publishes releases.
+> Migrate to [`TreeDataGrid.A`](https://www.nuget.org/packages/TreeDataGrid.A/) and [`TreeDataGrid.Abstractions`](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) (`1.0.0`, targeting Avalonia® 12.2+) on the [`master`](https://github.com/wieslawsoltes/TreeDataGrid/tree/master) branch.
+>
+> TreeDataGrid is an independent project maintained by Wiesław Šoltés and is not affiliated with, sponsored by, or endorsed by AvaloniaUI OÜ. Avalonia is a registered trademark of AvaloniaUI OÜ.
+
+---
 
 ## Introduction
 
