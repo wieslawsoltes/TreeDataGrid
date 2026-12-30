@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>XAML Samples Walkthrough | TreeDataGrid for Avalonia</title>
+    <title>XAML Samples Walkthrough | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="XAML Samples Walkthrough | TreeDataGrid for Avalonia">
-<meta name="twitter:description" content="XAML Samples Walkthrough This article explains the TreeDataGrid XAML patterns used in samples/TreeDataGridDemo. Application-Level Theme Include App.axaml configures Fluent theme and TreeDataGrid styles: &lt;Application.Styles> &lt;FluentTheme/> &lt;StyleInclude Source=&quot;avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml&quot;/> &lt;/Application.Styles> The sample also includes commented resource overrides for TreeDataGrid-specific brush keys. Window-Level XAML and Compiled Bindings MainWindow.axaml enables typed compiled bindings: &lt;Window x:CompileBindings=&quot;True&quot; x:DataType=&quot;vm:MainWindowViewModel&quot;>...">
+<meta name="twitter:title" content="XAML Samples Walkthrough | TreeDataGrid">
+<meta name="twitter:description" content="XAML Samples Walkthrough This article explains the TreeDataGrid XAML patterns used in samples/TreeDataGridDemo. Application-Level Theme Include App.axaml configures Fluent theme and TreeDataGrid styles: &lt;Application.Styles> &lt;FluentTheme/> &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/> &lt;/Application.Styles> The sample also includes commented resource overrides for TreeDataGrid-specific brush keys. Window-Level XAML and Compiled Bindings MainWindow.axaml enables typed compiled bindings: &lt;Window x:CompileBindings=&quot;True&quot; x:DataType=&quot;vm:MainWindowViewModel&quot;>...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="XAML Samples Walkthrough | TreeDataGrid for Avalonia">
-<meta property="og:title" content="XAML Samples Walkthrough | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="XAML Samples Walkthrough | TreeDataGrid">
+<meta property="og:title" content="XAML Samples Walkthrough | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="XAML Samples Walkthrough This article explains the TreeDataGrid XAML patterns used in samples/TreeDataGridDemo. Application-Level Theme Include App.axaml configures Fluent theme and TreeDataGrid styles: &lt;Application.Styles> &lt;FluentTheme/> &lt;StyleInclude Source=&quot;avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml&quot;/> &lt;/Application.Styles> The sample also includes commented resource overrides for TreeDataGrid-specific brush keys. Window-Level XAML and Compiled Bindings MainWindow.axaml enables typed compiled bindings: &lt;Window x:CompileBindings=&quot;True&quot; x:DataType=&quot;vm:MainWindowViewModel&quot;>...">
+<meta property="og:description" content="XAML Samples Walkthrough This article explains the TreeDataGrid XAML patterns used in samples/TreeDataGridDemo. Application-Level Theme Include App.axaml configures Fluent theme and TreeDataGrid styles: &lt;Application.Styles> &lt;FluentTheme/> &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/> &lt;/Application.Styles> The sample also includes commented resource overrides for TreeDataGrid-specific brush keys. Window-Level XAML and Compiled Bindings MainWindow.axaml enables typed compiled bindings: &lt;Window x:CompileBindings=&quot;True&quot; x:DataType=&quot;vm:MainWindowViewModel&quot;>...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="XAML Samples Walkthrough | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="XAML Samples Walkthrough | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -169,7 +169,7 @@
 <p><code>App.axaml</code> configures Fluent theme and TreeDataGrid styles:</p>
 <pre><code class="language-xml">&lt;Application.Styles&gt;
   &lt;FluentTheme/&gt;
-  &lt;StyleInclude Source=&quot;avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml&quot;/&gt;
+  &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/&gt;
 &lt;/Application.Styles&gt;
 </code></pre>
 <p>The sample also includes commented resource overrides for TreeDataGrid-specific brush keys.</p>
@@ -230,10 +230,10 @@ Fix: add the keyed editing template or use the non-editing constructor path.</p>
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.TemplateColumn-1/" title="TemplateColumn&lt;TModel&gt;">TemplateColumn&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGridRowDragStartedEventArgs/" title="TreeDataGridRowDragStartedEventArgs">TreeDataGridRowDragStartedEventArgs</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGridRowDragEventArgs/" title="TreeDataGridRowDragEventArgs">TreeDataGridRowDragEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumn-1/" title="TemplateColumn&lt;TModel&gt;">TemplateColumn&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowDragStartedEventArgs/" title="TreeDataGridRowDragStartedEventArgs">TreeDataGridRowDragStartedEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowDragEventArgs/" title="TreeDataGridRowDragEventArgs">TreeDataGridRowDragEventArgs</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
@@ -250,7 +250,7 @@ Fix: add the keyed editing template or use the non-editing constructor path.</p>
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

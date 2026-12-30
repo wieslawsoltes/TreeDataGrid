@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>ControlTheme Overrides with BasedOn | TreeDataGrid for Avalonia</title>
+    <title>ControlTheme Overrides with BasedOn | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="ControlTheme Overrides with BasedOn | TreeDataGrid for Avalonia">
+<meta name="twitter:title" content="ControlTheme Overrides with BasedOn | TreeDataGrid">
 <meta name="twitter:description" content="ControlTheme Overrides with BasedOn This guide shows how to customize TreeDataGrid visuals by deriving from shipped ControlTheme definitions using BasedOn. Use this approach when resource-key overrides are not enough but you still want to inherit the default control templates and behavior. When to Use BasedOn Prefer BasedOn when you need: different sizing, padding, alignment, or border values custom pointer/pressed visual states on existing templates scoped look changes for one grid...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="ControlTheme Overrides with BasedOn | TreeDataGrid for Avalonia">
-<meta property="og:title" content="ControlTheme Overrides with BasedOn | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="ControlTheme Overrides with BasedOn | TreeDataGrid">
+<meta property="og:title" content="ControlTheme Overrides with BasedOn | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
 <meta property="og:description" content="ControlTheme Overrides with BasedOn This guide shows how to customize TreeDataGrid visuals by deriving from shipped ControlTheme definitions using BasedOn. Use this approach when resource-key overrides are not enough but you still want to inherit the default control templates and behavior. When to Use BasedOn Prefer BasedOn when you need: different sizing, padding, alignment, or border values custom pointer/pressed visual states on existing templates scoped look changes for one grid...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="ControlTheme Overrides with BasedOn | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="ControlTheme Overrides with BasedOn | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -180,7 +180,7 @@
              xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;&gt;
   &lt;Application.Styles&gt;
     &lt;FluentTheme/&gt;
-    &lt;StyleInclude Source=&quot;avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml&quot;/&gt;
+    &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/&gt;
 
     &lt;Style Selector=&quot;TreeDataGrid&quot;&gt;
       &lt;Setter Property=&quot;Theme&quot; Value=&quot;{DynamicResource BrandTreeDataGridTheme}&quot; /&gt;
@@ -268,11 +268,11 @@ Fix: include <code>Fluent.axaml</code>/<code>Generic.axaml</code> in <code>Appli
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridColumnHeader/" title="TreeDataGridColumnHeader">TreeDataGridColumnHeader</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridRow/" title="TreeDataGridRow">TreeDataGridRow</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridTextCell/" title="TreeDataGridTextCell">TreeDataGridTextCell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridTemplateCell/" title="TreeDataGridTemplateCell">TreeDataGridTemplateCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader/" title="TreeDataGridColumnHeader">TreeDataGridColumnHeader</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridRow/" title="TreeDataGridRow">TreeDataGridRow</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell/" title="TreeDataGridTextCell">TreeDataGridTextCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell/" title="TreeDataGridTemplateCell">TreeDataGridTemplateCell</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
@@ -289,7 +289,7 @@ Fix: include <code>Fluent.axaml</code>/<code>Generic.axaml</code> in <code>Appli
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

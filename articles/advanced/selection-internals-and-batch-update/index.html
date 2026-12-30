@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Selection Internals and Batch Update | TreeDataGrid for Avalonia</title>
+    <title>Selection Internals and Batch Update | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Selection Internals and Batch Update | TreeDataGrid for Avalonia">
+<meta name="twitter:title" content="Selection Internals and Batch Update | TreeDataGrid">
 <meta name="twitter:description" content="Selection Internals and Batch Update This article explains TreeDataGrid selection contracts below the basic row/cell usage layer. Selection Stack The internal stack has three levels: Data model contracts:ITreeDataGridSelection ITreeSelectionModel Interaction adapter between control input and selection state:ITreeDataGridSelectionInteraction Concrete models:TreeSelectionModelBase&lt;T> TreeDataGridColumnSelectionModel Batch Update Semantics Use batching when applying many selection changes. Two public patterns: BeginBatchUpdate() / EndBatchUpdate() on ITreeSelectionModel disposable TreeSelectionModelBase&lt;T>.BatchUpdateOperation from BatchUpdate()...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Selection Internals and Batch Update | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Selection Internals and Batch Update | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Selection Internals and Batch Update | TreeDataGrid">
+<meta property="og:title" content="Selection Internals and Batch Update | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
 <meta property="og:description" content="Selection Internals and Batch Update This article explains TreeDataGrid selection contracts below the basic row/cell usage layer. Selection Stack The internal stack has three levels: Data model contracts:ITreeDataGridSelection ITreeSelectionModel Interaction adapter between control input and selection state:ITreeDataGridSelectionInteraction Concrete models:TreeSelectionModelBase&lt;T> TreeDataGridColumnSelectionModel Batch Update Semantics Use batching when applying many selection changes. Two public patterns: BeginBatchUpdate() / EndBatchUpdate() on ITreeSelectionModel disposable TreeSelectionModelBase&lt;T>.BatchUpdateOperation from BatchUpdate()...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Selection Internals and Batch Update | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Selection Internals and Batch Update | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -170,19 +170,19 @@
 <ol>
 <li>Data model contracts:
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeDataGridSelection/">ITreeDataGridSelection</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeSelectionModel/">ITreeSelectionModel</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeDataGridSelection/">ITreeDataGridSelection</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeSelectionModel/">ITreeSelectionModel</a></li>
 </ul>
 </li>
 <li>Interaction adapter between control input and selection state:
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction/">ITreeDataGridSelectionInteraction</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction/">ITreeDataGridSelectionInteraction</a></li>
 </ul>
 </li>
 <li>Concrete models:
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelBase-1/"><code>TreeSelectionModelBase&lt;T&gt;</code></a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeDataGridColumnSelectionModel/">TreeDataGridColumnSelectionModel</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase-1/"><code>TreeSelectionModelBase&lt;T&gt;</code></a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeDataGridColumnSelectionModel/">TreeDataGridColumnSelectionModel</a></li>
 </ul>
 </li>
 </ol>
@@ -190,12 +190,12 @@
 <p>Use batching when applying many selection changes.</p>
 <p>Two public patterns:</p>
 <ul>
-<li><code>BeginBatchUpdate()</code> / <code>EndBatchUpdate()</code> on <a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeSelectionModel/">ITreeSelectionModel</a></li>
-<li>disposable <a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelBase-1.BatchUpdateOperation/"><code>TreeSelectionModelBase&lt;T&gt;.BatchUpdateOperation</code></a> from <code>BatchUpdate()</code> on concrete model</li>
+<li><code>BeginBatchUpdate()</code> / <code>EndBatchUpdate()</code> on <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeSelectionModel/">ITreeSelectionModel</a></li>
+<li>disposable <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase-1.BatchUpdateOperation/"><code>TreeSelectionModelBase&lt;T&gt;.BatchUpdateOperation</code></a> from <code>BatchUpdate()</code> on concrete model</li>
 </ul>
 <h3 id="example-bulk-row-selection">Example: Bulk Row Selection</h3>
-<pre><code class="language-csharp">using Avalonia.Controls;
-using Avalonia.Controls.Selection;
+<pre><code class="language-csharp">using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Selection;
 
 if (source.RowSelection is TreeDataGridRowSelectionModel&lt;Person&gt; rows)
 {
@@ -211,10 +211,10 @@ if (source.RowSelection is TreeDataGridRowSelectionModel&lt;Person&gt; rows)
 <h2 id="index-and-source-change-events">Index and Source Change Events</h2>
 <p>Key event args:</p>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelIndexesChangedEventArgs/">TreeSelectionModelIndexesChangedEventArgs</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs/">TreeSelectionModelSelectionChangedEventArgs</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs-1/"><code>TreeSelectionModelSelectionChangedEventArgs&lt;T&gt;</code></a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelSourceResetEventArgs/">TreeSelectionModelSourceResetEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelIndexesChangedEventArgs/">TreeSelectionModelIndexesChangedEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs/">TreeSelectionModelSelectionChangedEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs-1/"><code>TreeSelectionModelSelectionChangedEventArgs&lt;T&gt;</code></a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelSourceResetEventArgs/">TreeSelectionModelSourceResetEventArgs</a></li>
 </ul>
 <p>Important behavior:</p>
 <ul>
@@ -222,10 +222,10 @@ if (source.RowSelection is TreeDataGridRowSelectionModel&lt;Person&gt; rows)
 <li>Always pair <code>SelectionChanged</code> handling with <code>SourceReset</code> when you need durable consistency.</li>
 </ul>
 <h2 id="node-level-infrastructure">Node-Level Infrastructure</h2>
-<p><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.SelectionNodeBase-1/"><code>SelectionNodeBase&lt;T&gt;</code></a> manages range state for each tree level and updates selection ranges on source changes.</p>
+<p><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.SelectionNodeBase-1/"><code>SelectionNodeBase&lt;T&gt;</code></a> manages range state for each tree level and updates selection ranges on source changes.</p>
 <p>You usually do not instantiate it directly, but it is the core reason hierarchical selection remains stable across add/remove/replace operations.</p>
 <h2 id="column-selection-model">Column Selection Model</h2>
-<p><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeDataGridColumnSelectionModel/">ITreeDataGridColumnSelectionModel</a> and <a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeDataGridColumnSelectionModel/">TreeDataGridColumnSelectionModel</a> represent selected columns and are composed by cell-selection logic.</p>
+<p><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeDataGridColumnSelectionModel/">ITreeDataGridColumnSelectionModel</a> and <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeDataGridColumnSelectionModel/">TreeDataGridColumnSelectionModel</a> represent selected columns and are composed by cell-selection logic.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
 <li><p>Duplicate or noisy selection events
@@ -235,23 +235,23 @@ Cause: batch boundaries are missing during grouped updates.</p>
 Cause: consumer listens only to <code>SelectionChanged</code> and ignores <code>SourceReset</code>.</p>
 </li>
 <li><p>Keyboard/pointer behavior differs after custom selection assignment
-Cause: assigned selection does not implement <a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction/">ITreeDataGridSelectionInteraction</a>.</p>
+Cause: assigned selection does not implement <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction/">ITreeDataGridSelectionInteraction</a>.</p>
 </li>
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeDataGridColumnSelectionModel/" title="ITreeDataGridColumnSelectionModel">ITreeDataGridColumnSelectionModel</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeDataGridSelection/" title="ITreeDataGridSelection">ITreeDataGridSelection</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction/" title="ITreeDataGridSelectionInteraction">ITreeDataGridSelectionInteraction</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeSelectionModel/" title="ITreeSelectionModel">ITreeSelectionModel</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.SelectionNodeBase-1/" title="SelectionNodeBase&lt;T&gt;">SelectionNodeBase&lt;T&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeDataGridColumnSelectionModel/" title="TreeDataGridColumnSelectionModel">TreeDataGridColumnSelectionModel</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelBase-1/" title="TreeSelectionModelBase&lt;T&gt;">TreeSelectionModelBase&lt;T&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelBase-1.BatchUpdateOperation/" title="TreeSelectionModelBase&lt;T&gt;.BatchUpdateOperation">TreeSelectionModelBase&lt;T&gt;.BatchUpdateOperation</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelIndexesChangedEventArgs/" title="TreeSelectionModelIndexesChangedEventArgs">TreeSelectionModelIndexesChangedEventArgs</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs/" title="TreeSelectionModelSelectionChangedEventArgs">TreeSelectionModelSelectionChangedEventArgs</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs-1/" title="TreeSelectionModelSelectionChangedEventArgs&lt;T&gt;">TreeSelectionModelSelectionChangedEventArgs&lt;T&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Selection.TreeSelectionModelSourceResetEventArgs/" title="TreeSelectionModelSourceResetEventArgs">TreeSelectionModelSourceResetEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeDataGridColumnSelectionModel/" title="ITreeDataGridColumnSelectionModel">ITreeDataGridColumnSelectionModel</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeDataGridSelection/" title="ITreeDataGridSelection">ITreeDataGridSelection</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction/" title="ITreeDataGridSelectionInteraction">ITreeDataGridSelectionInteraction</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeSelectionModel/" title="ITreeSelectionModel">ITreeSelectionModel</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.SelectionNodeBase-1/" title="SelectionNodeBase&lt;T&gt;">SelectionNodeBase&lt;T&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeDataGridColumnSelectionModel/" title="TreeDataGridColumnSelectionModel">TreeDataGridColumnSelectionModel</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase-1/" title="TreeSelectionModelBase&lt;T&gt;">TreeSelectionModelBase&lt;T&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase-1.BatchUpdateOperation/" title="TreeSelectionModelBase&lt;T&gt;.BatchUpdateOperation">TreeSelectionModelBase&lt;T&gt;.BatchUpdateOperation</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelIndexesChangedEventArgs/" title="TreeSelectionModelIndexesChangedEventArgs">TreeSelectionModelIndexesChangedEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs/" title="TreeSelectionModelSelectionChangedEventArgs">TreeSelectionModelSelectionChangedEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs-1/" title="TreeSelectionModelSelectionChangedEventArgs&lt;T&gt;">TreeSelectionModelSelectionChangedEventArgs&lt;T&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.TreeSelectionModelSourceResetEventArgs/" title="TreeSelectionModelSourceResetEventArgs">TreeSelectionModelSourceResetEventArgs</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
@@ -259,7 +259,7 @@ Cause: assigned selection does not implement <a href="/TreeDataGrid/api/Avalonia
 <li><a href="/TreeDataGrid/articles/guides/selection-cell">Selection Cell</a></li>
 <li><a href="/TreeDataGrid/articles/concepts/selection-models">Selection Models</a></li>
 <li><a href="/TreeDataGrid/articles/guides/troubleshooting">Troubleshooting Guide</a></li>
-<li><a href="/TreeDataGrid/articles/reference/namespace-selection">Namespace: Avalonia.Controls.Selection</a></li>
+<li><a href="/TreeDataGrid/articles/reference/namespace-selection">Namespace: TreeDataGrid.Controls.A.Selection</a></li>
 </ul>
 
       </div>
@@ -269,7 +269,7 @@ Cause: assigned selection does not implement <a href="/TreeDataGrid/api/Avalonia
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

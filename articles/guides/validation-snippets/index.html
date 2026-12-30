@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Validation Snippets | TreeDataGrid for Avalonia</title>
+    <title>Validation Snippets | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Validation Snippets | TreeDataGrid for Avalonia">
-<meta name="twitter:description" content="Validation Snippets This page provides small smoke-test snippets and commands to validate common TreeDataGrid setups. Flat Source Smoke Test using System.Collections.ObjectModel; using Avalonia.Controls; using Avalonia.Controls.Models.TreeDataGrid; public sealed class Person { public string? Name { get; set; } public int Age { get; set; } } public sealed class FlatVm { private readonly ObservableCollection&lt;Person> _items = new() { new() { Name = &quot;Ava&quot;, Age = 31 }, new() { Name =...">
+<meta name="twitter:title" content="Validation Snippets | TreeDataGrid">
+<meta name="twitter:description" content="Validation Snippets This page provides small smoke-test snippets and commands to validate common TreeDataGrid setups. Flat Source Smoke Test using System.Collections.ObjectModel; using TreeDataGrid.Controls.A; using TreeDataGrid.Controls.A.Models.TreeDataGrid; public sealed class Person { public string? Name { get; set; } public int Age { get; set; } } public sealed class FlatVm { private readonly ObservableCollection&lt;Person> _items = new() { new() { Name = &quot;Ava&quot;, Age = 31 }, new() { Name =...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Validation Snippets | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Validation Snippets | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Validation Snippets | TreeDataGrid">
+<meta property="og:title" content="Validation Snippets | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Validation Snippets This page provides small smoke-test snippets and commands to validate common TreeDataGrid setups. Flat Source Smoke Test using System.Collections.ObjectModel; using Avalonia.Controls; using Avalonia.Controls.Models.TreeDataGrid; public sealed class Person { public string? Name { get; set; } public int Age { get; set; } } public sealed class FlatVm { private readonly ObservableCollection&lt;Person> _items = new() { new() { Name = &quot;Ava&quot;, Age = 31 }, new() { Name =...">
+<meta property="og:description" content="Validation Snippets This page provides small smoke-test snippets and commands to validate common TreeDataGrid setups. Flat Source Smoke Test using System.Collections.ObjectModel; using TreeDataGrid.Controls.A; using TreeDataGrid.Controls.A.Models.TreeDataGrid; public sealed class Person { public string? Name { get; set; } public int Age { get; set; } } public sealed class FlatVm { private readonly ObservableCollection&lt;Person> _items = new() { new() { Name = &quot;Ava&quot;, Age = 31 }, new() { Name =...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Validation Snippets | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Validation Snippets | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -147,8 +147,8 @@
 <p>This page provides small smoke-test snippets and commands to validate common TreeDataGrid setups.</p>
 <h2 id="flat-source-smoke-test">Flat Source Smoke Test</h2>
 <pre><code class="language-csharp">using System.Collections.ObjectModel;
-using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public sealed class Person
 {
@@ -181,8 +181,8 @@ public sealed class FlatVm
 </code></pre>
 <h2 id="hierarchical-source-smoke-test">Hierarchical Source Smoke Test</h2>
 <pre><code class="language-csharp">using System.Collections.ObjectModel;
-using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public sealed class Node
 {
@@ -237,9 +237,9 @@ grid.RowPrepared += (_, e) =&gt; Console.WriteLine($&quot;RowPrepared {e.RowInde
 </code></pre>
 <p>Use this to confirm realization is happening as expected.</p>
 <h2 id="cilocal-validation-commands">CI/Local Validation Commands</h2>
-<pre><code class="language-bash">dotnet restore Avalonia.Controls.TreeDataGrid.slnx
-dotnet build Avalonia.Controls.TreeDataGrid.slnx -c Release --no-restore
-dotnet test tests/Avalonia.Controls.TreeDataGrid.Tests/Avalonia.Controls.TreeDataGrid.Tests.csproj -c Release
+<pre><code class="language-bash">dotnet restore TreeDataGrid.slnx
+dotnet build TreeDataGrid.slnx -c Release --no-restore
+dotnet test tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj -c Release
 ./check-docs.sh
 </code></pre>
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -255,9 +255,9 @@ Fix: verify selection/source configuration and run targeted feature guide exampl
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.FlatTreeDataGridSource-1/" title="FlatTreeDataGridSource&lt;TModel&gt;">FlatTreeDataGridSource&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.HierarchicalTreeDataGridSource-1/" title="HierarchicalTreeDataGridSource&lt;TModel&gt;">HierarchicalTreeDataGridSource&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.FlatTreeDataGridSource-1/" title="FlatTreeDataGridSource&lt;TModel&gt;">FlatTreeDataGridSource&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.HierarchicalTreeDataGridSource-1/" title="HierarchicalTreeDataGridSource&lt;TModel&gt;">HierarchicalTreeDataGridSource&lt;TModel&gt;</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
@@ -274,7 +274,7 @@ Fix: verify selection/source configuration and run targeted feature guide exampl
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

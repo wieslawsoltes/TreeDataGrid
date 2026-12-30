@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Performance, Virtualization, and Realization | TreeDataGrid for Avalonia</title>
+    <title>Performance, Virtualization, and Realization | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Performance, Virtualization, and Realization | TreeDataGrid for Avalonia">
+<meta name="twitter:title" content="Performance, Virtualization, and Realization | TreeDataGrid">
 <meta name="twitter:description" content="Performance, Virtualization, and Realization TreeDataGrid performance is driven by presenter virtualization and control recycling. Presenter Stack The main pipeline is: TreeDataGridPresenterBase&lt;TItem>: virtualized realization base. TreeDataGridColumnarPresenterBase&lt;TItem>: column-aware layout and width commit. TreeDataGridRowsPresenter: virtualized rows. TreeDataGridCellsPresenter: per-row virtualized cells. TreeDataGridColumnHeadersPresenter: virtualized headers. Realization Lifecycle At runtime presenters: compute visible range from effective viewport recycle unrealized controls before/after visible range create or reuse controls for needed indexes...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Performance, Virtualization, and Realization | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Performance, Virtualization, and Realization | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Performance, Virtualization, and Realization | TreeDataGrid">
+<meta property="og:title" content="Performance, Virtualization, and Realization | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
 <meta property="og:description" content="Performance, Virtualization, and Realization TreeDataGrid performance is driven by presenter virtualization and control recycling. Presenter Stack The main pipeline is: TreeDataGridPresenterBase&lt;TItem>: virtualized realization base. TreeDataGridColumnarPresenterBase&lt;TItem>: column-aware layout and width commit. TreeDataGridRowsPresenter: virtualized rows. TreeDataGridCellsPresenter: per-row virtualized cells. TreeDataGridColumnHeadersPresenter: virtualized headers. Realization Lifecycle At runtime presenters: compute visible range from effective viewport recycle unrealized controls before/after visible range create or reuse controls for needed indexes...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Performance, Virtualization, and Realization | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Performance, Virtualization, and Realization | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -168,11 +168,11 @@
 <h2 id="presenter-stack">Presenter Stack</h2>
 <p>The main pipeline is:</p>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridPresenterBase-1/"><code>TreeDataGridPresenterBase&lt;TItem&gt;</code></a>: virtualized realization base.</li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridColumnarPresenterBase-1/"><code>TreeDataGridColumnarPresenterBase&lt;TItem&gt;</code></a>: column-aware layout and width commit.</li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridRowsPresenter/">TreeDataGridRowsPresenter</a>: virtualized rows.</li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridCellsPresenter/">TreeDataGridCellsPresenter</a>: per-row virtualized cells.</li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridColumnHeadersPresenter/">TreeDataGridColumnHeadersPresenter</a>: virtualized headers.</li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridPresenterBase-1/"><code>TreeDataGridPresenterBase&lt;TItem&gt;</code></a>: virtualized realization base.</li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnarPresenterBase-1/"><code>TreeDataGridColumnarPresenterBase&lt;TItem&gt;</code></a>: column-aware layout and width commit.</li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter/">TreeDataGridRowsPresenter</a>: virtualized rows.</li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridCellsPresenter/">TreeDataGridCellsPresenter</a>: per-row virtualized cells.</li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeadersPresenter/">TreeDataGridColumnHeadersPresenter</a>: virtualized headers.</li>
 </ul>
 <h2 id="realization-lifecycle">Realization Lifecycle</h2>
 <p>At runtime presenters:</p>
@@ -221,11 +221,11 @@ Cause: custom column implementation does not correctly implement layout update c
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridPresenterBase-1/" title="TreeDataGridPresenterBase&lt;TItem&gt;">TreeDataGridPresenterBase&lt;TItem&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridColumnarPresenterBase-1/" title="TreeDataGridColumnarPresenterBase&lt;TItem&gt;">TreeDataGridColumnarPresenterBase&lt;TItem&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridRowsPresenter/" title="TreeDataGridRowsPresenter">TreeDataGridRowsPresenter</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridCellsPresenter/" title="TreeDataGridCellsPresenter">TreeDataGridCellsPresenter</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridColumnHeadersPresenter/" title="TreeDataGridColumnHeadersPresenter">TreeDataGridColumnHeadersPresenter</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridPresenterBase-1/" title="TreeDataGridPresenterBase&lt;TItem&gt;">TreeDataGridPresenterBase&lt;TItem&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnarPresenterBase-1/" title="TreeDataGridColumnarPresenterBase&lt;TItem&gt;">TreeDataGridColumnarPresenterBase&lt;TItem&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter/" title="TreeDataGridRowsPresenter">TreeDataGridRowsPresenter</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridCellsPresenter/" title="TreeDataGridCellsPresenter">TreeDataGridCellsPresenter</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeadersPresenter/" title="TreeDataGridColumnHeadersPresenter">TreeDataGridColumnHeadersPresenter</a></li>
 </ul>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
@@ -244,7 +244,7 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
 <li><a href="/TreeDataGrid/articles/advanced/custom-element-factory">Custom Element Factory</a></li>
 <li><a href="/TreeDataGrid/articles/advanced/diagnostics-and-testing">Diagnostics and Testing</a></li>
 <li><a href="/TreeDataGrid/articles/guides/troubleshooting">Troubleshooting Guide</a></li>
-<li><a href="/TreeDataGrid/articles/reference/namespace-primitives">Namespace: Avalonia.Controls.Primitives</a></li>
+<li><a href="/TreeDataGrid/articles/reference/namespace-primitives">Namespace: TreeDataGrid.Controls.A.Primitives</a></li>
 </ul>
 
       </div>
@@ -254,7 +254,7 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

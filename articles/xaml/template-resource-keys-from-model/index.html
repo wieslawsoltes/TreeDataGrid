@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Template Resource Keys from Model | TreeDataGrid for Avalonia</title>
+    <title>Template Resource Keys from Model | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Template Resource Keys from Model | TreeDataGrid for Avalonia">
+<meta name="twitter:title" content="Template Resource Keys from Model | TreeDataGrid">
 <meta name="twitter:description" content="Template Resource Keys from Model TemplateColumn&lt;TModel> supports a resource-key constructor so model/viewmodel code can reference XAML templates by key. Constructor Pattern new TemplateColumn&lt;Country>( &quot;Region&quot;, &quot;RegionCell&quot;, &quot;RegionEditCell&quot;) The sample project uses this pattern in multiple view models (CountriesPageViewModel, FilesPageViewModel, WikipediaPageViewModel). Matching XAML Resources &lt;TreeDataGrid.Resources> &lt;DataTemplate x:Key=&quot;RegionCell&quot; DataType=&quot;m:Country&quot;> &lt;TextBlock Text=&quot;{Binding Region}&quot;/> &lt;/DataTemplate> &lt;DataTemplate x:Key=&quot;RegionEditCell&quot; DataType=&quot;m:Country&quot;> &lt;ComboBox ItemsSource=&quot;{x:Static m:Countries.Regions}&quot; SelectedItem=&quot;{Binding Region}&quot;/> &lt;/DataTemplate> &lt;/TreeDataGrid.Resources>...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Template Resource Keys from Model | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Template Resource Keys from Model | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Template Resource Keys from Model | TreeDataGrid">
+<meta property="og:title" content="Template Resource Keys from Model | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
 <meta property="og:description" content="Template Resource Keys from Model TemplateColumn&lt;TModel> supports a resource-key constructor so model/viewmodel code can reference XAML templates by key. Constructor Pattern new TemplateColumn&lt;Country>( &quot;Region&quot;, &quot;RegionCell&quot;, &quot;RegionEditCell&quot;) The sample project uses this pattern in multiple view models (CountriesPageViewModel, FilesPageViewModel, WikipediaPageViewModel). Matching XAML Resources &lt;TreeDataGrid.Resources> &lt;DataTemplate x:Key=&quot;RegionCell&quot; DataType=&quot;m:Country&quot;> &lt;TextBlock Text=&quot;{Binding Region}&quot;/> &lt;/DataTemplate> &lt;DataTemplate x:Key=&quot;RegionEditCell&quot; DataType=&quot;m:Country&quot;> &lt;ComboBox ItemsSource=&quot;{x:Static m:Countries.Regions}&quot; SelectedItem=&quot;{Binding Region}&quot;/> &lt;/DataTemplate> &lt;/TreeDataGrid.Resources>...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Template Resource Keys from Model | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Template Resource Keys from Model | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -220,10 +220,10 @@ Fix: define the editing template key in scope or remove editing-key usage.</p>
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.TemplateColumn-1/" title="TemplateColumn&lt;TModel&gt;">TemplateColumn&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.TemplateColumnOptions-1/" title="TemplateColumnOptions&lt;TModel&gt;">TemplateColumnOptions&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.TemplateCell/" title="TemplateCell">TemplateCell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridTemplateCell/" title="TreeDataGridTemplateCell">TreeDataGridTemplateCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumn-1/" title="TemplateColumn&lt;TModel&gt;">TemplateColumn&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumnOptions-1/" title="TemplateColumnOptions&lt;TModel&gt;">TemplateColumnOptions&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateCell/" title="TemplateCell">TemplateCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell/" title="TreeDataGridTemplateCell">TreeDataGridTemplateCell</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
@@ -240,7 +240,7 @@ Fix: define the editing template key in scope or remove editing-key usage.</p>
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

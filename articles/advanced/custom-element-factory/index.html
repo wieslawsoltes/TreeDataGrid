@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Custom Element Factory | TreeDataGrid for Avalonia</title>
+    <title>Custom Element Factory | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Custom Element Factory | TreeDataGrid for Avalonia">
+<meta name="twitter:title" content="Custom Element Factory | TreeDataGrid">
 <meta name="twitter:description" content="Custom Element Factory Use TreeDataGridElementFactory when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled. When to Customize Customize the factory when you need one of these: specialized cell controls with extra behavior custom recycling strategy (for expensive visuals) different control choice for custom ICell or IRow implementations For standard scenarios, keep the default factory. How the Factory Pipeline...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Custom Element Factory | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Custom Element Factory | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Custom Element Factory | TreeDataGrid">
+<meta property="og:title" content="Custom Element Factory | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
 <meta property="og:description" content="Custom Element Factory Use TreeDataGridElementFactory when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled. When to Customize Customize the factory when you need one of these: specialized cell controls with extra behavior custom recycling strategy (for expensive visuals) different control choice for custom ICell or IRow implementations For standard scenarios, keep the default factory. How the Factory Pipeline...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Custom Element Factory | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Custom Element Factory | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -164,7 +164,7 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="custom-element-factory">Custom Element Factory</h1>
-<p>Use <a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridElementFactory/">TreeDataGridElementFactory</a> when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled.</p>
+<p>Use <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory/">TreeDataGridElementFactory</a> when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled.</p>
 <h2 id="when-to-customize">When to Customize</h2>
 <p>Customize the factory when you need one of these:</p>
 <ul>
@@ -183,18 +183,19 @@
 </ol>
 <p>Built-in model to control mapping in the default implementation:</p>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.CheckBoxCell/">CheckBoxCell</a> -&gt; <a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridCheckBoxCell/">TreeDataGridCheckBoxCell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.TemplateCell/">TemplateCell</a> -&gt; <a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridTemplateCell/">TreeDataGridTemplateCell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IExpanderCell/">IExpanderCell</a> -&gt; <a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridExpanderCell/">TreeDataGridExpanderCell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.ICell/">ICell</a> -&gt; <a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridTextCell/">TreeDataGridTextCell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IColumn/">IColumn</a> -&gt; <a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridColumnHeader/">TreeDataGridColumnHeader</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IRow/">IRow</a> -&gt; <a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridRow/">TreeDataGridRow</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxCell/">CheckBoxCell</a> -&gt; <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridCheckBoxCell/">TreeDataGridCheckBoxCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateCell/">TemplateCell</a> -&gt; <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell/">TreeDataGridTemplateCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCell/">IExpanderCell</a> -&gt; <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell/">TreeDataGridExpanderCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ICell/">ICell</a> -&gt; <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell/">TreeDataGridTextCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn/">IColumn</a> -&gt; <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader/">TreeDataGridColumnHeader</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow/">IRow</a> -&gt; <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridRow/">TreeDataGridRow</a></li>
 </ul>
 <h2 id="minimal-custom-factory">Minimal Custom Factory</h2>
 <pre><code class="language-csharp">using System;
 using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Controls.Primitives;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Primitives;
 
 public sealed class MyTreeDataGridElementFactory : TreeDataGridElementFactory
 {
@@ -254,7 +255,7 @@ Cause: recycle key prevents effective pooling.</p>
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridElementFactory/" title="TreeDataGridElementFactory">TreeDataGridElementFactory</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory/" title="TreeDataGridElementFactory">TreeDataGridElementFactory</a></li>
 </ul>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
@@ -272,7 +273,7 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
 <li><a href="/TreeDataGrid/articles/advanced/primitives-overview">Primitives Overview</a></li>
 <li><a href="/TreeDataGrid/articles/advanced/performance-virtualization-and-realization">Performance, Virtualization, and Realization</a></li>
 <li><a href="/TreeDataGrid/articles/guides/troubleshooting">Troubleshooting Guide</a></li>
-<li><a href="/TreeDataGrid/articles/reference/namespace-primitives">Namespace: Avalonia.Controls.Primitives</a></li>
+<li><a href="/TreeDataGrid/articles/reference/namespace-primitives">Namespace: TreeDataGrid.Controls.A.Primitives</a></li>
 </ul>
 
       </div>
@@ -282,7 +283,7 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

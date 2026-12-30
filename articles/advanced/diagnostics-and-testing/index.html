@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Diagnostics and Testing | TreeDataGrid for Avalonia</title>
+    <title>Diagnostics and Testing | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Diagnostics and Testing | TreeDataGrid for Avalonia">
-<meta name="twitter:description" content="Diagnostics and Testing This article covers practical workflows for validating TreeDataGrid behavior in development and CI. Run the Sample App dotnet run --project samples/TreeDataGridDemo/TreeDataGridDemo.csproj Use sample scenarios to validate: sorting, resizing, and editing interactions row and cell selection behavior expansion/collapse in hierarchical mode row drag/drop scenarios Build, Test, and Docs dotnet restore Avalonia.Controls.TreeDataGrid.slnx dotnet build Avalonia.Controls.TreeDataGrid.slnx -c Release --no-restore dotnet test tests/Avalonia.Controls.TreeDataGrid.Tests/Avalonia.Controls.TreeDataGrid.Tests.csproj -c Release ./check-docs.sh...">
+<meta name="twitter:title" content="Diagnostics and Testing | TreeDataGrid">
+<meta name="twitter:description" content="Diagnostics and Testing This article covers practical workflows for validating TreeDataGrid behavior in development and CI. Run the Sample App dotnet run --project samples/TreeDataGridDemo/TreeDataGridDemo.csproj Use sample scenarios to validate: sorting, resizing, and editing interactions row and cell selection behavior expansion/collapse in hierarchical mode row drag/drop scenarios Build, Test, and Docs dotnet restore TreeDataGrid.slnx dotnet build TreeDataGrid.slnx -c Release --no-restore dotnet test tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj -c Release ./check-docs.sh...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Diagnostics and Testing | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Diagnostics and Testing | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Diagnostics and Testing | TreeDataGrid">
+<meta property="og:title" content="Diagnostics and Testing | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Diagnostics and Testing This article covers practical workflows for validating TreeDataGrid behavior in development and CI. Run the Sample App dotnet run --project samples/TreeDataGridDemo/TreeDataGridDemo.csproj Use sample scenarios to validate: sorting, resizing, and editing interactions row and cell selection behavior expansion/collapse in hierarchical mode row drag/drop scenarios Build, Test, and Docs dotnet restore Avalonia.Controls.TreeDataGrid.slnx dotnet build Avalonia.Controls.TreeDataGrid.slnx -c Release --no-restore dotnet test tests/Avalonia.Controls.TreeDataGrid.Tests/Avalonia.Controls.TreeDataGrid.Tests.csproj -c Release ./check-docs.sh...">
+<meta property="og:description" content="Diagnostics and Testing This article covers practical workflows for validating TreeDataGrid behavior in development and CI. Run the Sample App dotnet run --project samples/TreeDataGridDemo/TreeDataGridDemo.csproj Use sample scenarios to validate: sorting, resizing, and editing interactions row and cell selection behavior expansion/collapse in hierarchical mode row drag/drop scenarios Build, Test, and Docs dotnet restore TreeDataGrid.slnx dotnet build TreeDataGrid.slnx -c Release --no-restore dotnet test tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj -c Release ./check-docs.sh...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Diagnostics and Testing | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Diagnostics and Testing | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -176,13 +176,13 @@
 <li>row drag/drop scenarios</li>
 </ul>
 <h2 id="build-test-and-docs">Build, Test, and Docs</h2>
-<pre><code class="language-bash">dotnet restore Avalonia.Controls.TreeDataGrid.slnx
-dotnet build Avalonia.Controls.TreeDataGrid.slnx -c Release --no-restore
-dotnet test tests/Avalonia.Controls.TreeDataGrid.Tests/Avalonia.Controls.TreeDataGrid.Tests.csproj -c Release
+<pre><code class="language-bash">dotnet restore TreeDataGrid.slnx
+dotnet build TreeDataGrid.slnx -c Release --no-restore
+dotnet test tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj -c Release
 ./check-docs.sh
 </code></pre>
 <h2 id="package-validation">Package Validation</h2>
-<pre><code class="language-bash">dotnet pack Avalonia.Controls.TreeDataGrid.slnx -c Release -o artifacts/packages
+<pre><code class="language-bash">dotnet pack TreeDataGrid.slnx -c Release -o artifacts/packages
 python3 build/verify-package-layout.py artifacts/packages
 </code></pre>
 <p>Before publishing, verify:</p>
@@ -221,9 +221,9 @@ Cause: unresolved links or xrefs after API/article refactor.</p>
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGridCellEventArgs/" title="TreeDataGridCellEventArgs">TreeDataGridCellEventArgs</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGridRowEventArgs/" title="TreeDataGridRowEventArgs">TreeDataGridRowEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridCellEventArgs/" title="TreeDataGridCellEventArgs">TreeDataGridCellEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowEventArgs/" title="TreeDataGridRowEventArgs">TreeDataGridRowEventArgs</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
@@ -242,7 +242,7 @@ Cause: unresolved links or xrefs after API/article refactor.</p>
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

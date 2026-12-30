@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Installation | TreeDataGrid for Avalonia</title>
+    <title>Installation | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Installation | TreeDataGrid for Avalonia">
-<meta name="twitter:description" content="Installation This guide configures TreeDataGrid in an Avalonia project and verifies that it renders correctly. 1. Add NuGet Package dotnet add package TreeDataGrid.Controls.Avalonia If you use PackageReference directly: &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.Controls.Avalonia&quot; Version=&quot;*&quot; /> &lt;/ItemGroup> The Avalonia UI package uses these distribution identities: NuGet package: TreeDataGrid.Controls.Avalonia runtime assembly: TreeDataGrid.Avalonia.dll theme URI root: avares://TreeDataGrid.Avalonia/ 2. Add TreeDataGrid Theme Add the style include after your app theme in...">
+<meta name="twitter:title" content="Installation | TreeDataGrid">
+<meta name="twitter:description" content="Installation This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly. 1. Add NuGet Package dotnet add package TreeDataGrid.A If you use PackageReference directly: &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;*&quot; /> &lt;/ItemGroup> The UI package uses these distribution identities: NuGet package: TreeDataGrid.A runtime assembly: TreeDataGrid.A.dll root namespace: TreeDataGrid.Controls.A theme URI root: avares://TreeDataGrid.A/ 2. Add TreeDataGrid Theme...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Installation | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Installation | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Installation | TreeDataGrid">
+<meta property="og:title" content="Installation | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Installation This guide configures TreeDataGrid in an Avalonia project and verifies that it renders correctly. 1. Add NuGet Package dotnet add package TreeDataGrid.Controls.Avalonia If you use PackageReference directly: &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.Controls.Avalonia&quot; Version=&quot;*&quot; /> &lt;/ItemGroup> The Avalonia UI package uses these distribution identities: NuGet package: TreeDataGrid.Controls.Avalonia runtime assembly: TreeDataGrid.Avalonia.dll theme URI root: avares://TreeDataGrid.Avalonia/ 2. Add TreeDataGrid Theme Add the style include after your app theme in...">
+<meta property="og:description" content="Installation This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly. 1. Add NuGet Package dotnet add package TreeDataGrid.A If you use PackageReference directly: &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;*&quot; /> &lt;/ItemGroup> The UI package uses these distribution identities: NuGet package: TreeDataGrid.A runtime assembly: TreeDataGrid.A.dll root namespace: TreeDataGrid.Controls.A theme URI root: avares://TreeDataGrid.A/ 2. Add TreeDataGrid Theme...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Installation | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Installation | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -156,20 +156,21 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="installation">Installation</h1>
-<p>This guide configures TreeDataGrid in an Avalonia project and verifies that it renders correctly.</p>
+<p>This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly.</p>
 <h2 id="1-add-nuget-package">1. Add NuGet Package</h2>
-<pre><code class="language-bash">dotnet add package TreeDataGrid.Controls.Avalonia
+<pre><code class="language-bash">dotnet add package TreeDataGrid.A
 </code></pre>
 <p>If you use <code>PackageReference</code> directly:</p>
 <pre><code class="language-xml">&lt;ItemGroup&gt;
-  &lt;PackageReference Include=&quot;TreeDataGrid.Controls.Avalonia&quot; Version=&quot;*&quot; /&gt;
+  &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;*&quot; /&gt;
 &lt;/ItemGroup&gt;
 </code></pre>
-<p>The Avalonia UI package uses these distribution identities:</p>
+<p>The UI package uses these distribution identities:</p>
 <ul>
-<li>NuGet package: <code>TreeDataGrid.Controls.Avalonia</code></li>
-<li>runtime assembly: <code>TreeDataGrid.Avalonia.dll</code></li>
-<li>theme URI root: <code>avares://TreeDataGrid.Avalonia/</code></li>
+<li>NuGet package: <code>TreeDataGrid.A</code></li>
+<li>runtime assembly: <code>TreeDataGrid.A.dll</code></li>
+<li>root namespace: <code>TreeDataGrid.Controls.A</code></li>
+<li>theme URI root: <code>avares://TreeDataGrid.A/</code></li>
 </ul>
 <h2 id="2-add-treedatagrid-theme">2. Add TreeDataGrid Theme</h2>
 <p>Add the style include after your app theme in <code>App.axaml</code>. New Avalonia 12.2 projects use Fluent2 by default.</p>
@@ -178,14 +179,12 @@
              x:Class=&quot;AvaloniaApplication.App&quot;&gt;
   &lt;Application.Styles&gt;
     &lt;Fluent2Theme/&gt;
-    &lt;StyleInclude Source=&quot;avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml&quot;/&gt;
+    &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/&gt;
   &lt;/Application.Styles&gt;
 &lt;/Application&gt;
 </code></pre>
 <p>If your project uses <code>Avalonia.Themes.Fluent</code>, use <code>&lt;FluentTheme/&gt;</code> with the same <code>StyleInclude</code>.</p>
-<p>Existing applications may keep the compatibility <code>TreeDataGrid</code> package and its
-<code>avares://Avalonia.Controls.TreeDataGrid/...</code> URI. Do not reference both UI packages
-in one application. See <a href="/TreeDataGrid/articles/reference/package-and-assembly">Package and Assembly</a>.</p>
+<p>See <a href="/TreeDataGrid/articles/reference/package-and-assembly">Package and Assembly</a> for full package and namespace details.</p>
 <h2 id="3-verify-rendering">3. Verify Rendering</h2>
 <p>Add a minimal control instance to any window:</p>
 <pre><code class="language-xml">&lt;TreeDataGrid /&gt;
@@ -205,7 +204,7 @@ in one application. See <a href="/TreeDataGrid/articles/reference/package-and-as
 <h3 id="control-appears-unstyled">Control appears unstyled</h3>
 <p>Cause: missing <code>StyleInclude</code> in <code>App.axaml</code>.</p>
 <p>Fix: ensure this exists:</p>
-<pre><code class="language-xml">&lt;StyleInclude Source=&quot;avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml&quot;/&gt;
+<pre><code class="language-xml">&lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/&gt;
 </code></pre>
 <h3 id="build-succeeds-but-control-does-not-appear">Build succeeds but control does not appear</h3>
 <p>Cause: <code>DataContext</code> or <code>Source</code> binding is null.</p>
@@ -217,7 +216,7 @@ in one application. See <a href="/TreeDataGrid/articles/reference/package-and-as
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
@@ -234,7 +233,7 @@ in one application. See <a href="/TreeDataGrid/articles/reference/package-and-as
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

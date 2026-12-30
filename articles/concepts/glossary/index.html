@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>TreeDataGrid Glossary | TreeDataGrid for Avalonia</title>
+    <title>TreeDataGrid Glossary | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="TreeDataGrid Glossary | TreeDataGrid for Avalonia">
+<meta name="twitter:title" content="TreeDataGrid Glossary | TreeDataGrid">
 <meta name="twitter:description" content="TreeDataGrid Glossary This glossary defines core terms used across TreeDataGrid documentation. A AutoDragDropRows A TreeDataGrid control property that enables built-in row drag/drop behavior when supported by the source and current sort state. B BeginEditGestures A flags enum that controls how a cell enters edit mode, for example F2, Tap, DoubleTap, and WhenSelected. C Cell Model An object implementing ICell (or specialized interfaces such as ITextCell and IExpanderCell) representing a cell's...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="TreeDataGrid Glossary | TreeDataGrid for Avalonia">
-<meta property="og:title" content="TreeDataGrid Glossary | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="TreeDataGrid Glossary | TreeDataGrid">
+<meta property="og:title" content="TreeDataGrid Glossary | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
 <meta property="og:description" content="TreeDataGrid Glossary This glossary defines core terms used across TreeDataGrid documentation. A AutoDragDropRows A TreeDataGrid control property that enables built-in row drag/drop behavior when supported by the source and current sort state. B BeginEditGestures A flags enum that controls how a cell enters edit mode, for example F2, Tap, DoubleTap, and WhenSelected. C Cell Model An object implementing ICell (or specialized interfaces such as ITextCell and IExpanderCell) representing a cell's...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="TreeDataGrid Glossary | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="TreeDataGrid Glossary | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -167,21 +167,21 @@
 <p>A flags enum that controls how a cell enters edit mode, for example <code>F2</code>, <code>Tap</code>, <code>DoubleTap</code>, and <code>WhenSelected</code>.</p>
 <h2 id="c">C</h2>
 <h3 id="cell-model">Cell Model</h3>
-<p>An object implementing <a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.ICell/">ICell</a> (or specialized interfaces such as <a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.ITextCell/">ITextCell</a> and <a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IExpanderCell/">IExpanderCell</a>) representing a cell's data/edit state.</p>
+<p>An object implementing <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ICell/">ICell</a> (or specialized interfaces such as <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextCell/">ITextCell</a> and <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCell/">IExpanderCell</a>) representing a cell's data/edit state.</p>
 <h3 id="cellindex"><code>CellIndex</code></h3>
-<p>A struct that addresses a cell by <code>(ColumnIndex, RowIndex)</code> where <code>RowIndex</code> is an <a href="/TreeDataGrid/api/Avalonia.Controls.IndexPath/">IndexPath</a>.</p>
+<p>A struct that addresses a cell by <code>(ColumnIndex, RowIndex)</code> where <code>RowIndex</code> is an <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.IndexPath/">IndexPath</a>.</p>
 <h3 id="column-model">Column Model</h3>
-<p>An object implementing <a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IColumn/">IColumn</a>, typically one of the built-in column types (<code>TextColumn</code>, <code>TemplateColumn</code>, <code>CheckBoxColumn</code>, <code>HierarchicalExpanderColumn</code>).</p>
+<p>An object implementing <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn/">IColumn</a>, typically one of the built-in column types (<code>TextColumn</code>, <code>TemplateColumn</code>, <code>CheckBoxColumn</code>, <code>HierarchicalExpanderColumn</code>).</p>
 <h2 id="e">E</h2>
 <h3 id="element-factory">Element Factory</h3>
-<p><a href="/TreeDataGrid/api/Avalonia.Controls.Primitives.TreeDataGridElementFactory/">TreeDataGridElementFactory</a>, responsible for creating and recycling row/cell/header controls.</p>
+<p><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory/">TreeDataGridElementFactory</a>, responsible for creating and recycling row/cell/header controls.</p>
 <h3 id="expander-column">Expander Column</h3>
-<p>A hierarchical column implementing <a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IExpanderColumn-1/"><code>IExpanderColumn&lt;TModel&gt;</code></a>, usually <a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.HierarchicalExpanderColumn-1/"><code>HierarchicalExpanderColumn&lt;TModel&gt;</code></a>, used to display expand/collapse affordances and navigate child models.</p>
+<p>A hierarchical column implementing <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderColumn-1/"><code>IExpanderColumn&lt;TModel&gt;</code></a>, usually <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalExpanderColumn-1/"><code>HierarchicalExpanderColumn&lt;TModel&gt;</code></a>, used to display expand/collapse affordances and navigate child models.</p>
 <h2 id="i">I</h2>
 <h3 id="indexpath"><code>IndexPath</code></h3>
 <p>A hierarchical model index path (for example <code>0</code>, <code>0,1</code>, <code>0,1,2</code>) used as the canonical model address in selection, expansion, drag/drop, and model lookup operations.</p>
 <h3 id="itemssourceview"><code>ItemsSourceView</code></h3>
-<p><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGridItemsSourceView/">TreeDataGridItemsSourceView</a> and <a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGridItemsSourceView-1/"><code>TreeDataGridItemsSourceView&lt;T&gt;</code></a>, wrappers that normalize item collection access and notifications.</p>
+<p><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridItemsSourceView/">TreeDataGridItemsSourceView</a> and <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridItemsSourceView-1/"><code>TreeDataGridItemsSourceView&lt;T&gt;</code></a>, wrappers that normalize item collection access and notifications.</p>
 <h2 id="m">M</h2>
 <h3 id="model-index">Model Index</h3>
 <p>A position in the source hierarchy represented by <code>IndexPath</code>. This remains the canonical identity even when visible row positions change.</p>
@@ -192,17 +192,17 @@
 <h3 id="realization">Realization</h3>
 <p>The process of materializing a visual control for a model row/cell/header in the current viewport.</p>
 <h3 id="row-model">Row Model</h3>
-<p>An object implementing <a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IRow/">IRow</a>, accessed through <a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IRows/">IRows</a>.</p>
+<p>An object implementing <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow/">IRow</a>, accessed through <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IRows/">IRows</a>.</p>
 <h3 id="row-index-visible-index">Row Index (Visible Index)</h3>
 <p>An <code>int</code> index into currently visible rows. It can differ from model index when sorting or hierarchy expansion changes layout.</p>
 <h2 id="s">S</h2>
 <h3 id="selection-interaction">Selection Interaction</h3>
-<p>The input-behavior adapter interface <a href="/TreeDataGrid/api/Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction/">ITreeDataGridSelectionInteraction</a>, used by <code>TreeDataGrid</code> to delegate keyboard/pointer/text selection handling.</p>
+<p>The input-behavior adapter interface <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction/">ITreeDataGridSelectionInteraction</a>, used by <code>TreeDataGrid</code> to delegate keyboard/pointer/text selection handling.</p>
 <h3 id="source">Source</h3>
-<p>A data source implementing <a href="/TreeDataGrid/api/Avalonia.Controls.ITreeDataGridSource/">ITreeDataGridSource</a>, typically <a href="/TreeDataGrid/api/Avalonia.Controls.FlatTreeDataGridSource-1/"><code>FlatTreeDataGridSource&lt;TModel&gt;</code></a> or <a href="/TreeDataGrid/api/Avalonia.Controls.HierarchicalTreeDataGridSource-1/"><code>HierarchicalTreeDataGridSource&lt;TModel&gt;</code></a>.</p>
+<p>A data source implementing <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ITreeDataGridSource/">ITreeDataGridSource</a>, typically <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.FlatTreeDataGridSource-1/"><code>FlatTreeDataGridSource&lt;TModel&gt;</code></a> or <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.HierarchicalTreeDataGridSource-1/"><code>HierarchicalTreeDataGridSource&lt;TModel&gt;</code></a>.</p>
 <h2 id="t">T</h2>
 <h3 id="typed-binding">Typed Binding</h3>
-<p>Strongly typed binding APIs in <code>Avalonia.Experimental.Data*</code>, including <a href="/TreeDataGrid/api/Avalonia.Experimental.Data.TypedBinding-1/"><code>TypedBinding&lt;TIn&gt;</code></a> and <a href="/TreeDataGrid/api/Avalonia.Experimental.Data.TypedBinding-2/"><code>TypedBinding&lt;TIn,TOut&gt;</code></a>.</p>
+<p>Strongly typed binding APIs in <code>TreeDataGrid.Controls.A.Experimental.Data*</code>, including <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.TypedBinding-1/"><code>TypedBinding&lt;TIn&gt;</code></a> and <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.TypedBinding-2/"><code>TypedBinding&lt;TIn,TOut&gt;</code></a>.</p>
 <h2 id="v">V</h2>
 <h3 id="virtualization">Virtualization</h3>
 <p>The strategy of realizing only visible rows/cells and recycling visuals outside viewport to reduce memory/CPU costs.</p>
@@ -219,9 +219,9 @@ Fix: add the term and link it to the namespace reference article.</p>
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.IndexPath/" title="IndexPath">IndexPath</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.CellIndex/" title="CellIndex">CellIndex</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.IndexPath/" title="IndexPath">IndexPath</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.CellIndex/" title="CellIndex">CellIndex</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
@@ -238,7 +238,7 @@ Fix: add the term and link it to the namespace reference article.</p>
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

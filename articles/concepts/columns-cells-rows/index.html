@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Columns, Cells, and Rows | TreeDataGrid for Avalonia</title>
+    <title>Columns, Cells, and Rows | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Columns, Cells, and Rows | TreeDataGrid for Avalonia">
+<meta name="twitter:title" content="Columns, Cells, and Rows | TreeDataGrid">
 <meta name="twitter:description" content="Columns, Cells, and Rows TreeDataGrid uses explicit column/row/cell model abstractions instead of directly binding visuals to raw data. Column Model Main contracts: IColumn and IColumn&lt;TModel> IColumns Built-in column types: TextColumn&lt;TModel, TValue> CheckBoxColumn&lt;TModel> TemplateColumn&lt;TModel> HierarchicalExpanderColumn&lt;TModel> Column responsibilities: map model values into cell models (CreateCell) provide sorting comparison (GetComparison) expose sizing metadata (Width, ActualWidth) Row Model Main contracts: IRow...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Columns, Cells, and Rows | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Columns, Cells, and Rows | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Columns, Cells, and Rows | TreeDataGrid">
+<meta property="og:title" content="Columns, Cells, and Rows | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
 <meta property="og:description" content="Columns, Cells, and Rows TreeDataGrid uses explicit column/row/cell model abstractions instead of directly binding visuals to raw data. Column Model Main contracts: IColumn and IColumn&lt;TModel> IColumns Built-in column types: TextColumn&lt;TModel, TValue> CheckBoxColumn&lt;TModel> TemplateColumn&lt;TModel> HierarchicalExpanderColumn&lt;TModel> Column responsibilities: map model values into cell models (CreateCell) provide sorting comparison (GetComparison) expose sizing metadata (Width, ActualWidth) Row Model Main contracts: IRow...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Columns, Cells, and Rows | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Columns, Cells, and Rows | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -255,25 +255,25 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.CheckBoxCell/" title="CheckBoxCell">CheckBoxCell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.ColumnBase-1/" title="ColumnBase&lt;TModel&gt;">ColumnBase&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.ColumnBase-2/" title="ColumnBase&lt;TModel, TValue&gt;">ColumnBase&lt;TModel, TValue&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.ColumnList-1/" title="ColumnList&lt;TModel&gt;">ColumnList&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.ExpanderCell-1/" title="ExpanderCell&lt;TModel&gt;">ExpanderCell&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.ICell/" title="ICell">ICell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IColumn-1/" title="IColumn&lt;TModel&gt;">IColumn&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IColumn/" title="IColumn">IColumn</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IColumns/" title="IColumns">IColumns</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IIndentedRow/" title="IIndentedRow">IIndentedRow</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IModelIndexableRow/" title="IModelIndexableRow">IModelIndexableRow</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IRow-1/" title="IRow&lt;TModel&gt;">IRow&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IRow/" title="IRow">IRow</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IRows/" title="IRows">IRows</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.ITextCell/" title="ITextCell">ITextCell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.ITextSearchableColumn-1/" title="ITextSearchableColumn&lt;TModel&gt;">ITextSearchableColumn&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IUpdateColumnLayout/" title="IUpdateColumnLayout">IUpdateColumnLayout</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.TemplateCell/" title="TemplateCell">TemplateCell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.TextCell-1/" title="TextCell&lt;T&gt;">TextCell&lt;T&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxCell/" title="CheckBoxCell">CheckBoxCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase-1/" title="ColumnBase&lt;TModel&gt;">ColumnBase&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase-2/" title="ColumnBase&lt;TModel, TValue&gt;">ColumnBase&lt;TModel, TValue&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnList-1/" title="ColumnList&lt;TModel&gt;">ColumnList&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ExpanderCell-1/" title="ExpanderCell&lt;TModel&gt;">ExpanderCell&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ICell/" title="ICell">ICell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn-1/" title="IColumn&lt;TModel&gt;">IColumn&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn/" title="IColumn">IColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumns/" title="IColumns">IColumns</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IIndentedRow/" title="IIndentedRow">IIndentedRow</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IModelIndexableRow/" title="IModelIndexableRow">IModelIndexableRow</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow-1/" title="IRow&lt;TModel&gt;">IRow&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow/" title="IRow">IRow</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IRows/" title="IRows">IRows</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextCell/" title="ITextCell">ITextCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextSearchableColumn-1/" title="ITextSearchableColumn&lt;TModel&gt;">ITextSearchableColumn&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IUpdateColumnLayout/" title="IUpdateColumnLayout">IUpdateColumnLayout</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateCell/" title="TemplateCell">TemplateCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.TextCell-1/" title="TextCell&lt;T&gt;">TextCell&lt;T&gt;</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
@@ -292,7 +292,7 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

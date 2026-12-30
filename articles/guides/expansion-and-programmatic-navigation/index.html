@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Expansion and Programmatic Navigation | TreeDataGrid for Avalonia</title>
+    <title>Expansion and Programmatic Navigation | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Expansion and Programmatic Navigation | TreeDataGrid for Avalonia">
+<meta name="twitter:title" content="Expansion and Programmatic Navigation | TreeDataGrid">
 <meta name="twitter:description" content="Expansion and Programmatic Navigation This guide focuses on hierarchical navigation and expansion control APIs. Expand/Collapse APIs HierarchicalTreeDataGridSource&lt;TModel> provides: Expand(IndexPath) Collapse(IndexPath) ExpandAll() CollapseAll() ExpandCollapseRecursive(Func&lt;TModel, bool>) ExpandCollapseRecursive(HierarchicalRow&lt;TModel>, Func&lt;TModel, bool>) Example: Source.Expand(new IndexPath(0)); Source.Expand(new IndexPath(0, 2)); Source.Collapse(new IndexPath(0, 1)); Predicate Expansion Source.ExpandCollapseRecursive(model => model.Name.StartsWith(&quot;A&quot;)); This is useful for search/filter style expansion....">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Expansion and Programmatic Navigation | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Expansion and Programmatic Navigation | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Expansion and Programmatic Navigation | TreeDataGrid">
+<meta property="og:title" content="Expansion and Programmatic Navigation | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
 <meta property="og:description" content="Expansion and Programmatic Navigation This guide focuses on hierarchical navigation and expansion control APIs. Expand/Collapse APIs HierarchicalTreeDataGridSource&lt;TModel> provides: Expand(IndexPath) Collapse(IndexPath) ExpandAll() CollapseAll() ExpandCollapseRecursive(Func&lt;TModel, bool>) ExpandCollapseRecursive(HierarchicalRow&lt;TModel>, Func&lt;TModel, bool>) Example: Source.Expand(new IndexPath(0)); Source.Expand(new IndexPath(0, 2)); Source.Collapse(new IndexPath(0, 1)); Predicate Expansion Source.ExpandCollapseRecursive(model => model.Name.StartsWith(&quot;A&quot;)); This is useful for search/filter style expansion....">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Expansion and Programmatic Navigation | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Expansion and Programmatic Navigation | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -211,15 +211,15 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.HierarchicalRow-1/" title="HierarchicalRow&lt;TModel&gt;">HierarchicalRow&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.HierarchicalRows-1/" title="HierarchicalRows&lt;TModel&gt;">HierarchicalRows&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IExpander/" title="IExpander">IExpander</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IExpanderCell/" title="IExpanderCell">IExpanderCell</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IExpanderColumn-1/" title="IExpanderColumn&lt;TModel&gt;">IExpanderColumn&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IExpanderRow-1/" title="IExpanderRow&lt;TModel&gt;">IExpanderRow&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.IExpanderRowController-1/" title="IExpanderRowController&lt;TModel&gt;">IExpanderRowController&lt;TModel&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.RowEventArgs-1/" title="RowEventArgs&lt;TRow&gt;">RowEventArgs&lt;TRow&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Controls.Models.TreeDataGrid.RowEventArgs/" title="RowEventArgs">RowEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalRow-1/" title="HierarchicalRow&lt;TModel&gt;">HierarchicalRow&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalRows-1/" title="HierarchicalRows&lt;TModel&gt;">HierarchicalRows&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpander/" title="IExpander">IExpander</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCell/" title="IExpanderCell">IExpanderCell</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderColumn-1/" title="IExpanderColumn&lt;TModel&gt;">IExpanderColumn&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderRow-1/" title="IExpanderRow&lt;TModel&gt;">IExpanderRow&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderRowController-1/" title="IExpanderRowController&lt;TModel&gt;">IExpanderRowController&lt;TModel&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs-1/" title="RowEventArgs&lt;TRow&gt;">RowEventArgs&lt;TRow&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs/" title="RowEventArgs">RowEventArgs</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
@@ -236,7 +236,7 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Typed Binding | TreeDataGrid for Avalonia</title>
+    <title>Typed Binding | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Typed Binding | TreeDataGrid for Avalonia">
+<meta name="twitter:title" content="Typed Binding | TreeDataGrid">
 <meta name="twitter:description" content="Typed Binding TreeDataGrid exposes typed-binding APIs for strongly typed read/write delegates and lower boxing overhead than untyped bindings. Public Typed-Binding Surface TypedBinding&lt;TIn>: factory methods (OneWay, TwoWay, Default, OneTime). TypedBinding&lt;TIn,TOut>: binding definition and bind/instance methods. TypedBindingExpression&lt;TIn,TOut>: instantiated observable expression. ExpressionChainVisitor&lt;TIn>: expression-chain link extraction. LightweightObservableBase&lt;T>: low-allocation observable base used by expression pipeline. Typical Usage in Columns...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Typed Binding | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Typed Binding | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Typed Binding | TreeDataGrid">
+<meta property="og:title" content="Typed Binding | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
 <meta property="og:description" content="Typed Binding TreeDataGrid exposes typed-binding APIs for strongly typed read/write delegates and lower boxing overhead than untyped bindings. Public Typed-Binding Surface TypedBinding&lt;TIn>: factory methods (OneWay, TwoWay, Default, OneTime). TypedBinding&lt;TIn,TOut>: binding definition and bind/instance methods. TypedBindingExpression&lt;TIn,TOut>: instantiated observable expression. ExpressionChainVisitor&lt;TIn>: expression-chain link extraction. LightweightObservableBase&lt;T>: low-allocation observable base used by expression pipeline. Typical Usage in Columns...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Typed Binding | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Typed Binding | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -167,15 +167,15 @@
 <p>TreeDataGrid exposes typed-binding APIs for strongly typed read/write delegates and lower boxing overhead than untyped bindings.</p>
 <h2 id="public-typed-binding-surface">Public Typed-Binding Surface</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Experimental.Data.TypedBinding-1/"><code>TypedBinding&lt;TIn&gt;</code></a>: factory methods (<code>OneWay</code>, <code>TwoWay</code>, <code>Default</code>, <code>OneTime</code>).</li>
-<li><a href="/TreeDataGrid/api/Avalonia.Experimental.Data.TypedBinding-2/"><code>TypedBinding&lt;TIn,TOut&gt;</code></a>: binding definition and bind/instance methods.</li>
-<li><a href="/TreeDataGrid/api/Avalonia.Experimental.Data.Core.TypedBindingExpression-2/"><code>TypedBindingExpression&lt;TIn,TOut&gt;</code></a>: instantiated observable expression.</li>
-<li><a href="/TreeDataGrid/api/Avalonia.Data.Core.Parsers.ExpressionChainVisitor-1/"><code>ExpressionChainVisitor&lt;TIn&gt;</code></a>: expression-chain link extraction.</li>
-<li><a href="/TreeDataGrid/api/Avalonia.Experimental.Data.Core.LightweightObservableBase-1/"><code>LightweightObservableBase&lt;T&gt;</code></a>: low-allocation observable base used by expression pipeline.</li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.TypedBinding-1/"><code>TypedBinding&lt;TIn&gt;</code></a>: factory methods (<code>OneWay</code>, <code>TwoWay</code>, <code>Default</code>, <code>OneTime</code>).</li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.TypedBinding-2/"><code>TypedBinding&lt;TIn,TOut&gt;</code></a>: binding definition and bind/instance methods.</li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.Core.TypedBindingExpression-2/"><code>TypedBindingExpression&lt;TIn,TOut&gt;</code></a>: instantiated observable expression.</li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Data.Core.Parsers.ExpressionChainVisitor-1/"><code>ExpressionChainVisitor&lt;TIn&gt;</code></a>: expression-chain link extraction.</li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.Core.LightweightObservableBase-1/"><code>LightweightObservableBase&lt;T&gt;</code></a>: low-allocation observable base used by expression pipeline.</li>
 </ul>
 <h2 id="typical-usage-in-columns">Typical Usage in Columns</h2>
 <p>TreeDataGrid column bases use typed bindings to connect model properties to cell models and edits.</p>
-<pre><code class="language-csharp">using Avalonia.Experimental.Data;
+<pre><code class="language-csharp">using TreeDataGrid.Controls.A.Experimental.Data;
 
 var oneWay = TypedBinding&lt;Person&gt;.OneWay(x =&gt; x.Name);
 var twoWay = TypedBinding&lt;Person&gt;.TwoWay(x =&gt; x.Name);
@@ -189,7 +189,7 @@ var twoWay = TypedBinding&lt;Person&gt;.TwoWay(x =&gt; x.Name);
 <p><code>ExpressionChainVisitor&lt;TIn&gt;.Build(...)</code> extracts intermediate objects from the lambda chain, for example from <code>x =&gt; x.Address.City.Name</code>.</p>
 <p>The chain is used to subscribe weakly to relevant property/collection changes and republish current binding value.</p>
 <h2 id="binding-modes-and-write-requirement">Binding Modes and Write Requirement</h2>
-<p>In <a href="/TreeDataGrid/api/Avalonia.Experimental.Data.TypedBinding-2/"><code>TypedBinding&lt;TIn,TOut&gt;</code></a>:</p>
+<p>In <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.TypedBinding-2/"><code>TypedBinding&lt;TIn,TOut&gt;</code></a>:</p>
 <ul>
 <li><code>OneWay</code> requires <code>Read</code> and <code>Links</code></li>
 <li><code>TwoWay</code> also requires <code>Write</code></li>
@@ -198,7 +198,7 @@ var twoWay = TypedBinding&lt;Person&gt;.TwoWay(x =&gt; x.Name);
 <p>If two-way mode is requested without <code>Write</code>, binding creation fails by design.</p>
 <h2 id="caveats">Caveats</h2>
 <ul>
-<li>APIs are in <code>Avalonia.Experimental.Data*</code>; treat as advanced and version-sensitive.</li>
+<li>APIs are in <code>TreeDataGrid.Controls.A.Experimental.Data*</code>; treat as advanced and version-sensitive.</li>
 <li><code>OneWayToSource</code> and <code>OneTime</code> paths are not fully implemented for all targets in this package.</li>
 <li>Complex expression chains should be profiled under high-frequency updates.</li>
 </ul>
@@ -216,18 +216,18 @@ Cause: expression chain includes frequently changing collections/objects.</p>
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
-<li><a href="/TreeDataGrid/api/Avalonia.Data.Core.Parsers.ExpressionChainVisitor-1/" title="ExpressionChainVisitor&lt;TIn&gt;">ExpressionChainVisitor&lt;TIn&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Experimental.Data.Core.LightweightObservableBase-1/" title="LightweightObservableBase&lt;T&gt;">LightweightObservableBase&lt;T&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Experimental.Data.Core.TypedBindingExpression-2/" title="TypedBindingExpression&lt;TIn, TOut&gt;">TypedBindingExpression&lt;TIn, TOut&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Experimental.Data.TypedBinding-1/" title="TypedBinding&lt;TIn&gt;">TypedBinding&lt;TIn&gt;</a></li>
-<li><a href="/TreeDataGrid/api/Avalonia.Experimental.Data.TypedBinding-2/" title="TypedBinding&lt;TIn, TOut&gt;">TypedBinding&lt;TIn, TOut&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Data.Core.Parsers.ExpressionChainVisitor-1/" title="ExpressionChainVisitor&lt;TIn&gt;">ExpressionChainVisitor&lt;TIn&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.Core.LightweightObservableBase-1/" title="LightweightObservableBase&lt;T&gt;">LightweightObservableBase&lt;T&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.Core.TypedBindingExpression-2/" title="TypedBindingExpression&lt;TIn, TOut&gt;">TypedBindingExpression&lt;TIn, TOut&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.TypedBinding-1/" title="TypedBinding&lt;TIn&gt;">TypedBinding&lt;TIn&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Experimental.Data.TypedBinding-2/" title="TypedBinding&lt;TIn, TOut&gt;">TypedBinding&lt;TIn, TOut&gt;</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
 <li><a href="/TreeDataGrid/articles/guides/column-text">Column Text</a></li>
 <li><a href="/TreeDataGrid/articles/guides/column-template">Column Template</a></li>
 <li><a href="/TreeDataGrid/articles/guides/troubleshooting">Troubleshooting Guide</a></li>
-<li><a href="/TreeDataGrid/articles/reference/namespace-experimental">Namespace: Avalonia.Experimental.Data / Avalonia.Experimental.Data.Core</a></li>
+<li><a href="/TreeDataGrid/articles/reference/namespace-experimental">Namespace: TreeDataGrid.Controls.A.Experimental.Data / TreeDataGrid.Controls.A.Experimental.Data.Core</a></li>
 </ul>
 
       </div>
@@ -237,7 +237,7 @@ Cause: expression chain includes frequently changing collections/objects.</p>
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>

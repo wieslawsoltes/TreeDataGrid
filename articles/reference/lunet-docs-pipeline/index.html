@@ -6,28 +6,28 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Lunet Docs Pipeline | TreeDataGrid for Avalonia</title>
+    <title>Lunet Docs Pipeline | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Lunet Docs Pipeline | TreeDataGrid for Avalonia">
+<meta name="twitter:title" content="Lunet Docs Pipeline | TreeDataGrid">
 <meta name="twitter:description" content="Lunet Docs Pipeline This repository migrated from DocFX to Lunet on master. Scope of migration Full content migration from docfx/articles/** to site/articles/** API docs migration from DocFX metadata to Lunet api.dotnet Docs scripts and GitHub Actions migration to Lunet build output Removal of DocFX configs and generated-doc assumptions Site structure site/config.scriban: Lunet config and API docs setup site/menu.yml: Top-level nav (Home, Articles, API)...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Lunet Docs Pipeline | TreeDataGrid for Avalonia">
-<meta property="og:title" content="Lunet Docs Pipeline | TreeDataGrid for Avalonia">
+<meta name="twitter:image:alt" content="Lunet Docs Pipeline | TreeDataGrid">
+<meta property="og:title" content="Lunet Docs Pipeline | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
 <meta property="og:description" content="Lunet Docs Pipeline This repository migrated from DocFX to Lunet on master. Scope of migration Full content migration from docfx/articles/** to site/articles/** API docs migration from DocFX metadata to Lunet api.dotnet Docs scripts and GitHub Actions migration to Lunet build output Removal of DocFX configs and generated-doc assumptions Site structure site/config.scriban: Lunet config and API docs setup site/menu.yml: Top-level nav (Home, Articles, API)...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Lunet Docs Pipeline | TreeDataGrid for Avalonia">
+<meta property="og:image:alt" content="Lunet Docs Pipeline | TreeDataGrid">
   </head>
   <body>
 
     <div id="lunet" class="container">
       <nav class="navbar navbar-expand-md sticky-top">
         <a class="navbar-brand" href="/TreeDataGrid/">
-          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid for Avalonia" width="96" height="96">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
           <span class="visually-hidden">Home</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -98,7 +98,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-reference.689c899ca717ba27741694d04c790609.html' data-lunet-menu-open='menu-id-reference-0' data-lunet-menu-active='menu-item-reference-14,menu-item-reference-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-reference.4e5c39b226663c4bf9e880a800e77978.html' data-lunet-menu-open='menu-id-reference-0' data-lunet-menu-active='menu-item-reference-14,menu-item-reference-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
         </div>
       </nav>
       <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
@@ -161,27 +161,25 @@
 <li><code>site/images/**</code>: Images used by documentation</li>
 <li><code>site/.lunet/css/template-main.css</code>: precompiled template stylesheet (runtime Sass workaround)</li>
 <li><code>site/.lunet/css/site-overrides.css</code>: project-specific UI/UX customizations</li>
-<li><code>src/Avalonia.Controls.TreeDataGrid/apidocs/**</code>: Markdown merged into generated namespace/type API pages</li>
+<li><code>src/TreeDataGrid.A/apidocs/**</code>: Markdown merged into generated namespace/type API pages</li>
 </ul>
 <h2 id="api-generation">API generation</h2>
 <p>The API reference is generated from:</p>
 <ul>
-<li><code>../src/Avalonia.Controls.TreeDataGrid/Avalonia.Controls.TreeDataGrid.csproj</code></li>
-<li><code>../src/TreeDataGrid.Core/TreeDataGrid.Core.csproj</code></li>
+<li><code>../src/TreeDataGrid.A/TreeDataGrid.A.csproj</code></li>
+<li><code>../src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj</code></li>
 </ul>
-<p><code>TreeDataGrid.Controls.Avalonia</code> source-links the first project's public API, so it is not
-added as a duplicate API input.</p>
 <p>via <code>with api.dotnet</code> in <code>config.scriban</code>.</p>
 <p>Current API settings:</p>
 <ul>
 <li><code>TargetFramework: net8.0</code></li>
 <li>local API pages generated under <code>/api</code></li>
-<li>preferred package id advertised by the docs site: <code>TreeDataGrid.Controls.Avalonia</code></li>
-<li>compatibility package id: <code>TreeDataGrid</code></li>
+<li>UI package id advertised by the docs site: <code>TreeDataGrid.A</code></li>
+<li>Abstractions package id: <code>TreeDataGrid.Abstractions</code></li>
 <li><code>external_apis</code> mappings for Avalonia assemblies to <code>https://api-docs.avaloniaui.net/docs</code></li>
 </ul>
 <p>This keeps TreeDataGrid APIs local while external Avalonia xrefs resolve to the official Avalonia API site.</p>
-<p>Namespace and selected type summaries are merged from <code>src/Avalonia.Controls.TreeDataGrid/apidocs/**</code> so the generated API pages can carry project-specific narrative text without modifying the Lunet templates.</p>
+<p>Namespace and selected type summaries are merged from <code>src/TreeDataGrid.A/apidocs/**</code> so the generated API pages can carry project-specific narrative text without modifying the Lunet templates.</p>
 <h2 id="styling-pipeline-note">Styling pipeline note</h2>
 <p>Lunet <code>1.0.10</code> on macOS 15 has a Dart Sass platform detection issue.
 To keep the full template visual quality:</p>
@@ -203,7 +201,7 @@ To keep the full template visual quality:</p>
 ./check-docs.sh
 ./serve-docs.sh
 </code></pre>
-<p><code>build-docs.sh</code>/<code>build-docs.ps1</code> now clean stale Lunet output and cached <code>Avalonia.Controls.TreeDataGrid.api.json</code> artifacts before rebuilding, so API/docs output always comes from the current source tree instead of prior build residue.</p>
+<p><code>build-docs.sh</code>/<code>build-docs.ps1</code> now clean stale Lunet output and cached <code>TreeDataGrid.A.api.json</code> artifacts before rebuilding, so API/docs output always comes from the current source tree instead of prior build residue.</p>
 <p><code>check-docs.sh</code>/<code>check-docs.ps1</code> build the site and then verify:</p>
 <ul>
 <li>required section and compatibility routes exist</li>
@@ -228,7 +226,7 @@ To keep the full template visual quality:</p>
         </section>
         <footer>
           <hr>
-          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a> | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
         </footer>
       </div>
     </div>
