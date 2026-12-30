@@ -29,6 +29,7 @@ Both `Generic.axaml` and `Fluent.axaml` define Light (`Default`) and `Dark` them
 | `TreeDataGridRowBackgroundSelectedBrush` | selected row background when `ShowSelectionHighlight="True"` |
 | `TreeDataGridRowBackgroundSelectedPointerOverBrush` | selected + pointer-over row background |
 | `TreeDataGridSelectedCellBackgroundBrush` | selected cell background when `ShowSelectionHighlight="True"` |
+| `TreeDataGridCellDisabledOpacity` | opacity applied to `:disabled` cells (`IsEnabledSelector` / `IsEnabledBinding`, default `0.45`) |
 
 ## Geometry Keys
 

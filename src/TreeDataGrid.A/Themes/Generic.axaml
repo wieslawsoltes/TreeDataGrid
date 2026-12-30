@@ -23,6 +23,7 @@
           <SolidColorBrush x:Key="TreeDataGridRowBackgroundSelectedBrush" Color="Black" Opacity="0.2" />
           <SolidColorBrush x:Key="TreeDataGridRowBackgroundSelectedPointerOverBrush" Color="Black" Opacity="0.28" />
           <SolidColorBrush x:Key="TreeDataGridSelectedCellBackgroundBrush" Color="Black" Opacity="0.4" />
+          <x:Double x:Key="TreeDataGridCellDisabledOpacity">0.45</x:Double>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="TreeDataGridGridLinesBrush" Color="White" Opacity="0.1" />
@@ -42,6 +43,7 @@
           <SolidColorBrush x:Key="TreeDataGridRowBackgroundSelectedBrush" Color="White" Opacity="0.2" />
           <SolidColorBrush x:Key="TreeDataGridRowBackgroundSelectedPointerOverBrush" Color="White" Opacity="0.28" />
           <SolidColorBrush x:Key="TreeDataGridSelectedCellBackgroundBrush" Color="White" Opacity="0.4" />
+          <x:Double x:Key="TreeDataGridCellDisabledOpacity">0.45</x:Double>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
 
@@ -385,5 +387,9 @@
 
   <Style Selector=":is(TreeDataGridCell):selected:not(:no-selection-highlight)">
     <Setter Property="Background" Value="{DynamicResource TreeDataGridSelectedCellBackgroundBrush}" />
+  </Style>
+
+  <Style Selector=":is(TreeDataGridCell):disabled">
+    <Setter Property="Opacity" Value="{DynamicResource TreeDataGridCellDisabledOpacity}" />
   </Style>
 </Styles>

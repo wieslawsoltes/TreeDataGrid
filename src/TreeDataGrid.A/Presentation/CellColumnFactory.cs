@@ -10,7 +10,17 @@ namespace TreeDataGrid.Controls.A.Presentation
         public CellColumnFactory(TreeDataGridPresentationOptions<TModel> options) => _options = options;
         public ICellColumn<TModel> Visit<TValue>(Core.Models.ValueColumn<TModel, TValue> column)
         {
-            if (column.PresentationKey is { } key && _options.Columns.TryGetValue(key, out var factory)) return factory(column);
+            if (column.PresentationKey is { } key && _options.Columns.TryGetValue(key, out var factory))
+            {
+                var created = factory(column);
+                if (created is ColumnBase<TModel> columnBase &&
+                    columnBase.Options.IsEnabledSelector is null &&
+                    column.Options.IsEnabledSelector is { } selector)
+                {
+                    columnBase.Options.IsEnabledSelector = selector;
+                }
+                return created;
+            }
             if (column is Core.Models.CheckBoxColumn<TModel> checkBox)
                 return new CheckBoxColumn<TModel>(checkBox, CopyOptions(column, new CheckBoxColumnOptions<TModel>()));
             if (column.PresentationKey is { } missing) throw new InvalidOperationException($"No TreeDataGrid column presentation is registered for '{missing}'.");
@@ -26,6 +36,7 @@ namespace TreeDataGrid.Controls.A.Presentation
             options.SortMemberPath = column.SortMemberPath;
             options.MinWidth = column.Options.MinWidth.ToAvalonia();
             options.MaxWidth = column.Options.MaxWidth?.ToAvalonia();
+            options.IsEnabledSelector = column.Options.IsEnabledSelector;
             // Sorting execution belongs to Core; these options mirror sort metadata for UI/events/commands.
             return options;
         }

@@ -11,10 +11,16 @@
         private PeopleXamlPageViewModel? _peopleXaml;
         private TemplateColumnBugPageViewModel? _templateColumnBug;
         private DeclarativeShowcasePageViewModel? _declarativeShowcase;
+        private DisabledCellsPageViewModel? _disabledCells;
 
         public DeclarativeShowcasePageViewModel DeclarativeShowcase
         {
             get => _declarativeShowcase ??= new DeclarativeShowcasePageViewModel();
+        }
+
+        public DisabledCellsPageViewModel DisabledCells
+        {
+            get => _disabledCells ??= new DisabledCellsPageViewModel();
         }
 
         public CountriesPageViewModel Countries

@@ -178,8 +178,11 @@ namespace TreeDataGrid.Controls.A.Primitives
                 {
                     if (innerCell is TreeDataGridCell innerGridCell)
                     {
+                        var innerColumn = (RecyclingColumn as IExpanderColumnInnerProvider)?.InnerColumn;
                         innerGridCell.ManagedColumnMetadata = ManagedColumnMetadata;
-                        innerGridCell.RecyclingColumn = (RecyclingColumn as IExpanderColumnInnerProvider)?.InnerColumn;
+                        innerGridCell.RecyclingColumn = innerColumn;
+                        if (innerColumn is IColumnCellEnabledProvider { HasCellEnabledState: true })
+                            innerGridCell.SetEnabledEvaluationModel(_model.Row.Model);
                     }
                     innerCell.Realize(factory, null, innerModel, ColumnIndex, RowIndex);
                 }

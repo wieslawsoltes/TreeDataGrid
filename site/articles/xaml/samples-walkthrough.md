@@ -43,6 +43,10 @@ This keeps XAML bindings strongly typed and easier to refactor.
 - `RowActivationGestures` + `RowActivationCommand` with interactive button/checkbox and `TreeDataGrid.IgnoreRowActivation="True"` tap isolation
 - Live toggles for `AreAlternatingRowsEnabled`, `GridLinesVisibility`, and `ShowSelectionHighlight`
 
+## Disabled Cells Tab
+
+`Views/DisabledCellsPage.axaml` demonstrates conditional per-cell disabling using both code-behind sources (`IsEnabledSelector` and `IsEnabledBinding` on `TextColumn` and `CheckBoxColumn`) and declarative XAML columns (`TreeDataGridTextColumn.IsEnabledBinding` and `TreeDataGridCheckBoxColumn.IsEnabledBinding`), including live row-type switching and lock toggles.
+
 ## Per-Grid Template Resources
 
 Sample tabs define `TreeDataGrid.Resources` with keyed templates:

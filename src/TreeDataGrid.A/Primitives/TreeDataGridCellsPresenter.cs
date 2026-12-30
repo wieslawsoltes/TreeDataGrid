@@ -114,6 +114,8 @@ namespace TreeDataGrid.Controls.A.Primitives
             var cell = (TreeDataGridCell)GetElementFromFactory(model, index, this);
             cell.ManagedColumnMetadata = Items is IColumnMetadataNotifier;
             cell.RecyclingColumn = column;
+            if (column is IColumnCellEnabledProvider { HasCellEnabledState: true })
+                cell.SetEnabledEvaluationModel(_rows[RowIndex].Model);
             cell.UpdateVisualOptions(_showVerticalGridLines && index < (Items?.Count ?? 0) - 1, _hideSelectionHighlight);
             cell.Realize(ElementFactory!, GetSelection(), model, index, RowIndex);
             return cell;
@@ -124,6 +126,8 @@ namespace TreeDataGrid.Controls.A.Primitives
             var cell = (TreeDataGridCell)element;
             cell.ManagedColumnMetadata = Items is IColumnMetadataNotifier;
             cell.RecyclingColumn = column;
+            if (column is IColumnCellEnabledProvider { HasCellEnabledState: true })
+                cell.SetEnabledEvaluationModel(_rows![RowIndex].Model);
             cell.UpdateVisualOptions(_showVerticalGridLines && index < (Items?.Count ?? 0) - 1, _hideSelectionHighlight);
 
             if (cell.ColumnIndex == index && cell.RowIndex == RowIndex)
@@ -318,6 +322,8 @@ namespace TreeDataGrid.Controls.A.Primitives
             var selection = GetSelection();
             var managedMetadata = items is IColumnMetadataNotifier;
             var itemsCount = items.Count;
+            object? rowModel = null;
+            var rowModelLoaded = false;
 
             for (var i = 0; i < elements.Count; ++i)
             {
@@ -328,6 +334,7 @@ namespace TreeDataGrid.Controls.A.Primitives
                 var oldColumnIndex = cell.ColumnIndex;
                 var oldRowIndex = cell.RowIndex;
                 var model = cell.Model!;
+                var column = items[columnIndex];
 
                 var realized = false;
                 try
@@ -335,7 +342,16 @@ namespace TreeDataGrid.Controls.A.Primitives
                     cell.BeginRebind();
                     cell.Unrealize();
                     cell.ManagedColumnMetadata = managedMetadata;
-                    cell.RecyclingColumn = items[columnIndex];
+                    cell.RecyclingColumn = column;
+                    if (column is IColumnCellEnabledProvider { HasCellEnabledState: true })
+                    {
+                        if (!rowModelLoaded)
+                        {
+                            rowModel = _rows[RowIndex].Model;
+                            rowModelLoaded = true;
+                        }
+                        cell.SetEnabledEvaluationModel(rowModel);
+                    }
                     cell.UpdateVisualOptions(_showVerticalGridLines && columnIndex < itemsCount - 1, _hideSelectionHighlight);
                     ChildIndexChanged?.Invoke(this, new ChildIndexChangedEventArgs(cell, cell.ColumnIndex));
 

@@ -36,6 +36,7 @@ namespace TreeDataGrid.Abstractions.Models
         public Comparison<TModel?>? CompareAscending { get; set; }
         public Comparison<TModel?>? CompareDescending { get; set; }
         public string? SortMemberPath { get; set; }
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
     public class ColumnList<TModel> : NotifyingListBase<IColumn<TModel>>
     {

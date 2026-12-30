@@ -42,6 +42,34 @@ new TextColumn<Person, string>(
 
 Works similarly for `TemplateColumnOptions<TModel>` and `CheckBoxColumnOptions<TModel>`.
 
+## Disabling Individual Cells
+
+Individual cells can be conditionally disabled per row without custom templates or ViewModel setter interception:
+
+- `ColumnOptions<TModel>.IsEnabledSelector` (`Func<TModel, bool>`, available in both `TreeDataGrid.Abstractions` and `TreeDataGrid.A`): evaluated on realize/recycle and reactively re-evaluated when the row model raises `INotifyPropertyChanged`.
+- `ColumnOptions<TModel>.IsEnabledBinding` (`BindingBase`, `TreeDataGrid.A`): standard Avalonia `Binding` / `CompiledBinding` evaluated against the row model.
+- Declarative XAML `TreeDataGridColumn.IsEnabledBinding`: works on `TreeDataGridTextColumn`, `TreeDataGridCheckBoxColumn`, `TreeDataGridTemplateColumn`, and `TreeDataGridHierarchicalExpanderColumn` (disabling the inner cell while keeping the expand/collapse chevron interactive).
+
+```csharp
+new TextColumn<AssaySample, string>(
+    "Marker",
+    x => x.Marker,
+    (m, v) => m.Marker = v ?? string.Empty,
+    options: new TextColumnOptions<AssaySample>
+    {
+        IsEnabledSelector = x => x.CanEditMarker,
+        // or: IsEnabledBinding = new Binding(nameof(AssaySample.CanEditMarker)),
+    })
+```
+
+```xml
+<TreeDataGridTextColumn Header="Marker"
+                        Binding="{CompiledBinding Marker, Mode=TwoWay, DataType={x:Type m:AssaySample}}"
+                        IsEnabledBinding="{CompiledBinding CanEditMarker, DataType={x:Type m:AssaySample}}" />
+```
+
+When disabled, `TreeDataGridCell.IsEnabled` is set to `false` (applying the `:disabled` pseudo-class and `TreeDataGridCellDisabledOpacity`), blocking hit-testing, checkbox toggles, and edit gestures, and canceling any active edit if the cell becomes disabled live. Recycled cells automatically restore `IsEnabled` and release previous row listeners.
+
 ## Editing Lifecycle
 
 For editable cells:
