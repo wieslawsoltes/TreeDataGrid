@@ -93,7 +93,7 @@ python3 "${CODEX_HOME:-$HOME/.codex}/skills/treedatagrid-usage/scripts/find_lune
 - `site/readme.md`
 - `site/articles/readme.md`
 - `site/articles/reference/api-coverage-index.md`
-- `site/articles/reference/namespace-avalonia-controls.md`
+- `site/articles/reference/namespace-controls-a.md`
 - `site/articles/reference/namespace-models-treedatagrid.md`
 - `site/articles/reference/namespace-selection.md`
 - `site/articles/reference/namespace-primitives.md`

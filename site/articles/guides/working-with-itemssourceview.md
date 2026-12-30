@@ -23,7 +23,7 @@ Sources and selection internals need a predictable collection surface:
 Untyped:
 
 ```csharp
-using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 
 var view = TreeDataGridItemsSourceView.GetOrCreate(items);
 var count = view.Count;

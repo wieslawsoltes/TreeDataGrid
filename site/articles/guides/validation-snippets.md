@@ -10,7 +10,7 @@ This page provides small smoke-test snippets and commands to validate common Tre
 
 ```csharp
 using System.Collections.ObjectModel;
-using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public sealed class Person
@@ -47,7 +47,7 @@ public sealed class FlatVm
 
 ```csharp
 using System.Collections.ObjectModel;
-using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public sealed class Node

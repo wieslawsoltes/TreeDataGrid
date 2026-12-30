@@ -31,7 +31,7 @@ Two public patterns:
 ### Example: Bulk Row Selection
 
 ```csharp
-using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Selection;
 
 if (source.RowSelection is TreeDataGridRowSelectionModel<Person> rows)

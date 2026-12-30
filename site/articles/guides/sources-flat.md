@@ -22,7 +22,7 @@ Use hierarchical source when each row can expose child collections.
 
 ```csharp
 using System.Collections.ObjectModel;
-using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public class PeopleViewModel

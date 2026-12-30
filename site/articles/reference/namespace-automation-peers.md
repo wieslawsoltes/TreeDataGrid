@@ -47,5 +47,5 @@ Use them directly only when you are:
 ## Related
 
 - [Advanced: Accessibility and UI Automation](../advanced/accessibility-and-ui-automation.md)
-- [Namespace: Avalonia.Controls](namespace-avalonia-controls.md)
+- [Namespace: TreeDataGrid.Controls.A](namespace-controls-a.md)
 - [API Coverage Index](api-coverage-index.md)

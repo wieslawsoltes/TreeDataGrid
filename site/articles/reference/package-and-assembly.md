@@ -21,7 +21,7 @@ The current generated API exposes `10` public namespaces and `105` public types.
 
 | Namespace | Public Types | Reference Page |
 |---|---:|---|
-| `TreeDataGrid.Controls.A` | 14 | [namespace-avalonia-controls.md](namespace-avalonia-controls.md) |
+| `TreeDataGrid.Controls.A` | 14 | [namespace-controls-a.md](namespace-controls-a.md) |
 | `TreeDataGrid.Controls.A.Automation.Peers` | 6 | [namespace-automation-peers.md](namespace-automation-peers.md) |
 | `TreeDataGrid.Controls.A.Converters` | 1 | [namespace-converters.md](namespace-converters.md) |
 | `TreeDataGrid.Controls.A.Models` | 3 | [namespace-models.md](namespace-models.md) |

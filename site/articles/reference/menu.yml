@@ -3,7 +3,7 @@ reference:
   - {path: package-and-assembly.md, title: "Package and Assembly"}
   - {path: api-coverage-index.md, title: "API Coverage Index"}
   - {path: namespace-automation-peers.md, title: "Namespace TreeDataGrid.Controls.A.Automation.Peers"}
-  - {path: namespace-avalonia-controls.md, title: "Namespace TreeDataGrid.Controls.A"}
+  - {path: namespace-controls-a.md, title: "Namespace TreeDataGrid.Controls.A"}
   - {path: namespace-converters.md, title: "Namespace TreeDataGrid.Controls.A.Converters"}
   - {path: namespace-models.md, title: "Namespace TreeDataGrid.Controls.A.Models"}
   - {path: namespace-models-treedatagrid.md, title: "Namespace TreeDataGrid.Controls.A.Models.TreeDataGrid"}

@@ -42,6 +42,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Models;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 

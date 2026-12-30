@@ -40,37 +40,37 @@ Use this matrix to choose article sources before coding.
 | User task | Start with these articles | Add these supporting UIDs |
 |---|---|---|
 | Install and first setup | `site/articles/getting-started/installation.md`, `site/articles/getting-started/overview.md` | `TreeDataGrid.Controls.A.TreeDataGrid` |
-| Flat source configuration | `site/articles/getting-started/quickstart-flat.md`, `site/articles/guides/sources-flat.md` | ``Avalonia.Controls.FlatTreeDataGridSource`1``, ``TreeDataGrid.Controls.A.ITreeDataGridSource`1`` |
-| Hierarchical source configuration | `site/articles/getting-started/quickstart-hierarchical.md`, `site/articles/guides/sources-hierarchical.md` | ``Avalonia.Controls.HierarchicalTreeDataGridSource`1``, ``TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalExpanderColumn`1`` |
+| Flat source configuration | `site/articles/getting-started/quickstart-flat.md`, `site/articles/guides/sources-flat.md` | ``TreeDataGrid.Controls.A.FlatTreeDataGridSource`1``, ``TreeDataGrid.Controls.A.ITreeDataGridSource`1`` |
+| Hierarchical source configuration | `site/articles/getting-started/quickstart-hierarchical.md`, `site/articles/guides/sources-hierarchical.md` | ``TreeDataGrid.Controls.A.HierarchicalTreeDataGridSource`1``, ``TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalExpanderColumn`1`` |
 | Text columns | `site/articles/guides/column-text.md`, `site/articles/concepts/columns-cells-rows.md` | ``TreeDataGrid.Controls.A.Models.TreeDataGrid.TextColumn`2``, ``TreeDataGrid.Controls.A.Models.TreeDataGrid.TextColumnOptions`1`` |
 | CheckBox columns | `site/articles/guides/column-checkbox.md`, `site/articles/concepts/columns-cells-rows.md` | ``TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxColumn`1``, ``TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxColumnOptions`1`` |
 | Template columns | `site/articles/guides/column-template.md`, `site/articles/guides/templates-and-styling.md` | ``TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumn`1``, ``TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumnOptions`1`` |
 | Expander/hierarchy columns | `site/articles/guides/column-expander.md`, `site/articles/guides/expansion-and-programmatic-navigation.md` | ``TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalExpanderColumn`1``, ``TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderColumn`1`` |
 | Sorting and widths | `site/articles/guides/sorting-and-column-widths.md` | ``TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnOptions`1``, ``TreeDataGrid.Controls.A.Models.TreeDataGrid.SortableRowsBase`2`` |
 | Editing gestures | `site/articles/guides/editing-and-begin-edit-gestures.md` | `TreeDataGrid.Controls.A.Models.TreeDataGrid.BeginEditGestures`, `TreeDataGrid.Controls.A.Models.TreeDataGrid.ICellOptions` |
-| Row selection | `site/articles/guides/selection-row.md`, `site/articles/concepts/selection-models.md` | ``Avalonia.Controls.Selection.TreeDataGridRowSelectionModel`1``, ``Avalonia.Controls.Selection.ITreeDataGridRowSelectionModel`1`` |
-| Cell selection | `site/articles/guides/selection-cell.md`, `site/articles/concepts/selection-models.md` | ``Avalonia.Controls.Selection.TreeDataGridCellSelectionModel`1``, ``Avalonia.Controls.Selection.ITreeDataGridCellSelectionModel`1`` |
-| Selection internals and batching | `site/articles/advanced/selection-internals-and-batch-update.md` | ``Avalonia.Controls.Selection.TreeSelectionModelBase`1``, ``Avalonia.Controls.Selection.TreeSelectionModelBase`1.BatchUpdateOperation`` |
+| Row selection | `site/articles/guides/selection-row.md`, `site/articles/concepts/selection-models.md` | ``TreeDataGrid.Controls.A.Selection.TreeDataGridRowSelectionModel`1``, ``TreeDataGrid.Controls.A.Selection.ITreeDataGridRowSelectionModel`1`` |
+| Cell selection | `site/articles/guides/selection-cell.md`, `site/articles/concepts/selection-models.md` | ``TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionModel`1``, ``TreeDataGrid.Controls.A.Selection.ITreeDataGridCellSelectionModel`1`` |
+| Selection internals and batching | `site/articles/advanced/selection-internals-and-batch-update.md` | ``TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1``, ``TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1.BatchUpdateOperation`` |
 | Programmatic expansion | `site/articles/guides/expansion-and-programmatic-navigation.md` | ``TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalRows`1``, `TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpander` |
 | Drag and drop rows | `site/articles/guides/drag-and-drop-rows.md` | `TreeDataGrid.Controls.A.TreeDataGridRowDragEventArgs`, `TreeDataGrid.Controls.A.TreeDataGridRowDropPosition` |
 | TreeDataGrid events | `site/articles/guides/events-and-user-interaction.md` | `TreeDataGrid.Controls.A.TreeDataGrid`, `TreeDataGrid.Controls.A.TreeDataGridCellEventArgs` |
 | ItemsSourceView integration | `site/articles/guides/working-with-itemssourceview.md` | ``TreeDataGrid.Controls.A.TreeDataGridItemsSourceView`1``, `TreeDataGrid.Controls.A.TreeDataGridItemsSourceView` |
-| Templates and styling | `site/articles/guides/templates-and-styling.md` | `Avalonia.Controls.Converters.IndentConverter`, `Avalonia.Controls.Primitives.TreeDataGridTemplateCell` |
+| Templates and styling | `site/articles/guides/templates-and-styling.md` | `TreeDataGrid.Controls.A.Converters.IndentConverter`, `TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell` |
 | XAML usage patterns | `site/articles/xaml/overview.md`, `site/articles/xaml/samples-walkthrough.md` | `TreeDataGrid.Controls.A.TreeDataGrid` |
-| Theme usage and customization | `site/articles/xaml/theme-usage.md`, `site/articles/xaml/theme-customization.md`, `site/articles/xaml/theme-resource-keys-reference.md` | `Avalonia.Controls.Primitives.TreeDataGridCell`, `Avalonia.Controls.Primitives.TreeDataGridColumnHeader` |
-| ControlTheme overrides/replacement | `site/articles/xaml/control-theme-overrides-basedon.md`, `site/articles/xaml/control-theme-full-replacement.md` | `Avalonia.Controls.Primitives.TreeDataGridRowsPresenter`, `Avalonia.Controls.Primitives.TreeDataGridCellsPresenter` |
-| Performance and virtualization | `site/articles/advanced/performance-virtualization-and-realization.md` | `Avalonia.Controls.Primitives.TreeDataGridRowsPresenter`, `Avalonia.Controls.Primitives.TreeDataGridColumnHeadersPresenter` |
-| Primitive control internals | `site/articles/advanced/primitives-overview.md` | `Avalonia.Controls.Primitives.TreeDataGridElementFactory` |
-| Custom element factory | `site/articles/advanced/custom-element-factory.md` | `Avalonia.Controls.Primitives.TreeDataGridElementFactory` |
+| Theme usage and customization | `site/articles/xaml/theme-usage.md`, `site/articles/xaml/theme-customization.md`, `site/articles/xaml/theme-resource-keys-reference.md` | `TreeDataGrid.Controls.A.Primitives.TreeDataGridCell`, `TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader` |
+| ControlTheme overrides/replacement | `site/articles/xaml/control-theme-overrides-basedon.md`, `site/articles/xaml/control-theme-full-replacement.md` | `TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter`, `TreeDataGrid.Controls.A.Primitives.TreeDataGridCellsPresenter` |
+| Performance and virtualization | `site/articles/advanced/performance-virtualization-and-realization.md` | `TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter`, `TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeadersPresenter` |
+| Primitive control internals | `site/articles/advanced/primitives-overview.md` | `TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory` |
+| Custom element factory | `site/articles/advanced/custom-element-factory.md` | `TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory` |
 | Custom rows/columns pipeline | `site/articles/advanced/custom-rows-columns-pipeline.md` | ``TreeDataGrid.Controls.A.Models.TreeDataGrid.SortableRowsBase`2``, ``TreeDataGrid.Controls.A.Models.TreeDataGrid.AnonymousSortableRows`1`` |
-| Typed binding internals | `site/articles/advanced/typed-binding.md` | ``Avalonia.Experimental.Data.TypedBinding`1``, ``Avalonia.Experimental.Data.Core.TypedBindingExpression`2`` |
+| Typed binding internals | `site/articles/advanced/typed-binding.md` | ``TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`1``, ``TreeDataGrid.Controls.A.Experimental.Data.Core.TypedBindingExpression`2`` |
 | Diagnostics/testing strategy | `site/articles/advanced/diagnostics-and-testing.md`, `site/articles/guides/troubleshooting.md` | `TreeDataGrid.Controls.A.TreeDataGrid`, `TreeDataGrid.Controls.A.ITreeDataGridSource` |
 
 ## Namespace Reference Pages
 
 Load namespace reference pages when the task spans many related symbols:
 
-- `site/articles/reference/namespace-avalonia-controls.md`
+- `site/articles/reference/namespace-controls-a.md`
 - `site/articles/reference/namespace-models-treedatagrid.md`
 - `site/articles/reference/namespace-selection.md`
 - `site/articles/reference/namespace-primitives.md`

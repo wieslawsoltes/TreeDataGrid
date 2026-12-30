@@ -39,6 +39,7 @@ Built-in model to control mapping in the default implementation:
 ```csharp
 using System;
 using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Primitives;
 

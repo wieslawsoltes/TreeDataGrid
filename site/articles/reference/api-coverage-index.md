@@ -18,7 +18,7 @@ This index tracks article-layer coverage for the complete public API surface.
 
 - [Package and Assembly](package-and-assembly.md)
 - [Namespace: TreeDataGrid.Controls.A.Automation.Peers](namespace-automation-peers.md)
-- [Namespace: Avalonia.Controls](namespace-avalonia-controls.md)
+- [Namespace: TreeDataGrid.Controls.A](namespace-controls-a.md)
 - [Namespace: TreeDataGrid.Controls.A.Converters](namespace-converters.md)
 - [Namespace: TreeDataGrid.Controls.A.Models](namespace-models.md)
 - [Namespace: TreeDataGrid.Controls.A.Models.TreeDataGrid](namespace-models-treedatagrid.md)
@@ -149,7 +149,7 @@ This index tracks article-layer coverage for the complete public API surface.
 
 - [Package and Assembly](package-and-assembly.md)
 - [Namespace: TreeDataGrid.Controls.A.Automation.Peers](namespace-automation-peers.md)
-- [Namespace: Avalonia.Controls](namespace-avalonia-controls.md)
+- [Namespace: TreeDataGrid.Controls.A](namespace-controls-a.md)
 - [Advanced: Diagnostics and Testing](../advanced/diagnostics-and-testing.md)
 - [TreeDataGrid Glossary](../concepts/glossary.md)
 - [Troubleshooting Guide](../guides/troubleshooting.md)
