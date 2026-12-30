@@ -20,6 +20,6 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// Gets the row that the cell belongs to.
         /// </summary>
         new IRow Row { get; }
-        global::TreeDataGridCore.Models.IRow IExpanderCellPresentation.Row => Row;
+        global::TreeDataGrid.Abstractions.Models.IRow IExpanderCellPresentation.Row => Row;
     }
 }

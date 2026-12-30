@@ -29,7 +29,7 @@ This repository migrated from DocFX to Lunet on `master`.
 The API reference is generated from:
 
 - `../src/TreeDataGrid.A/TreeDataGrid.A.csproj`
-- `../src/TreeDataGrid.Core/TreeDataGrid.Core.csproj`
+- `../src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj`
 
 via `with api.dotnet` in `config.scriban`.
 
@@ -38,7 +38,7 @@ Current API settings:
 - `TargetFramework: net8.0`
 - local API pages generated under `/api`
 - UI package id advertised by the docs site: `TreeDataGrid.A`
-- Core package id: `TreeDataGrid.Core`
+- Abstractions package id: `TreeDataGrid.Abstractions`
 - `external_apis` mappings for Avalonia assemblies to `https://api-docs.avaloniaui.net/docs`
 
 This keeps TreeDataGrid APIs local while external Avalonia xrefs resolve to the official Avalonia API site.

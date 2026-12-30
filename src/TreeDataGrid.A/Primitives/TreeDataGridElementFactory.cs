@@ -1,5 +1,5 @@
 using IExpanderCell = TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCellPresentation;
-using IRow = global::TreeDataGridCore.Models.IRow;
+using IRow = global::TreeDataGrid.Abstractions.Models.IRow;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

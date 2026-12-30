@@ -6,7 +6,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     /// <summary>
     /// Represents a row which can be indented to represent nested data.
     /// </summary>
-    public interface IIndentedRow : IRow, global::TreeDataGridCore.Models.IIndentedRow
+    public interface IIndentedRow : IRow, global::TreeDataGrid.Abstractions.Models.IIndentedRow
     {
         /// <summary>
         /// Gets the row indent level.

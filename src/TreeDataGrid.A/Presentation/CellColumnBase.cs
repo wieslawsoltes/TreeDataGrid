@@ -9,7 +9,7 @@ using Avalonia.Controls;
 using TreeDataGrid.Controls.A.Models;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Presentation;
-using CoreModels = TreeDataGridCore.Models;
+using CoreModels = TreeDataGrid.Abstractions.Models;
 using Avalonia;
 
 namespace TreeDataGrid.Controls.A.Presentation

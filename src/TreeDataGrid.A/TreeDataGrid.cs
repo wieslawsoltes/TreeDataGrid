@@ -287,7 +287,7 @@ namespace TreeDataGrid.Controls.A
             if (_presentation is object &&
                 TryGetRow(element, out var row) &&
                 row.RowIndex < _presentation.Rows.Count &&
-                _presentation.Rows[row.RowIndex] is global::TreeDataGridCore.Models.IRow<TModel> rowWithModel)
+                _presentation.Rows[row.RowIndex] is global::TreeDataGrid.Abstractions.Models.IRow<TModel> rowWithModel)
             {
                 result = rowWithModel.Model;
                 return true;

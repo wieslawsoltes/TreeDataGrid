@@ -103,10 +103,10 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             return new TemplateCell(row.Model, _getCellTemplate, _getEditingCellTemplate, Options);
         }
 
-        public ICell CreateCell(global::TreeDataGridCore.Models.IRow<TModel> row) =>
+        public ICell CreateCell(global::TreeDataGrid.Abstractions.Models.IRow<TModel> row) =>
             new TemplateCell(row.Model, _getCellTemplate, _getEditingCellTemplate, Options);
 
-        public bool TryReuseCell(ICell cell, global::TreeDataGridCore.Models.IRow<TModel> row)
+        public bool TryReuseCell(ICell cell, global::TreeDataGrid.Abstractions.Models.IRow<TModel> row)
         {
             if (cell is not TemplateCell template) return false;
             template.SetValue(row.Model);

@@ -81,8 +81,8 @@ with api.dotnet
             path: "../src/TreeDataGrid.A/TreeDataGrid.A.csproj"
         },
         {
-            name: "TreeDataGrid.Core",
-            path: "../src/TreeDataGrid.Core/TreeDataGrid.Core.csproj"
+            name: "TreeDataGrid.Abstractions",
+            path: "../src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj"
         }
     ]
     external_apis = [

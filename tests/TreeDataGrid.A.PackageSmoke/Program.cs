@@ -3,14 +3,14 @@ using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
-using TreeDataGridCore.Models;
+using TreeDataGrid.Abstractions.Models;
 using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 AppBuilder.Configure<Application>()
     .UseHeadless(new AvaloniaHeadlessPlatformOptions())
     .SetupWithoutStarting();
 
-var source = new TreeDataGridCore.FlatTreeDataGridSource<Row>([new Row("TreeDataGrid.A")])
+var source = new global::TreeDataGrid.Abstractions.FlatTreeDataGridSource<Row>([new Row("TreeDataGrid.A")])
 {
     Columns =
     {
@@ -23,8 +23,8 @@ if (!ReferenceEquals(grid.Model, source))
     throw new InvalidOperationException("The UI control did not accept the Core model.");
 if (typeof(TreeDataGridControl).Assembly.GetName().Name != "TreeDataGrid.A")
     throw new InvalidOperationException("Expected TreeDataGrid.A assembly.");
-if (typeof(TreeDataGridCore.FlatTreeDataGridSource<>).Assembly.GetName().Name != "TreeDataGrid.Core")
-    throw new InvalidOperationException("TreeDataGrid.Core was not resolved transitively.");
+if (typeof(global::TreeDataGrid.Abstractions.FlatTreeDataGridSource<>).Assembly.GetName().Name != "TreeDataGrid.Abstractions")
+    throw new InvalidOperationException("TreeDataGrid.Abstractions was not resolved transitively.");
 
 var theme = AvaloniaXamlLoader.Load(
     new Uri("avares://TreeDataGrid.A/Themes/Fluent.axaml"));

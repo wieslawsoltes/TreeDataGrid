@@ -11,7 +11,7 @@ using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Avalonia.Headless;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
-using Core = global::TreeDataGridCore;
+using Core = global::TreeDataGrid.Abstractions;
 
 namespace TreeDataGridBenchmarks;
 

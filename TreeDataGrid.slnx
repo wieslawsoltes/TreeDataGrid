@@ -17,6 +17,6 @@
     <Project Path="tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj" />
   </Folder>
   <Project Path="src/TreeDataGrid.A/TreeDataGrid.A.csproj" />
-  <Project Path="src/TreeDataGrid.Core/TreeDataGrid.Core.csproj" />
-  <Project Path="tests/TreeDataGrid.Core.Tests/TreeDataGrid.Core.Tests.csproj" />
+  <Project Path="src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj" />
+  <Project Path="tests/TreeDataGrid.Abstractions.Tests/TreeDataGrid.Abstractions.Tests.csproj" />
 </Solution>

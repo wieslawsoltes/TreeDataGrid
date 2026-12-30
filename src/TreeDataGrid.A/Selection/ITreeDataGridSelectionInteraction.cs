@@ -17,7 +17,7 @@ namespace TreeDataGrid.Controls.A.Selection
 
         bool IsCellSelected(int columnIndex, int rowIndex) => false;
         bool IsRowSelected(IRow rowModel) => false;
-        bool IsRowSelected(global::TreeDataGridCore.Models.IRow rowModel) => rowModel is IRow legacy && IsRowSelected(legacy);
+        bool IsRowSelected(global::TreeDataGrid.Abstractions.Models.IRow rowModel) => rowModel is IRow legacy && IsRowSelected(legacy);
         bool IsRowSelected(int rowIndex) => false;
         public void OnKeyDown(TreeDataGrid sender, KeyEventArgs e) { }
         public void OnPreviewKeyDown(TreeDataGrid sender, KeyEventArgs e) { }

@@ -3,7 +3,7 @@ using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
 using Avalonia.Data;
 using TreeDataGrid.Controls.A.Experimental.Data;
-using Core = global::TreeDataGridCore;
+using Core = global::TreeDataGrid.Abstractions;
 using Avalonia;
 using Avalonia.Controls;
 namespace TreeDataGrid.Controls.A.Presentation

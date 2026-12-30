@@ -57,8 +57,8 @@ namespace TreeDataGrid.Controls.A
             _path[basePath.Length] = index;
         }
 
-        internal global::TreeDataGridCore.IndexPath ToCoreIndexPath() => new(_index, _path);
-        internal static IndexPath FromCore(global::TreeDataGridCore.IndexPath path) => new(path.EncodedIndex, path.Path);
+        internal global::TreeDataGrid.Abstractions.IndexPath ToCoreIndexPath() => new(_index, _path);
+        internal static IndexPath FromCore(global::TreeDataGrid.Abstractions.IndexPath path) => new(path.EncodedIndex, path.Path);
         private IndexPath(int encodedIndex, int[]? path) { _index = encodedIndex; _path = path; }
 
         public int Count => _path?.Length ?? (_index == 0 ? 0 : 1);

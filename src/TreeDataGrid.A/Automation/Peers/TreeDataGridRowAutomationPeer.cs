@@ -1,5 +1,5 @@
 using TreeDataGrid.Controls.A.Presentation;
-using CoreExpander = global::TreeDataGridCore.Models.IExpander;
+using CoreExpander = global::TreeDataGrid.Abstractions.Models.IExpander;
 // Copyright (c) Wiesław Šoltés. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 

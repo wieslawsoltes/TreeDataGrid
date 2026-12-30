@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <PackageId>TreeDataGrid.Abstractions</PackageId>
+    <AssemblyName>TreeDataGrid.Abstractions</AssemblyName>
+    <RootNamespace>TreeDataGrid.Abstractions</RootNamespace>
+    <Description>Framework-neutral TreeDataGrid sources, column definitions, sorting, selection and expansion state.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TreeDataGrid.A" />
+    <InternalsVisibleTo Include="TreeDataGrid.Abstractions.Tests" />
+  </ItemGroup>
+  <Import Project="../../build/FrameworkNeutral.targets" />
+</Project>

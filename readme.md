@@ -1,11 +1,11 @@
 [![NuGet TreeDataGrid.A](https://img.shields.io/nuget/v/TreeDataGrid.A.svg)](https://www.nuget.org/packages/TreeDataGrid.A/)
-[![NuGet TreeDataGrid.Core](https://img.shields.io/nuget/v/TreeDataGrid.Core.svg)](https://www.nuget.org/packages/TreeDataGrid.Core/)
+[![NuGet TreeDataGrid.Abstractions](https://img.shields.io/nuget/v/TreeDataGrid.Abstractions.svg)](https://www.nuget.org/packages/TreeDataGrid.Abstractions/)
 
 # `TreeDataGrid`
 
 ## Introduction
 
-`TreeDataGrid` is an independent control for the [Avalonia®](https://github.com/AvaloniaUI/Avalonia) UI framework which displays hierarchical and tabular data together in a single view. It is a combination of a `TreeView` and `DataGrid` control.
+`TreeDataGrid` is an independent control for the [Avalonia®](https://github.com/AvaloniaUI/Avalonia) UI framework (requires Avalonia 12.2+) which displays hierarchical and tabular data together in a single view. It is a combination of a `TreeView` and `DataGrid` control.
 
 The control has two modes of operation:
 
@@ -179,8 +179,11 @@ python3 build/verify-package-layout.py artifacts/packages
 ```
 
 Packages are generated in `artifacts/packages` (`.nupkg` and `.snupkg`). The
-solution produces `TreeDataGrid.Core` and `TreeDataGrid.A` (shipping `TreeDataGrid.A.dll`
-and the `avares://TreeDataGrid.A/` theme URI under the `TreeDataGrid.Controls.A` namespace).
+solution produces `TreeDataGrid.Abstractions` and `TreeDataGrid.A` (version `1.0.0`,
+shipping `TreeDataGrid.A.dll` and the `avares://TreeDataGrid.A/` theme URI under the
+`TreeDataGrid.Controls.A` namespace for Avalonia 12.2+). Legacy `11.x` and `12.x`
+`TreeDataGrid`, `TreeDataGrid.Controls.Avalonia`, and `TreeDataGrid.Core` packages are
+deprecated in favor of `TreeDataGrid.A` and `TreeDataGrid.Abstractions`.
 See [Package and assembly identity](docs/package-identity.md).
 
 ## Build Documentation
@@ -222,4 +225,4 @@ TreeDataGrid is an independent project maintained by Wiesław Šoltés and is no
 
 ## Framework-neutral ViewModels
 
-Use `TreeDataGrid.Core` for ViewModel-owned sources, columns, sorting, selection and expansion without an Avalonia dependency. Views should use the `TreeDataGrid.A` package. See [migration and ownership](docs/framework-neutral-core.md).
+Use `TreeDataGrid.Abstractions` for ViewModel-owned sources, columns, sorting, selection and expansion without an Avalonia dependency. Views should use the `TreeDataGrid.A` package. See [migration and ownership](docs/framework-neutral-core.md).

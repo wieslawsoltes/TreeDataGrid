@@ -7,7 +7,7 @@ import tempfile
 import xml.sax.saxutils
 
 root = Path(__file__).resolve().parents[1]
-for relative in ('src/TreeDataGrid.Core', 'tests/TreeDataGrid.Core.Tests'):
+for relative in ('src/TreeDataGrid.Abstractions', 'tests/TreeDataGrid.Abstractions.Tests'):
     assets = json.loads((root / relative / 'obj/project.assets.json').read_text())
     ui = [name for name in assets['libraries'] if 'avalonia' in name.lower()]
     if ui:
@@ -24,6 +24,6 @@ with tempfile.TemporaryDirectory(prefix='tdg-neutral-guard-') as directory:
 <Import Project="{escape(str(root / 'build/FrameworkNeutral.targets'))}" />
 </Project>''')
     result = subprocess.run(['dotnet', 'build', str(project), '--nologo', '-v:q'], capture_output=True, text=True)
-    if result.returncode == 0 or 'TreeDataGrid.Core must not reference UI assemblies' not in result.stdout + result.stderr:
+    if result.returncode == 0 or 'TreeDataGrid.Abstractions must not reference UI assemblies' not in result.stdout + result.stderr:
         raise SystemExit(f'Reference gate did not reject the UI DLL:\n{result.stdout}\n{result.stderr}')
-print('Core and Core.Tests have no UI/Avalonia dependencies; the reference gate rejects TreeDataGrid.A.dll.')
+print('Abstractions and Abstractions.Tests have no UI/Avalonia dependencies; the reference gate rejects TreeDataGrid.A.dll.')

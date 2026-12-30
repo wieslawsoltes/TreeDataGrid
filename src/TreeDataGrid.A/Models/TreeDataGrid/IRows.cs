@@ -19,9 +19,9 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         new IRow this[int index] => ((IReadOnlyList<IRow>)this)[index];
         new int Count => ((IReadOnlyCollection<IRow>)this).Count;
         new IEnumerator<IRow> GetEnumerator() => ((IEnumerable<IRow>)this).GetEnumerator();
-        global::TreeDataGridCore.Models.IRow IReadOnlyList<global::TreeDataGridCore.Models.IRow>.this[int index] => this[index];
-        int IReadOnlyCollection<global::TreeDataGridCore.Models.IRow>.Count => Count;
-        IEnumerator<global::TreeDataGridCore.Models.IRow> IEnumerable<global::TreeDataGridCore.Models.IRow>.GetEnumerator() => GetEnumerator();
+        global::TreeDataGrid.Abstractions.Models.IRow IReadOnlyList<global::TreeDataGrid.Abstractions.Models.IRow>.this[int index] => this[index];
+        int IReadOnlyCollection<global::TreeDataGrid.Abstractions.Models.IRow>.Count => Count;
+        IEnumerator<global::TreeDataGrid.Abstractions.Models.IRow> IEnumerable<global::TreeDataGrid.Abstractions.Models.IRow>.GetEnumerator() => GetEnumerator();
     }
 
     internal interface IReusableCellRows

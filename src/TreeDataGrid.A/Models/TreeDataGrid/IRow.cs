@@ -6,7 +6,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     /// <summary>
     /// Represents a row in an <see cref="ITreeDataGridSource"/>.
     /// </summary>
-    public interface IRow : global::TreeDataGridCore.Models.IRow
+    public interface IRow : global::TreeDataGrid.Abstractions.Models.IRow
     {
         /// <summary>
         /// Gets the row header.
@@ -23,11 +23,11 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// </summary>
         new object? Model { get; }
 
-        object? global::TreeDataGridCore.Models.IRow.Header => Header;
-        object? global::TreeDataGridCore.Models.IRow.Model => Model;
-        global::TreeDataGridCore.GridLength global::TreeDataGridCore.Models.IRow.Height
+        object? global::TreeDataGrid.Abstractions.Models.IRow.Header => Header;
+        object? global::TreeDataGrid.Abstractions.Models.IRow.Model => Model;
+        global::TreeDataGrid.Abstractions.GridLength global::TreeDataGrid.Abstractions.Models.IRow.Height
         {
-            get => new(Height.Value, (global::TreeDataGridCore.GridUnitType)Height.GridUnitType);
+            get => new(Height.Value, (global::TreeDataGrid.Abstractions.GridUnitType)Height.GridUnitType);
             set => Height = new(value.Value, (GridUnitType)value.GridUnitType);
         }
     }

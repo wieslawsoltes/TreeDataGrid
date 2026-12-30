@@ -10,7 +10,7 @@ using TreeDataGrid.Controls.A.Primitives;
 using Avalonia.Headless.XUnit;
 using Avalonia.Styling;
 using Avalonia.Threading;
-using Core = global::TreeDataGridCore;
+using Core = global::TreeDataGrid.Abstractions;
 using Xunit;
 using Avalonia;
 using Avalonia.Controls;

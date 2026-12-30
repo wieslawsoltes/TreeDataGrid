@@ -1,4 +1,4 @@
-using IRow = global::TreeDataGridCore.Models.IRow;
+using IRow = global::TreeDataGrid.Abstractions.Models.IRow;
 using System;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Avalonia.Controls.Selection;

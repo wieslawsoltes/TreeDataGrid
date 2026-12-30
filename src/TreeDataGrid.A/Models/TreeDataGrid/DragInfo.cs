@@ -30,7 +30,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         {
             SourceIdentity = presentation.SourceIdentity;
             _source = SourceIdentity as ITreeDataGridSource;
-            Model = SourceIdentity as global::TreeDataGridCore.ITreeDataGridSource;
+            Model = SourceIdentity as global::TreeDataGrid.Abstractions.ITreeDataGridSource;
             Indexes = indexes;
         }
 
@@ -38,7 +38,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         private readonly ITreeDataGridSource? _source;
         public ITreeDataGridSource Source => _source ?? throw new InvalidOperationException("This drag originates from the Core API. Use Model to access its source.");
         /// <summary>The Core source, when the drag originated from the primary API.</summary>
-        public global::TreeDataGridCore.ITreeDataGridSource? Model { get; }
+        public global::TreeDataGrid.Abstractions.ITreeDataGridSource? Model { get; }
         internal object SourceIdentity { get; }
 
         /// <summary>

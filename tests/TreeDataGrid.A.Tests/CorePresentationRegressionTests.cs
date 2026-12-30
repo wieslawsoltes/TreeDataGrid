@@ -5,7 +5,7 @@ using System.ComponentModel;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Presentation;
 using Avalonia.Headless.XUnit;
-using Core = global::TreeDataGridCore;
+using Core = global::TreeDataGrid.Abstractions;
 using Xunit;
 using Avalonia;
 using Avalonia.Controls;

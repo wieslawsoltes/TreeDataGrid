@@ -4,7 +4,7 @@ title: "Package and Assembly"
 
 # Package and Assembly
 
-TreeDataGrid ships a framework-neutral Core package (`TreeDataGrid.Core`) and the UI package (`TreeDataGrid.A`) for Avalonia®. This page maps the install identities, assembly names, theme/resource URI root, and generated API route.
+TreeDataGrid ships a framework-neutral abstractions package (`TreeDataGrid.Abstractions`) and the UI package (`TreeDataGrid.A`) for Avalonia® 12.2+. This page maps the install identities, assembly names, theme/resource URI root, and generated API route.
 
 ## Distribution Identity
 
@@ -12,7 +12,7 @@ TreeDataGrid ships a framework-neutral Core package (`TreeDataGrid.Core`) and th
 - UI runtime assembly: `TreeDataGrid.A.dll`
 - UI root namespace: `TreeDataGrid.Controls.A`
 - Theme resource URI root: `avares://TreeDataGrid.A/`
-- Framework-neutral package/assembly: `TreeDataGrid.Core` (`TreeDataGridCore` root namespace)
+- Framework-neutral package/assembly: `TreeDataGrid.Abstractions` (`TreeDataGrid.Abstractions` root namespace)
 - Generated API route: `/api`
 
 ## What the Package Contains
@@ -35,7 +35,7 @@ The current generated API exposes `10` public namespaces and `105` public types.
 ## Source and Docs Layout
 
 - UI package source project: `src/TreeDataGrid.A/TreeDataGrid.A.csproj`
-- Core package source project: `src/TreeDataGrid.Core/TreeDataGrid.Core.csproj`
+- Abstractions package source project: `src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj`
 - authored guides and concepts: `site/articles/**`
 - merged API namespace/type docs: `src/TreeDataGrid.A/apidocs/**`
 - generated API reference: `site/.lunet/build/www/api/**`

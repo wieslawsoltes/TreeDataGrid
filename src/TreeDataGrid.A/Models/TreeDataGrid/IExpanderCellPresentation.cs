@@ -7,6 +7,6 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     public interface IExpanderCellPresentation : ICell, IExpander
     {
         object? Content { get; }
-        global::TreeDataGridCore.Models.IRow Row { get; }
+        global::TreeDataGrid.Abstractions.Models.IRow Row { get; }
     }
 }

@@ -14,8 +14,8 @@ using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using ReactiveUI;
 using TreeDataGridDemo.Models;
-using Core = TreeDataGridCore;
-using CoreModels = TreeDataGridCore.Models;
+using Core = TreeDataGrid.Abstractions;
+using CoreModels = TreeDataGrid.Abstractions.Models;
 using UiModels = TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 namespace TreeDataGridCoreDemo;
@@ -67,7 +67,7 @@ internal sealed class CoreDemoViewModel : ReactiveObject
         PeopleSource = CreatePeopleSource();
         TemplateSource = CreateTemplateSource();
         TemplateOptions = CreateTemplateOptions();
-        CountryStatus = $"{_visibleCountries.Count} rows through TreeDataGridCore";
+        CountryStatus = $"{_visibleCountries.Count} rows through global::TreeDataGrid.Abstractions";
     }
 
     public ObservableCollection<Country> CountryItems { get; }
@@ -146,7 +146,7 @@ internal sealed class CoreDemoViewModel : ReactiveObject
                 CountriesSource.RowSelection!.SelectedIndex = new Core.IndexPath(index);
         }
 
-        CountryStatus = $"{_visibleCountries.Count} of {_countries.Count} rows through TreeDataGridCore";
+        CountryStatus = $"{_visibleCountries.Count} of {_countries.Count} rows through global::TreeDataGrid.Abstractions";
     }
 
     public void AddCountry()

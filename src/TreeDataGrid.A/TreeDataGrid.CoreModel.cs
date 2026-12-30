@@ -1,6 +1,6 @@
 using System;
 using TreeDataGrid.Controls.A.Presentation;
-using Core = global::TreeDataGridCore;
+using Core = global::TreeDataGrid.Abstractions;
 using Avalonia;
 using Avalonia.Controls;
 

@@ -1,4 +1,4 @@
-using Core = global::TreeDataGridCore;
+using Core = global::TreeDataGrid.Abstractions;
 using TreeDataGrid.Controls.A.Adapters;
 using System;
 using System.Collections;

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Core = global::TreeDataGridCore;
+using Core = global::TreeDataGrid.Abstractions;
 using Avalonia;
 using Avalonia.Controls;
 

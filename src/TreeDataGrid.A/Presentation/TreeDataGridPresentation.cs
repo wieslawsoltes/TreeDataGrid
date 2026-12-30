@@ -6,7 +6,7 @@ using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Avalonia.Controls.Selection;
 using TreeDataGrid.Controls.A.Selection;
 using Avalonia.Input;
-using Core = global::TreeDataGridCore;
+using Core = global::TreeDataGrid.Abstractions;
 using Avalonia;
 using Avalonia.Controls;
 

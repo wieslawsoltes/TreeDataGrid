@@ -1,6 +1,6 @@
 # TreeDataGrid Core API demo
 
-This companion application mirrors the complete legacy demo catalog while constructing every data source and column with **TreeDataGridCore**.
+This companion application mirrors the complete legacy demo catalog while constructing every data source and column with **TreeDataGrid.Abstractions**.
 
 - Every grid binds **TreeDataGrid.Model**; none assigns the legacy **TreeDataGrid.Source**.
 - Countries, file-system, Wikipedia, and drag/drop model/data files are linked from ../TreeDataGridDemo, so both apps exercise the same domain objects rather than copied fixtures.

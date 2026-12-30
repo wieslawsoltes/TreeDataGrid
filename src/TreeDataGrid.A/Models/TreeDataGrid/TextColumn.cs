@@ -59,7 +59,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         {
         }
 
-        internal TextColumn(global::TreeDataGridCore.Models.ValueColumn<TModel, TValue?> column, TextColumnOptions<TModel> options)
+        internal TextColumn(global::TreeDataGrid.Abstractions.Models.ValueColumn<TModel, TValue?> column, TextColumnOptions<TModel> options)
             : base(column.Header, column.GetterExpression is null ? column.Getter : column.GetValue,
                 global::TreeDataGrid.Controls.A.Presentation.CellBinding.Create(column),
                 new GridLength(column.Width.Value, (GridUnitType)column.Width.GridUnitType), options) { }
@@ -72,11 +72,11 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         {
             return new TextCell<TValue?>(CreateBindingExpression(row.Model), Binding.Write is null, Options);
         }
-        public ICell CreateCell(global::TreeDataGridCore.Models.IRow<TModel> row)
+        public ICell CreateCell(global::TreeDataGrid.Abstractions.Models.IRow<TModel> row)
         {
             return new TextCell<TValue?>(CreateBindingExpression(row.Model), Binding.Write is null, Options);
         }
-        public bool TryReuseCell(ICell cell, global::TreeDataGridCore.Models.IRow<TModel> row) => cell is TextCell<TValue?> typed && typed.TrySetSource(row.Model);
+        public bool TryReuseCell(ICell cell, global::TreeDataGrid.Abstractions.Models.IRow<TModel> row) => cell is TextCell<TValue?> typed && typed.TrySetSource(row.Model);
 
 
         string? ITextSearchableColumn<TModel>.SelectValue(TModel model)

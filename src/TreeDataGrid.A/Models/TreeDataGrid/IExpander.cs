@@ -6,7 +6,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     /// <summary>
     /// Represents an element which may expand.
     /// </summary>
-    public interface IExpander : global::TreeDataGridCore.Models.IExpander
+    public interface IExpander : global::TreeDataGrid.Abstractions.Models.IExpander
     {
         /// <summary>
         /// Gets or sets a value indicating whether the element is expanded.

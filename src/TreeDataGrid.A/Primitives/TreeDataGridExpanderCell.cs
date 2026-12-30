@@ -69,7 +69,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             {
                 _factory = factory;
                 _model = expanderModel;
-                Indent = (_model.Row as global::TreeDataGridCore.Models.IIndentedRow)?.Indent ?? 0;
+                Indent = (_model.Row as global::TreeDataGrid.Abstractions.Models.IIndentedRow)?.Indent ?? 0;
                 ShowExpander = _model.ShowExpander;
 
                 // We can't go via the `IsExpanded` property here as that contains the implementation

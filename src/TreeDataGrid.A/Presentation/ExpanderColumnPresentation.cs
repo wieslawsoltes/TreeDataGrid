@@ -4,7 +4,7 @@ using System.ComponentModel;
 using TreeDataGrid.Controls.A.Adapters;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Experimental.Data;
-using Core = global::TreeDataGridCore;
+using Core = global::TreeDataGrid.Abstractions;
 using Avalonia;
 using Avalonia.Controls;
 namespace TreeDataGrid.Controls.A.Presentation

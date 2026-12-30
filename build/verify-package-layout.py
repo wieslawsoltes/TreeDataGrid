@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the Core and TreeDataGrid.A package graph, payloads, and trademark hygiene."""
+"""Verify the Abstractions and TreeDataGrid.A package graph, payloads, and trademark hygiene."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 EXPECTED_ASSEMBLIES = {
-    "TreeDataGrid.Core": "TreeDataGrid.Core.dll",
+    "TreeDataGrid.Abstractions": "TreeDataGrid.Abstractions.dll",
     "TreeDataGrid.A": "TreeDataGrid.A.dll",
 }
 
@@ -115,19 +115,19 @@ def main() -> None:
                 if (entry.endswith(".dll") or entry.endswith(".pdb")) and "avalonia" in Path(entry).name.lower():
                     fail(f"{symbol_path.name} contains restricted symbol name: {entry}")
 
-        if package_id == "TreeDataGrid.Core":
+        if package_id == "TreeDataGrid.Abstractions":
             if "Avalonia" in dependencies:
-                fail("TreeDataGrid.Core depends on Avalonia")
+                fail("TreeDataGrid.Abstractions depends on Avalonia")
         else:
-            if "TreeDataGrid.Core" not in dependencies:
-                fail(f"{package_id} does not depend on TreeDataGrid.Core")
-            if dependencies.get("TreeDataGrid.Core") != version:
-                fail(f"{package_id} does not require TreeDataGrid.Core {version}")
+            if "TreeDataGrid.Abstractions" not in dependencies:
+                fail(f"{package_id} does not depend on TreeDataGrid.Abstractions")
+            if dependencies.get("TreeDataGrid.Abstractions") != version:
+                fail(f"{package_id} does not require TreeDataGrid.Abstractions {version}")
             if "Avalonia" not in dependencies:
                 fail(f"{package_id} does not depend on Avalonia")
 
     print(
-        f"Verified TreeDataGrid.Core and TreeDataGrid.A {version}: "
+        f"Verified TreeDataGrid.Abstractions and TreeDataGrid.A {version}: "
         "clean package IDs, assemblies, symbol packages, dependencies, and legal notice assets."
     )
 

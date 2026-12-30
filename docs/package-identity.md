@@ -1,21 +1,21 @@
 # Package and Assembly Identity
 
-TreeDataGrid ships two packages:
+Starting with `1.0.0` (targeting Avalonia® 12.2+), TreeDataGrid ships two packages:
 
 | Package | Assembly | Root Namespace | Purpose |
 |---|---|---|---|
-| `TreeDataGrid.Core` | `TreeDataGrid.Core.dll` | `TreeDataGridCore` | Framework-neutral models, columns, sorting, selection and expansion |
-| `TreeDataGrid.A` | `TreeDataGrid.A.dll` | `TreeDataGrid.Controls.A` | Independent UI controls, presentation, input and themes for Avalonia® |
+| `TreeDataGrid.Abstractions` | `TreeDataGrid.Abstractions.dll` | `TreeDataGrid.Abstractions` | Framework-neutral models, columns, sorting, selection and expansion |
+| `TreeDataGrid.A` | `TreeDataGrid.A.dll` | `TreeDataGrid.Controls.A` | Independent UI controls, presentation, input and themes for Avalonia® 12.2+ |
 
 ## Installation
 
 Reference `TreeDataGrid.A` in your UI project:
 
 ```xml
-<PackageReference Include="TreeDataGrid.A" Version="x.y.z" />
+<PackageReference Include="TreeDataGrid.A" Version="1.0.0" />
 ```
 
-`TreeDataGrid.A` brings in the exact matching `TreeDataGrid.Core` version transitively.
+`TreeDataGrid.A` brings in the exact matching `TreeDataGrid.Abstractions` version transitively.
 Use its assembly name in theme resource URIs:
 
 ```xml
@@ -30,9 +30,11 @@ In C#, public UI types live under `TreeDataGrid.Controls.A` (and sub-namespaces 
 using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 ```
 
-## Migration from Legacy Packages
+## Migration from Legacy Packages & 11.x Deprecation
 
+- Legacy `11.x` releases are deprecated and no longer receive new releases; migrate to Avalonia® 12.2+ with `TreeDataGrid.A` `1.0.0` (existing pinned `11.x` projects continue to restore from NuGet).
 - Replace `TreeDataGrid` (<= 12.2.0) or deprecated `TreeDataGrid.Controls.Avalonia` package references with `TreeDataGrid.A`.
+- Replace `TreeDataGrid.Core` package references with `TreeDataGrid.Abstractions` and update `using TreeDataGridCore;` to `using TreeDataGrid.Abstractions;`.
 - Replace `avares://Avalonia.Controls.TreeDataGrid/...` or `avares://TreeDataGrid.Avalonia/...` theme URIs with `avares://TreeDataGrid.A/...`.
 - Update `using Avalonia.Controls.Models.TreeDataGrid;` (and related TreeDataGrid `Avalonia.Controls.*` namespaces) to `TreeDataGrid.Controls.A.*`.
 
