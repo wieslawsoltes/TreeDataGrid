@@ -1,45 +1,217 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using System.Linq;
+using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Media;
 using Avalonia.Metadata;
+using Avalonia.Styling;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 namespace TreeDataGrid.Controls.A
 {
-    public abstract class TreeDataGridColumn
+    public abstract class TreeDataGridColumn : StyledElement
     {
-        public object? Header { get; set; }
-        public GridLength Width { get; set; } = GridLength.Auto;
-        public bool? CanUserResize { get; set; }
-        public bool? CanUserSortColumn { get; set; }
-        public bool AllowTriStateSorting { get; set; }
-        public GridLength MinWidth { get; set; } = new(30, GridUnitType.Pixel);
-        public GridLength? MaxWidth { get; set; }
+        public static readonly StyledProperty<object?> HeaderProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, object?>(nameof(Header));
+
+        public static readonly StyledProperty<GridLength> WidthProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, GridLength>(nameof(Width), GridLength.Auto);
+
+        public static readonly StyledProperty<bool?> CanUserResizeProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, bool?>(nameof(CanUserResize));
+
+        public static readonly StyledProperty<bool?> CanUserSortColumnProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, bool?>(nameof(CanUserSortColumn));
+
+        public static readonly StyledProperty<bool> AllowTriStateSortingProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, bool>(nameof(AllowTriStateSorting));
+
+        public static readonly StyledProperty<bool> IsVisibleProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, bool>(nameof(IsVisible), true);
+
+        public static readonly StyledProperty<GridLength> MinWidthProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, GridLength>(nameof(MinWidth), new GridLength(30, GridUnitType.Pixel));
+
+        public static readonly StyledProperty<GridLength?> MaxWidthProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, GridLength?>(nameof(MaxWidth));
+
+        public static readonly StyledProperty<BeginEditGestures> BeginEditGesturesProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, BeginEditGestures>(nameof(BeginEditGestures), BeginEditGestures.Default);
+
+        public static readonly StyledProperty<IDataTemplate?> HeaderTemplateProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, IDataTemplate?>(nameof(HeaderTemplate));
+
+        public static readonly StyledProperty<string?> CellClassesProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, string?>(nameof(CellClasses));
+
+        public static readonly StyledProperty<ControlTheme?> CellThemeProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, ControlTheme?>(nameof(CellTheme));
+
+        internal event EventHandler<AvaloniaPropertyChangedEventArgs>? MetadataChanged;
+
+        public object? Header
+        {
+            get => GetValue(HeaderProperty);
+            set => SetValue(HeaderProperty, value);
+        }
+
+        public GridLength Width
+        {
+            get => GetValue(WidthProperty);
+            set => SetValue(WidthProperty, value);
+        }
+
+        public bool? CanUserResize
+        {
+            get => GetValue(CanUserResizeProperty);
+            set => SetValue(CanUserResizeProperty, value);
+        }
+
+        public bool? CanUserSortColumn
+        {
+            get => GetValue(CanUserSortColumnProperty);
+            set => SetValue(CanUserSortColumnProperty, value);
+        }
+
+        public bool AllowTriStateSorting
+        {
+            get => GetValue(AllowTriStateSortingProperty);
+            set => SetValue(AllowTriStateSortingProperty, value);
+        }
+
+        public bool IsVisible
+        {
+            get => GetValue(IsVisibleProperty);
+            set => SetValue(IsVisibleProperty, value);
+        }
+
+        public GridLength MinWidth
+        {
+            get => GetValue(MinWidthProperty);
+            set => SetValue(MinWidthProperty, value);
+        }
+
+        public GridLength? MaxWidth
+        {
+            get => GetValue(MaxWidthProperty);
+            set => SetValue(MaxWidthProperty, value);
+        }
+
         public Comparison<object?>? CompareAscending { get; set; }
         public Comparison<object?>? CompareDescending { get; set; }
-        public BeginEditGestures BeginEditGestures { get; set; } = BeginEditGestures.Default;
+
+        public BeginEditGestures BeginEditGestures
+        {
+            get => GetValue(BeginEditGesturesProperty);
+            set => SetValue(BeginEditGesturesProperty, value);
+        }
+
+        public IDataTemplate? HeaderTemplate
+        {
+            get => GetValue(HeaderTemplateProperty);
+            set => SetValue(HeaderTemplateProperty, value);
+        }
+
+        public string? CellClasses
+        {
+            get => GetValue(CellClassesProperty);
+            set => SetValue(CellClassesProperty, value);
+        }
+
+        public ControlTheme? CellTheme
+        {
+            get => GetValue(CellThemeProperty);
+            set => SetValue(CellThemeProperty, value);
+        }
 
         internal abstract IColumn<object> CreateUntypedColumn();
+
         internal virtual void InitializeFromSample(object? sampleModel, Type? modelType)
         {
         }
 
+        internal virtual void ApplyMetadataToColumn(IColumn<object> column, AvaloniaProperty? changedProperty = null)
+        {
+            if (column is ColumnBase<object> columnBase)
+                ApplyMetadataToColumnBase(columnBase, changedProperty);
+        }
+
+        protected void ApplyMetadataToColumnBase(ColumnBase<object> columnBase, AvaloniaProperty? changedProperty)
+        {
+            if (changedProperty is null || changedProperty == HeaderProperty)
+                columnBase.Header = Header;
+            if (changedProperty is null || changedProperty == CanUserResizeProperty)
+                columnBase.SetCanUserResize(CanUserResize);
+            if (changedProperty is null || changedProperty == CanUserSortColumnProperty)
+                columnBase.Options.CanUserSortColumn = CanUserSortColumn;
+            if (changedProperty is null || changedProperty == MinWidthProperty || changedProperty == MaxWidthProperty)
+                columnBase.SetWidthConstraints(MinWidth, MaxWidth);
+            if (changedProperty is null || changedProperty == BeginEditGesturesProperty)
+                columnBase.Options.BeginEditGestures = BeginEditGestures;
+            if (changedProperty is null || changedProperty == HeaderTemplateProperty)
+                columnBase.HeaderTemplate = HeaderTemplate;
+            if (changedProperty is null || changedProperty == AutomationProperties.AutomationIdProperty)
+                columnBase.AutomationId = AutomationProperties.GetAutomationId(this);
+            if (changedProperty is null || changedProperty == CellClassesProperty)
+                columnBase.CellClasses = CellClasses;
+            if (changedProperty is null || changedProperty == CellThemeProperty)
+                columnBase.CellTheme = CellTheme;
+            if (changedProperty is null || changedProperty == IsVisibleProperty)
+                columnBase.IsVisible = IsVisible;
+        }
+
+        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        {
+            base.OnPropertyChanged(change);
+
+            if (change.Property == HeaderProperty ||
+                change.Property == WidthProperty ||
+                change.Property == CanUserResizeProperty ||
+                change.Property == CanUserSortColumnProperty ||
+                change.Property == AllowTriStateSortingProperty ||
+                change.Property == IsVisibleProperty ||
+                change.Property == MinWidthProperty ||
+                change.Property == MaxWidthProperty ||
+                change.Property == BeginEditGesturesProperty ||
+                change.Property == HeaderTemplateProperty ||
+                change.Property == CellClassesProperty ||
+                change.Property == CellThemeProperty ||
+                change.Property == AutomationProperties.AutomationIdProperty)
+            {
+                RaiseMetadataChanged(change);
+            }
+        }
+
+        protected void RaiseMetadataChanged(AvaloniaPropertyChangedEventArgs change)
+        {
+            MetadataChanged?.Invoke(this, change);
+        }
+
+        protected void PopulateCommonOptions<TModel>(ColumnOptions<TModel> options)
+        {
+            options.CanUserResizeColumn = CanUserResize;
+            options.CanUserSortColumn = CanUserSortColumn;
+            options.MinWidth = MinWidth;
+            options.MaxWidth = MaxWidth;
+            options.BeginEditGestures = BeginEditGestures;
+            options.CompareAscending = CompareAscending is null ? null : (a, b) => CompareAscending(a, b);
+            options.CompareDescending = CompareDescending is null ? null : (a, b) => CompareDescending(a, b);
+            options.HeaderTemplate = HeaderTemplate;
+            options.AutomationId = AutomationProperties.GetAutomationId(this);
+            options.CellClasses = CellClasses;
+            options.CellTheme = CellTheme;
+        }
+
         protected ColumnOptions<object> CreateCommonOptions()
         {
-            return new ColumnOptions<object>
-            {
-                CanUserResizeColumn = CanUserResize,
-                CanUserSortColumn = CanUserSortColumn,
-                MinWidth = MinWidth,
-                MaxWidth = MaxWidth,
-                BeginEditGestures = BeginEditGestures,
-                CompareAscending = CompareAscending is null ? null : (a, b) => CompareAscending(a, b),
-                CompareDescending = CompareDescending is null ? null : (a, b) => CompareDescending(a, b),
-            };
+            var options = new ColumnOptions<object>();
+            PopulateCommonOptions(options);
+            return options;
         }
     }
 
@@ -53,7 +225,7 @@ namespace TreeDataGrid.Controls.A
         public bool IsReadOnly { get; set; }
         public bool IsTextSearchEnabled { get; set; } = true;
         public string StringFormat { get; set; } = "{0}";
-        public System.Globalization.CultureInfo Culture { get; set; } = System.Globalization.CultureInfo.CurrentCulture;
+        public CultureInfo Culture { get; set; } = CultureInfo.CurrentCulture;
         public TextAlignment TextAlignment { get; set; } = TextAlignment.Left;
         public TextTrimming TextTrimming { get; set; } = TextTrimming.CharacterEllipsis;
         public TextWrapping TextWrapping { get; set; } = TextWrapping.NoWrap;
@@ -71,13 +243,6 @@ namespace TreeDataGrid.Controls.A
 
             var options = new TextColumnOptions<object>
             {
-                CanUserResizeColumn = CanUserResize,
-                CanUserSortColumn = CanUserSortColumn,
-                MinWidth = MinWidth,
-                MaxWidth = MaxWidth,
-                BeginEditGestures = BeginEditGestures,
-                CompareAscending = CompareAscending is null ? null : (a, b) => CompareAscending(a, b),
-                CompareDescending = CompareDescending is null ? null : (a, b) => CompareDescending(a, b),
                 IsTextSearchEnabled = IsTextSearchEnabled,
                 StringFormat = StringFormat,
                 Culture = Culture,
@@ -85,8 +250,13 @@ namespace TreeDataGrid.Controls.A
                 TextTrimming = TextTrimming,
                 TextWrapping = TextWrapping,
             };
+            PopulateCommonOptions(options);
 
-            return new ReflectionTextColumn(Header, getter, setter, accessor.Links, Width, options);
+            var column = new ReflectionTextColumn(Header, getter, setter, accessor.Links, Width, options)
+            {
+                IsVisible = IsVisible,
+            };
+            return column;
         }
 
         internal override void InitializeFromSample(object? sampleModel, Type? modelType)
@@ -120,18 +290,14 @@ namespace TreeDataGrid.Controls.A
 
             _isThreeState = IsThreeState ?? accessor.ValueType is { } valueType && Nullable.GetUnderlyingType(valueType) == typeof(bool) || accessor.SampleValueWasNull;
 
-            var options = new CheckBoxColumnOptions<object>
-            {
-                CanUserResizeColumn = CanUserResize,
-                CanUserSortColumn = CanUserSortColumn,
-                MinWidth = MinWidth,
-                MaxWidth = MaxWidth,
-                BeginEditGestures = BeginEditGestures,
-                CompareAscending = CompareAscending is null ? null : (a, b) => CompareAscending(a, b),
-                CompareDescending = CompareDescending is null ? null : (a, b) => CompareDescending(a, b),
-            };
+            var options = new CheckBoxColumnOptions<object>();
+            PopulateCommonOptions(options);
 
-            return new ReflectionCheckBoxColumn(Header, getter, setter, accessor.Links, Width, options, _isThreeState);
+            var column = new ReflectionCheckBoxColumn(Header, getter, setter, accessor.Links, Width, options, _isThreeState)
+            {
+                IsVisible = IsVisible,
+            };
+            return column;
         }
 
         internal override void InitializeFromSample(object? sampleModel, Type? modelType)
@@ -166,48 +332,42 @@ namespace TreeDataGrid.Controls.A
         {
             var options = new TemplateColumnOptions<object>
             {
-                CanUserResizeColumn = CanUserResize,
-                CanUserSortColumn = CanUserSortColumn,
-                MinWidth = MinWidth,
-                MaxWidth = MaxWidth,
-                BeginEditGestures = BeginEditGestures,
-                CompareAscending = CompareAscending is null ? null : (a, b) => CompareAscending(a, b),
-                CompareDescending = CompareDescending is null ? null : (a, b) => CompareDescending(a, b),
                 TextSearchValueSelector = TreeDataGridBindingAccessor.TryCreateTextSelector<object>(TextSearchBinding),
                 IsTextSearchEnabled = TextSearchBinding is not null,
             };
+            PopulateCommonOptions(options);
 
+            TemplateColumn<object> column;
             if (CellTemplate is not null)
-                return new TemplateColumn<object>(Header, CellTemplate, CellEditingTemplate, Width, options);
+                column = new TemplateColumn<object>(Header, CellTemplate, CellEditingTemplate, Width, options);
+            else if (CellTemplateResourceKey is not null)
+                column = new TemplateColumn<object>(Header, CellTemplateResourceKey, CellEditingTemplateResourceKey, Width, options);
+            else
+                throw new InvalidOperationException("TreeDataGridTemplateColumn requires CellTemplate or CellTemplateResourceKey.");
 
-            if (CellTemplateResourceKey is not null)
-                return new TemplateColumn<object>(Header, CellTemplateResourceKey, CellEditingTemplateResourceKey, Width, options);
-
-            throw new InvalidOperationException("TreeDataGridTemplateColumn requires CellTemplate or CellTemplateResourceKey.");
+            column.IsVisible = IsVisible;
+            return column;
         }
 
         internal TemplateColumn<TModel> CreateTyped<TModel>() where TModel : class
         {
             var options = new TemplateColumnOptions<TModel>
             {
-                CanUserResizeColumn = CanUserResize,
-                CanUserSortColumn = CanUserSortColumn,
-                MinWidth = MinWidth,
-                MaxWidth = MaxWidth,
-                BeginEditGestures = BeginEditGestures,
-                CompareAscending = CompareAscending is null ? null : (a, b) => CompareAscending(a, b),
-                CompareDescending = CompareDescending is null ? null : (a, b) => CompareDescending(a, b),
                 TextSearchValueSelector = TreeDataGridBindingAccessor.TryCreateTextSelector<TModel>(TextSearchBinding),
                 IsTextSearchEnabled = TextSearchBinding is not null,
             };
+            PopulateCommonOptions(options);
 
+            TemplateColumn<TModel> column;
             if (CellTemplate is not null)
-                return new TemplateColumn<TModel>(Header, CellTemplate, CellEditingTemplate, Width, options);
+                column = new TemplateColumn<TModel>(Header, CellTemplate, CellEditingTemplate, Width, options);
+            else if (CellTemplateResourceKey is not null)
+                column = new TemplateColumn<TModel>(Header, CellTemplateResourceKey, CellEditingTemplateResourceKey, Width, options);
+            else
+                throw new InvalidOperationException("TreeDataGridTemplateColumn requires CellTemplate or CellTemplateResourceKey.");
 
-            if (CellTemplateResourceKey is not null)
-                return new TemplateColumn<TModel>(Header, CellTemplateResourceKey, CellEditingTemplateResourceKey, Width, options);
-
-            throw new InvalidOperationException("TreeDataGridTemplateColumn requires CellTemplate or CellTemplateResourceKey.");
+            column.IsVisible = IsVisible;
+            return column;
         }
     }
 
@@ -216,7 +376,10 @@ namespace TreeDataGrid.Controls.A
         internal override IColumn<object> CreateUntypedColumn()
         {
             var options = CreateCommonOptions();
-            return new TreeDataGridRowHeaderColumnInternal<object>(Header, Width, options);
+            return new TreeDataGridRowHeaderColumnInternal<object>(Header, Width, options)
+            {
+                IsVisible = IsVisible,
+            };
         }
     }
 
@@ -224,6 +387,7 @@ namespace TreeDataGrid.Controls.A
     {
         private object? _sampleModel;
         private Type? _sampleModelType;
+        private TreeDataGridColumn? _innerColumn;
 
         [AssignBinding]
         public BindingBase? ChildrenBinding { get; set; }
@@ -235,7 +399,29 @@ namespace TreeDataGrid.Controls.A
         public BindingBase? IsExpandedBinding { get; set; }
 
         [Content]
-        public TreeDataGridColumn? InnerColumn { get; set; }
+        public TreeDataGridColumn? InnerColumn
+        {
+            get => _innerColumn;
+            set
+            {
+                if (ReferenceEquals(_innerColumn, value))
+                    return;
+
+                if (_innerColumn is not null)
+                {
+                    _innerColumn.MetadataChanged -= OnInnerMetadataChanged;
+                    LogicalChildren.Remove(_innerColumn);
+                }
+
+                _innerColumn = value;
+
+                if (_innerColumn is not null)
+                {
+                    LogicalChildren.Add(_innerColumn);
+                    _innerColumn.MetadataChanged += OnInnerMetadataChanged;
+                }
+            }
+        }
 
         internal override IColumn<object> CreateUntypedColumn()
         {
@@ -246,6 +432,11 @@ namespace TreeDataGrid.Controls.A
             var isExpandedAccessor = IsExpandedBinding is null ? null : new TreeDataGridBindingAccessor(IsExpandedBinding, _sampleModel, _sampleModelType);
             var inner = InnerColumn?.CreateUntypedColumn()
                 ?? throw new InvalidOperationException("TreeDataGridHierarchicalExpanderColumn requires an inner column.");
+
+            if (inner is ColumnBase<object> innerBase)
+            {
+                ApplyExpanderOverrides(innerBase, changedProperty: null);
+            }
 
             return new ObjectHierarchicalExpanderColumn(
                 inner,
@@ -261,11 +452,58 @@ namespace TreeDataGrid.Controls.A
                 isExpandedAccessor?.Links);
         }
 
+        internal override void ApplyMetadataToColumn(IColumn<object> column, AvaloniaProperty? changedProperty = null)
+        {
+            var inner = column is ObjectHierarchicalExpanderColumn expander ? expander.Inner : column;
+            if (inner is ColumnBase<object> innerBase)
+            {
+                InnerColumn?.ApplyMetadataToColumn(inner, changedProperty);
+                ApplyExpanderOverrides(innerBase, changedProperty);
+            }
+        }
+
         internal override void InitializeFromSample(object? sampleModel, Type? modelType)
         {
             _sampleModel = sampleModel;
             _sampleModelType = modelType;
             InnerColumn?.InitializeFromSample(sampleModel, modelType);
+        }
+
+        private void ApplyExpanderOverrides(ColumnBase<object> innerBase, AvaloniaProperty? changedProperty)
+        {
+            if ((changedProperty is null || changedProperty == HeaderProperty) && IsSet(HeaderProperty))
+                innerBase.Header = Header;
+            if ((changedProperty is null || changedProperty == CanUserResizeProperty) && IsSet(CanUserResizeProperty))
+                innerBase.SetCanUserResize(CanUserResize);
+            if ((changedProperty is null || changedProperty == CanUserSortColumnProperty) && IsSet(CanUserSortColumnProperty))
+                innerBase.Options.CanUserSortColumn = CanUserSortColumn;
+            if ((changedProperty is null || changedProperty == MinWidthProperty || changedProperty == MaxWidthProperty) &&
+                (IsSet(MinWidthProperty) || IsSet(MaxWidthProperty)))
+            {
+                innerBase.SetWidthConstraints(
+                    IsSet(MinWidthProperty) ? MinWidth : InnerColumn?.MinWidth ?? MinWidth,
+                    IsSet(MaxWidthProperty) ? MaxWidth : InnerColumn?.MaxWidth);
+            }
+            if ((changedProperty is null || changedProperty == BeginEditGesturesProperty) && IsSet(BeginEditGesturesProperty))
+                innerBase.Options.BeginEditGestures = BeginEditGestures;
+            if ((changedProperty is null || changedProperty == HeaderTemplateProperty) && IsSet(HeaderTemplateProperty))
+                innerBase.HeaderTemplate = HeaderTemplate;
+            if ((changedProperty is null || changedProperty == AutomationProperties.AutomationIdProperty) &&
+                IsSet(AutomationProperties.AutomationIdProperty))
+            {
+                innerBase.AutomationId = AutomationProperties.GetAutomationId(this);
+            }
+            if ((changedProperty is null || changedProperty == CellClassesProperty) && IsSet(CellClassesProperty))
+                innerBase.CellClasses = CellClasses;
+            if ((changedProperty is null || changedProperty == CellThemeProperty) && IsSet(CellThemeProperty))
+                innerBase.CellTheme = CellTheme;
+            if ((changedProperty is null || changedProperty == IsVisibleProperty) && IsSet(IsVisibleProperty))
+                innerBase.IsVisible = IsVisible;
+        }
+
+        private void OnInnerMetadataChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+        {
+            RaiseMetadataChanged(e);
         }
     }
 }

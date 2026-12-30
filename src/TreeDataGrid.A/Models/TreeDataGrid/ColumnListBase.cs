@@ -250,6 +250,14 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             }
         }
 
+        internal void InvalidateColumnLayout()
+        {
+            _columnWidthsDirty = true;
+            _geometryDirty = true;
+            LayoutInvalidated?.Invoke(this, EventArgs.Empty);
+            UpdateColumnSizes();
+        }
+
         public void ViewportChanged(Rect viewport)
         {
             if (!DoubleUtils.AreClose(_viewportWidth, viewport.Width))

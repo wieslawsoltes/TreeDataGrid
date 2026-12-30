@@ -1,9 +1,11 @@
 ﻿using System;
 using System.ComponentModel;
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using TreeDataGrid.Controls.A.Automation.Peers;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
@@ -35,6 +37,8 @@ namespace TreeDataGrid.Controls.A.Primitives
         private ListSortDirection? _sortDirection;
         private TreeDataGrid? _owner;
         private Thumb? _resizer;
+        private IDataTemplate? _appliedHeaderTemplate;
+        private string? _appliedAutomationId;
 
         public bool CanUserResize
         {
@@ -75,6 +79,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         public void UpdateColumnIndex(int columnIndex)
         {
             ColumnIndex = columnIndex;
+            UpdatePropertiesFromModel();
         }
 
         public void Unrealize()
@@ -165,7 +170,9 @@ namespace TreeDataGrid.Controls.A.Primitives
         {
             if (e.PropertyName == nameof(IColumn.CanUserResize) ||
                 e.PropertyName == nameof(IColumn.Header) ||
-                e.PropertyName == nameof(IColumn.SortDirection))
+                e.PropertyName == nameof(IColumn.SortDirection) ||
+                e.PropertyName == nameof(IColumn.HeaderTemplate) ||
+                e.PropertyName == nameof(IColumn.AutomationId))
                 UpdatePropertiesFromModel();
         }
 
@@ -196,6 +203,44 @@ namespace TreeDataGrid.Controls.A.Primitives
             CanUserResize = _model?.CanUserResize ?? _owner?.CanUserResizeColumns ?? false;
             Header = _model?.Header;
             SortDirection = _model?.SortDirection;
+            UpdateHeaderTemplate(_model?.HeaderTemplate);
+            UpdateAutomationId(_model?.AutomationId);
+        }
+
+        private void UpdateHeaderTemplate(IDataTemplate? template)
+        {
+            if (ReferenceEquals(_appliedHeaderTemplate, template))
+                return;
+
+            if (template is not null)
+            {
+                SetCurrentValue(ContentTemplateProperty, template);
+                _appliedHeaderTemplate = template;
+            }
+            else if (_appliedHeaderTemplate is not null)
+            {
+                if (ReferenceEquals(ContentTemplate, _appliedHeaderTemplate))
+                    ClearValue(ContentTemplateProperty);
+                _appliedHeaderTemplate = null;
+            }
+        }
+
+        private void UpdateAutomationId(string? automationId)
+        {
+            if (string.Equals(_appliedAutomationId, automationId, StringComparison.Ordinal))
+                return;
+
+            if (!string.IsNullOrEmpty(automationId))
+            {
+                AutomationProperties.SetAutomationId(this, automationId);
+                _appliedAutomationId = automationId;
+            }
+            else if (_appliedAutomationId is not null)
+            {
+                if (string.Equals(AutomationProperties.GetAutomationId(this), _appliedAutomationId, StringComparison.Ordinal))
+                    ClearValue(AutomationProperties.AutomationIdProperty);
+                _appliedAutomationId = null;
+            }
         }
     }
 }

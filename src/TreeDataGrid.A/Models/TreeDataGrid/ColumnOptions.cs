@@ -1,6 +1,8 @@
 ﻿using System;
 
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
+using Avalonia.Styling;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {
@@ -87,5 +89,25 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// Gets or sets the gesture(s) that will cause a cell to enter edit mode.
         /// </summary>
         public BeginEditGestures BeginEditGestures { get; set; } = BeginEditGestures.Default;
+
+        /// <summary>
+        /// Gets or sets an optional template used to render the column header content.
+        /// </summary>
+        public IDataTemplate? HeaderTemplate { get; set; }
+
+        /// <summary>
+        /// Gets or sets an optional UI automation identifier forwarded to the column header.
+        /// </summary>
+        public string? AutomationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets optional whitespace-separated style classes applied to cells in this column.
+        /// </summary>
+        public string? CellClasses { get; set; }
+
+        /// <summary>
+        /// Gets or sets an optional control theme applied to cells in this column.
+        /// </summary>
+        public ControlTheme? CellTheme { get; set; }
     }
 }

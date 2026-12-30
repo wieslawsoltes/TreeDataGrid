@@ -1,6 +1,8 @@
 ﻿using System.ComponentModel;
 
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
+using Avalonia.Styling;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {
@@ -49,5 +51,30 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// Gets or sets a user-defined object attached to the column.
         /// </summary>
         object? Tag { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the column is visible.
+        /// </summary>
+        bool IsVisible { get => true; set { } }
+
+        /// <summary>
+        /// Gets the optional template used to render the column header content.
+        /// </summary>
+        IDataTemplate? HeaderTemplate => null;
+
+        /// <summary>
+        /// Gets the optional UI automation identifier forwarded to the column header.
+        /// </summary>
+        string? AutomationId => null;
+
+        /// <summary>
+        /// Gets the optional whitespace-separated style classes applied to cells in this column.
+        /// </summary>
+        string? CellClasses => null;
+
+        /// <summary>
+        /// Gets the optional control theme applied to cells in this column.
+        /// </summary>
+        ControlTheme? CellTheme => null;
     }
 }

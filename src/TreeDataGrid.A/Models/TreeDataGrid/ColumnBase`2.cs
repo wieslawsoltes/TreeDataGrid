@@ -16,9 +16,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     public abstract class ColumnBase<TModel, TValue> : ColumnBase<TModel>
         where TModel : class
     {
-        private readonly bool _canUserSort;
-        private readonly Comparison<TModel?>? _sortAscending;
-        private readonly Comparison<TModel?>? _sortDescending;
+        private readonly Comparison<TModel?>? _defaultSortAscending;
+        private readonly Comparison<TModel?>? _defaultSortDescending;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ColumnBase{TModel, TValue}"/> class.
@@ -47,12 +46,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             Binding = setter is null ? 
                 TypedBinding<TModel>.OneWay(getter) :
                 TypedBinding<TModel>.TwoWay(getter, setter);
-            _canUserSort = options?.CanUserSortColumn ?? true;
-            if (_canUserSort)
-            {
-                _sortAscending = options?.CompareAscending ?? DefaultSortAscending;
-                _sortDescending = options?.CompareDescending ?? DefaultSortDescending;
-            }
+            _defaultSortAscending = DefaultSortAscending;
+            _defaultSortDescending = DefaultSortDescending;
         }
 
 
@@ -80,12 +75,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         {
             ValueSelector = valueSelector;
             Binding = binding;
-            _canUserSort = options?.CanUserSortColumn ?? true;
-            if (_canUserSort)
-            {
-                _sortAscending = options?.CompareAscending ?? DefaultSortAscending;
-                _sortDescending = options?.CompareDescending ?? DefaultSortDescending;
-            }
+            _defaultSortAscending = DefaultSortAscending;
+            _defaultSortDescending = DefaultSortDescending;
         }
 
         /// <summary>
@@ -100,13 +91,13 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 
         public override Comparison<TModel?>? GetComparison(ListSortDirection direction)
         {
-            if (!_canUserSort)
+            if (Options.CanUserSortColumn == false)
                 return null;
-            
+
             return direction switch
             {
-                ListSortDirection.Ascending => _sortAscending,
-                ListSortDirection.Descending => _sortDescending,
+                ListSortDirection.Ascending => Options.CompareAscending ?? _defaultSortAscending,
+                ListSortDirection.Descending => Options.CompareDescending ?? _defaultSortDescending,
                 _ => null,
             };
         }

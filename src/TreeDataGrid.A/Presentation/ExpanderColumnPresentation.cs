@@ -17,6 +17,13 @@ namespace TreeDataGrid.Controls.A.Presentation
         public ExpanderColumnPresentation(Core.Models.HierarchicalExpanderColumn<T> model, ICellColumn<T> inner)
         { _model = model; _inner = inner; _hasChildren = model.HasChildrenSelector is { } expr ? TypedBinding<T>.OneWay(expr) : null; }
         public object? Header => _model.Header;
+        internal void NotifyHeaderChanged()
+        {
+            if (_inner is ColumnBase<T> columnBase)
+                columnBase.Header = _model.Header;
+            else if (_inner is CellColumnBase<T> cellColumnBase)
+                cellColumnBase.Header = _model.Header;
+        }
         public GridLength Width => _inner.Width;
         public double ActualWidth => _inner.ActualWidth;
         public bool? CanUserResize => _inner.CanUserResize;

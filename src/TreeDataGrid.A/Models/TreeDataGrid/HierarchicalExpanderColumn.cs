@@ -4,6 +4,8 @@ using System.ComponentModel;
 using System.Linq;
 using System.Linq.Expressions;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
+using Avalonia.Styling;
 using TreeDataGrid.Controls.A.Experimental.Data;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
@@ -85,6 +87,11 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         }
 
         public GridLength Width => _inner.Width;
+        public bool IsVisible { get => _inner.IsVisible; set => _inner.IsVisible = value; }
+        public IDataTemplate? HeaderTemplate => _inner.HeaderTemplate;
+        public string? AutomationId => _inner.AutomationId;
+        public string? CellClasses => _inner.CellClasses;
+        public ControlTheme? CellTheme => _inner.CellTheme;
         public IColumn<TModel> Inner => _inner;
         double IUpdateColumnLayout.MinActualWidth => ((IUpdateColumnLayout)_inner).MinActualWidth;
         double IUpdateColumnLayout.MaxActualWidth => ((IUpdateColumnLayout)_inner).MaxActualWidth;
@@ -153,7 +160,12 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             if (e.PropertyName == nameof(CanUserResize) ||
                 e.PropertyName == nameof(Header) ||
                 e.PropertyName == nameof(SortDirection) ||
-                e.PropertyName == nameof(Width))
+                e.PropertyName == nameof(Width) ||
+                e.PropertyName == nameof(IsVisible) ||
+                e.PropertyName == nameof(HeaderTemplate) ||
+                e.PropertyName == nameof(AutomationId) ||
+                e.PropertyName == nameof(CellClasses) ||
+                e.PropertyName == nameof(CellTheme))
                 RaisePropertyChanged(e);
         }
 
