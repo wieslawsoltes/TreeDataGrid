@@ -315,9 +315,14 @@ namespace TreeDataGrid.Controls.A.Primitives
                     MountManagedChild(built, value);
                     _templateChangedSinceSync = false;
                 }
-                else if (!ReferenceEquals(_contentPresenter.DataContext, value))
+                else
                 {
-                    _contentPresenter.DataContext = value;
+                    if (!ReferenceEquals(_contentPresenter.DataContext, value))
+                        _contentPresenter.DataContext = value;
+
+                    // Reuse does not invalidate this instance; skip-measure on an enclosing
+                    // expander cell can otherwise keep the previous occupant's arrange rect.
+                    _recycledChild.InvalidateMeasure();
                 }
 
                 _lastMatchedContentType = valueType;
@@ -355,6 +360,10 @@ namespace TreeDataGrid.Controls.A.Primitives
                 {
                     if (!ReferenceEquals(_contentPresenter.DataContext, value))
                         _contentPresenter.DataContext = value;
+
+                    // Reuse does not invalidate this instance; skip-measure on an enclosing
+                    // expander cell can otherwise keep the previous occupant's arrange rect.
+                    _recycledChild.InvalidateMeasure();
                     Content = value;
                     return true;
                 }
@@ -461,7 +470,14 @@ namespace TreeDataGrid.Controls.A.Primitives
 
             public Control? Build(object? data, Control? existing)
             {
-                _lastControl = _inner.Build(data, existing ?? _lastControl);
+                var recycled = existing ?? _lastControl;
+                _lastControl = _inner.Build(data, recycled);
+
+                // Reuse does not invalidate this instance; skip-measure would keep the
+                // previous occupant's arrange rect.
+                if (_lastControl is not null && ReferenceEquals(_lastControl, recycled))
+                    _lastControl.InvalidateMeasure();
+
                 return _lastControl;
             }
 
