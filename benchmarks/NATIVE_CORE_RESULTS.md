@@ -21,7 +21,7 @@ The table uses the matrix for scrolling/edits, the subsequent creation run where
 
 [Result data](results/native-core-v11.json) preserve BenchmarkDotNet's complete CSV fields and distinguish the initial matrix, compiled-binding cache run where present, and final lifetime run. The initial v11 source-only diagnostics also remain there: native sorting directly uses Core accessors and avoids the legacy interpreted-comparison allocations. Those diagnostics preceded the binding cache and are not presented as final constructor measurements.
 
-Reproduce using `dotnet run -c Release --project benchmarks/Avalonia.Controls.TreeDataGrid.Benchmarks -- --filter '*VirtualizationBenchmarks.VerticalRowScrolls*' '*VirtualizationBenchmarks.CollectionMoveBurst*' '*VirtualizationBenchmarks.DetachReattach*' '*VirtualizationBenchmarks.CreateAndLayoutGrid*'`. For v11 also include horizontal scrolling and insert/remove. Timing is local evidence, not a guarantee for every application or machine.
+Reproduce using `dotnet run -c Release --project benchmarks/TreeDataGrid.A.Benchmarks -- --filter '*VirtualizationBenchmarks.VerticalRowScrolls*' '*VirtualizationBenchmarks.CollectionMoveBurst*' '*VirtualizationBenchmarks.DetachReattach*' '*VirtualizationBenchmarks.CreateAndLayoutGrid*'`. For v11 also include horizontal scrolling and insert/remove. Timing is local evidence, not a guarantee for every application or machine.
 
 ## V12 scrolling follow-up
 

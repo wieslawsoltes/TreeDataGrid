@@ -128,11 +128,11 @@ run one build/benchmark process at a time.
 Then use the combined checkout's runner with the three built benchmark assemblies:
 
 ```sh
-dotnet benchmarks/Avalonia.Controls.TreeDataGrid.Benchmarks/bin/Release/net8.0/Avalonia.Controls.TreeDataGrid.Benchmarks.dll \
+dotnet benchmarks/TreeDataGrid.A.Benchmarks/bin/Release/net8.0/TreeDataGrid.A.Benchmarks.dll \
   --compare-scroll-revisions \
-  /baseline/benchmarks/Avalonia.Controls.TreeDataGrid.Benchmarks/bin/Release/net8.0/Avalonia.Controls.TreeDataGrid.Benchmarks.dll \
-  /geometry/benchmarks/Avalonia.Controls.TreeDataGrid.Benchmarks/bin/Release/net8.0/Avalonia.Controls.TreeDataGrid.Benchmarks.dll \
-  /combined/benchmarks/Avalonia.Controls.TreeDataGrid.Benchmarks/bin/Release/net8.0/Avalonia.Controls.TreeDataGrid.Benchmarks.dll
+  /baseline/benchmarks/TreeDataGrid.A.Benchmarks/bin/Release/net8.0/TreeDataGrid.A.Benchmarks.dll \
+  /geometry/benchmarks/TreeDataGrid.A.Benchmarks/bin/Release/net8.0/TreeDataGrid.A.Benchmarks.dll \
+  /combined/benchmarks/TreeDataGrid.A.Benchmarks/bin/Release/net8.0/TreeDataGrid.A.Benchmarks.dll
 ```
 
 Validation: **462 UI tests and 110 Core tests passed** in Release. New tests cover
