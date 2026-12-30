@@ -373,15 +373,8 @@ namespace TreeDataGrid.Abstractions.Models
             {
                 var i = rowIndex;
 
-                while (count > 0)
-                {
-                    var row = _flattenedRows[i];
-                    if (row.Children?.Count > 0)
-                        i = Advance(i + 1, row.Children.Count);
-                    else
-                        i += +1;
-                    --count;
-                }
+                while (count-- > 0)
+                    i += 1 + GetDescendentRowCount(i);
 
                 return i;
             }

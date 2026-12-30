@@ -2,7 +2,7 @@
   <Target Name="RejectAvaloniaReferences" AfterTargets="ResolveReferences">
     <ItemGroup>
       <_UiReference Include="@(ReferencePath)"
-                    Condition="$([System.String]::Copy('%(ReferencePath.Filename)').StartsWith('Avalonia')) Or '%(ReferencePath.Filename)' == 'TreeDataGrid.A' Or '%(ReferencePath.Filename)' == 'TreeDataGrid'" />
+                    Condition="$([System.String]::Copy('%(ReferencePath.Filename)').StartsWith('Avalonia')) Or $([System.String]::Copy('%(ReferencePath.Filename)').StartsWith('Uno.')) Or '%(ReferencePath.Filename)' == 'Microsoft.WinUI' Or '%(ReferencePath.Filename)' == 'TreeDataGrid.A' Or '%(ReferencePath.Filename)' == 'TreeDataGrid.Uno' Or '%(ReferencePath.Filename)' == 'TreeDataGrid.WinUI' Or '%(ReferencePath.Filename)' == 'TreeDataGrid'" />
     </ItemGroup>
     <Error Condition="'@(_UiReference)' != ''" Text="TreeDataGrid.Abstractions must not reference UI assemblies: @(_UiReference)" />
   </Target>

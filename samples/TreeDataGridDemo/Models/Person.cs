@@ -1,9 +1,14 @@
 ﻿using System.Collections.ObjectModel;
+#if TREEDATAGRID_UNO_SAMPLE
+using SampleModelBase = TreeDataGridUnoShared.ObservableSampleModel;
+#else
 using ReactiveUI;
+using SampleModelBase = ReactiveUI.ReactiveObject;
+#endif
 
 namespace TreeDataGridDemo.Models
 {
-    internal class Person : ReactiveObject
+    public partial class Person : SampleModelBase
     {
         private string? _name;
         private string? _title;

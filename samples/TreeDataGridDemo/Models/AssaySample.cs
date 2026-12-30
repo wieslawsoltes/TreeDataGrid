@@ -10,7 +10,7 @@ public enum AssayRowType
     Blank,
 }
 
-public class AssaySample : INotifyPropertyChanged
+public partial class AssaySample : INotifyPropertyChanged
 {
     private AssayRowType _rowType;
     private string _marker;
