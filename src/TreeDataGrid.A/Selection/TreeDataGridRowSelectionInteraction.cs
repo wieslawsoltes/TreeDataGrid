@@ -139,6 +139,8 @@ namespace TreeDataGrid.Controls.A.Selection
                         var newIndex = ModelIndexToRowIndex(AnchorIndex[..^1]);
                         UpdateSelection(sender, newIndex, true);
                         FocusRow(sender, sender.RowsPresenter.BringIntoView(newIndex));
+                        if (IsRowSelected(newIndex))
+                            sender.OnKeyboardNavigationRowChanged(newIndex);
                     }
 
                     if (!e.Handled && direction == NavigationDirection.Right
@@ -147,6 +149,8 @@ namespace TreeDataGrid.Controls.A.Selection
                         var newIndex = anchorRowIndex + 1;
                         UpdateSelection(sender, newIndex, true);
                         sender.RowsPresenter.BringIntoView(newIndex);
+                        if (IsRowSelected(newIndex))
+                            sender.OnKeyboardNavigationRowChanged(newIndex);
                     }
                 }
             }
@@ -261,6 +265,8 @@ namespace TreeDataGrid.Controls.A.Selection
             {
                 UpdateSelection(sender, newIndex, true);
                 FocusRow(sender, sender.RowsPresenter?.BringIntoView(newIndex));
+                if (IsRowSelected(newIndex))
+                    sender.OnKeyboardNavigationRowChanged(newIndex);
                 e.Handled = true;
             }
 
@@ -558,6 +564,8 @@ namespace TreeDataGrid.Controls.A.Selection
             {
                 treeDataGrid.RowsPresenter?.BringIntoView(newRowIndex);
                 FocusRow(treeDataGrid, treeDataGrid.TryGetRow(newRowIndex));
+                if (IsRowSelected(newRowIndex))
+                    treeDataGrid.OnKeyboardNavigationRowChanged(newRowIndex);
                 return true;
             }
             else

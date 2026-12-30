@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -39,10 +40,24 @@ namespace TreeDataGrid.Controls.A.Primitives
                 nameof(Rows),
                 o => o.Rows);
 
+        public static readonly DirectProperty<TreeDataGridRow, int> RowIndexProperty =
+            AvaloniaProperty.RegisterDirect<TreeDataGridRow, int>(
+                nameof(RowIndex),
+                o => o.RowIndex);
+
+        public static readonly DirectProperty<TreeDataGridRow, int> DisplayIndexProperty =
+            AvaloniaProperty.RegisterDirect<TreeDataGridRow, int>(
+                nameof(DisplayIndex),
+                o => o.DisplayIndex);
+
         private IColumns? _columns;
         private TreeDataGridElementFactory? _elementFactory;
         private bool _isSelected;
         private ITreeDataGridRows? _rows;
+        private int _rowIndex = -1;
+        private int _displayIndex;
+        private bool _rowPreparedRaised;
+        private List<string>? _transientClasses;
         private Point _mouseDownPosition = s_InvalidPoint;
         private PointerPressedEventArgs? _pressedEventArgs;
         private TreeDataGrid? _treeDataGrid;
@@ -74,7 +89,73 @@ namespace TreeDataGrid.Controls.A.Primitives
         }
 
         public TreeDataGridCellsPresenter? CellsPresenter { get; private set; }
-        public int RowIndex { get; private set; }
+
+        public int RowIndex
+        {
+            get => _rowIndex;
+            private set
+            {
+                if (SetAndRaise(RowIndexProperty, ref _rowIndex, value))
+                {
+                    var nextDisplay = value >= 0 ? value + 1 : 0;
+                    SetAndRaise(DisplayIndexProperty, ref _displayIndex, nextDisplay);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets the 1-based displayed row index, or 0 when the row is unrealized.
+        /// </summary>
+        public int DisplayIndex => _displayIndex;
+
+        /// <summary>
+        /// Adds a transient style class to this row that will be automatically removed when the row is unrealized/recycled.
+        /// </summary>
+        public void AddTransientClass(string className)
+        {
+            if (string.IsNullOrWhiteSpace(className))
+                return;
+
+            if (!Classes.Contains(className))
+                Classes.Add(className);
+
+            _transientClasses ??= new List<string>(2);
+            if (!_transientClasses.Contains(className))
+                _transientClasses.Add(className);
+        }
+
+        /// <summary>
+        /// Adds or removes a transient style class on this row. Transient classes are cleared automatically on recycle.
+        /// </summary>
+        public void SetTransientClass(string className, bool value)
+        {
+            if (string.IsNullOrWhiteSpace(className))
+                return;
+
+            if (value)
+            {
+                AddTransientClass(className);
+            }
+            else
+            {
+                Classes.Remove(className);
+                _transientClasses?.Remove(className);
+            }
+        }
+
+        /// <summary>
+        /// Removes all transient style classes previously added via <see cref="AddTransientClass"/> or <see cref="SetTransientClass"/>.
+        /// </summary>
+        public void ClearTransientClasses()
+        {
+            if (_transientClasses is null || _transientClasses.Count == 0)
+                return;
+
+            for (var i = 0; i < _transientClasses.Count; ++i)
+                Classes.Remove(_transientClasses[i]);
+
+            _transientClasses.Clear();
+        }
 
         public void Realize(
             TreeDataGridElementFactory? elementFactory,
@@ -92,7 +173,12 @@ namespace TreeDataGrid.Controls.A.Primitives
             UpdateSelection(selection);
             CellsPresenter?.Realize(rowIndex);
             OnRealized(rowIndex);
-            _treeDataGrid?.RaiseRowPrepared(this, RowIndex);
+            _rowPreparedRaised = false;
+            if (_treeDataGrid is not null)
+            {
+                _rowPreparedRaised = true;
+                _treeDataGrid.RaiseRowPrepared(this, RowIndex);
+            }
         }
 
         public Control? TryGetCell(int columnIndex)
@@ -113,7 +199,10 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         public void Unrealize()
         {
-            _treeDataGrid?.RaiseRowClearing(this, RowIndex);
+            if (RowIndex >= 0)
+                _treeDataGrid?.RaiseRowClearing(this, RowIndex);
+            _rowPreparedRaised = false;
+            ClearTransientClasses();
             OnUnrealizing(RowIndex, TreeDataGridRowUnrealizeReason.Recycle);
             RowIndex = -1;
             DataContext = null;
@@ -177,8 +266,11 @@ namespace TreeDataGrid.Controls.A.Primitives
             base.OnAttachedToVisualTree(e);
 
             // The row may be realized before being parented. In this case raise the RowPrepared event here.
-            if (_treeDataGrid is not null && RowIndex >= 0)
+            if (_treeDataGrid is not null && RowIndex >= 0 && !_rowPreparedRaised)
+            {
+                _rowPreparedRaised = true;
                 _treeDataGrid.RaiseRowPrepared(this, RowIndex);
+            }
         }
 
         protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -266,7 +358,10 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         public void UnrealizeOnItemRemoved()
         {
-            _treeDataGrid?.RaiseRowClearing(this, RowIndex);
+            if (RowIndex >= 0)
+                _treeDataGrid?.RaiseRowClearing(this, RowIndex);
+            _rowPreparedRaised = false;
+            ClearTransientClasses();
             OnUnrealizing(RowIndex, TreeDataGridRowUnrealizeReason.ItemRemoved);
             RowIndex = -1;
             DataContext = null;
