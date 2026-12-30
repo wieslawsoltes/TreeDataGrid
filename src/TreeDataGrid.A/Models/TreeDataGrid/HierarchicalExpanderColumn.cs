@@ -19,7 +19,9 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         IColumn<TModel>,
         IExpanderColumn<TModel>,
         IUpdateColumnLayout,
-        IColumnMeasurementOptions
+        IColumnMeasurementOptions,
+        IExpanderColumnInnerProvider,
+        IColumnCellClassesProvider
             where TModel : class
     {
         private readonly IColumn<TModel> _inner;
@@ -96,6 +98,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         public bool AllowTriStateSorting => _inner.AllowTriStateSorting;
         public bool CanUserSort => _inner.CanUserSort;
         public IColumn<TModel> Inner => _inner;
+        IColumn IExpanderColumnInnerProvider.InnerColumn => _inner;
+        string[]? IColumnCellClassesProvider.ParsedCellClasses => (_inner as IColumnCellClassesProvider)?.ParsedCellClasses;
         double IUpdateColumnLayout.MinActualWidth => ((IUpdateColumnLayout)_inner).MinActualWidth;
         double IUpdateColumnLayout.MaxActualWidth => ((IUpdateColumnLayout)_inner).MaxActualWidth;
         bool IUpdateColumnLayout.StarWidthWasConstrained => ((IUpdateColumnLayout)_inner).StarWidthWasConstrained;

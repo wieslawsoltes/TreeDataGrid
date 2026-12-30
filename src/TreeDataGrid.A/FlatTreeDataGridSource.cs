@@ -28,14 +28,18 @@ namespace TreeDataGrid.Controls.A
         private ITreeDataGridSelection? _selection;
         private bool _isSelectionSet;
         private Func<TModel, bool>? _filter;
-        private readonly HashSet<IColumn<TModel>> _trackedColumns = new(ReferenceEqualityComparer.Instance);
+        private HashSet<IColumn<TModel>>? _trackedColumns;
+        private PropertyChangedEventHandler? _columnPropertyChangedHandler;
+        private LegacyActiveSortKey _singleSortKey;
+        private bool _hasSingleSortKey;
+        private LegacyActiveSortKey[]? _activeSortKeys;
+        private bool _columnsSubscribed;
 
         public FlatTreeDataGridSource(IEnumerable<TModel> items)
         {
             _items = items;
             _itemsView = TreeDataGridItemsSourceView<TModel>.GetOrCreate(items);
             Columns = new ColumnList<TModel>();
-            Columns.CollectionChanged += OnColumnsCollectionChanged;
         }
 
         public ColumnList<TModel> Columns { get; }
@@ -88,20 +92,37 @@ namespace TreeDataGrid.Controls.A
 
         public void Dispose()
         {
-            Columns.CollectionChanged -= OnColumnsCollectionChanged;
-            foreach (var column in _trackedColumns)
-                column.PropertyChanged -= OnColumnPropertyChanged;
-            _trackedColumns.Clear();
+            StopTrackingColumns();
             _rows?.Dispose();
             GC.SuppressFinalize(this);
         }
 
         public void ClearSort(IColumn? column = null)
         {
-            if (column is not null && column.SortDirection is null)
+            if (column is not null)
+            {
+                if (column is not IColumn<TModel> typed || !Columns.Contains(typed) || column.SortDirection is null)
+                    return;
+            }
+
+            var hadDirection = false;
+            for (var i = 0; i < Columns.Count; ++i)
+            {
+                if (Columns[i].SortDirection is not null)
+                {
+                    hadDirection = true;
+                    break;
+                }
+            }
+
+            if (_comparer is null && !hadDirection)
                 return;
 
             _comparer = null;
+            _hasSingleSortKey = false;
+            _singleSortKey = default;
+            _activeSortKeys = null;
+            StopTrackingColumns();
             _rows?.Sort(null);
 
             foreach (var c in Columns)
@@ -169,24 +190,25 @@ namespace TreeDataGrid.Controls.A
             }
         }
 
-        bool ITreeDataGridSource.SortBy(IColumn? column, ListSortDirection direction)
+        public bool SortBy(IColumn? column, ListSortDirection direction)
         {
-            if (column is IColumn<TModel> typedColumn)
-            {
-                if (!Columns.Contains(typedColumn))
-                    return true;
-
-                if (LegacyMultiColumnSortHelper.TryBuildCompositeComparison(
+            if (column is IColumn<TModel> typedColumn &&
+                LegacyMultiColumnSortHelper.TryBuildSingleColumnSort(
                     Columns,
-                    new[] { new TreeDataGridSortDescription(typedColumn, direction) },
+                    typedColumn,
+                    direction,
                     out var comparer,
-                    out var directions) && comparer is not null)
-                {
-                    _comparer = new FuncComparer<TModel>(comparer);
-                    _rows?.Sort(_comparer);
-                    LegacyMultiColumnSortHelper.ApplyDirections(Columns, directions);
-                    Sorted?.Invoke();
-                }
+                    out var activeKey) &&
+                comparer is not null)
+            {
+                _comparer = new FuncComparer<TModel>(comparer);
+                _singleSortKey = activeKey;
+                _hasSingleSortKey = true;
+                _activeSortKeys = null;
+                EnsureTrackingColumns();
+                _rows?.Sort(_comparer);
+                LegacyMultiColumnSortHelper.ApplySingleColumnDirection(Columns, typedColumn, direction);
+                Sorted?.Invoke();
                 return true;
             }
 
@@ -205,9 +227,14 @@ namespace TreeDataGrid.Controls.A
                 Columns,
                 descriptions,
                 out var comparer,
-                out var directions) && comparer is not null)
+                out var directions,
+                out var activeKeys) && comparer is not null)
             {
                 _comparer = new FuncComparer<TModel>(comparer);
+                _hasSingleSortKey = false;
+                _singleSortKey = default;
+                _activeSortKeys = activeKeys;
+                EnsureTrackingColumns();
                 _rows?.Sort(_comparer);
                 LegacyMultiColumnSortHelper.ApplyDirections(Columns, directions);
                 Sorted?.Invoke();
@@ -217,24 +244,71 @@ namespace TreeDataGrid.Controls.A
             return false;
         }
 
-        private void OnColumnsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        internal void SyncColumnDirection(IColumn<TModel> column)
         {
-            if (e.Action == NotifyCollectionChangedAction.Reset)
+            if (IsSorted)
+                LegacyMultiColumnSortHelper.SyncColumnDirection(Columns, column, _hasSingleSortKey, _singleSortKey, _activeSortKeys, clearIfUnmatched: false);
+        }
+
+        private void EnsureTrackingColumns()
+        {
+            if (!_columnsSubscribed)
+            {
+                Columns.CollectionChanged += OnColumnsCollectionChanged;
+                _columnsSubscribed = true;
+            }
+
+            _trackedColumns ??= new HashSet<IColumn<TModel>>(ReferenceEqualityComparer.Instance);
+            _columnPropertyChangedHandler ??= OnColumnPropertyChanged;
+
+            for (var i = 0; i < Columns.Count; ++i)
+            {
+                var column = Columns[i];
+                if (_trackedColumns.Add(column))
+                    column.PropertyChanged += _columnPropertyChangedHandler;
+            }
+        }
+
+        private void StopTrackingColumns()
+        {
+            if (_columnsSubscribed)
+            {
+                Columns.CollectionChanged -= OnColumnsCollectionChanged;
+                _columnsSubscribed = false;
+            }
+
+            if (_trackedColumns is not null && _columnPropertyChangedHandler is not null)
             {
                 foreach (var column in _trackedColumns)
-                    column.PropertyChanged -= OnColumnPropertyChanged;
+                    column.PropertyChanged -= _columnPropertyChangedHandler;
                 _trackedColumns.Clear();
-                foreach (var column in Columns)
-                    TrackColumn(column);
+            }
+        }
+
+        private void OnColumnsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (!IsSorted)
+                return;
+
+            if (e.Action == NotifyCollectionChangedAction.Reset)
+            {
+                if (_trackedColumns is not null && _columnPropertyChangedHandler is not null)
+                {
+                    foreach (var column in _trackedColumns)
+                        column.PropertyChanged -= _columnPropertyChangedHandler;
+                    _trackedColumns.Clear();
+                }
+                for (var i = 0; i < Columns.Count; ++i)
+                    TrackColumn(Columns[i]);
                 return;
             }
 
-            if (e.OldItems is not null)
+            if (e.OldItems is not null && _trackedColumns is not null && _columnPropertyChangedHandler is not null)
             {
                 foreach (var item in e.OldItems)
                 {
                     if (item is IColumn<TModel> col && _trackedColumns.Remove(col))
-                        col.PropertyChanged -= OnColumnPropertyChanged;
+                        col.PropertyChanged -= _columnPropertyChangedHandler;
                 }
             }
 
@@ -250,20 +324,26 @@ namespace TreeDataGrid.Controls.A
 
         private void TrackColumn(IColumn<TModel> column)
         {
+            _trackedColumns ??= new HashSet<IColumn<TModel>>(ReferenceEqualityComparer.Instance);
+            _columnPropertyChangedHandler ??= OnColumnPropertyChanged;
             if (_trackedColumns.Add(column))
-                column.PropertyChanged += OnColumnPropertyChanged;
+                column.PropertyChanged += _columnPropertyChangedHandler;
             if (IsSorted && column.IsVisible)
-                LegacyMultiColumnSortHelper.SyncSharedPathForColumn(Columns, column);
+                LegacyMultiColumnSortHelper.SyncColumnDirection(Columns, column, _hasSingleSortKey, _singleSortKey, _activeSortKeys, clearIfUnmatched: false);
         }
 
         private void OnColumnPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(IColumn.IsVisible) &&
-                IsSorted &&
-                sender is IColumn<TModel> col &&
-                col.IsVisible)
+            if (!IsSorted || sender is not IColumn<TModel> col)
+                return;
+
+            if (e.PropertyName == nameof(IColumn.IsVisible) && col.IsVisible)
             {
-                LegacyMultiColumnSortHelper.SyncSharedPathForColumn(Columns, col);
+                LegacyMultiColumnSortHelper.SyncColumnDirection(Columns, col, _hasSingleSortKey, _singleSortKey, _activeSortKeys, clearIfUnmatched: false);
+            }
+            else if (e.PropertyName == nameof(IColumn.SortMemberPath))
+            {
+                LegacyMultiColumnSortHelper.SyncColumnDirection(Columns, col, _hasSingleSortKey, _singleSortKey, _activeSortKeys, clearIfUnmatched: true);
             }
         }
 

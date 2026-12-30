@@ -426,12 +426,8 @@ namespace TreeDataGrid.Controls.A
         {
             var options = new HierarchicalExpanderColumnCreateOptions<TModel>();
             configure?.Invoke(options);
-            var innerOptions = new TextColumnCreateOptions<TModel>
-            {
-                Width = options.Width,
-            };
             var internalOptions = new TextColumnOptions<TModel>();
-            ApplyCommonOptions(internalOptions, innerOptions);
+            ApplyCommonOptions(internalOptions, options);
             var setter = TreeDataGridExpressionHelper.TryCreateSetter(getter);
             var innerHeader = header ?? TreeDataGridExpressionHelper.TryGetMemberName(getter) ?? string.Empty;
             var inner = setter is null
@@ -444,11 +440,22 @@ namespace TreeDataGrid.Controls.A
         {
             target.CanUserResizeColumn = source.CanUserResize;
             target.CanUserSortColumn = source.CanUserSortColumn;
+            target.AllowTriStateSorting = source.AllowTriStateSorting;
             target.MinWidth = source.MinWidth;
             target.MaxWidth = source.MaxWidth;
             target.BeginEditGestures = source.BeginEditGestures;
-            target.CompareAscending = source.CompareAscending is null ? null : (a, b) => source.CompareAscending(a, b);
-            target.CompareDescending = source.CompareDescending is null ? null : (a, b) => source.CompareDescending(a, b);
+            var compareAsc = source.CompareAscending;
+            var compareDesc = source.CompareDescending;
+            if (target is ColumnOptions<object> objectTarget)
+            {
+                objectTarget.CompareAscending = compareAsc;
+                objectTarget.CompareDescending = compareDesc;
+            }
+            else
+            {
+                target.CompareAscending = compareAsc is null ? null : (a, b) => compareAsc(a, b);
+                target.CompareDescending = compareDesc is null ? null : (a, b) => compareDesc(a, b);
+            }
         }
     }
 }

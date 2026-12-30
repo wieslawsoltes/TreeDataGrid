@@ -146,7 +146,8 @@ namespace TreeDataGrid.Abstractions.Models
             }
         }
         internal bool HasCustomComparison => Options.CompareAscending is not null || Options.CompareDescending is not null;
-        internal bool CanUserSort => Options.CanUserSortColumn != false;
+        internal bool CanUserSort => Options.CanUserSortColumn == true ||
+            (Options.CanUserSortColumn != false && GetComparison(ListSortDirection.Ascending) is not null);
         public bool AllowTriStateSorting => Options.AllowTriStateSorting;
         public ListSortDirection? SortDirection { get => _sortDirection; set => RaiseAndSetIfChanged(ref _sortDirection, value); }
         public object? Tag { get; set; }
@@ -190,10 +191,21 @@ namespace TreeDataGrid.Abstractions.Models
                 current = unary.Operand;
             }
 
-            if (current is not MemberExpression)
+            if (current is not MemberExpression firstMember)
                 return null;
 
-            var parts = new List<string>();
+            var parent = firstMember.Expression;
+            while (parent is UnaryExpression parentUnary &&
+                (parentUnary.NodeType == ExpressionType.Convert || parentUnary.NodeType == ExpressionType.ConvertChecked))
+            {
+                parent = parentUnary.Operand;
+            }
+
+            if (parent == expression.Parameters[0])
+                return firstMember.Member.Name;
+
+            var parts = new List<string> { firstMember.Member.Name };
+            current = parent;
             while (current is MemberExpression m)
             {
                 parts.Add(m.Member.Name);
@@ -205,7 +217,7 @@ namespace TreeDataGrid.Abstractions.Models
                 }
             }
 
-            if (current != expression.Parameters[0] || parts.Count == 0)
+            if (current != expression.Parameters[0])
                 return null;
 
             parts.Reverse();

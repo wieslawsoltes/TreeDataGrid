@@ -93,6 +93,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             _inferredSortMemberPath = string.IsNullOrWhiteSpace(inferredSortMemberPath) ? null : inferredSortMemberPath;
         }
 
+        protected string? InferredSortMemberPath => _inferredSortMemberPath;
+
         public override string? SortMemberPath
         {
             get => Options.SortMemberPath ?? _inferredSortMemberPath;
@@ -108,10 +110,21 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
                 current = unary.Operand;
             }
 
-            if (current is not MemberExpression)
+            if (current is not MemberExpression firstMember)
                 return null;
 
-            var parts = new List<string>();
+            var parent = firstMember.Expression;
+            while (parent is UnaryExpression parentUnary &&
+                (parentUnary.NodeType == ExpressionType.Convert || parentUnary.NodeType == ExpressionType.ConvertChecked))
+            {
+                parent = parentUnary.Operand;
+            }
+
+            if (parent == expression.Parameters[0])
+                return firstMember.Member.Name;
+
+            var parts = new List<string> { firstMember.Member.Name };
+            current = parent;
             while (current is MemberExpression m)
             {
                 parts.Add(m.Member.Name);
@@ -123,7 +136,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
                 }
             }
 
-            if (current != expression.Parameters[0] || parts.Count == 0)
+            if (current != expression.Parameters[0])
                 return null;
 
             parts.Reverse();

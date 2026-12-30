@@ -8,7 +8,7 @@ using Core = global::TreeDataGrid.Abstractions;
 namespace TreeDataGrid.Controls.A.Presentation
 {
     internal sealed class ExpanderColumnPresentation<T> : ICellColumn<T>, IUpdateColumnLayout,
-        IColumnMeasurementOptions, ITextSearchableColumn<T>, IDisposable where T : class
+        IColumnMeasurementOptions, ITextSearchableColumn<T>, IExpanderColumnInnerProvider, IColumnCellClassesProvider, IDisposable where T : class
     {
         private readonly Core.Models.HierarchicalExpanderColumn<T> _model;
         private readonly ICellColumn<T> _inner;
@@ -29,7 +29,14 @@ namespace TreeDataGrid.Controls.A.Presentation
         public bool? CanUserResize => _inner.CanUserResize;
         public object? Tag { get => _model.Tag; set => _model.Tag = value; }
         public string? SortMemberPath => _model.SortMemberPath;
+        public bool AllowTriStateSorting => _model.AllowTriStateSorting;
+        public bool CanUserSort => _model.Inner is Core.Models.ColumnBase<T> columnBase
+            ? columnBase.Options.CanUserSortColumn == true ||
+              (columnBase.Options.CanUserSortColumn != false && _model.GetComparison(ListSortDirection.Ascending) is not null)
+            : _model.GetComparison(ListSortDirection.Ascending) is not null;
         public ListSortDirection? SortDirection { get => _inner.SortDirection; set => _inner.SortDirection = value; }
+        IColumn IExpanderColumnInnerProvider.InnerColumn => _inner;
+        string[]? IColumnCellClassesProvider.ParsedCellClasses => (_inner as IColumnCellClassesProvider)?.ParsedCellClasses;
         public event PropertyChangedEventHandler? PropertyChanged { add => _inner.PropertyChanged += value; remove => _inner.PropertyChanged -= value; }
         public ICell CreateCell(Core.Models.IRow<T> row) => new CoreExpanderCell<T>(_inner.CreateCell(row), (Core.Models.IExpanderRow<T>)row,
             new ShowExpanderObservable<T>(_model.GetChildModels, _hasChildren, row.Model));

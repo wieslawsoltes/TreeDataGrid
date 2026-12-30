@@ -6,13 +6,18 @@ using Avalonia.Controls.Templates;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {
+    internal interface IGeneratedColumnDisposable
+    {
+        void DisposeGeneratedResources();
+    }
+
     /// <summary>
     /// A column in an <see cref="ITreeDataGridSource"/> which displays its values using a data
     /// template.
     /// </summary>
     /// <typeparam name="TModel">The model type.</typeparam>
     public class TemplateColumn<TModel> : ColumnBase<TModel>, ITextSearchableColumn<TModel>,
-        IReusableCellColumn<TModel>, global::TreeDataGrid.Controls.A.Presentation.ICellColumn<TModel>
+        IReusableCellColumn<TModel>, global::TreeDataGrid.Controls.A.Presentation.ICellColumn<TModel>, IGeneratedColumnDisposable
     {
         private readonly Func<Control, IDataTemplate> _getCellTemplate;
         private readonly Func<Control, IDataTemplate>? _getEditingCellTemplate;
@@ -20,6 +25,13 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         private IDataTemplate? _cellEditingTemplate;
         private object? _cellTemplateResourceKey;
         private object? _cellEditingTemplateResourceKey;
+        internal IDisposable? TextSearchLifetime { get; set; }
+
+        void IGeneratedColumnDisposable.DisposeGeneratedResources()
+        {
+            TextSearchLifetime?.Dispose();
+            TextSearchLifetime = null;
+        }
 
         public TemplateColumn(
             object? header,

@@ -65,7 +65,7 @@ namespace TreeDataGrid.Controls.A
             _lastEmptyHeaderState = false;
             _lastEmptyHeaderViewportWidth = double.NaN;
             SyncEmptyStateHeaderViewport();
-            if (presentation is not null && SortDescriptions.Count > 0)
+            if (presentation is not null && HasSortDescriptions)
                 ApplyDeclarativeSortDescriptions(clearWhenEmpty: false);
             if (!_isAttachedToVisualTree)
                 presentation?.Suspend();
