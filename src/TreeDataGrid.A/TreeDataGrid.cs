@@ -371,6 +371,8 @@ namespace TreeDataGrid.Controls.A
             SubscribeSourceEvents();
             SubscribeSelectionInteraction();
             SubscribeSelectionModel();
+            SubscribeSelectedItemsCollection();
+            ReconcileSelectionOnPresentationChanged();
             RowsPresenter?.UpdateSelection(SelectionInteraction);
             RowsPresenter?.RecycleAllElements();
             RowsPresenter?.InvalidateMeasure();
@@ -416,6 +418,7 @@ namespace TreeDataGrid.Controls.A
             UnsubscribeSourceEvents();
             UnsubscribeSelectionInteraction();
             UnsubscribeSelectionModelEvents();
+            UnsubscribeSelectedItemsCollection();
             _isAttachedToVisualTree = false;
             base.OnDetachedFromVisualTree(e);
             StopDrag();
@@ -482,6 +485,16 @@ namespace TreeDataGrid.Controls.A
             else if (change.Property == SelectionModeProperty)
             {
                 ApplySelectionMode();
+            }
+            else if (change.Property == SelectedItemProperty)
+            {
+                OnSelectedItemPropertyChanged();
+            }
+            else if (change.Property == SelectedItemsProperty)
+            {
+                OnSelectedItemsPropertyChanged(
+                    change.GetOldValue<System.Collections.IList?>(),
+                    change.GetNewValue<System.Collections.IList?>());
             }
         }
 

@@ -23,6 +23,12 @@ namespace TreeDataGrid.Controls.A.Selection
         bool SingleSelect { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether surviving selected items are preserved at their
+        /// new indexes when the underlying source resets or is replaced.
+        /// </summary>
+        bool PreserveSelectionOnSourceReset { get => false; set { } }
+
+        /// <summary>
         /// Gets or sets the selected index within the data.
         /// </summary>
         /// <remarks>

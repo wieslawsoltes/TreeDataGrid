@@ -48,9 +48,17 @@ namespace TreeDataGrid.Controls.A
         {
             UnsubscribeSourceEvents();
             var old = _presentation;
-            if (old is not null) old.NativeSelectionChanged -= OnNativeSelectionChanged;
+            if (old is not null)
+            {
+                old.NativeSelectionChanged -= OnNativeSelectionChanged;
+                old.NativeSourceReset -= OnSelectionSourceReset;
+            }
             _presentation = presentation;
-            if (presentation is not null) presentation.NativeSelectionChanged += OnNativeSelectionChanged;
+            if (presentation is not null)
+            {
+                presentation.NativeSelectionChanged += OnNativeSelectionChanged;
+                presentation.NativeSourceReset += OnSelectionSourceReset;
+            }
             Columns = presentation?.Columns;
             Rows = presentation?.Rows;
             if (presentation is not null && SortDescriptions.Count > 0)
@@ -60,6 +68,7 @@ namespace TreeDataGrid.Controls.A
             SelectionInteraction = presentation?.SelectionInteraction;
             SubscribeSourceEvents();
             SubscribeSelectionModel();
+            ReconcileSelectionOnPresentationChanged();
             RaisePropertyChanged(PresentationProperty, old, presentation);
             old?.Dispose();
         }

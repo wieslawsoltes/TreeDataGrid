@@ -33,6 +33,31 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         IndexPath RowIndexToModelIndex(int rowIndex);
 
         /// <summary>
+        /// Finds the displayed row index for the specified model object, or -1 if not currently displayed.
+        /// </summary>
+        /// <param name="model">The model object to locate.</param>
+        /// <returns>The row index, or -1 if not found.</returns>
+        int FindRowIndex(object? model)
+        {
+            if (model is null)
+                return -1;
+
+            for (var i = 0; i < Count; ++i)
+            {
+                if (ReferenceEquals(this[i].Model, model))
+                    return i;
+            }
+
+            for (var i = 0; i < Count; ++i)
+            {
+                if (Equals(this[i].Model, model))
+                    return i;
+            }
+
+            return -1;
+        }
+
+        /// <summary>
         /// Realizes a cell model for display on-screen.
         /// </summary>
         /// <param name="column">The cell's column.</param>

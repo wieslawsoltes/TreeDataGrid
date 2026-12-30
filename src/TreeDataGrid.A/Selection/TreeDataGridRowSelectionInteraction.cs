@@ -81,6 +81,36 @@ namespace TreeDataGrid.Controls.A.Selection
 
             if (!e.Handled)
             {
+                var commandModifiers = sender.GetPlatformSettings()?.HotkeyConfiguration.CommandModifiers ?? KeyModifiers.None;
+                var isCommandModifier = (e.KeyModifiers & KeyModifiers.Control) != 0 ||
+                    (e.KeyModifiers & KeyModifiers.Meta) != 0 ||
+                    (commandModifiers != KeyModifiers.None && (e.KeyModifiers & commandModifiers) != 0);
+
+                if (e.Key == Key.A &&
+                    isCommandModifier &&
+                    !e.KeyModifiers.HasFlag(KeyModifiers.Alt) &&
+                    !e.KeyModifiers.HasFlag(KeyModifiers.Shift))
+                {
+                    if (!SingleSelect && !sender.QueryCancelSelection())
+                    {
+                        using (BatchUpdate())
+                        {
+                            Clear();
+                            var count = RowCount;
+                            for (var i = 0; i < count; ++i)
+                            {
+                                var modelIndex = RowIndexToModelIndex(i);
+                                if (modelIndex != default)
+                                    Select(modelIndex);
+                            }
+                        }
+
+                        e.Handled = true;
+                    }
+
+                    return;
+                }
+
                 var direction = e.Key.ToNavigationDirection();
                 var ctrl = e.KeyModifiers.HasFlag(KeyModifiers.Control);
                 var shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);

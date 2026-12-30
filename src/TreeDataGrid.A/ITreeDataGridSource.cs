@@ -88,6 +88,19 @@ namespace TreeDataGrid.Controls.A
         /// Clears active sorting, restores the underlying source order, and clears all column sort indicators.
         /// </summary>
         void ClearSort() { }
+
+        /// <summary>
+        /// Finds the model <see cref="IndexPath"/> for the specified item, or an empty <see cref="IndexPath"/> if not found.
+        /// </summary>
+        /// <param name="model">The model item to locate.</param>
+        /// <returns>The model <see cref="IndexPath"/>, or <c>default</c> if not found.</returns>
+        IndexPath FindModelIndex(object? model)
+        {
+            if (model is null)
+                return default;
+            var rowIndex = Rows.FindRowIndex(model);
+            return rowIndex >= 0 ? Rows.RowIndexToModelIndex(rowIndex) : default;
+        }
     }
 
     /// <summary>

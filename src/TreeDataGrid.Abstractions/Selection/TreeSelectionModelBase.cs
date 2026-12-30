@@ -27,6 +27,10 @@ namespace TreeDataGrid.Abstractions.Selection
         private bool _selectedIndexMovedDuringSourceChange;
         private bool _anchorIndexMovedDuringSourceChange;
         private bool _rangeAnchorIndexMovedDuringSourceChange;
+        private bool _preserveSelectionOnSourceReset;
+        private T? _trackedSelectedItem;
+        private List<T?>? _trackedSelectedItems;
+        private bool _reconcilingReset;
 
         protected TreeSelectionModelBase()
         {
@@ -67,6 +71,26 @@ namespace TreeDataGrid.Abstractions.Selection
                     _singleSelect = value;
 
                     RaisePropertyChanged(nameof(SingleSelect));
+                }
+            }
+        }
+
+        public bool PreserveSelectionOnSourceReset
+        {
+            get => _preserveSelectionOnSourceReset;
+            set
+            {
+                if (_preserveSelectionOnSourceReset != value)
+                {
+                    _preserveSelectionOnSourceReset = value;
+                    if (value)
+                        CaptureTrackedSelection();
+                    else
+                    {
+                        _trackedSelectedItems = null;
+                        _trackedSelectedItem = default;
+                    }
+                    RaisePropertyChanged(nameof(PreserveSelectionOnSourceReset));
                 }
             }
         }
@@ -137,6 +161,24 @@ namespace TreeDataGrid.Abstractions.Selection
             {
                 if (_root.Source != value)
                 {
+                    if (_preserveSelectionOnSourceReset &&
+                        _root.Source is object &&
+                        value is object &&
+                        _trackedSelectedItems is { Count: > 0 } tracked)
+                    {
+                        var previousItems = tracked.ToArray();
+                        var previousPrimary = _trackedSelectedItem;
+                        var oldCount = _count;
+                        _root.ClearRangesSilent();
+                        _count = 0;
+                        _selectedIndex = default;
+                        _anchorIndex = default;
+                        _rangeAnchorIndex = default;
+                        _root.Source = value;
+                        ReconcileTrackedSelection(previousItems, previousPrimary, raiseSourceReset: false, parentIndex: default, oldCount: oldCount);
+                        return;
+                    }
+
                     if (_root.Source is object && value is object)
                     {
                         using var update = BatchUpdate();
@@ -387,6 +429,7 @@ namespace TreeDataGrid.Abstractions.Selection
                 RaisePropertyChanged(nameof(AnchorIndex));
             if (rangeAnchorIndexChanged)
                 RaisePropertyChanged(nameof(RangeAnchorIndex));
+            CaptureTrackedSelection();
         }
 
         internal void OnNodeSelectionMoved(
@@ -418,6 +461,18 @@ namespace TreeDataGrid.Abstractions.Selection
 
         protected internal virtual void OnNodeCollectionReset(IndexPath parentIndex, int removeCount)
         {
+            if (_preserveSelectionOnSourceReset &&
+                !_reconcilingReset &&
+                _trackedSelectedItems is { Count: > 0 } tracked)
+            {
+                var previousItems = tracked.ToArray();
+                var previousPrimary = _trackedSelectedItem;
+                var oldCount = _count;
+                Count -= removeCount;
+                ReconcileTrackedSelection(previousItems, previousPrimary, raiseSourceReset: true, parentIndex: parentIndex, oldCount: oldCount);
+                return;
+            }
+
             var selectedIndexChanged = false;
             var anchorIndexChanged = false;
             var rangeAnchorIndexChanged = false;
@@ -455,6 +510,172 @@ namespace TreeDataGrid.Abstractions.Selection
                 RaisePropertyChanged(nameof(AnchorIndex));
             if (rangeAnchorIndexChanged)
                 RaisePropertyChanged(nameof(RangeAnchorIndex));
+            CaptureTrackedSelection();
+        }
+
+        private void CaptureTrackedSelection()
+        {
+            if (!_preserveSelectionOnSourceReset || _reconcilingReset)
+                return;
+
+            if (Source is null || Count == 0)
+            {
+                _trackedSelectedItems = null;
+                _trackedSelectedItem = default;
+                return;
+            }
+
+            var items = new List<T?>(Count);
+            foreach (var item in SelectedItems)
+                items.Add(item);
+
+            _trackedSelectedItems = items;
+            _trackedSelectedItem = _selectedIndex != default ? SelectedItem : default;
+        }
+
+        private void ReconcileTrackedSelection(
+            T?[] previousItems,
+            T? previousPrimary,
+            bool raiseSourceReset,
+            IndexPath parentIndex,
+            int oldCount)
+        {
+            _reconcilingReset = true;
+            try
+            {
+                var oldSelectedIndex = _selectedIndex;
+                var oldAnchorIndex = _anchorIndex;
+                var oldRangeAnchorIndex = _rangeAnchorIndex;
+
+                var removedItems = new List<T?>();
+                var restoredPrimary = default(IndexPath);
+                var comparer = EqualityComparer<T>.Default;
+
+                foreach (var item in previousItems)
+                {
+                    if (TryFindItemPath(item, out var newPath))
+                    {
+                        if (!IsSelected(newPath))
+                        {
+                            if (SingleSelect && _count > 0)
+                            {
+                                removedItems.Add(item);
+                                continue;
+                            }
+
+                            var node = GetOrCreateNode(newPath[..^1]);
+                            if (node is not null)
+                            {
+                                _count += node.CommitSelect(new IndexRange(newPath[^1], newPath[^1]));
+                            }
+                        }
+
+                        if (restoredPrimary == default &&
+                            (ReferenceEquals(item, previousPrimary) || comparer.Equals(item!, previousPrimary!)))
+                        {
+                            restoredPrimary = newPath;
+                        }
+                    }
+                    else
+                    {
+                        removedItems.Add(item);
+                    }
+                }
+
+                _selectedIndex = restoredPrimary != default ? restoredPrimary : GetFirstSelectedIndex(_root);
+                if (_anchorIndex == default || !IsSelected(_anchorIndex))
+                    _anchorIndex = _selectedIndex;
+                if (_rangeAnchorIndex == default || !IsSelected(_rangeAnchorIndex))
+                    _rangeAnchorIndex = _selectedIndex;
+
+                _root.PruneEmptyChildren();
+
+                if (oldCount != _count)
+                    RaisePropertyChanged(nameof(Count));
+
+                if (raiseSourceReset)
+                    SourceReset?.Invoke(this, new TreeSelectionModelSourceResetEventArgs(parentIndex));
+
+                if (removedItems.Count > 0 && (SelectionChanged is not null || _untypedSelectionChanged is not null))
+                {
+                    var e = new TreeSelectionModelSelectionChangedEventArgs<T>(deselectedItems: removedItems);
+                    SelectionChanged?.Invoke(this, e);
+                    _untypedSelectionChanged?.Invoke(this, e);
+                }
+                else if (!raiseSourceReset && _count > 0)
+                {
+                    IndexesChanged?.Invoke(this, new TreeSelectionModelIndexesChangedEventArgs(parentIndex, 0, _count, 0));
+                }
+
+                if (oldSelectedIndex != _selectedIndex)
+                    RaisePropertyChanged(nameof(SelectedIndex));
+                RaisePropertyChanged(nameof(SelectedItem));
+                if (oldAnchorIndex != _anchorIndex)
+                    RaisePropertyChanged(nameof(AnchorIndex));
+                if (oldRangeAnchorIndex != _rangeAnchorIndex)
+                    RaisePropertyChanged(nameof(RangeAnchorIndex));
+                RaisePropertyChanged(nameof(SelectedIndexes));
+                RaisePropertyChanged(nameof(SelectedItems));
+            }
+            finally
+            {
+                _reconcilingReset = false;
+                CaptureTrackedSelection();
+            }
+        }
+
+        private bool TryFindItemPath(T? target, out IndexPath result)
+        {
+            if (_root.ItemsView is not IEnumerable<T> roots)
+            {
+                result = default;
+                return false;
+            }
+
+            if (target is not null && TrySearch(roots, target, byReference: true, out result))
+                return true;
+
+            return TrySearch(roots, target, byReference: false, out result);
+
+            bool TrySearch(IEnumerable<T> level, T? item, bool byReference, out IndexPath found)
+            {
+                var visited = new HashSet<object>(ReferenceEqualityComparer.Instance);
+                return SearchLevel(level, default, item, byReference, visited, out found);
+            }
+
+            bool SearchLevel(
+                IEnumerable<T> level,
+                IndexPath parent,
+                T? item,
+                bool byReference,
+                HashSet<object> visited,
+                out IndexPath found)
+            {
+                var comparer = EqualityComparer<T>.Default;
+                var idx = 0;
+                foreach (var current in level)
+                {
+                    var path = parent.Append(idx++);
+                    var isMatch = byReference
+                        ? ReferenceEquals(current, item)
+                        : comparer.Equals(current, item!);
+                    if (isMatch)
+                    {
+                        found = path;
+                        return true;
+                    }
+
+                    if (current is not null && visited.Add(current))
+                    {
+                        var children = GetChildren(current);
+                        if (children is not null && SearchLevel(children, path, item, byReference, visited, out found))
+                            return true;
+                    }
+                }
+
+                found = default;
+                return false;
+            }
         }
 
         private IndexPath GetFirstSelectedIndex(TreeSelectionNode<T> node, IndexRanges? except = null)
@@ -611,6 +832,7 @@ namespace TreeDataGrid.Abstractions.Selection
             }
 
             _operation = null;
+            CaptureTrackedSelection();
         }
 
         private int CommitSelect(IndexRanges selectedRanges)

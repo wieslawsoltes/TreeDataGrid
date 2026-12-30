@@ -40,6 +40,18 @@ namespace TreeDataGrid.Controls.A.Selection
             set => base.Source = value;
         }
 
+        public void ClearRangesSilent()
+        {
+            CommitDeselect(new IndexRange(0, int.MaxValue));
+            if (_children is not null)
+            {
+                var ignored = 0;
+                foreach (var child in _children)
+                    child?.AncestorReset(ref ignored);
+                _children = null;
+            }
+        }
+
         public bool HasChildren
         {
             get

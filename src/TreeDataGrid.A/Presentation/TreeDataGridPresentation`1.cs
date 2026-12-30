@@ -77,7 +77,34 @@ namespace TreeDataGrid.Controls.A.Presentation
         public override bool IsSorted => Model.IsSorted;
         public override ITreeDataGridSelectionInteraction? SelectionInteraction => _interaction;
         public override IReadOnlyList<object?>? SelectedItems => _selection?.SelectedItems;
+        public override object? SelectedItem => _selection?.SelectedItem;
         public override IReadOnlyList<IndexPath>? SelectedIndexes => _selection?.SelectedIndexes.ToAvalonia();
+        internal override bool HasRowSelection => _selection is not null;
+        internal override bool PreservesSelectionOnSourceReset =>
+            _selection is Core.Selection.TreeSelectionModelBase<TModel> { PreserveSelectionOnSourceReset: true };
+        public override IndexPath FindModelIndex(object? model) => Model.FindModelIndex(model).ToAvalonia();
+        public override void ClearSelection() => _selection?.Clear();
+        public override void SelectBatch(IReadOnlyList<IndexPath> indexes)
+        {
+            if (_selection is null)
+                return;
+            if (indexes is null || indexes.Count == 0)
+            {
+                _selection.Clear();
+                return;
+            }
+            _selection.BeginBatchUpdate();
+            try
+            {
+                _selection.Clear();
+                for (var i = 0; i < indexes.Count; ++i)
+                    _selection.Select(indexes[i].ToCore());
+            }
+            finally
+            {
+                _selection.EndBatchUpdate();
+            }
+        }
         public override event PropertyChangedEventHandler? PropertyChanged;
         public override event Action? Sorted;
         public override bool SortBy(IColumn column, ListSortDirection direction) => Model.SortBy(GetModel(column), direction);
@@ -211,7 +238,11 @@ namespace TreeDataGrid.Controls.A.Presentation
                 Core.Selection.ITreeDataGridCellSelectionModel<TModel> cells => new TreeDataGridCellSelectionInteraction<TModel>(Model, cells),
                 _ => null
             };
-            if (_selection is not null) _selection.SelectionChanged += OnNativeSelectionChanged;
+            if (_selection is not null)
+            {
+                _selection.SelectionChanged += OnNativeSelectionChanged;
+                _selection.SourceReset += OnNativeSourceReset;
+            }
             _cellSelection = selection as Core.Selection.ITreeDataGridCellSelectionModel<TModel>;
             if (_cellSelection is not null)
             {
@@ -222,7 +253,11 @@ namespace TreeDataGrid.Controls.A.Presentation
         }
         private void UnsubscribeNativeSelection()
         {
-            if (_selection is not null) _selection.SelectionChanged -= OnNativeSelectionChanged;
+            if (_selection is not null)
+            {
+                _selection.SelectionChanged -= OnNativeSelectionChanged;
+                _selection.SourceReset -= OnNativeSourceReset;
+            }
             if (_cellSelection is not null) _cellSelection.SelectionChanged -= OnNativeCellSelectionChanged;
             _cellSelection = null;
             _selectedCells = Array.Empty<Core.CellIndex>();
@@ -245,6 +280,8 @@ namespace TreeDataGrid.Controls.A.Presentation
         }
         private void OnNativeSelectionChanged(object? sender, Core.Selection.TreeSelectionModelSelectionChangedEventArgs<TModel> e) =>
             RaiseNativeSelectionChanged(e);
+        private void OnNativeSourceReset(object? sender, Core.Selection.TreeSelectionModelSourceResetEventArgs e) =>
+            RaiseNativeSourceReset();
         private void OnNativeCellSelectionChanged(object? sender, EventArgs e)
         {
             var selected = _cellSelection!.SelectedIndexes.ToArray();

@@ -42,6 +42,15 @@ namespace TreeDataGrid.Abstractions
             return false;
         }
         void ClearSort();
+
+        IndexPath FindModelIndex(object? model)
+        {
+            if (model is null)
+                return default;
+            var rowIndex = Rows.FindRowIndex(model);
+            return rowIndex >= 0 ? Rows.RowIndexToModelIndex(rowIndex) : default;
+        }
+
         event Action? Sorted;
         void MoveRows(ITreeDataGridSource source, IEnumerable<IndexPath> indexes, IndexPath targetIndex, RowDropPosition position, RowMoveEffects effects = RowMoveEffects.Move);
     }
