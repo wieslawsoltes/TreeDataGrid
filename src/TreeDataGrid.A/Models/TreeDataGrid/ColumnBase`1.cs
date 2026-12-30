@@ -290,6 +290,15 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             return !DoubleUtils.AreClose(oldWidth, ActualWidth);
         }
 
+        bool IUpdateColumnLayout.CommitActualWidth(double widthOverride)
+        {
+            var width = CoerceActualWidth(widthOverride);
+            var oldWidth = ActualWidth;
+            ActualWidth = width;
+            _starWidthWasConstrained = false;
+            return !DoubleUtils.AreClose(oldWidth, ActualWidth);
+        }
+
         void IUpdateColumnLayout.SetWidth(GridLength width) => SetWidth(width);
 
         private double CoerceActualWidth(double width)

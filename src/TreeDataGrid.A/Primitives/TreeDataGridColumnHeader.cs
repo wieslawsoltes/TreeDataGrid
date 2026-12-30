@@ -168,6 +168,7 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         private void ResizerDoubleTapped(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
         {
+            (_columns as IColumnFittingPolicy)?.ClearUserResized(ColumnIndex);
             _columns?.SetColumnWidth(ColumnIndex, GridLength.Auto);
         }
 
@@ -249,6 +250,7 @@ namespace TreeDataGrid.Controls.A.Primitives
                 return;
 
             var width = new GridLength(pixelWidth + e.Vector.X, GridUnitType.Pixel);
+            (_columns as IColumnFittingPolicy)?.MarkUserResized(ColumnIndex);
             columns.SetColumnWidth(ColumnIndex, width);
         }
 

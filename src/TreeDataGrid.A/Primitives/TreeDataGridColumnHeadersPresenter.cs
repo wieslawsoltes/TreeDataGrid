@@ -5,6 +5,7 @@ using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 using TreeDataGrid.Controls.A.Automation.Peers;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
@@ -14,6 +15,7 @@ namespace TreeDataGrid.Controls.A.Primitives
     {
         private bool _isAttachedToVisualTree;
         private IColumns? _layoutInvalidatedColumns;
+        private TreeDataGrid? _ownerGrid;
 
         public event EventHandler<ChildIndexChangedEventArgs>? ChildIndexChanged;
 
@@ -28,6 +30,19 @@ namespace TreeDataGrid.Controls.A.Primitives
         {
             (Items as IColumns)?.CommitActualWidths();
             return base.ArrangeOverride(finalSize);
+        }
+
+        protected override void OnEffectiveViewportChanged(object? sender, EffectiveViewportChangedEventArgs e)
+        {
+            base.OnEffectiveViewportChanged(sender, e);
+
+            if (Items is IColumns columns &&
+                !double.IsNaN(Viewport.Width) &&
+                Viewport.Width > 0 &&
+                (_ownerGrid?.Rows is null || _ownerGrid.Rows.Count == 0))
+            {
+                columns.ViewportChanged(Viewport);
+            }
         }
 
         protected override Size MeasureElement(int index, Control element, Size availableSize)
@@ -73,6 +88,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         {
             base.OnAttachedToVisualTree(e);
             _isAttachedToVisualTree = true;
+            _ownerGrid = this.FindAncestorOfType<TreeDataGrid>();
 
             if (Items is IColumns columns)
                 SubscribeToColumnLayoutInvalidated(columns);
@@ -83,6 +99,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             if (_layoutInvalidatedColumns is { } columns)
                 UnsubscribeFromColumnLayoutInvalidated(columns);
 
+            _ownerGrid = null;
             _isAttachedToVisualTree = false;
             base.OnDetachedFromVisualTree(e);
         }

@@ -60,7 +60,11 @@ namespace TreeDataGrid.Controls.A
                 presentation.NativeSourceReset += OnSelectionSourceReset;
             }
             Columns = presentation?.Columns;
+            ApplyColumnFittingMode();
             Rows = presentation?.Rows;
+            _lastEmptyHeaderState = false;
+            _lastEmptyHeaderViewportWidth = double.NaN;
+            SyncEmptyStateHeaderViewport();
             if (presentation is not null && SortDescriptions.Count > 0)
                 ApplyDeclarativeSortDescriptions(clearWhenEmpty: false);
             if (!_isAttachedToVisualTree)

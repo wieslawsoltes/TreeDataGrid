@@ -8,6 +8,13 @@ using TreeDataGrid.Controls.A.Utils;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {
+    internal interface IColumnFittingPolicy
+    {
+        TreeDataGridColumnFittingMode FittingMode { get; set; }
+        void MarkUserResized(int columnIndex);
+        void ClearUserResized(int columnIndex);
+    }
+
     internal interface IColumnViewportEstimator
     {
         (int index, double position) GetOrEstimateColumnAt(
@@ -25,17 +32,57 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     /// An implementation of <see cref="IColumns"/> that stores its columns in a list.
     /// </summary>
     public class ColumnListBase<TColumn> : NotifyingListBase<TColumn>, IColumns,
-        IColumnLayoutBatch, IColumnViewportEstimator where TColumn : class, IColumn
+        IColumnLayoutBatch, IColumnViewportEstimator, IColumnFittingPolicy where TColumn : class, IColumn
     {
         private int _actualWidthBatchDepth;
         private bool _actualWidthBatchNeedsFinalMeasure;
         private bool _initialized;
         private bool _columnWidthsDirty = true;
         private readonly List<(double min, double max)> _committedConstraints = new();
+        private readonly List<double> _lastMeasuredWidths = new();
+        private readonly List<double> _committedNaturalWidths = new();
         private double _viewportWidth;
         private readonly List<double> _columnEnds = new();
         private bool _geometryDirty = true;
         private double _estimatedElementSize = -1;
+        private TreeDataGridColumnFittingMode _fittingMode;
+        private bool[] _starLocked = Array.Empty<bool>();
+        private double[] _nonStarTargets = Array.Empty<double>();
+        private bool[] _nonStarReduced = Array.Empty<bool>();
+        private HashSet<IColumn>? _userResizedColumns;
+
+        internal int UpdateColumnSizesCount { get; private set; }
+
+        public TreeDataGridColumnFittingMode FittingMode
+        {
+            get => _fittingMode;
+            set
+            {
+                if (_fittingMode != value)
+                {
+                    _fittingMode = value;
+                    _columnWidthsDirty = true;
+                    _geometryDirty = true;
+                    if (_initialized)
+                        UpdateColumnSizes();
+                }
+            }
+        }
+
+        void IColumnFittingPolicy.MarkUserResized(int columnIndex)
+        {
+            if ((uint)columnIndex < (uint)Count)
+            {
+                _userResizedColumns ??= new HashSet<IColumn>(ReferenceEqualityComparer.Instance);
+                _userResizedColumns.Add(this[columnIndex]);
+            }
+        }
+
+        void IColumnFittingPolicy.ClearUserResized(int columnIndex)
+        {
+            if ((uint)columnIndex < (uint)Count)
+                _userResizedColumns?.Remove(this[columnIndex]);
+        }
 
         public event EventHandler? LayoutInvalidated;
 
@@ -50,9 +97,14 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             var column = (IUpdateColumnLayout)this[columnIndex];
             _initialized = true;
             var measuredWidth = column.CellMeasured(size.Width, rowIndex);
-            var committed = _committedConstraints[columnIndex];
+            if (!column.Width.IsStar && !double.IsNaN(measuredWidth))
+                _lastMeasuredWidths[columnIndex] = measuredWidth;
 
-            if (!WidthsEqual(measuredWidth, column.ActualWidth) ||
+            var committed = _committedConstraints[columnIndex];
+            var committedNatural = _committedNaturalWidths[columnIndex];
+            var baselineWidth = !double.IsNaN(committedNatural) ? committedNatural : column.ActualWidth;
+
+            if (!WidthsEqual(measuredWidth, baselineWidth) ||
                 !WidthsEqual(committed.min, column.MinActualWidth) ||
                 !WidthsEqual(committed.max, column.MaxActualWidth))
             {
@@ -244,6 +296,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             if (width != column.Width)
             {
                 ((IUpdateColumnLayout)column).SetWidth(width);
+                _lastMeasuredWidths[columnIndex] = double.NaN;
+                _committedNaturalWidths[columnIndex] = double.NaN;
                 _columnWidthsDirty = true;
                 LayoutInvalidated?.Invoke(this, EventArgs.Empty);
                 UpdateColumnSizes();
@@ -308,7 +362,10 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             _geometryDirty = true;
             foreach (var column in this)
                 UnsubscribeColumn(column);
+            _userResizedColumns?.Clear();
             _committedConstraints.Clear();
+            _lastMeasuredWidths.Clear();
+            _committedNaturalWidths.Clear();
             base.ClearItems();
         }
 
@@ -318,6 +375,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             _geometryDirty = true;
             SubscribeColumn(item);
             _committedConstraints.Insert(index, (double.NaN, double.NaN));
+            _lastMeasuredWidths.Insert(index, double.NaN);
+            _committedNaturalWidths.Insert(index, double.NaN);
             base.InsertItem(index, item);
         }
 
@@ -335,6 +394,12 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             var constraints = _committedConstraints[oldIndex];
             _committedConstraints.RemoveAt(oldIndex);
             _committedConstraints.Insert(newIndex, constraints);
+            var measured = _lastMeasuredWidths[oldIndex];
+            _lastMeasuredWidths.RemoveAt(oldIndex);
+            _lastMeasuredWidths.Insert(newIndex, measured);
+            var committedNatural = _committedNaturalWidths[oldIndex];
+            _committedNaturalWidths.RemoveAt(oldIndex);
+            _committedNaturalWidths.Insert(newIndex, committedNatural);
             _columnWidthsDirty = true;
             base.MoveItem(oldIndex, newIndex);
         }
@@ -343,8 +408,11 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         {
             _columnWidthsDirty = true;
             _geometryDirty = true;
+            _userResizedColumns?.Remove(this[index]);
             UnsubscribeColumn(this[index]);
             _committedConstraints.RemoveAt(index);
+            _lastMeasuredWidths.RemoveAt(index);
+            _committedNaturalWidths.RemoveAt(index);
             base.RemoveItem(index);
         }
 
@@ -352,9 +420,12 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         {
             _columnWidthsDirty = true;
             _geometryDirty = true;
+            _userResizedColumns?.Remove(this[index]);
             UnsubscribeColumn(this[index]);
             SubscribeColumn(item);
             _committedConstraints[index] = (double.NaN, double.NaN);
+            _lastMeasuredWidths[index] = double.NaN;
+            _committedNaturalWidths[index] = double.NaN;
             base.SetItem(index, item);
         }
 
@@ -364,74 +435,171 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
                 return;
 
             _columnWidthsDirty = false;
+            ++UpdateColumnSizesCount;
             // Custom columns may commit widths without raising PropertyChanged.
             _geometryDirty = true;
             var totalStars = 0.0;
+            var starMinTotal = 0.0;
             var availableSpace = _viewportWidth;
             var invalidated = false;
 
-            // First commit the actual width for all non-star width columns and get a total of the
-            // number of stars for star width columns.
+            if (_nonStarTargets.Length < Count)
+            {
+                _nonStarTargets = new double[Count];
+                _nonStarReduced = new bool[Count];
+            }
+
+            // First determine natural widths for all non-star columns without oscillating ActualWidth,
+            // and accumulate star totals for star-width columns.
             for (var i = 0; i < Count; ++i)
             {
                 var column = (IUpdateColumnLayout)this[i];
+                _nonStarReduced[i] = false;
 
                 if (!column.Width.IsStar)
                 {
-                    invalidated |= column.CommitActualWidth();
-                    availableSpace -= NotNaN(column.ActualWidth);
+                    var naturalWidth = ResolveNaturalNonStarWidth(column, i);
+                    _nonStarTargets[i] = naturalWidth;
+                    _committedNaturalWidths[i] = naturalWidth;
+                    availableSpace -= naturalWidth;
                 }
                 else
+                {
+                    _nonStarTargets[i] = double.NaN;
                     totalStars += column.Width.Value;
+                    starMinTotal += NotNaN(column.MinActualWidth);
+                }
+            }
+
+            if (_fittingMode == TreeDataGridColumnFittingMode.FitToViewport &&
+                totalStars > 0 &&
+                DoubleUtils.GreaterThan(_viewportWidth, 0) &&
+                DoubleUtils.GreaterThan(starMinTotal, availableSpace))
+            {
+                var deficit = starMinTotal - availableSpace;
+
+                for (var i = Count - 1; i >= 0 && DoubleUtils.GreaterThan(deficit, 0); --i)
+                {
+                    var column = (IUpdateColumnLayout)this[i];
+                    if (column.Width.IsStar ||
+                        column.CanUserResize == false ||
+                        (_userResizedColumns is not null && _userResizedColumns.Contains(column)))
+                    {
+                        continue;
+                    }
+
+                    var currentWidth = _nonStarTargets[i];
+                    var minWidth = NotNaN(column.MinActualWidth);
+                    var reducible = currentWidth - minWidth;
+
+                    if (DoubleUtils.GreaterThan(reducible, 0))
+                    {
+                        var reduction = Math.Min(reducible, deficit);
+                        _nonStarTargets[i] = currentWidth - reduction;
+                        _nonStarReduced[i] = true;
+                        availableSpace += reduction;
+                        deficit -= reduction;
+                    }
+                }
+            }
+
+            // Commit each non-star column once at its final width (avoiding natural -> shrunk oscillation).
+            for (var i = 0; i < Count; ++i)
+            {
+                var column = (IUpdateColumnLayout)this[i];
+                if (!column.Width.IsStar)
+                {
+                    var previousActual = column.ActualWidth;
+                    if (_nonStarReduced[i])
+                    {
+                        column.CommitActualWidth(_nonStarTargets[i]);
+                    }
+                    else
+                    {
+                        column.CommitActualWidth();
+                    }
+
+                    var committedActual = NotNaN(column.ActualWidth);
+                    if (!_nonStarReduced[i] && !WidthsEqual(committedActual, _nonStarTargets[i]))
+                    {
+                        // Reconcile available space if a custom column committed a width differing from estimate.
+                        availableSpace += _nonStarTargets[i] - committedActual;
+                        _committedNaturalWidths[i] = committedActual;
+                    }
+
+                    if (!WidthsEqual(previousActual, column.ActualWidth))
+                        invalidated = true;
+                }
             }
 
             if (totalStars > 0)
             {
-                // Size the star columns.
-                var starWidthWasConstrained = false;
+                // Size the star columns using exact water-filling iterative min/max constraint resolution.
+                var remainingSpace = Math.Max(0, availableSpace);
+                var remainingStars = totalStars;
 
-                availableSpace = Math.Max(0, availableSpace);
+                if (_starLocked.Length < Count)
+                    _starLocked = new bool[Count];
+                else
+                    Array.Clear(_starLocked, 0, Count);
 
-                // Do a first pass to calculate star column widths.
-                for (var i = 0; i < Count; ++i)
+                while (DoubleUtils.GreaterThan(remainingStars, 0))
                 {
-                    var column = (IUpdateColumnLayout)this[i];
-
-                    if (column.Width.IsStar)
-                    {
-                        column.CalculateStarWidth(availableSpace, totalStars);
-                        starWidthWasConstrained |= column.StarWidthWasConstrained;
-                    }
-                }
-
-                // If the width of any star columns was constrained by their min/max size, and we
-                // actually had any space to distribute between star columns, then we need to update
-                // the star width for the non-constrained columns.
-                if (starWidthWasConstrained && DoubleUtils.GreaterThan(availableSpace, 0))
-                {
-                    var initialAvailableSpace = availableSpace;
-                    var initialTotalStars = totalStars;
+                    var iterationSpace = Math.Max(0, remainingSpace);
+                    var iterationStars = remainingStars;
+                    var newlyConstrained = false;
+                    var clampedTotal = 0.0;
 
                     for (var i = 0; i < Count; ++i)
                     {
-                        var column = (IUpdateColumnLayout)this[i];
+                        if (_starLocked[i])
+                            continue;
 
+                        var column = (IUpdateColumnLayout)this[i];
+                        if (!column.Width.IsStar)
+                            continue;
+
+                        column.CalculateStarWidth(iterationSpace, iterationStars);
+                        var candidate = GetConstrainedStarWidth(column, iterationSpace, iterationStars);
+                        clampedTotal += candidate;
                         if (column.StarWidthWasConstrained)
+                            newlyConstrained = true;
+                    }
+
+                    if (!newlyConstrained || !DoubleUtils.GreaterThan(iterationSpace, 0))
+                        break;
+
+                    var lockMinOnly = DoubleUtils.GreaterThan(clampedTotal, iterationSpace);
+                    var lockMaxOnly = DoubleUtils.GreaterThan(iterationSpace, clampedTotal);
+                    if (!lockMinOnly && !lockMaxOnly)
+                        break;
+
+                    var lockedAny = false;
+                    for (var i = 0; i < Count; ++i)
+                    {
+                        if (_starLocked[i])
+                            continue;
+
+                        var column = (IUpdateColumnLayout)this[i];
+                        if (!column.Width.IsStar || !column.StarWidthWasConstrained)
+                            continue;
+
+                        var candidate = GetConstrainedStarWidth(column, iterationSpace, iterationStars);
+                        var unconstrained = (iterationSpace / iterationStars) * column.Width.Value;
+                        var isClampedAtMin = DoubleUtils.GreaterThan(candidate, unconstrained);
+                        var isClampedAtMax = DoubleUtils.GreaterThan(unconstrained, candidate);
+
+                        if ((lockMinOnly && isClampedAtMin) || (lockMaxOnly && isClampedAtMax))
                         {
-                            availableSpace -= GetConstrainedStarWidth(
-                                column,
-                                initialAvailableSpace,
-                                initialTotalStars);
-                            totalStars -= column.Width.Value;
+                            _starLocked[i] = true;
+                            remainingSpace -= candidate;
+                            remainingStars -= column.Width.Value;
+                            lockedAny = true;
                         }
                     }
 
-                    for (var i = 0; i < Count; ++i)
-                    {
-                        var column = (IUpdateColumnLayout)this[i];
-                        if (column.Width.IsStar && !column.StarWidthWasConstrained)
-                            column.CalculateStarWidth(availableSpace, totalStars);
-                    }
+                    if (!lockedAny)
+                        break;
                 }
 
                 // Finally commit the star column widths.
@@ -442,6 +610,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
                     if (column.Width.IsStar)
                     {
                         invalidated |= column.CommitActualWidth();
+                        _committedNaturalWidths[i] = column.ActualWidth;
                     }
                 }
             }
@@ -457,6 +626,26 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             {
                 LayoutInvalidated?.Invoke(this, EventArgs.Empty);
             }
+        }
+
+        private double ResolveNaturalNonStarWidth(IUpdateColumnLayout column, int index)
+        {
+            var min = NotNaN(column.MinActualWidth);
+            var max = double.IsNaN(column.MaxActualWidth) ? double.PositiveInfinity : column.MaxActualWidth;
+            if (max < min)
+                max = min;
+
+            if (column.Width.IsAbsolute)
+                return Math.Clamp(column.Width.Value, min, max);
+
+            var measured = _lastMeasuredWidths[index];
+            if (!double.IsNaN(measured))
+                return Math.Clamp(measured, min, max);
+
+            if (!double.IsNaN(column.ActualWidth))
+                return Math.Clamp(column.ActualWidth, min, max);
+
+            return min;
         }
 
         private static double NotNaN(double v) => double.IsNaN(v) ? 0 : v;
