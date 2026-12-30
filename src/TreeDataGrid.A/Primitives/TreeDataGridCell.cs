@@ -264,23 +264,45 @@ namespace TreeDataGrid.Controls.A.Primitives
             if (Model is null || e.Handled)
                 return;
 
-            if (e.Key == Key.F2 && 
-                !IsEditing && 
-                Model.CanEdit &&
-                IsEnabledEditGesture(BeginEditGestures.F2, Model.EditGestures))
+            if (!IsEditing)
             {
-                BeginEdit();
-                e.Handled = true;
+                if (Model.CanEdit &&
+                    e.KeyModifiers == KeyModifiers.None &&
+                    TryGetKeyEditGesture(e.Key, out var gesture) &&
+                    IsEnabledEditGesture(gesture, Model.EditGestures))
+                {
+                    BeginEdit();
+                    e.Handled = true;
+                }
             }
-            else if (e.Key == Key.Enter && IsEditing)
+            else if (e.Key == Key.Enter)
             {
                 EndEdit();
                 e.Handled = true;
             }
-            else if (e.Key == Key.Escape && IsEditing)
+            else if (e.Key == Key.Escape)
             {
                 CancelEdit();
                 e.Handled = true;
+            }
+        }
+
+        private static bool TryGetKeyEditGesture(Key key, out BeginEditGestures gesture)
+        {
+            switch (key)
+            {
+                case Key.F2:
+                    gesture = BeginEditGestures.F2;
+                    return true;
+                case Key.Enter:
+                    gesture = BeginEditGestures.Enter;
+                    return true;
+                case Key.Space:
+                    gesture = BeginEditGestures.Space;
+                    return true;
+                default:
+                    gesture = BeginEditGestures.None;
+                    return false;
             }
         }
 

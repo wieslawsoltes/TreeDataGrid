@@ -18,6 +18,8 @@ Editing in TreeDataGrid is controlled by:
 - `F2`
 - `Tap`
 - `DoubleTap`
+- `Enter`
+- `Space`
 - `WhenSelected`
 - `Default` (`F2 | DoubleTap`)
 
@@ -58,8 +60,9 @@ For editable cells:
 
 ## Keyboard Behavior
 
-- `F2`: begin edit when enabled
-- `Enter`: commit current edit
+- `F2`: begin edit when enabled (included in `Default`)
+- `Enter`: begin edit when `BeginEditGestures.Enter` is enabled; commit current edit when already editing
+- `Space`: begin edit when `BeginEditGestures.Space` is enabled
 - `Escape`: cancel current edit
 
 ## Common Pitfalls
