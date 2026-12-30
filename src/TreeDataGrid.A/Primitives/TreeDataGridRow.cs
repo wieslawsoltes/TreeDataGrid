@@ -13,7 +13,7 @@ using TreeDataGrid.Controls.A.Selection;
 
 namespace TreeDataGrid.Controls.A.Primitives
 {
-    [PseudoClasses(":selected")]
+    [PseudoClasses(":selected", ":odd", ":even")]
     public class TreeDataGridRow : TemplatedControl
     {
         private const double DragDistance = 3;
@@ -99,6 +99,8 @@ namespace TreeDataGrid.Controls.A.Primitives
                 {
                     var nextDisplay = value >= 0 ? value + 1 : 0;
                     SetAndRaise(DisplayIndexProperty, ref _displayIndex, nextDisplay);
+                    PseudoClasses.Set(":odd", value >= 0 && (value & 1) == 1);
+                    PseudoClasses.Set(":even", value >= 0 && (value & 1) == 0);
                 }
             }
         }

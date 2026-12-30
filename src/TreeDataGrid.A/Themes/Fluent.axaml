@@ -2,28 +2,46 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <StyleInclude Source="/Themes/Generic.axaml" />
-  
+
   <Styles.Resources>
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Default">
           <SolidColorBrush x:Key="TreeDataGridGridLinesBrush" Color="{StaticResource SystemListLowColor}" />
+          <SolidColorBrush x:Key="TreeDataGridHorizontalGridLinesBrush" Color="{StaticResource SystemListLowColor}" />
+          <SolidColorBrush x:Key="TreeDataGridVerticalGridLinesBrush" Color="{StaticResource SystemListLowColor}" />
+          <SolidColorBrush x:Key="TreeDataGridHeaderForegroundBrush" Color="{StaticResource SystemBaseHighColor}" Opacity="0.82" />
+          <SolidColorBrush x:Key="TreeDataGridHeaderSeparatorBrush" Color="{StaticResource SystemListLowColor}" />
           <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPointerOverBrush" Color="{StaticResource SystemBaseHighColor}" Opacity="0.1" />
           <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPressedBrush" Color="{StaticResource SystemBaseMediumLowColor}" />
           <SolidColorBrush x:Key="TreeDataGridHeaderBorderBrushPointerOverBrush" Color="Transparent" />
           <SolidColorBrush x:Key="TreeDataGridHeaderBorderBrushPressedBrush" Color="Transparent" />
           <SolidColorBrush x:Key="TreeDataGridHeaderForegroundPointerOverBrush" Color="{StaticResource SystemBaseHighColor}" />
           <SolidColorBrush x:Key="TreeDataGridHeaderForegroundPressedBrush" Color="{StaticResource SystemBaseHighColor}" />
+          <SolidColorBrush x:Key="TreeDataGridRowBackgroundBrush" Color="Transparent" />
+          <SolidColorBrush x:Key="TreeDataGridRowAlternateBackgroundBrush" Color="{StaticResource SystemBaseHighColor}" Opacity="0.03" />
+          <SolidColorBrush x:Key="TreeDataGridRowBackgroundPointerOverBrush" Color="{StaticResource SystemBaseHighColor}" Opacity="0.06" />
+          <SolidColorBrush x:Key="TreeDataGridRowBackgroundSelectedBrush" Color="{StaticResource SystemAccentColor}" Opacity="0.24" />
+          <SolidColorBrush x:Key="TreeDataGridRowBackgroundSelectedPointerOverBrush" Color="{StaticResource SystemAccentColor}" Opacity="0.34" />
           <SolidColorBrush x:Key="TreeDataGridSelectedCellBackgroundBrush" Color="{StaticResource SystemAccentColor}" Opacity="0.4" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="TreeDataGridGridLinesBrush" Color="{StaticResource SystemListLowColor}" />
+          <SolidColorBrush x:Key="TreeDataGridHorizontalGridLinesBrush" Color="{StaticResource SystemListLowColor}" />
+          <SolidColorBrush x:Key="TreeDataGridVerticalGridLinesBrush" Color="{StaticResource SystemListLowColor}" />
+          <SolidColorBrush x:Key="TreeDataGridHeaderForegroundBrush" Color="{StaticResource SystemBaseHighColor}" Opacity="0.86" />
+          <SolidColorBrush x:Key="TreeDataGridHeaderSeparatorBrush" Color="{StaticResource SystemListLowColor}" />
           <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPointerOverBrush" Color="{StaticResource SystemBaseHighColor}" Opacity="0.1" />
           <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPressedBrush" Color="{StaticResource SystemBaseMediumLowColor}" />
           <SolidColorBrush x:Key="TreeDataGridHeaderBorderBrushPointerOverBrush" Color="Transparent" />
           <SolidColorBrush x:Key="TreeDataGridHeaderBorderBrushPressedBrush" Color="Transparent" />
           <SolidColorBrush x:Key="TreeDataGridHeaderForegroundPointerOverBrush" Color="{StaticResource SystemBaseHighColor}" />
           <SolidColorBrush x:Key="TreeDataGridHeaderForegroundPressedBrush" Color="{StaticResource SystemBaseHighColor}" />
+          <SolidColorBrush x:Key="TreeDataGridRowBackgroundBrush" Color="Transparent" />
+          <SolidColorBrush x:Key="TreeDataGridRowAlternateBackgroundBrush" Color="{StaticResource SystemBaseHighColor}" Opacity="0.04" />
+          <SolidColorBrush x:Key="TreeDataGridRowBackgroundPointerOverBrush" Color="{StaticResource SystemBaseHighColor}" Opacity="0.08" />
+          <SolidColorBrush x:Key="TreeDataGridRowBackgroundSelectedBrush" Color="{StaticResource SystemAccentColor}" Opacity="0.28" />
+          <SolidColorBrush x:Key="TreeDataGridRowBackgroundSelectedPointerOverBrush" Color="{StaticResource SystemAccentColor}" Opacity="0.38" />
           <SolidColorBrush x:Key="TreeDataGridSelectedCellBackgroundBrush" Color="{StaticResource SystemAccentColor}" Opacity="0.4" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
