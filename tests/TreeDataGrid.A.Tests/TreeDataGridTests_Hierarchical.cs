@@ -6,9 +6,14 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Templates;
+using Avalonia.Data;
 using Avalonia.Headless.XUnit;
+using Avalonia.Layout;
 using Avalonia.LogicalTree;
+using Avalonia.Markup.Xaml;
+using Avalonia.Markup.Xaml.Templates;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -64,6 +69,106 @@ namespace TreeDataGrid.A.Tests
             Layout(target);
 
             Assert.Equal(10, target.RowsPresenter!.RealizedElements.Count);
+        }
+
+        [AvaloniaFact(Timeout = 10000)]
+        public void Recycled_Expander_Template_Text_Arranges_To_Desired_Width()
+        {
+            AssertRecycledExpanderTemplateArrangesToDesiredWidth(useManagedContentPresenter: false, useXamlDataTemplate: false);
+        }
+
+        [AvaloniaTheory(Timeout = 10000)]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void Recycled_Expander_Managed_Template_Text_Arranges_To_Desired_Width(bool useXamlDataTemplate)
+        {
+            AssertRecycledExpanderTemplateArrangesToDesiredWidth(useManagedContentPresenter: true, useXamlDataTemplate: useXamlDataTemplate);
+        }
+
+        private static void AssertRecycledExpanderTemplateArrangesToDesiredWidth(
+            bool useManagedContentPresenter,
+            bool useXamlDataTemplate)
+        {
+            var items = new AvaloniaList<Model>
+            {
+                new Model
+                {
+                    Title = "Parent",
+                    Children = new AvaloniaList<Model> { new Model { Title = "Child" } },
+                },
+                new Model { Title = "AA" },
+            };
+
+            IDataTemplate cellTemplate = useXamlDataTemplate
+                ? new DataTemplate
+                {
+                    DataType = typeof(Model),
+                    Content = new Func<IServiceProvider, object>(_ => new TemplateResult<Control>(
+                        new StackPanel
+                        {
+                            Orientation = Orientation.Horizontal,
+                            Children =
+                            {
+                                new TextBlock
+                                {
+                                    Name = "TitleText",
+                                    [!TextBlock.TextProperty] = new Binding(nameof(Model.Title)),
+                                },
+                            },
+                        },
+                        new NameScope())),
+                }
+                : new FuncDataTemplate<Model>((_, _) => new StackPanel
+                {
+                    Orientation = Orientation.Horizontal,
+                    Children =
+                    {
+                        new TextBlock
+                        {
+                            Name = "TitleText",
+                            [!TextBlock.TextProperty] = new Binding(nameof(Model.Title)),
+                        },
+                    },
+                }, supportsRecycling: true);
+
+            var (target, source) = CreateTarget(
+                columns: new IColumn<Model>[]
+                {
+                    new HierarchicalExpanderColumn<Model>(
+                        new TemplateColumn<Model>("Title", cellTemplate),
+                        x => x.Children),
+                },
+                items: items,
+                useManagedTemplateCell: useManagedContentPresenter);
+
+            var before = TitleTexts();
+            Assert.Equal(new[] { "Parent", "AA" }, before.Select(t => t.Text));
+
+            // One child insert with two realized rows recycles AA onto Child.
+            source.Expand(new IndexPath(0));
+            Layout(target);
+
+            Assert.Equal(3, source.Rows.Count);
+            var after = TitleTexts();
+            Assert.Equal(new[] { "Parent", "Child", "AA" }, after.Select(t => t.Text));
+            Assert.Same(before[1], after[1]);
+            Assert.All(after, text =>
+            {
+                Assert.True(text.DesiredSize.Width > 0, $"{text.Text} DesiredSize.Width was 0.");
+                Assert.True(
+                    text.Bounds.Width + 0.5 >= text.DesiredSize.Width,
+                    $"{text.Text}: Bounds={text.Bounds} DesiredSize={text.DesiredSize}.");
+            });
+
+            List<TextBlock> TitleTexts()
+            {
+                return target.RowsPresenter!.GetVisualChildren()
+                    .OfType<TreeDataGridRow>()
+                    .Where(row => row.RowIndex >= 0)
+                    .OrderBy(row => row.RowIndex)
+                    .Select(row => row.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "TitleText"))
+                    .ToList();
+            }
         }
 
         [AvaloniaFact(Timeout = 10000)]
@@ -573,9 +678,11 @@ namespace TreeDataGrid.A.Tests
 
         private static (TreeDataGridControl, HierarchicalTreeDataGridSource<Model>) CreateTarget(
             IEnumerable<IColumn<Model>>? columns = null,
-            bool runLayout = true)
+            bool runLayout = true,
+            IEnumerable<Model>? items = null,
+            bool useManagedTemplateCell = false)
         {
-            var items = new AvaloniaList<Model>
+            var itemList = items as AvaloniaList<Model> ?? new AvaloniaList<Model>(items ?? new[]
             {
                 new Model
                 {
@@ -588,7 +695,7 @@ namespace TreeDataGrid.A.Tests
                     Id = 1,
                     Title = "Root 1",
                 },
-            };
+            });
 
             columns ??= new IColumn<Model>[]
             {
@@ -599,7 +706,7 @@ namespace TreeDataGrid.A.Tests
                 new TextColumn<Model, string?>("Title", x => x.Title),
             };
 
-            var source = new HierarchicalTreeDataGridSource<Model>(items);
+            var source = new HierarchicalTreeDataGridSource<Model>(itemList);
             source.Columns.AddRange(columns);
 
             var target = new TreeDataGridControl
@@ -608,12 +715,28 @@ namespace TreeDataGrid.A.Tests
                 Source = source,
             };
 
+            Style templateCellStyle = useManagedTemplateCell
+                ? new Style(x => x.OfType<TreeDataGridTemplateCell>())
+                {
+                    Setters =
+                    {
+                        new Setter(
+                            TreeDataGridTemplateCell.TemplateProperty,
+                            new FuncControlTemplate<TreeDataGridTemplateCell>((_, ns) =>
+                                new ContentPresenter
+                                {
+                                    Name = "PART_ContentPresenter",
+                                }.RegisterInNameScope(ns))),
+                    }
+                }
+                : TestTemplates.TreeDataGridTemplateCellStyle;
+
             var root = new TestWindow(target)
             {
                 Styles =
                 {
                     TestTemplates.TreeDataGridExpanderCellStyle,
-                    TestTemplates.TreeDataGridTemplateCellStyle,
+                    templateCellStyle,
                     new Style(x => x.Is<TreeDataGridRow>())
                     {
                         Setters =
