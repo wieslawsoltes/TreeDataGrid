@@ -108,6 +108,9 @@ namespace TreeDataGrid.Controls.A
         public Comparison<object?>? CompareAscending { get; set; }
         public Comparison<object?>? CompareDescending { get; set; }
 
+        [AssignBinding]
+        public BindingBase? IsEnabledBinding { get; set; }
+
         public BeginEditGestures BeginEditGestures
         {
             get => GetValue(BeginEditGesturesProperty);
@@ -235,6 +238,7 @@ namespace TreeDataGrid.Controls.A
             options.CellClasses = CellClasses;
             options.CellTheme = CellTheme;
             options.SortMemberPath = SortMemberPath;
+            options.IsEnabledBinding = IsEnabledBinding;
         }
 
         protected ColumnOptions<object> CreateCommonOptions()
@@ -578,6 +582,8 @@ namespace TreeDataGrid.Controls.A
                     innerBase.Options.CompareAscending = compareAsc;
                 if (CompareDescending is { } compareDesc)
                     innerBase.Options.CompareDescending = compareDesc;
+                if (IsEnabledBinding is { } isEnabledBinding)
+                    innerBase.Options.IsEnabledBinding = isEnabledBinding;
             }
             if ((changedProperty is null || changedProperty == MinWidthProperty || changedProperty == MaxWidthProperty) &&
                 (IsSet(MinWidthProperty) || IsSet(MaxWidthProperty)))

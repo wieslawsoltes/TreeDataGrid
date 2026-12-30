@@ -2,6 +2,7 @@
 
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using Avalonia.Data;
 using Avalonia.Styling;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
@@ -125,6 +126,16 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// Gets or sets an optional control theme applied to cells in this column.
         /// </summary>
         public ControlTheme? CellTheme { get; set; }
+
+        /// <summary>
+        /// Gets or sets an optional predicate that determines whether an individual cell is enabled for a row model.
+        /// </summary>
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
+
+        /// <summary>
+        /// Gets or sets an optional binding evaluated against the row model to determine whether an individual cell is enabled.
+        /// </summary>
+        public BindingBase? IsEnabledBinding { get; set; }
 
         /// <summary>
         /// Gets or sets an optional property path (supporting dotted nested paths) used for sorting

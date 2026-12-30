@@ -6,6 +6,7 @@ using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
+using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.LogicalTree;
 using Avalonia.Styling;
@@ -37,6 +38,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         private IColumn? _subscribedMetadataColumn;
         private PropertyChangedEventHandler? _metadataPropertyChangedHandler;
         private bool _isRebinding;
+        private CellEnabledState? _enabledState;
 
         static TreeDataGridCell()
         {
@@ -51,6 +53,12 @@ namespace TreeDataGrid.Controls.A.Primitives
         public ICell? Model { get; private set; }
         internal IColumn? RecyclingColumn { get; set; }
         internal bool ManagedColumnMetadata { get; set; }
+
+        internal void SetEnabledEvaluationModel(object? rowModel)
+        {
+            if (rowModel is not null || _enabledState is not null)
+                (_enabledState ??= new CellEnabledState(this)).PendingRowModel = rowModel;
+        }
         Size? INaturalWidthMeasureCache.NaturalDesiredSize { get; set; }
 
         public bool IsSelected
@@ -84,7 +92,10 @@ namespace TreeDataGrid.Controls.A.Primitives
         {
             _isRebinding = false;
             if (!realized)
+            {
                 DetachColumnMetadata();
+                _enabledState?.Detach();
+            }
         }
 
         public virtual void Realize(
@@ -108,6 +119,8 @@ namespace TreeDataGrid.Controls.A.Primitives
             IsSelected = selection?.IsCellSelected(columnIndex, rowIndex) ?? false;
             if (_appliedMetadataColumn is not null || RecyclingColumn is not null)
                 AttachColumnMetadata(RecyclingColumn);
+            if (_enabledState is not null || RecyclingColumn is IColumnCellEnabledProvider { HasCellEnabledState: true })
+                AttachCellEnabledState(RecyclingColumn as IColumnCellEnabledProvider);
 
             _treeDataGrid?.RaiseCellPrepared(this, columnIndex, RowIndex);
         }
@@ -115,8 +128,16 @@ namespace TreeDataGrid.Controls.A.Primitives
         public virtual void Unrealize()
         {
             _treeDataGrid?.RaiseCellClearing(this, ColumnIndex, RowIndex);
-            if (!_isRebinding && _appliedMetadataColumn is not null)
-                DetachColumnMetadata();
+            if (!_isRebinding)
+            {
+                if (_appliedMetadataColumn is not null)
+                    DetachColumnMetadata();
+                _enabledState?.Detach();
+            }
+            else if (_enabledState is not null)
+            {
+                _enabledState.PendingRowModel = null;
+            }
             ColumnIndex = RowIndex = -1;
             Model = null;
             RecyclingColumn = null;
@@ -125,6 +146,8 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         internal virtual void FinalizeUnrealize()
         {
+            if (RowIndex < 0)
+                _enabledState?.Detach();
         }
 
         internal void UpdateVisualOptions(bool showVerticalGridLine, bool hideSelectionHighlight)
@@ -149,7 +172,7 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         protected internal void BeginEdit()
         {
-            if (!IsEditing)
+            if (!IsEditing && IsEnabled && IsEffectivelyEnabled)
             {
                 IsEditing = true;
                 (Model as IEditableObject)?.BeginEdit();
@@ -249,6 +272,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             if (Model is not null &&
                 !e.Handled &&
                 !IsEditing &&
+                IsEnabled &&
                 Model.CanEdit &&
                 IsEnabledEditGesture(BeginEditGestures.DoubleTap, Model.EditGestures))
             {
@@ -266,7 +290,8 @@ namespace TreeDataGrid.Controls.A.Primitives
 
             if (!IsEditing)
             {
-                if (Model.CanEdit &&
+                if (IsEnabled &&
+                    Model.CanEdit &&
                     e.KeyModifiers == KeyModifiers.None &&
                     TryGetKeyEditGesture(e.Key, out var gesture) &&
                     IsEnabledEditGesture(gesture, Model.EditGestures))
@@ -317,6 +342,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             if (Model is not null &&
                 !e.Handled &&
                 !IsEditing &&
+                IsEnabled &&
                 Model.CanEdit &&
                 IsEnabledEditGesture(BeginEditGestures.Tap, Model.EditGestures))
             {
@@ -336,6 +362,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             if (Model is not null &&
                 !e.Handled &&
                 !IsEditing &&
+                IsEnabled &&
                 !double.IsNaN(_pressedPoint.X) &&
                 Model.CanEdit &&
                 IsEnabledEditGesture(BeginEditGestures.Tap, Model.EditGestures))
@@ -570,6 +597,219 @@ namespace TreeDataGrid.Controls.A.Primitives
                 if (ReferenceEquals(Theme, _appliedCellTheme))
                     ClearValue(ThemeProperty);
                 _appliedCellTheme = null;
+            }
+        }
+
+        private void AttachCellEnabledState(IColumnCellEnabledProvider? provider)
+        {
+            if (provider is null || !provider.HasCellEnabledState)
+            {
+                _enabledState?.Detach();
+                return;
+            }
+
+            var state = _enabledState ??= new CellEnabledState(this);
+            var rowModel = state.PendingRowModel ?? (Model is TemplateCell templateCell ? templateCell.Value : DataContext);
+            state.PendingRowModel = null;
+            state.Attach(provider, rowModel);
+        }
+
+        private sealed class CellEnabledState
+        {
+            private readonly TreeDataGridCell _owner;
+            private IColumnCellEnabledProvider? _provider;
+            private object? _rowModel;
+            private INotifyPropertyChanged? _subscribedModel;
+            private PropertyChangedEventHandler? _propertyChangedHandler;
+            private CellEnabledBindingProbe? _probe;
+            private IDisposable? _bindingSubscription;
+            private BindingBase? _boundBinding;
+            private IDisposable? _setter;
+            private bool _selectorEnabled = true;
+            private bool _bindingEnabled = true;
+            private bool _updating;
+
+            public CellEnabledState(TreeDataGridCell owner)
+            {
+                _owner = owner;
+            }
+
+            public object? PendingRowModel { get; set; }
+
+            public void Attach(IColumnCellEnabledProvider provider, object? rowModel)
+            {
+                _updating = true;
+                try
+                {
+                    _provider = provider;
+                    _rowModel = rowModel;
+
+                    if (provider.HasCellEnabledSelector)
+                    {
+                        if (!ReferenceEquals(_subscribedModel, rowModel))
+                        {
+                            if (_subscribedModel is not null)
+                            {
+                                _subscribedModel.PropertyChanged -= _propertyChangedHandler;
+                                _subscribedModel = null;
+                            }
+
+                            if (rowModel is INotifyPropertyChanged inpc)
+                            {
+                                _propertyChangedHandler ??= OnModelPropertyChanged;
+                                inpc.PropertyChanged += _propertyChangedHandler;
+                                _subscribedModel = inpc;
+                            }
+                        }
+
+                        _selectorEnabled = provider.EvaluateCellEnabled(rowModel);
+                    }
+                    else
+                    {
+                        if (_subscribedModel is not null)
+                        {
+                            _subscribedModel.PropertyChanged -= _propertyChangedHandler;
+                            _subscribedModel = null;
+                        }
+
+                        _selectorEnabled = true;
+                    }
+
+                    var binding = provider.CellEnabledBinding;
+                    if (binding is not null)
+                    {
+                        _probe ??= new CellEnabledBindingProbe(this);
+                        if (!ReferenceEquals(_boundBinding, binding))
+                        {
+                            _bindingSubscription?.Dispose();
+                            _bindingSubscription = null;
+                            _boundBinding = binding;
+                            _probe.DataContext = rowModel;
+                            _bindingSubscription = _probe.Bind(CellEnabledBindingProbe.ValueProperty, binding);
+                        }
+                        else
+                        {
+                            _probe.DataContext = rowModel;
+                        }
+
+                        _bindingEnabled = _probe.Value;
+                    }
+                    else
+                    {
+                        if (_bindingSubscription is not null)
+                        {
+                            _bindingSubscription.Dispose();
+                            _bindingSubscription = null;
+                        }
+
+                        _boundBinding = null;
+                        if (_probe is not null)
+                            _probe.DataContext = null;
+                        _bindingEnabled = true;
+                    }
+                }
+                finally
+                {
+                    _updating = false;
+                }
+
+                Apply();
+            }
+
+            public void Detach()
+            {
+                PendingRowModel = null;
+                _provider = null;
+                _rowModel = null;
+
+                if (_subscribedModel is not null)
+                {
+                    _subscribedModel.PropertyChanged -= _propertyChangedHandler;
+                    _subscribedModel = null;
+                }
+
+                if (_bindingSubscription is not null)
+                {
+                    _bindingSubscription.Dispose();
+                    _bindingSubscription = null;
+                }
+
+                _boundBinding = null;
+                if (_probe is not null)
+                    _probe.DataContext = null;
+
+                _selectorEnabled = true;
+                _bindingEnabled = true;
+
+                if (_setter is not null)
+                {
+                    _setter.Dispose();
+                    _setter = null;
+                }
+            }
+
+            private void OnModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+            {
+                if (_provider is null || _owner.RowIndex < 0)
+                    return;
+
+                var nextEnabled = _provider.EvaluateCellEnabled(_rowModel);
+                if (_selectorEnabled != nextEnabled)
+                {
+                    _selectorEnabled = nextEnabled;
+                    Apply();
+                }
+            }
+
+            private void OnBindingChanged(bool value)
+            {
+                if (_updating || _provider is null || _owner.RowIndex < 0)
+                    return;
+
+                if (_bindingEnabled != value)
+                {
+                    _bindingEnabled = value;
+                    Apply();
+                }
+            }
+
+            private void Apply()
+            {
+                var enabled = _selectorEnabled && _bindingEnabled;
+                if (!enabled)
+                {
+                    if (_owner.IsEditing)
+                        _owner.CancelEdit();
+                    _setter ??= _owner.SetValue(IsEnabledProperty, false, BindingPriority.Template);
+                }
+                else if (_setter is not null)
+                {
+                    _setter.Dispose();
+                    _setter = null;
+                }
+            }
+
+            private sealed class CellEnabledBindingProbe : StyledElement
+            {
+                public static readonly StyledProperty<bool> ValueProperty =
+                    AvaloniaProperty.Register<CellEnabledBindingProbe, bool>(nameof(Value), defaultValue: true);
+
+                private readonly CellEnabledState _owner;
+
+                public CellEnabledBindingProbe(CellEnabledState owner)
+                {
+                    _owner = owner;
+                }
+
+                public bool Value => GetValue(ValueProperty);
+
+                protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+                {
+                    base.OnPropertyChanged(change);
+
+                    if (change.Property == ValueProperty)
+                        _owner.OnBindingChanged(change.GetNewValue<bool>());
+                }
             }
         }
     }

@@ -45,6 +45,22 @@ namespace TreeDataGrid.Abstractions.Tests
             Assert.Contains(nameof(IColumn.Header), changed);
         }
 
+        [Fact]
+        public void ColumnOptions_Preserves_IsEnabledSelector()
+        {
+            var column = new TextColumn<Item, string>(
+                "Name",
+                x => x.Name,
+                options: new ColumnOptions<Item>
+                {
+                    IsEnabledSelector = x => x.Name != "Locked",
+                });
+
+            Assert.NotNull(column.Options.IsEnabledSelector);
+            Assert.True(column.Options.IsEnabledSelector!(new Item("Editable")));
+            Assert.False(column.Options.IsEnabledSelector!(new Item("Locked")));
+        }
+
         private sealed record Item(string Name);
     }
 }

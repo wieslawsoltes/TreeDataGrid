@@ -14,6 +14,9 @@
     <TabItem Header="Declarative Showcase">
       <views:DeclarativeShowcasePage DataContext="{Binding DeclarativeShowcase}"/>
     </TabItem>
+    <TabItem Header="Disabled Cells">
+      <views:DisabledCellsPage DataContext="{Binding DisabledCells}"/>
+    </TabItem>
     <TabItem Header="Template Column Reuse">
       <views:TemplateColumnBugPage DataContext="{Binding TemplateColumnBug}"/>
     </TabItem>

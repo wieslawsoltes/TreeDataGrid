@@ -18,11 +18,13 @@ namespace TreeDataGrid.Controls.A
         public Comparison<object?>? CompareAscending { get; set; }
         public Comparison<object?>? CompareDescending { get; set; }
         public BeginEditGestures BeginEditGestures { get; set; } = BeginEditGestures.Default;
+        public BindingBase? IsEnabledBinding { get; set; }
     }
 
     public class ColumnCreateOptions<TModel>
         : ColumnCreateOptions
     {
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public class TextColumnCreateOptions : ColumnCreateOptions
@@ -444,6 +446,9 @@ namespace TreeDataGrid.Controls.A
             target.MinWidth = source.MinWidth;
             target.MaxWidth = source.MaxWidth;
             target.BeginEditGestures = source.BeginEditGestures;
+            target.IsEnabledBinding = source.IsEnabledBinding;
+            if (source is ColumnCreateOptions<TModel> typedSource)
+                target.IsEnabledSelector = typedSource.IsEnabledSelector;
             var compareAsc = source.CompareAscending;
             var compareDesc = source.CompareDescending;
             if (target is ColumnOptions<object> objectTarget)

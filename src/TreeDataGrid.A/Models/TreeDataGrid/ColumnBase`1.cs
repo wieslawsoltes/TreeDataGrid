@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using Avalonia.Data;
 using Avalonia.Styling;
 using TreeDataGrid.Controls.A.Utils;
 
@@ -10,6 +11,14 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     internal interface IColumnCellClassesProvider
     {
         string[]? ParsedCellClasses { get; }
+    }
+
+    internal interface IColumnCellEnabledProvider
+    {
+        bool HasCellEnabledState { get; }
+        bool HasCellEnabledSelector { get; }
+        BindingBase? CellEnabledBinding { get; }
+        bool EvaluateCellEnabled(object? rowModel);
     }
 
     internal interface IExpanderColumnInnerProvider
@@ -22,7 +31,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     /// </summary>
     /// <typeparam name="TModel">The model type.</typeparam>
     public abstract class ColumnBase<TModel> : NotifyingBase, IColumn<TModel>, IUpdateColumnLayout,
-        IColumnMeasurementOptions, IColumnCellClassesProvider, IAutoWidthProvider
+        IColumnMeasurementOptions, IColumnCellClassesProvider, IColumnCellEnabledProvider, IAutoWidthProvider
     {
         private double _actualWidth = double.NaN;
         private GridLength _width;
@@ -87,6 +96,21 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// Gets the column options.
         /// </summary>
         public ColumnOptions<TModel> Options { get; }
+
+        bool IColumnCellEnabledProvider.HasCellEnabledState =>
+            Options.IsEnabledSelector is not null || Options.IsEnabledBinding is not null;
+
+        bool IColumnCellEnabledProvider.HasCellEnabledSelector =>
+            Options.IsEnabledSelector is not null;
+
+        BindingBase? IColumnCellEnabledProvider.CellEnabledBinding =>
+            Options.IsEnabledBinding;
+
+        bool IColumnCellEnabledProvider.EvaluateCellEnabled(object? rowModel)
+        {
+            var selector = Options.IsEnabledSelector;
+            return selector is null || rowModel is not TModel model || selector(model);
+        }
 
         /// <summary>
         /// Gets or sets the sort direction indicator that will be displayed on the column.
