@@ -157,14 +157,14 @@ namespace TreeDataGrid.Controls.A
         public TreeDataGrid()
         {
             AddHandler(TreeDataGridColumnHeader.ClickEvent, OnClick);
-            AddHandler(TappedEvent, OnRowTapped);
-            AddHandler(DoubleTappedEvent, OnRowDoubleTapped);
             AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
             InitializeV12Support();
         }
 
         static TreeDataGrid()
         {
+            TappedEvent.AddClassHandler<TreeDataGrid>((x, e) => x.OnRowTapped(x, e));
+            DoubleTappedEvent.AddClassHandler<TreeDataGrid>((x, e) => x.OnRowDoubleTapped(x, e));
             DragDrop.DragOverEvent.AddClassHandler<TreeDataGrid>((x, e) => x.OnDragOver(e));
             DragDrop.DragLeaveEvent.AddClassHandler<TreeDataGrid>((x, e) => x.OnDragLeave(e));
             DragDrop.DropEvent.AddClassHandler<TreeDataGrid>((x, e) => x.OnDrop(e));
@@ -241,7 +241,11 @@ namespace TreeDataGrid.Controls.A
         public IColumns? Columns
         {
             get => _columns;
-            private set => SetAndRaise(ColumnsProperty, ref _columns, value);
+            private set
+            {
+                if (SetAndRaise(ColumnsProperty, ref _columns, value))
+                    SubscribeColumnMetadata();
+            }
         }
 
         public TreeDataGridElementFactory ElementFactory
@@ -476,11 +480,13 @@ namespace TreeDataGrid.Controls.A
             _presentation?.Resume();
             SelectionInteraction = _presentation?.SelectionInteraction;
             SubscribeSourceEvents();
+            SubscribeColumnMetadata();
             SubscribeSelectionInteraction();
             SubscribeSelectionModel();
             SubscribeSelectedItemsCollection();
             SubscribeSortDescriptionTracking();
             ReconcileSelectionOnPresentationChanged();
+            SyncRowVisualOptions();
             RowsPresenter?.UpdateSelection(SelectionInteraction);
             RowsPresenter?.RecycleAllElements();
             RowsPresenter?.InvalidateMeasure();
@@ -524,12 +530,14 @@ namespace TreeDataGrid.Controls.A
             _lastEmptyHeaderState = false;
             _lastEmptyHeaderViewportWidth = double.NaN;
             SyncEmptyStateHeaderViewport();
+            SyncRowVisualOptions();
             OnPendingScrollContextChanged();
         }
 
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
             UnsubscribeSourceEvents();
+            UnsubscribeColumnMetadata();
             UnsubscribeSelectionInteraction();
             UnsubscribeSelectionModelEvents();
             UnsubscribeSelectedItemsCollection();
@@ -616,6 +624,52 @@ namespace TreeDataGrid.Controls.A
             {
                 ApplyColumnFittingMode();
             }
+            else if (change.Property == AreAlternatingRowsEnabledProperty ||
+                     change.Property == GridLinesVisibilityProperty ||
+                     change.Property == ShowSelectionHighlightProperty)
+            {
+                SyncRowVisualOptions();
+            }
+        }
+
+        private IColumnMetadataNotifier? _subscribedMetadataColumns;
+
+        private void SubscribeColumnMetadata()
+        {
+            var next = _isAttachedToVisualTree ? Columns as IColumnMetadataNotifier : null;
+            if (ReferenceEquals(_subscribedMetadataColumns, next))
+                return;
+
+            if (_subscribedMetadataColumns is not null)
+                _subscribedMetadataColumns.CellMetadataChanged -= OnColumnCellMetadataChanged;
+
+            _subscribedMetadataColumns = next;
+            if (_subscribedMetadataColumns is not null)
+                _subscribedMetadataColumns.CellMetadataChanged += OnColumnCellMetadataChanged;
+        }
+
+        private void UnsubscribeColumnMetadata()
+        {
+            if (_subscribedMetadataColumns is not null)
+            {
+                _subscribedMetadataColumns.CellMetadataChanged -= OnColumnCellMetadataChanged;
+                _subscribedMetadataColumns = null;
+            }
+        }
+
+        private void OnColumnCellMetadataChanged(IColumn column, string propertyName)
+        {
+            RowsPresenter?.RefreshColumnMetadata(column, propertyName);
+        }
+
+        private void SyncRowVisualOptions()
+        {
+            var gridLines = GridLinesVisibility;
+            RowsPresenter?.UpdateVisualOptions(
+                areAlternatingRowsEnabled: AreAlternatingRowsEnabled,
+                showHorizontalGridLines: gridLines is TreeDataGridGridLinesVisibility.Horizontal or TreeDataGridGridLinesVisibility.All,
+                showVerticalGridLines: gridLines is TreeDataGridGridLinesVisibility.Vertical or TreeDataGridGridLinesVisibility.All,
+                hideSelectionHighlight: !ShowSelectionHighlight);
         }
 
         private void ApplyColumnFittingMode()
@@ -659,8 +713,17 @@ namespace TreeDataGrid.Controls.A
                 RowActivationGestures.HasFlag(TreeDataGridRowActivationGestures.Enter) &&
                 _presentation is not null)
             {
+                if (IsInsideDescendantTreeDataGrid(e.Source))
+                    return;
+
                 TryGetRow(e.Source as Control, out var row);
-                if (ShouldSuppressRowActivation(e.Source, row))
+                if (row is not null &&
+                    (!ReferenceEquals(row.Rows, Rows) || !ReferenceEquals(row.FindAncestorOfType<TreeDataGrid>(), this)))
+                {
+                    return;
+                }
+
+                if (GetIgnoreRowActivation(this) || ShouldSuppressRowActivation(e.Source, row))
                     return;
 
                 var rowIndex = row?.RowIndex ??
@@ -679,9 +742,14 @@ namespace TreeDataGrid.Controls.A
         internal void OnKeyboardNavigationRowChanged(int rowIndex)
         {
             if (RowActivationGestures.HasFlag(TreeDataGridRowActivationGestures.KeyboardNavigation) &&
-                rowIndex >= 0)
+                rowIndex >= 0 &&
+                !GetIgnoreRowActivation(this))
             {
-                RaiseRowActivated(rowIndex, TryGetRow(rowIndex), TreeDataGridRowActivationTrigger.KeyboardNavigation);
+                var row = TryGetRow(rowIndex);
+                if (row is not null && GetIgnoreRowActivation(row))
+                    return;
+
+                RaiseRowActivated(rowIndex, row, TreeDataGridRowActivationTrigger.KeyboardNavigation);
             }
         }
 
@@ -753,8 +821,24 @@ namespace TreeDataGrid.Controls.A
             return route.HasHandlers || args.Handled;
         }
 
+        private bool IsInsideDescendantTreeDataGrid(object? eventSource)
+        {
+            for (var current = eventSource as Visual;
+                current is not null && !ReferenceEquals(current, this);
+                current = current.GetVisualParent())
+            {
+                if (current is TreeDataGrid)
+                    return true;
+            }
+
+            return false;
+        }
+
         private bool ShouldSuppressRowActivation(object? eventSource, TreeDataGridRow? row)
         {
+            if (GetIgnoreRowActivation(this))
+                return true;
+
             if (row is not null && GetIgnoreRowActivation(row))
                 return true;
 
@@ -778,6 +862,8 @@ namespace TreeDataGrid.Controls.A
         private static bool IsInteractiveCellDescendant(Visual visual)
         {
             return visual is Button or
+                SplitButton or
+                TreeDataGrid or
                 TextBox or
                 SelectingItemsControl or
                 Slider or

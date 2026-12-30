@@ -61,6 +61,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         private bool _preserveRecycledElementLogicalTreeMembership;
         private bool _preserveRecycledElementVisualTreeMembership;
         private int _retainedRecycledElementCount;
+        private bool _hasUnfinalizedRecycledElements;
         // Cached state for fast reattachment (fixes for tab switching performance)
         private Rect _cachedViewport;
 
@@ -359,6 +360,10 @@ namespace TreeDataGrid.Controls.A.Primitives
         protected abstract void UnrealizeElement(Control element);
 
         protected virtual void FinalizeRecycledElement(Control element)
+        {
+        }
+
+        protected virtual void OnItemsCountChanged()
         {
         }
 
@@ -983,6 +988,7 @@ namespace TreeDataGrid.Controls.A.Primitives
                 _preserveRecycledElementLogicalTreeMembership)
             {
                 ++_retainedRecycledElementCount;
+                _hasUnfinalizedRecycledElements = true;
             }
 
             if (!_preserveRecycledElementVisualTreeMembership &&
@@ -1007,17 +1013,21 @@ namespace TreeDataGrid.Controls.A.Primitives
 
             var itemCount = Items?.Count ?? 0;
             var children = VisualChildren;
+            var logicalChildren = LogicalChildren;
 
-            foreach (var child in LogicalChildren)
+            if (_hasUnfinalizedRecycledElements)
             {
-                if (child is Control { IsVisible: false } control)
-                    FinalizeRecycledElement(control);
+                _hasUnfinalizedRecycledElements = false;
+                for (var i = 0; i < logicalChildren.Count; ++i)
+                {
+                    if (logicalChildren[i] is Control { IsVisible: false } control)
+                        FinalizeRecycledElement(control);
+                }
             }
 
             // Keep normally recycled controls parented and hidden so that a later layout pass can
             // reuse them without reattaching their logical trees and reapplying styles. Only trim
             // the pool when it can no longer correspond to the source collection.
-            var logicalChildren = LogicalChildren;
             var trimVisualChildren = children.Count > itemCount;
             var trimLogicalChildren = logicalChildren.Count > itemCount;
 
@@ -1051,17 +1061,33 @@ namespace TreeDataGrid.Controls.A.Primitives
                 }
             }
 
-            _retainedRecycledElementCount = logicalChildren
-                .OfType<Control>()
-                .Count(x => !x.IsVisible && ReferenceEquals(x.Parent, this));
+            var retained = 0;
+            for (var i = 0; i < logicalChildren.Count; ++i)
+            {
+                if (logicalChildren[i] is Control { IsVisible: false } control &&
+                    ReferenceEquals(control.Parent, this))
+                {
+                    ++retained;
+                }
+            }
+
+            _retainedRecycledElementCount = retained;
         }
 
         private void OnItemsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             InvalidateMeasure();
 
+            var countChanged = e.Action is NotifyCollectionChangedAction.Add or
+                NotifyCollectionChangedAction.Remove or
+                NotifyCollectionChangedAction.Reset;
+
             if (_realizedElements is null)
+            {
+                if (countChanged)
+                    OnItemsCountChanged();
                 return;
+            }
 
             var previousVisualValue = _preserveRecycledElementVisualTreeMembership;
             var previousLogicalValue = _preserveRecycledElementLogicalTreeMembership;
@@ -1104,6 +1130,9 @@ namespace TreeDataGrid.Controls.A.Primitives
                 _preserveRecycledElementVisualTreeMembership = previousVisualValue;
                 _preserveRecycledElementLogicalTreeMembership = previousLogicalValue;
             }
+
+            if (countChanged)
+                OnItemsCountChanged();
         }
 
         private void UpdateSpecialElementForInsert(

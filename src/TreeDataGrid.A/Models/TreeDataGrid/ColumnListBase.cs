@@ -21,6 +21,11 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         double MeasuredAutoWidth { get; }
     }
 
+    internal interface IColumnMetadataNotifier
+    {
+        event Action<IColumn, string>? CellMetadataChanged;
+    }
+
     internal interface IColumnViewportEstimator
     {
         (int index, double position) GetOrEstimateColumnAt(
@@ -38,7 +43,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     /// An implementation of <see cref="IColumns"/> that stores its columns in a list.
     /// </summary>
     public class ColumnListBase<TColumn> : NotifyingListBase<TColumn>, IColumns,
-        IColumnLayoutBatch, IColumnViewportEstimator, IColumnFittingPolicy where TColumn : class, IColumn
+        IColumnLayoutBatch, IColumnViewportEstimator, IColumnFittingPolicy, IColumnMetadataNotifier where TColumn : class, IColumn
     {
         private int _actualWidthBatchDepth;
         private bool _actualWidthBatchNeedsFinalMeasure;
@@ -56,6 +61,13 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         private double[]? _nonStarTargets;
         private bool[]? _nonStarReduced;
         private HashSet<IColumn>? _userResizedColumns;
+        private Action<IColumn, string>? _cellMetadataChanged;
+
+        event Action<IColumn, string>? IColumnMetadataNotifier.CellMetadataChanged
+        {
+            add => _cellMetadataChanged += value;
+            remove => _cellMetadataChanged -= value;
+        }
 
         internal int UpdateColumnSizesCount { get; private set; }
 
@@ -292,6 +304,15 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         {
             if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == nameof(IColumn.ActualWidth))
                 _geometryDirty = true;
+
+            if (_cellMetadataChanged is not null &&
+                sender is IColumn column &&
+                (string.IsNullOrEmpty(e.PropertyName) ||
+                 e.PropertyName == nameof(IColumn.CellClasses) ||
+                 e.PropertyName == nameof(IColumn.CellTheme)))
+            {
+                _cellMetadataChanged.Invoke(column, e.PropertyName ?? string.Empty);
+            }
         }
 
         public double GetEstimatedWidth(double constraint)

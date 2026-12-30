@@ -298,7 +298,7 @@ namespace TreeDataGrid.Abstractions
                 _activeSortKeys = null;
                 EnsureTrackingColumns();
                 Sort(comparison!);
-                MultiColumnSortHelper.ApplySingleColumnDirection(Columns, columnBase, direction);
+                MultiColumnSortHelper.ApplySingleColumnDirection(Columns, columnBase, in activeKey);
                 Sorted?.Invoke();
                 return true;
             }

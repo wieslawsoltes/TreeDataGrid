@@ -280,7 +280,10 @@ namespace TreeDataGrid.Controls.A.Primitives
                 (_appliedHeaderToolTip is not null && Equals(currentTip, _appliedHeaderToolTip));
 
             if (!canUpdate)
+            {
+                _appliedHeaderToolTip = null;
                 return;
+            }
 
             if (normalized is not null)
             {

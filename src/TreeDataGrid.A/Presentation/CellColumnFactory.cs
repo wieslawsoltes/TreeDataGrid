@@ -21,14 +21,27 @@ namespace TreeDataGrid.Controls.A.Presentation
         private static TOptions CopyOptions<TValue, TOptions>(Core.Models.ValueColumn<TModel, TValue> column, TOptions options) where TOptions : ColumnOptions<TModel>
         {
             options.CanUserResizeColumn = column.Options.CanUserResizeColumn;
-            options.CanUserSortColumn = column.Options.CanUserSortColumn ??
-                (column.GetComparison(System.ComponentModel.ListSortDirection.Ascending) is not null);
+            options.CanUserSortColumn = column.Options.CanUserSortColumn ?? IsValueColumnSortable(column);
             options.AllowTriStateSorting = column.Options.AllowTriStateSorting;
             options.SortMemberPath = column.SortMemberPath;
             options.MinWidth = column.Options.MinWidth.ToAvalonia();
             options.MaxWidth = column.Options.MaxWidth?.ToAvalonia();
             // Sorting execution belongs to Core; these options mirror sort metadata for UI/events/commands.
             return options;
+        }
+
+        private static bool IsValueColumnSortable<TValue>(Core.Models.ValueColumn<TModel, TValue> column)
+        {
+            if (column.Options.CompareAscending is not null || column.Options.CompareDescending is not null)
+                return true;
+
+            if (typeof(IComparable<TValue>).IsAssignableFrom(typeof(TValue)) ||
+                typeof(IComparable).IsAssignableFrom(typeof(TValue)))
+            {
+                return true;
+            }
+
+            return column.GetComparison(System.ComponentModel.ListSortDirection.Ascending) is not null;
         }
     }
 

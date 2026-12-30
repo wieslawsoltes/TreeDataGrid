@@ -1,7 +1,9 @@
-﻿using System.ComponentModel;
+﻿using System;
+using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Data;
 using Avalonia.Media;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Selection;
@@ -38,6 +40,9 @@ namespace TreeDataGrid.Controls.A.Primitives
         private bool _managesTextTrimming;
         private bool _managesTextWrapping;
         private bool _managesTextAlignment;
+        private IDisposable? _textTrimmingSetter;
+        private IDisposable? _textWrappingSetter;
+        private IDisposable? _textAlignmentSetter;
         private TextBox? _edit;
         private bool _modelValueChanging;
         private TextTrimming _textTrimming = TextTrimming.CharacterEllipsis;
@@ -50,7 +55,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             set
             {
                 if (SetAndRaise(TextTrimmingProperty, ref _textTrimming, value) && _managesTextTrimming && _textBlock is not null)
-                    _textBlock.TextTrimming = value;
+                    ApplyTextTrimming();
             }
         }
 
@@ -60,7 +65,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             set
             {
                 if (SetAndRaise(TextWrappingProperty, ref _textWrapping, value) && _managesTextWrapping && _textBlock is not null)
-                    _textBlock.TextWrapping = value;
+                    ApplyTextWrapping();
             }
         }
 
@@ -90,7 +95,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             set
             {
                 if (SetAndRaise(TextAlignmentProperty, ref _textAlignment, value) && _managesTextAlignment && _textBlock is not null)
-                    _textBlock.TextAlignment = value;
+                    ApplyTextAlignment();
             }
         }
 
@@ -160,6 +165,13 @@ namespace TreeDataGrid.Controls.A.Primitives
         {
             base.OnApplyTemplate(e);
 
+            _textTrimmingSetter?.Dispose();
+            _textTrimmingSetter = null;
+            _textWrappingSetter?.Dispose();
+            _textWrappingSetter = null;
+            _textAlignmentSetter?.Dispose();
+            _textAlignmentSetter = null;
+
             _textBlock = e.NameScope.Find<TextBlock>("PART_TextBlock");
             _managesText = _textBlock is not null && !_textBlock.IsSet(TextBlock.TextProperty);
             _managesTextTrimming = _textBlock is not null && !_textBlock.IsSet(TextBlock.TextTrimmingProperty);
@@ -171,11 +183,11 @@ namespace TreeDataGrid.Controls.A.Primitives
                 if (_managesText)
                     _textBlock.Text = _value;
                 if (_managesTextTrimming)
-                    _textBlock.TextTrimming = _textTrimming;
-                if (_managesTextWrapping)
-                    _textBlock.TextWrapping = _textWrapping;
-                if (_managesTextAlignment)
-                    _textBlock.TextAlignment = _textAlignment;
+                    ApplyTextTrimming();
+                if (_managesTextWrapping && _textWrapping != TextWrapping.NoWrap)
+                    ApplyTextWrapping();
+                if (_managesTextAlignment && _textAlignment != TextAlignment.Left)
+                    ApplyTextAlignment();
             }
 
             if (IsEditing)
@@ -209,6 +221,24 @@ namespace TreeDataGrid.Controls.A.Primitives
                     _modelValueChanging = false;
                 }
             }
+        }
+
+        private void ApplyTextTrimming()
+        {
+            _textTrimmingSetter?.Dispose();
+            _textTrimmingSetter = _textBlock?.SetValue(TextBlock.TextTrimmingProperty, _textTrimming, BindingPriority.Template);
+        }
+
+        private void ApplyTextWrapping()
+        {
+            _textWrappingSetter?.Dispose();
+            _textWrappingSetter = _textBlock?.SetValue(TextBlock.TextWrappingProperty, _textWrapping, BindingPriority.Template);
+        }
+
+        private void ApplyTextAlignment()
+        {
+            _textAlignmentSetter?.Dispose();
+            _textAlignmentSetter = _textBlock?.SetValue(TextBlock.TextAlignmentProperty, _textAlignment, BindingPriority.Template);
         }
     }
 }

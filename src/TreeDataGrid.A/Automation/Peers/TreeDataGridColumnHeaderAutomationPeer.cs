@@ -4,6 +4,9 @@
 using System.ComponentModel;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
+using Avalonia.Controls;
+using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 using TreeDataGrid.Controls.A.Primitives;
 
 namespace TreeDataGrid.Controls.A.Automation.Peers;
@@ -28,7 +31,44 @@ public class TreeDataGridColumnHeaderAutomationPeer : ContentControlAutomationPe
         if (!string.IsNullOrEmpty(name))
             return name;
 
+        if (Owner.Header is string headerText)
+            return headerText;
+
+        if (Owner.Header is Control headerControl)
+            return ExtractControlName(headerControl);
+
         return Owner.Header?.ToString() ?? string.Empty;
+    }
+
+    private static string ExtractControlName(Control control)
+    {
+        var explicitName = AutomationProperties.GetName(control);
+        if (!string.IsNullOrEmpty(explicitName))
+            return explicitName;
+
+        if (control is TextBlock tb && !string.IsNullOrEmpty(tb.Text))
+            return tb.Text;
+
+        if (ControlAutomationPeer.CreatePeerForElement(control) is { } peer)
+        {
+            var peerName = peer.GetName();
+            if (!string.IsNullOrEmpty(peerName))
+                return peerName;
+        }
+
+        foreach (var descendant in control.GetLogicalDescendants())
+        {
+            if (descendant is TextBlock textBlock && !string.IsNullOrEmpty(textBlock.Text))
+                return textBlock.Text;
+        }
+
+        foreach (var descendant in control.GetVisualDescendants())
+        {
+            if (descendant is TextBlock textBlock && !string.IsNullOrEmpty(textBlock.Text))
+                return textBlock.Text;
+        }
+
+        return string.Empty;
     }
 
     protected override string GetHelpTextCore()

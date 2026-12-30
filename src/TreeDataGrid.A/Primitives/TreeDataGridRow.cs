@@ -14,7 +14,7 @@ using TreeDataGrid.Controls.A.Selection;
 
 namespace TreeDataGrid.Controls.A.Primitives
 {
-    [PseudoClasses(":selected", ":odd", ":even")]
+    [PseudoClasses(":selected", ":odd", ":even", ":alternating", ":horizontal-gridline", ":no-selection-highlight")]
     public class TreeDataGridRow : TemplatedControl
     {
         private const double DragDistance = 3;
@@ -57,11 +57,16 @@ namespace TreeDataGrid.Controls.A.Primitives
         private ITreeDataGridRows? _rows;
         private int _rowIndex = -1;
         private int _displayIndex;
+        private sbyte _parity;
         private bool _rowPreparedRaised;
         private List<string>? _transientClasses;
         private Point _mouseDownPosition = s_InvalidPoint;
         private PointerPressedEventArgs? _pressedEventArgs;
         private TreeDataGrid? _treeDataGrid;
+        private bool _alternatingRowsEnabled;
+        private bool _showHorizontalGridLines;
+        private bool _showVerticalGridLines;
+        private bool _hideSelectionHighlight;
 
         public IColumns? Columns
         {
@@ -90,6 +95,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         }
 
         public TreeDataGridCellsPresenter? CellsPresenter { get; private set; }
+        internal bool HasDeferredCells => CellsPresenter?.HasDeferredCells == true;
 
         public int RowIndex
         {
@@ -100,8 +106,21 @@ namespace TreeDataGrid.Controls.A.Primitives
                 {
                     var nextDisplay = value >= 0 ? value + 1 : 0;
                     SetAndRaise(DisplayIndexProperty, ref _displayIndex, nextDisplay);
-                    PseudoClasses.Set(":odd", value >= 0 && (value & 1) == 1);
-                    PseudoClasses.Set(":even", value >= 0 && (value & 1) == 0);
+                    var nextParity = value < 0 ? (sbyte)0 : ((value & 1) == 1 ? (sbyte)2 : (sbyte)1);
+                    if (_parity != nextParity)
+                    {
+                        var oldParity = _parity;
+                        _parity = nextParity;
+                        if (oldParity == 1)
+                            PseudoClasses.Set(":even", false);
+                        else if (oldParity == 2)
+                            PseudoClasses.Set(":odd", false);
+
+                        if (nextParity == 1)
+                            PseudoClasses.Set(":even", true);
+                        else if (nextParity == 2)
+                            PseudoClasses.Set(":odd", true);
+                    }
                 }
             }
         }
@@ -173,7 +192,6 @@ namespace TreeDataGrid.Controls.A.Primitives
             DataContext = rows?[rowIndex].Model;
             IsSelected = selection?.IsRowSelected(rowIndex) ?? false;
             RowIndex = rowIndex;
-            UpdateSelection(selection);
             CellsPresenter?.Realize(rowIndex);
             OnRealized(rowIndex);
             _rowPreparedRaised = false;
@@ -245,7 +263,7 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         internal void FinalizeUnrealize()
         {
-            if (RowIndex < 0)
+            if (RowIndex < 0 && DataContext is not null)
                 DataContext = null;
             CellsPresenter?.FinalizeUnrealize();
         }
@@ -299,6 +317,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             if (CellsPresenter is { })
             {
                 LogicalChildren.Add(CellsPresenter);
+                CellsPresenter.UpdateVisualOptions(_showVerticalGridLines, _hideSelectionHighlight);
             }
 
             if (RowIndex >= 0)
@@ -369,6 +388,39 @@ namespace TreeDataGrid.Controls.A.Primitives
         {
             IsSelected = selection?.IsRowSelected(RowIndex) ?? false;
             CellsPresenter?.UpdateSelection(selection);
+        }
+
+        internal void UpdateVisualOptions(
+            bool alternatingRowsEnabled,
+            bool showHorizontalGridLines,
+            bool showVerticalGridLines,
+            bool hideSelectionHighlight)
+        {
+            if (_alternatingRowsEnabled != alternatingRowsEnabled)
+            {
+                _alternatingRowsEnabled = alternatingRowsEnabled;
+                PseudoClasses.Set(":alternating", alternatingRowsEnabled);
+            }
+
+            if (_showHorizontalGridLines != showHorizontalGridLines)
+            {
+                _showHorizontalGridLines = showHorizontalGridLines;
+                PseudoClasses.Set(":horizontal-gridline", showHorizontalGridLines);
+            }
+
+            if (_hideSelectionHighlight != hideSelectionHighlight)
+            {
+                _hideSelectionHighlight = hideSelectionHighlight;
+                PseudoClasses.Set(":no-selection-highlight", hideSelectionHighlight);
+            }
+
+            _showVerticalGridLines = showVerticalGridLines;
+            CellsPresenter?.UpdateVisualOptions(showVerticalGridLines, hideSelectionHighlight);
+        }
+
+        internal void RefreshColumnMetadata(IColumn column, string propertyName)
+        {
+            CellsPresenter?.RefreshColumnMetadata(column, propertyName);
         }
 
         public void UnrealizeOnItemRemoved()

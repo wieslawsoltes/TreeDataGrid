@@ -30,6 +30,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         private Decorator? _contentContainer;
         private Type? _contentType;
         private TreeDataGridElementFactory? _factory;
+        private TreeDataGridCell? _rebindingInnerCell;
         private int _indent;
         private bool _isExpanded;
         private IExpanderCell? _model;
@@ -100,13 +101,38 @@ namespace TreeDataGrid.Controls.A.Primitives
         public override void BeginRebind()
         {
             base.BeginRebind();
-            (_contentContainer?.Child as TreeDataGridCell)?.BeginRebind();
+            _rebindingInnerCell = _contentContainer?.Child as TreeDataGridCell;
+            _rebindingInnerCell?.BeginRebind();
         }
 
         public override void EndRebind(bool realized)
         {
-            (_contentContainer?.Child as TreeDataGridCell)?.EndRebind(realized);
+            var rebindingInner = _rebindingInnerCell;
+            _rebindingInnerCell = null;
+            if (rebindingInner is not null)
+            {
+                var innerRealized = realized && ReferenceEquals(_contentContainer?.Child, rebindingInner);
+                rebindingInner.EndRebind(innerRealized);
+            }
             base.EndRebind(realized);
+        }
+
+        internal override void FinalizeUnrealize()
+        {
+            (_contentContainer?.Child as TreeDataGridCell)?.FinalizeUnrealize();
+        }
+
+        internal override void RefreshColumnMetadata(IColumn column, string propertyName)
+        {
+            base.RefreshColumnMetadata(column, propertyName);
+            (_contentContainer?.Child as TreeDataGridCell)?.RefreshColumnMetadata(column, propertyName);
+        }
+
+        protected override void OnRowIndexChanged(int oldRowIndex, int newRowIndex)
+        {
+            base.OnRowIndexChanged(oldRowIndex, newRowIndex);
+            if (_contentContainer?.Child is TreeDataGridCell { RowIndex: >= 0 } innerCell)
+                innerCell.UpdateRowIndex(newRowIndex);
         }
 
         protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -127,6 +153,21 @@ namespace TreeDataGrid.Controls.A.Primitives
 
                 if (contentType != _contentType)
                 {
+                    if (_contentContainer.Child is Control oldChild)
+                    {
+                        if (ReferenceEquals(oldChild, _rebindingInnerCell))
+                        {
+                            _rebindingInnerCell.EndRebind(false);
+                            _rebindingInnerCell = null;
+                        }
+
+                        if (oldChild is TreeDataGridCell oldCell)
+                            oldCell.FinalizeUnrealize();
+
+                        _contentContainer.Child = null;
+                        factory.RecycleElement(oldChild);
+                    }
+
                     var element = factory.GetOrCreateElement(innerModel, this);
                     element.IsVisible = true;
                     _contentContainer.Child = element;
@@ -137,6 +178,7 @@ namespace TreeDataGrid.Controls.A.Primitives
                 {
                     if (innerCell is TreeDataGridCell innerGridCell)
                     {
+                        innerGridCell.ManagedColumnMetadata = ManagedColumnMetadata;
                         innerGridCell.RecyclingColumn = (RecyclingColumn as IExpanderColumnInnerProvider)?.InnerColumn;
                     }
                     innerCell.Realize(factory, null, innerModel, ColumnIndex, RowIndex);

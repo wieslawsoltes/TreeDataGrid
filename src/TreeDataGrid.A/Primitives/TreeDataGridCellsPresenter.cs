@@ -19,6 +19,9 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         private ITreeDataGridRows? _rows;
         private bool _rebindRealizedCells;
+        private bool _hasUnfinalizedRecycledCells;
+        private bool _showVerticalGridLines;
+        private bool _hideSelectionHighlight;
         private TreeDataGrid? _ownerGrid;
         private TreeDataGridRowsPresenter? _parentRowsPresenter;
 
@@ -38,6 +41,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         }
 
         public int RowIndex { get; private set; } = -1;
+        internal bool HasDeferredCells => _rebindRealizedCells;
 
         protected override Orientation Orientation => Orientation.Horizontal;
 
@@ -108,7 +112,9 @@ namespace TreeDataGrid.Controls.A.Primitives
         {
             var model = _rows!.RealizeCell(column, index, RowIndex);
             var cell = (TreeDataGridCell)GetElementFromFactory(model, index, this);
+            cell.ManagedColumnMetadata = Items is IColumnMetadataNotifier;
             cell.RecyclingColumn = column;
+            cell.UpdateVisualOptions(_showVerticalGridLines && index < (Items?.Count ?? 0) - 1, _hideSelectionHighlight);
             cell.Realize(ElementFactory!, GetSelection(), model, index, RowIndex);
             return cell;
         }
@@ -116,7 +122,9 @@ namespace TreeDataGrid.Controls.A.Primitives
         protected override void RealizeElement(Control element, IColumn column, int index)
         {
             var cell = (TreeDataGridCell)element;
+            cell.ManagedColumnMetadata = Items is IColumnMetadataNotifier;
             cell.RecyclingColumn = column;
+            cell.UpdateVisualOptions(_showVerticalGridLines && index < (Items?.Count ?? 0) - 1, _hideSelectionHighlight);
 
             if (cell.ColumnIndex == index && cell.RowIndex == RowIndex)
             {
@@ -142,12 +150,15 @@ namespace TreeDataGrid.Controls.A.Primitives
             var rowIndex = cell.RowIndex;
             var column = cell.RecyclingColumn;
             cell.Unrealize();
+            _hasUnfinalizedRecycledCells = true;
+            if (_showVerticalGridLines)
+                cell.UpdateVisualOptions(false, _hideSelectionHighlight);
             if (RowIndex < 0 || column is null || _rows is not IRecyclingCellRows pool ||
                 !pool.TryRecycleCell(column, model))
             {
                 _rows!.UnrealizeCell(model, columnIndex, rowIndex);
             }
-            ChildIndexChanged?.Invoke(this, new ChildIndexChangedEventArgs(element, cell.RowIndex));
+            ChildIndexChanged?.Invoke(this, new ChildIndexChangedEventArgs(element, cell.ColumnIndex));
         }
 
         protected override void UnrealizeElementOnItemRemoved(Control element)
@@ -157,17 +168,28 @@ namespace TreeDataGrid.Controls.A.Primitives
             var cell = (TreeDataGridCell)element;
             _rows!.UnrealizeCell(cell.Model!, cell.ColumnIndex, cell.RowIndex);
             cell.Unrealize();
-            ChildIndexChanged?.Invoke(this, new ChildIndexChangedEventArgs(element, cell.RowIndex));
+            _hasUnfinalizedRecycledCells = true;
+            if (_showVerticalGridLines)
+                cell.UpdateVisualOptions(false, _hideSelectionHighlight);
+            ChildIndexChanged?.Invoke(this, new ChildIndexChangedEventArgs(element, cell.ColumnIndex));
         }
 
         protected override void FinalizeRecycledElement(Control element)
         {
-            if (element is TreeDataGridTemplateCell cell)
-                cell.FinalizeUnrealize();
+            (element as TreeDataGridCell)?.FinalizeUnrealize();
+        }
+
+        protected override void OnItemsCountChanged()
+        {
+            if (_showVerticalGridLines)
+                ApplyVisualOptionsToRealizedCells();
+            ChildIndexChanged?.Invoke(this, ChildIndexChangedEventArgs.TotalCountChanged);
         }
 
         protected override void UpdateElementIndex(Control element, int oldIndex, int newIndex)
         {
+            if (element is TreeDataGridCell cell && _showVerticalGridLines)
+                cell.UpdateVisualOptions(newIndex >= 0 && newIndex < (Items?.Count ?? 0) - 1, _hideSelectionHighlight);
             ChildIndexChanged?.Invoke(this, new ChildIndexChangedEventArgs(element, newIndex));
         }
 
@@ -189,6 +211,43 @@ namespace TreeDataGrid.Controls.A.Primitives
             }
         }
 
+        internal void UpdateVisualOptions(bool showVerticalGridLines, bool hideSelectionHighlight)
+        {
+            if (_showVerticalGridLines == showVerticalGridLines &&
+                _hideSelectionHighlight == hideSelectionHighlight)
+            {
+                return;
+            }
+
+            _showVerticalGridLines = showVerticalGridLines;
+            _hideSelectionHighlight = hideSelectionHighlight;
+            ApplyVisualOptionsToRealizedCells();
+        }
+
+        internal void RefreshColumnMetadata(IColumn column, string propertyName)
+        {
+            var elements = RealizedElements;
+            for (var i = 0; i < elements.Count; ++i)
+            {
+                if (elements[i] is TreeDataGridCell { RowIndex: >= 0, ColumnIndex: >= 0 } cell)
+                    cell.RefreshColumnMetadata(column, propertyName);
+            }
+        }
+
+        private void ApplyVisualOptionsToRealizedCells()
+        {
+            var itemsCount = Items?.Count ?? 0;
+            var elements = RealizedElements;
+            for (var i = 0; i < elements.Count; ++i)
+            {
+                if (elements[i] is TreeDataGridCell cell)
+                {
+                    var showVertical = _showVerticalGridLines && cell.ColumnIndex >= 0 && cell.ColumnIndex < itemsCount - 1;
+                    cell.UpdateVisualOptions(showVertical, _hideSelectionHighlight);
+                }
+            }
+        }
+
         internal void UnrealizeOnRowRemoved()
         {
             if (RowIndex == -1)
@@ -198,11 +257,13 @@ namespace TreeDataGrid.Controls.A.Primitives
             RecycleAllElementsOnItemRemoved(
                 preserveVisualTreeMembership: true,
                 preserveLogicalTreeMembership: true);
+            FinalizeRecycledCells();
         }
 
         internal void FinalizeUnrealize()
         {
             RecycleDeferredCells();
+            FinalizeRecycledCells();
         }
 
         protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
@@ -219,9 +280,24 @@ namespace TreeDataGrid.Controls.A.Primitives
             // already leaving the visual tree, so preserving the internal subtree avoids removing
             // and re-adding the same controls (and reapplying their styles) on reattachment.
             RecycleDeferredCells();
+            FinalizeRecycledCells();
             _parentRowsPresenter = null;
             _ownerGrid = null;
             base.OnDetachedFromVisualTree(e);
+        }
+
+        private void FinalizeRecycledCells()
+        {
+            if (!_hasUnfinalizedRecycledCells)
+                return;
+
+            _hasUnfinalizedRecycledCells = false;
+            var logicalChildren = LogicalChildren;
+            for (var i = 0; i < logicalChildren.Count; ++i)
+            {
+                if (logicalChildren[i] is TreeDataGridCell { IsVisible: false } cell)
+                    cell.FinalizeUnrealize();
+            }
         }
 
         private void RebindRealizedCells()
@@ -240,6 +316,8 @@ namespace TreeDataGrid.Controls.A.Primitives
             }
 
             var selection = GetSelection();
+            var managedMetadata = items is IColumnMetadataNotifier;
+            var itemsCount = items.Count;
 
             for (var i = 0; i < elements.Count; ++i)
             {
@@ -256,8 +334,10 @@ namespace TreeDataGrid.Controls.A.Primitives
                 {
                     cell.BeginRebind();
                     cell.Unrealize();
+                    cell.ManagedColumnMetadata = managedMetadata;
                     cell.RecyclingColumn = items[columnIndex];
-                    ChildIndexChanged?.Invoke(this, new ChildIndexChangedEventArgs(cell, cell.RowIndex));
+                    cell.UpdateVisualOptions(_showVerticalGridLines && columnIndex < itemsCount - 1, _hideSelectionHighlight);
+                    ChildIndexChanged?.Invoke(this, new ChildIndexChangedEventArgs(cell, cell.ColumnIndex));
 
                     if (_rows is IReusableCellRows reusableRows &&
                         reusableRows.TryReuseCell(items[columnIndex], model, RowIndex))

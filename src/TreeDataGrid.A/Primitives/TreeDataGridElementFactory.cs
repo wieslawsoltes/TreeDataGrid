@@ -12,6 +12,7 @@ namespace TreeDataGrid.Controls.A.Primitives
 {
     public class TreeDataGridElementFactory
     {
+        private static readonly string s_rowRecycleKey = typeof(TreeDataGridRow).FullName!;
         private readonly Dictionary<object, RecyclePool> _recyclePools = new();
 
         public Control GetOrCreateElement(object? data, Control parent)
@@ -36,7 +37,7 @@ namespace TreeDataGrid.Controls.A.Primitives
 
             if (!_recyclePools.TryGetValue(recycleKey, out var pool))
             {
-                pool = new();
+                pool = new(string.Equals(recycleKey as string, s_rowRecycleKey, StringComparison.Ordinal));
                 _recyclePools.Add(recycleKey, pool);
             }
 
@@ -100,10 +101,16 @@ namespace TreeDataGrid.Controls.A.Primitives
             // Each pooled element is indexed both by its current parent and, when it can be
             // reparented, by the fallback list. Weak, intrusive entries make both removals O(1)
             // without allocating on each recycle or retaining controls after they are checked out.
+            private readonly bool _isRowPool;
             private readonly ConditionalWeakTable<Control, Entry> _entries = new();
             private readonly Dictionary<StyledElement, ParentBucket> _byParent = new();
             private Entry? _fallbackFirst;
             private Entry? _fallbackLast;
+
+            public RecyclePool(bool isRowPool)
+            {
+                _isRowPool = isRowPool;
+            }
 
             public void Add(Control element)
             {
@@ -137,7 +144,24 @@ namespace TreeDataGrid.Controls.A.Primitives
                 Entry? entry = null;
 
                 if (_byParent.TryGetValue(parent, out var parentBucket))
+                {
                     entry = parentBucket.First;
+                    if (_isRowPool &&
+                        entry is not null &&
+                        entry.Element is TreeDataGridRow firstRow &&
+                        !firstRow.HasDeferredCells &&
+                        parentBucket.Last is { Element: TreeDataGridRow { HasDeferredCells: true } })
+                    {
+                        for (var candidate = entry.ParentNext; candidate is not null; candidate = candidate.ParentNext)
+                        {
+                            if (candidate.Element is TreeDataGridRow { HasDeferredCells: true })
+                            {
+                                entry = candidate;
+                                break;
+                            }
+                        }
+                    }
+                }
 
                 entry ??= _fallbackFirst;
 

@@ -140,9 +140,9 @@ namespace TreeDataGrid.Controls.A.Selection
                         && IsHierarchical && anchorRowIndex > 0)
                     {
                         var newIndex = ModelIndexToRowIndex(AnchorIndex[..^1]);
-                        UpdateSelection(sender, newIndex, true);
+                        var changed = UpdateSelection(sender, newIndex, true);
                         FocusRow(sender, sender.RowsPresenter.BringIntoView(newIndex));
-                        if (IsRowSelected(newIndex))
+                        if (changed && IsRowSelected(newIndex))
                             sender.OnKeyboardNavigationRowChanged(newIndex);
                     }
 
@@ -150,9 +150,9 @@ namespace TreeDataGrid.Controls.A.Selection
                        && IsHierarchical && anchorRowIndex >= 0 && GetRow(anchorRowIndex) is Core.Models.IExpander { IsExpanded: true })
                     {
                         var newIndex = anchorRowIndex + 1;
-                        UpdateSelection(sender, newIndex, true);
+                        var changed = UpdateSelection(sender, newIndex, true);
                         sender.RowsPresenter.BringIntoView(newIndex);
-                        if (IsRowSelected(newIndex))
+                        if (changed && IsRowSelected(newIndex))
                             sender.OnKeyboardNavigationRowChanged(newIndex);
                     }
                 }
@@ -264,11 +264,11 @@ namespace TreeDataGrid.Controls.A.Selection
                 return false;
             }
 
-            void UpdateSelectionAndBringIntoView(int newIndex)
+            void UpdateSelectionAndBringIntoView(int newIndex, int previousSelectedIndex)
             {
-                UpdateSelection(sender, newIndex, true);
+                var changed = UpdateSelection(sender, newIndex, true);
                 FocusRow(sender, sender.RowsPresenter?.BringIntoView(newIndex));
-                if (IsRowSelected(newIndex))
+                if (changed && newIndex != previousSelectedIndex && IsRowSelected(newIndex))
                     sender.OnKeyboardNavigationRowChanged(newIndex);
                 e.Handled = true;
             }
@@ -298,7 +298,7 @@ namespace TreeDataGrid.Controls.A.Selection
                             sender.TryGetRow(selectedIndex) is TreeDataGridRow row &&
                             IsRowFullyVisibleToUser(row))
                         {
-                            UpdateSelectionAndBringIntoView(newIndex);
+                            UpdateSelectionAndBringIntoView(newIndex, selectedIndex);
                             return;
                         }
                         else if (childrenCount + selectedIndex - 1 <= sender.RowsPresenter.Items.Count)
@@ -326,7 +326,7 @@ namespace TreeDataGrid.Controls.A.Selection
                             sender.TryGetRow(selectedIndex) is TreeDataGridRow row &&
                             IsRowFullyVisibleToUser(row))
                         {
-                            UpdateSelectionAndBringIntoView(newIndex);
+                            UpdateSelectionAndBringIntoView(newIndex, selectedIndex);
                             return;
                         }
                         else if (isIndexSet && selectedIndex - childrenCount + 2 > 0)
@@ -338,7 +338,7 @@ namespace TreeDataGrid.Controls.A.Selection
                             newIndex = 0;
                         }
                     }
-                    UpdateSelectionAndBringIntoView(newIndex);
+                    UpdateSelectionAndBringIntoView(newIndex, selectedIndex);
                 }
             }
         }
@@ -429,7 +429,7 @@ namespace TreeDataGrid.Controls.A.Selection
             e.Handled = true;
         }
 
-        private void UpdateSelection(
+        private bool UpdateSelection(
             TreeDataGrid treeDataGrid,
             int rowIndex,
             bool select = true,
@@ -440,7 +440,7 @@ namespace TreeDataGrid.Controls.A.Selection
             var modelIndex = RowIndexToModelIndex(rowIndex);
 
             if (modelIndex == default)
-                return;
+                return false;
 
             var mode = SingleSelect ? SelectionMode.Single : SelectionMode.Multiple;
             var multi = (mode & SelectionMode.Multiple) != 0;
@@ -450,12 +450,18 @@ namespace TreeDataGrid.Controls.A.Selection
             if (!select)
             {
                 if (IsSelected(modelIndex) && !treeDataGrid.QueryCancelSelection())
+                {
                     Deselect(modelIndex);
+                    return true;
+                }
             }
             else if (rightButton)
             {
                 if (IsSelected(modelIndex) == false && !treeDataGrid.QueryCancelSelection())
+                {
                     SelectedIndex = modelIndex;
+                    return true;
+                }
             }
             else if (range)
             {
@@ -479,6 +485,8 @@ namespace TreeDataGrid.Controls.A.Selection
                             i += step;
                         }
                     }
+
+                    return true;
                 }
             }
             else if (multi && toggle)
@@ -489,18 +497,27 @@ namespace TreeDataGrid.Controls.A.Selection
                         Deselect(modelIndex);
                     else
                         Select(modelIndex);
+                    return true;
                 }
             }
             else if (toggle)
             {
                 if (!treeDataGrid.QueryCancelSelection())
+                {
                     SelectedIndex = (SelectedIndex == modelIndex) ? -1 : modelIndex;
+                    return true;
+                }
             }
             else if (SelectedIndex != modelIndex || Count > 1)
             {
                 if (!treeDataGrid.QueryCancelSelection())
+                {
                     SelectedIndex = modelIndex;
+                    return true;
+                }
             }
+
+            return false;
         }
 
         private bool TryKeyExpandCollapse(
@@ -561,13 +578,11 @@ namespace TreeDataGrid.Controls.A.Selection
             }
 
             if (newRowIndex != currentRowIndex)
-                UpdateSelection(treeDataGrid, newRowIndex, true, rangeModifier);
-
-            if (newRowIndex != currentRowIndex)
             {
+                var changed = UpdateSelection(treeDataGrid, newRowIndex, true, rangeModifier);
                 treeDataGrid.RowsPresenter?.BringIntoView(newRowIndex);
                 FocusRow(treeDataGrid, treeDataGrid.TryGetRow(newRowIndex));
-                if (IsRowSelected(newRowIndex))
+                if (changed && IsRowSelected(newRowIndex))
                     treeDataGrid.OnKeyboardNavigationRowChanged(newRowIndex);
                 return true;
             }

@@ -107,7 +107,8 @@ public sealed partial class MainWindow : Window
 
     private void ScrollShowcaseToLast(object? sender, RoutedEventArgs e)
     {
-        var last = ViewModel.CountryItems.LastOrDefault();
+        var rows = ViewModel.ShowcaseSource.Rows;
+        var last = rows.Count > 0 ? rows[^1].Model : null;
         if (last is not null)
             this.FindControl<TreeDataGridControl>("ShowcaseCoreGrid")?.ScrollIntoView(last, focusRow: true);
     }

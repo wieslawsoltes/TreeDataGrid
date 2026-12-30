@@ -16,7 +16,7 @@ using TreeDataGrid.Controls.A.Selection;
 
 namespace TreeDataGrid.Controls.A.Primitives
 {
-    [PseudoClasses(":editing")]
+    [PseudoClasses(":editing", ":selected", ":vertical-gridline", ":no-selection-highlight")]
     public abstract class TreeDataGridCell : TemplatedControl, ITreeDataGridCell,
         INaturalWidthMeasureCache
     {
@@ -27,11 +27,15 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         private static readonly Point s_invalidPoint = new Point(double.NaN, double.NaN);
         private bool _isSelected;
+        private bool _hasVerticalGridLine;
+        private bool _hideSelectionHighlight;
         private TreeDataGrid? _treeDataGrid;
         private Point _pressedPoint = s_invalidPoint;
         private List<string>? _appliedCellClasses;
         private ControlTheme? _appliedCellTheme;
+        private IColumn? _appliedMetadataColumn;
         private IColumn? _subscribedMetadataColumn;
+        private PropertyChangedEventHandler? _metadataPropertyChangedHandler;
         private bool _isRebinding;
 
         static TreeDataGridCell()
@@ -46,6 +50,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         protected bool IsRebinding => _isRebinding;
         public ICell? Model { get; private set; }
         internal IColumn? RecyclingColumn { get; set; }
+        internal bool ManagedColumnMetadata { get; set; }
         Size? INaturalWidthMeasureCache.NaturalDesiredSize { get; set; }
 
         public bool IsSelected
@@ -101,7 +106,8 @@ namespace TreeDataGrid.Controls.A.Primitives
             Model = model;
             ((INaturalWidthMeasureCache)this).NaturalDesiredSize = null;
             IsSelected = selection?.IsCellSelected(columnIndex, rowIndex) ?? false;
-            AttachColumnMetadata(RecyclingColumn);
+            if (_appliedMetadataColumn is not null || RecyclingColumn is not null)
+                AttachColumnMetadata(RecyclingColumn);
 
             _treeDataGrid?.RaiseCellPrepared(this, columnIndex, RowIndex);
         }
@@ -109,12 +115,31 @@ namespace TreeDataGrid.Controls.A.Primitives
         public virtual void Unrealize()
         {
             _treeDataGrid?.RaiseCellClearing(this, ColumnIndex, RowIndex);
-            if (!_isRebinding)
+            if (!_isRebinding && _appliedMetadataColumn is not null)
                 DetachColumnMetadata();
             ColumnIndex = RowIndex = -1;
             Model = null;
             RecyclingColumn = null;
             ((INaturalWidthMeasureCache)this).NaturalDesiredSize = null;
+        }
+
+        internal virtual void FinalizeUnrealize()
+        {
+        }
+
+        internal void UpdateVisualOptions(bool showVerticalGridLine, bool hideSelectionHighlight)
+        {
+            if (_hasVerticalGridLine != showVerticalGridLine)
+            {
+                _hasVerticalGridLine = showVerticalGridLine;
+                PseudoClasses.Set(":vertical-gridline", showVerticalGridLine);
+            }
+
+            if (_hideSelectionHighlight != hideSelectionHighlight)
+            {
+                _hideSelectionHighlight = hideSelectionHighlight;
+                PseudoClasses.Set(":no-selection-highlight", hideSelectionHighlight);
+            }
         }
 
         protected override AutomationPeer OnCreateAutomationPeer()
@@ -363,32 +388,89 @@ namespace TreeDataGrid.Controls.A.Primitives
                 IsEffectivelySelected : true;
         }
 
+        internal virtual void RefreshColumnMetadata(IColumn column, string propertyName)
+        {
+            if (_appliedMetadataColumn is null || !MatchesMetadataColumn(_appliedMetadataColumn, column))
+                return;
+
+            if (string.IsNullOrEmpty(propertyName) || propertyName == nameof(IColumn.CellClasses))
+                ApplyCellClasses(_appliedMetadataColumn);
+            if (string.IsNullOrEmpty(propertyName) || propertyName == nameof(IColumn.CellTheme))
+                ApplyCellTheme(_appliedMetadataColumn.CellTheme);
+        }
+
+        private static bool MatchesMetadataColumn(IColumn cellColumn, IColumn changedColumn)
+        {
+            if (ReferenceEquals(cellColumn, changedColumn))
+                return true;
+            if (cellColumn is IExpanderColumnInnerProvider cellExpander &&
+                ReferenceEquals(cellExpander.InnerColumn, changedColumn))
+                return true;
+            if (changedColumn is IExpanderColumnInnerProvider changedExpander &&
+                ReferenceEquals(cellColumn, changedExpander.InnerColumn))
+                return true;
+            return false;
+        }
+
         private void AttachColumnMetadata(IColumn? column)
         {
-            if (ReferenceEquals(_subscribedMetadataColumn, column))
+            if (ReferenceEquals(_appliedMetadataColumn, column))
                 return;
+
+            if (column is null)
+            {
+                DetachColumnMetadata();
+                return;
+            }
+
+            if (ManagedColumnMetadata)
+            {
+                if (_subscribedMetadataColumn is not null)
+                {
+                    _subscribedMetadataColumn.PropertyChanged -= _metadataPropertyChangedHandler;
+                    _subscribedMetadataColumn = null;
+                }
+
+                _appliedMetadataColumn = column;
+
+                if (column.CellClasses is null &&
+                    column.CellTheme is null &&
+                    (_appliedCellClasses is null || _appliedCellClasses.Count == 0) &&
+                    _appliedCellTheme is null)
+                {
+                    return;
+                }
+
+                ApplyCellClasses(column);
+                ApplyCellTheme(column.CellTheme);
+                return;
+            }
 
             DetachColumnMetadata();
 
-            if (column is null)
-                return;
-
+            _appliedMetadataColumn = column;
             _subscribedMetadataColumn = column;
-            column.PropertyChanged += OnMetadataColumnPropertyChanged;
+            _metadataPropertyChangedHandler ??= OnMetadataColumnPropertyChanged;
+            column.PropertyChanged += _metadataPropertyChangedHandler;
             ApplyCellClasses(column);
             ApplyCellTheme(column.CellTheme);
         }
 
         private void DetachColumnMetadata()
         {
+            _appliedMetadataColumn = null;
+
             if (_subscribedMetadataColumn is not null)
             {
-                _subscribedMetadataColumn.PropertyChanged -= OnMetadataColumnPropertyChanged;
+                _subscribedMetadataColumn.PropertyChanged -= _metadataPropertyChangedHandler;
                 _subscribedMetadataColumn = null;
             }
 
-            ClearAppliedCellClasses();
-            ApplyCellTheme(null);
+            if (_appliedCellClasses is { Count: > 0 })
+                ClearAppliedCellClasses();
+
+            if (_appliedCellTheme is not null)
+                ApplyCellTheme(null);
         }
 
         private void OnMetadataColumnPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -396,9 +478,9 @@ namespace TreeDataGrid.Controls.A.Primitives
             if (_subscribedMetadataColumn is null)
                 return;
 
-            if (e.PropertyName == nameof(IColumn.CellClasses))
+            if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == nameof(IColumn.CellClasses))
                 ApplyCellClasses(_subscribedMetadataColumn);
-            else if (e.PropertyName == nameof(IColumn.CellTheme))
+            if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == nameof(IColumn.CellTheme))
                 ApplyCellTheme(_subscribedMetadataColumn.CellTheme);
         }
 
