@@ -131,7 +131,7 @@ def review(baseline: dict, target: dict, differences: list[dict], summary: dict)
 def source_inventory(root: Path) -> dict:
     # Audit scope is tracked source, not stale bin/obj or generated build output.
     paths = subprocess.check_output(['git', 'ls-files', '-z', '--', 'src/TreeDataGrid.Abstractions',
-        'src/Avalonia.Controls.TreeDataGrid', 'src/TreeDataGrid.Uno'], cwd=root).decode().split('\0')
+        'src/TreeDataGrid.A', 'src/TreeDataGrid.Uno'], cwd=root).decode().split('\0')
     files, boundaries = [], []
     pattern = re.compile(r'\b(?:NotImplementedException|PlatformNotSupportedException|TODO|FIXME)\b')
     for name in sorted(filter(None, paths)):

@@ -12,11 +12,30 @@ TreeDataGrid virtualization:
 - collection insert/remove and move bursts inside the realized range; and
 - repeated visual-tree detach/reattach cycles.
 
-Run it from the repository root:
+Run the Avalonia suite from the repository root:
 
 ```sh
 ./benchmarks/run-benchmarks.sh \
   --filter '*' --exporters json --artifacts artifacts/benchmarks/current
+```
+
+Run the matching Uno Platform suite (`benchmarks/TreeDataGrid.Uno.Benchmarks`, covering all
+geometry, column layout, width batching, element factory, neutral source, template cell
+recycling, first layout, high-density mixed scrolling, and virtualization scenarios on live
+Uno Skia desktop):
+
+```sh
+# Full BenchmarkDotNet run (in-process on the Uno UI thread)
+./benchmarks/run-uno-benchmarks.sh --filter '*'
+
+# Fast deterministic summary across all benchmark cases
+./benchmarks/run-uno-benchmarks.sh --quick
+
+# Paired Core vs Fluent column vertical scroll comparison
+./benchmarks/run-uno-benchmarks.sh --paired-vertical-scroll
+
+# Paired Avalonia vs Uno native layout comparison
+python3 build/run-native-parity.py --local --pairs 2 --columns 64 --iterations 25 --max-ratio 1.10 --report-only
 ```
 
 Use the same machine, .NET runtime, build configuration, and benchmark commit when

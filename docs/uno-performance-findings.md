@@ -14,7 +14,36 @@ block's pixels in 240 states and roughly halved scrolling time, but it reproduce
 internal text layout and read Uno internals through reflection, so it was removed in favour
 of fixes in Uno. Measurements from that prototype are labelled as such below.
 
-## Versions and method
+## Uno 7.0.65 update and ported benchmark suite
+
+Upgrading to `Uno.Sdk` `7.0.22` / `Uno.WinUI` `7.0.65` (`SkiaSharp` `4.156.0`) and optimizing
+`TreeDataGrid.Uno`'s hot paths (skipping redundant collapsed header `ScrollViewer.ChangeView`
+sync during scrolls, caching hot visual/selection/text `DependencyProperty` values, avoiding
+duplicate cell-selection updates on recycled rows, fast-pathing `VisualStateManager.GoToState`
+transitions, and pooling empty recycle buckets in `TreeDataGridElementFactory`) delivered
+significant improvements:
+
+- **Layout rounding (finding #3):** Uno 7.0 now rounds layout midpoints away from zero
+  (`Math.Floor(x * scale + 0.5) / scale`), matching WinUI 3; `TreeDataGridCellContentPanel`
+  was updated accordingly.
+- **Uno BenchmarkDotNet port (`benchmarks/TreeDataGrid.Uno.Benchmarks`):** all Avalonia
+  benchmark classes (`ColumnGeometry`, `ColumnLayout`, `ColumnWidthBatch`, `ElementFactory`,
+  `NeutralSource`, `TemplateCellRecycling`, `FirstLayout`, `HighDensityScrolling`,
+  `Virtualization`, and `PairedScrollComparison`) run natively on Uno Skia desktop.
+  - `ElementFactory.SameParentReuse`: `40 B/op` → `0 B/op` (`pool=1000`: `0.318 us/op` → `0.151 us/op`).
+  - `Virtualization.CollectionMoveBurst`: `103.3 us/op` → `60.7 us/op` (41% faster).
+- **Paired native parity (`build/run-native-parity.py`, macOS arm64, 2 AB/BA pairs, 64 cols × 10k rows, Uno 7.0.65 vs Avalonia 12.2):**
+
+| Operation | Avalonia ms | Uno ms | Time ratio (Uno ÷ Avalonia) | Allocation ratio |
+| --- | ---: | ---: | ---: | ---: |
+| `replace-visible-row` | 1.297 | 1.079 | 0.83 | 0.94 |
+| `resize-visible-column` | 1.199 | 1.049 | 0.87 | 0.77 |
+| `sort` | 14.730 | 15.174 | 1.03 | 0.22 |
+| `distant-diagonal-scroll` | 2.284 | 4.250 | 1.86 | 0.80 |
+| `scroll-y` | 0.646 | 1.288 | 1.99 | 0.81 |
+| `scroll-x` | 0.490 | 1.583 | 3.23 | 0.50 |
+
+## Versions and method (initial Uno 6.7 profiling)
 
 | Component | Version |
 | --- | --- |

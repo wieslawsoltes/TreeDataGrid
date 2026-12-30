@@ -5,8 +5,8 @@ using System.Linq;
 using Xunit;
 using Xunit.Abstractions;
 using A = Avalonia.Controls.Selection;
-using C = TreeDataGridCore.Selection;
-using UC = Uno.Controls.Models.TreeDataGrid;
+using C = TreeDataGrid.Abstractions.Selection;
+using UC = TreeDataGrid.Controls.Uno.Models.TreeDataGrid;
 
 namespace TreeDataGrid.Parity.Tests;
 
@@ -197,8 +197,8 @@ public sealed class FlatSelectionParityTests(ITestOutputHelper output)
         using var first = new UC.TextColumn<Item, string>("First", x => x.Name);
         using var second = new UC.TextColumn<Item, string>("Second", x => x.Name);
         columns.Add(first); columns.Add(second);
-        var model = new Uno.Controls.Selection.TreeDataGridColumnSelectionModel(columns) { SingleSelect = false };
-        Uno.Controls.Selection.ITreeDataGridColumnSelectionModel contract = model;
+        var model = new TreeDataGrid.Controls.Uno.Selection.TreeDataGridColumnSelectionModel(columns) { SingleSelect = false };
+        TreeDataGrid.Controls.Uno.Selection.ITreeDataGridColumnSelectionModel contract = model;
         Assert.IsAssignableFrom<C.ISelectionModel>(contract);
         Assert.Same(columns, model.Source);
         contract.SelectRange(0, 1);

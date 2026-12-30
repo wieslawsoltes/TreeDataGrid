@@ -1,9 +1,9 @@
 # Uno port on the shared Core
 
 `TreeDataGrid.Uno` is the Uno Platform (WinUI API) presentation of TreeDataGrid,
-parallel to `TreeDataGrid.Controls.Avalonia`. Both use the same `TreeDataGrid.Abstractions`
-package: sources, rows, columns, sorting, filtering, expansion and row/cell selection are
-the Core objects themselves, not copies.
+parallel to `TreeDataGrid.A` (`TreeDataGrid.Controls.A`). Both use the same
+`TreeDataGrid.Abstractions` package: sources, rows, columns, sorting, filtering, expansion
+and row/cell selection are the Core objects themselves, not copies.
 
 The port's goal is functional parity with the Avalonia control. This page records what is
 done, how it is validated, and what remains.
@@ -13,7 +13,7 @@ done, how it is validated, and what remains.
 | Package | Contents |
 | --- | --- |
 | `TreeDataGrid.Abstractions` | Framework-neutral sources, rows, columns, selection (namespace `TreeDataGrid.Abstractions`) |
-| `TreeDataGrid.Uno` | The Uno control, primitives, columns, themes (namespace `TreeDataGrid.Controls.Uno`, parallel to `Avalonia.Controls`) |
+| `TreeDataGrid.Uno` | The Uno control, primitives, columns, themes (namespace `TreeDataGrid.Controls.Uno`, parallel to `TreeDataGrid.Controls.A`) |
 
 The Uno package is released with the others (see `.github/workflows/release.yml`). It
 contains three builds:
@@ -85,21 +85,34 @@ Explicit prefixes (`xmlns:tdg="using:TreeDataGrid.Controls.Uno"`) keep working, 
 `TreeDataGridImplicitXamlNamespaces=false` turns the copies off. XAML loaded at runtime with
 `XamlReader.Load` still needs explicit prefixes.
 
-Ported Avalonia code needs these substitutions: `Avalonia.Controls` → `TreeDataGrid.Controls.Uno` for the
+Ported Avalonia code needs these substitutions: `TreeDataGrid.Controls.A` → `TreeDataGrid.Controls.Uno` for the
 control, columns and primitives, and `TreeDataGrid.Abstractions` for sources, `IndexPath`, `CellIndex`,
 rows and selection models. Column guides:
 [typed columns](uno-typed-column-contract.md) ·
 [custom value columns](uno-custom-value-columns.md) ·
 [tri-state sorting](uno-tristate-sorting.md).
 
+## Feature parity with `TreeDataGrid.A` (1.0.0)
+
+In addition to core virtualization, flat/hierarchical sources, editing, drag/drop, incremental text search, and automation peers, `TreeDataGrid.Uno` includes full parity with the `1.0.0` `TreeDataGrid.A` feature set (targeting `Uno.Sdk` `7.0.22` / `Uno.WinUI` `7.0.65` and `SkiaSharp` `4.156.0`):
+
+- Declarative live column metadata updates (`Header`, `Width`, `MinWidth`, `MaxWidth`, `IsVisible`, `HeaderTemplate`, `AutomationId`, `CellStyle`, `SortMemberPath`, `CanUserResize`, `CanUserSortColumn`, `AllowTriStateSorting`) without recreating the presentation.
+- Multi-column declarative sorting (`SortDescriptions`, `TreeDataGridSortDescription`, `AllowTriStateSorting`, `CanUserResetSort`, `ColumnSorting` cancelable event, `SortCommand`, `ResetSortCommand`, `SortBy`, `ClearSort`).
+- Two-way `SelectedItem` / `SelectedItems` synchronization and `PreserveSelectionOnSourceReset`.
+- `ScrollIntoView(object item, ...)` with automatic ancestor expansion on collapsed hierarchical items and deferred scroll execution.
+- `ColumnFittingMode` (`Standard`, `FitToViewport`), `GridLinesVisibility` (`None`, `Horizontal`, `Vertical`, `All`), `AreAlternatingRowsEnabled`, `ShowSelectionHighlight`, and `RowNumberColumn` / `TreeDataGridRowNumberColumn` (`DisplayIndex`).
+- Row activation (`RowActivated`, `RowActivationCommand`, `RowActivationCommandParameter`, `RowActivationGestures`, `IgnoreRowActivation` attached property).
+- `Enter` and `Space` cell edit gestures (`BeginEditGestures`), recycled expander template measure invalidation, and per-cell disabling (`IsEnabledSelector` and `IsEnabledBinding`) with live INPC updates and active-edit cancellation.
+
 ## Samples
 
-`samples/TreeDataGridUnoSample` opens the same eight-tab demo as `samples/TreeDataGridDemo`
-(Template Column Reuse, People, Countries, Find Displayed Row, BringIntoView, Files,
-Wikipedia, Drag/Drop) with the same view models and column configuration. `--smoke`,
-`--suite <name>` and `--harness` run the validation harness instead. `TDG_START_TAB=<index>`
-opens a tab, and `TDG_TOUR=1` runs the same scripted walkthrough as the Avalonia demo.
-`samples/TreeDataGridUnoActivityMonitor` is a second, larger consumer.
+`samples/TreeDataGridUnoSample` opens the same ten-tab demo as `samples/TreeDataGridDemo`
+(Declarative Showcase, Disabled Cells, Template Column Reuse, People, Countries, Find
+Displayed Row, BringIntoView, Files, Wikipedia, Drag/Drop) with the same view models and
+column configuration. `--smoke`, `--suite <name>` and `--harness` run the validation harness
+instead. `TDG_START_TAB=<index>` opens a tab, and `TDG_TOUR=1` runs the same scripted
+walkthrough as the Avalonia demo. `samples/TreeDataGridUnoActivityMonitor` is a second,
+larger consumer.
 
 The Uno demo has one extra tab, **Custom Cell Rendering**: the same element-factory
 extension point as Avalonia's `TreeDataGridElementFactory` creates `SkiaTextCell`, a
@@ -158,9 +171,10 @@ one DIP per pixel.
 ## Remaining parity work
 
 **Public API shape.** The compiled API audit (`tools/TreeDataGrid.ApiAudit`, run by the
-validation report job) compares Avalonia and Uno declarations after namespace normalization:
-1,070 of 1,851 Avalonia declarations match exactly. Most of the 781 differences have three
-causes:
+validation report job) compares `TreeDataGrid.A` and `TreeDataGrid.Uno` declarations after
+namespace normalization: **1,202** of **2,043** declarations match exactly (including all
+627 shared `TreeDataGrid.Abstractions` declarations, 0 normalization collisions). Most of
+the remaining differences have three causes:
 
 - Avalonia exposes Core-equivalent types in its own namespaces (sources, `IndexPath`,
   `CellIndex`, rows, selection models and their event args: 42 types); Uno uses the
@@ -180,18 +194,24 @@ Portable members still missing on the Uno side: `ITreeDataGridRows.ModelIndexToR
 (VoiceOver, Narrator, NVDA) and multi-monitor scaling; physical keyboard, pointer and touch
 input on desktop (browser input is covered).
 
-## Performance
+## Performance and benchmarks
+
+The full Avalonia BenchmarkDotNet suite (`benchmarks/TreeDataGrid.A.Benchmarks`) is ported
+to Uno in `benchmarks/TreeDataGrid.Uno.Benchmarks` (covering geometry, column layout,
+width batching, element factory, neutral source, template cell recycling, first layout,
+high-density mixed scrolling, and all 15 virtualization scenarios, plus `--paired-vertical-scroll`
+and `--quick`). Run it with `./benchmarks/run-uno-benchmarks.sh`.
 
 The paired workload (`benchmarks/TreeDataGrid.Parity.*`, `build/run-native-parity.py`) runs
 the same operations on both frameworks on the same machine. CI reports the ratios in the job
-summary; the 1.10 budget is recorded but not enforced. Latest Linux CI ratios (Uno time ÷
-Avalonia time): row replacement 1.0, column resize 1.5, sort 1.4, horizontal scroll 2.9,
-diagonal jump 4.6, vertical scroll 4.1; allocations 0.3–1.3. Most of the scroll time is
-`TextBlock` text layout and Uno's layout, composition and scrolling code. See
-[Uno performance findings](uno-performance-findings.md) for each issue and the Uno changes
-that would close it. Applications that need faster scrolling today can draw cells
-themselves through the element factory, as the Custom Cell Rendering sample does: on macOS
-it halves vertical scrolling and diagonal-jump time compared with template cells.
+summary; the 1.10 budget is recorded but not enforced. On Uno 7.0.65 (macOS arm64, 2 AB/BA
+pairs, 64 columns × 10,000 rows), Uno allocates less memory than Avalonia across all six
+operations (0.22×–0.94×), beats Avalonia on row replacement (0.83×) and column resize
+(0.87×), matches sorting (1.03×), and sits at 1.86×–3.23× on scrolling. Most of the
+remaining scroll time is `TextBlock` text layout and Uno's layout, composition and scrolling
+code. See [Uno performance findings](uno-performance-findings.md) for details. Applications
+that need faster scrolling today can draw cells themselves through the element factory, as
+the Custom Cell Rendering sample does.
 
 ## Validation
 

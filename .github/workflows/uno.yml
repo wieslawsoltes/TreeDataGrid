@@ -88,8 +88,8 @@ jobs:
           --screenshot-dir "$GITHUB_WORKSPACE/artifacts/uno"
       - name: Pack shared Core and Uno controls
         run: |
-          dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=12.0.0.7-ci.${{ github.run_id }} -o artifacts/uno-pack
-          dotnet pack src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj -c Release -p:PackageVersion=12.0.0.7-ci.${{ github.run_id }} -o artifacts/uno-pack
+          dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -o artifacts/uno-pack
+          dotnet pack src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj -c Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -o artifacts/uno-pack
       - name: Run Activity Monitor native checks
         run: >-
           xvfb-run -a -s "-screen 0 1280x800x24"
@@ -101,7 +101,7 @@ jobs:
           xvfb-run -a -s "-screen 0 1280x800x24"
           dotnet run --project samples/TreeDataGridUnoActivityMonitor/TreeDataGridUnoActivityMonitor.csproj
           -c Release -f net10.0-desktop
-          -p:TreeDataGridUnoPackageVersion=12.0.0.7-ci.${{ github.run_id }}
+          -p:TreeDataGridUnoPackageVersion=1.0.0-ci.${{ github.run_id }}
           -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/uno-pack"
           -- --smoke --demo
       - name: Validate native package consumer
@@ -111,7 +111,7 @@ jobs:
           xvfb-run -a -s "-screen 0 1280x800x24"
           dotnet run --project samples/TreeDataGridUnoSample/TreeDataGridUnoSample.csproj
           -c Release -f net10.0-desktop
-          -p:TreeDataGridUnoPackageVersion=12.0.0.7-ci.${{ github.run_id }}
+          -p:TreeDataGridUnoPackageVersion=1.0.0-ci.${{ github.run_id }}
           -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/uno-pack"
           -- --smoke
       - uses: actions/upload-artifact@v4
@@ -152,12 +152,12 @@ jobs:
           dotnet build samples/TreeDataGridUnoActivityMonitor/TreeDataGridUnoActivityMonitor.csproj -c Release -f net10.0-browserwasm
       - name: Pack shared Core and Uno library
         run: |
-          dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=12.0.0.7-ci.${{ github.run_id }} -o artifacts/uno-pack
-          dotnet pack src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj -c Release -p:PackageVersion=12.0.0.7-ci.${{ github.run_id }} -o artifacts/uno-pack
+          dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -o artifacts/uno-pack
+          dotnet pack src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj -c Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -o artifacts/uno-pack
       - name: Publish browser package consumers
         run: |
-          dotnet publish samples/TreeDataGridUnoSample/TreeDataGridUnoSample.csproj -c Release -f net10.0-browserwasm -p:TreeDataGridUnoPackageVersion=12.0.0.7-ci.${{ github.run_id }} -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/uno-pack" -o artifacts/browser/showcase
-          dotnet publish samples/TreeDataGridUnoActivityMonitor/TreeDataGridUnoActivityMonitor.csproj -c Release -f net10.0-browserwasm -p:TreeDataGridUnoPackageVersion=12.0.0.7-ci.${{ github.run_id }} -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/uno-pack" -o artifacts/browser/monitor
+          dotnet publish samples/TreeDataGridUnoSample/TreeDataGridUnoSample.csproj -c Release -f net10.0-browserwasm -p:TreeDataGridUnoPackageVersion=1.0.0-ci.${{ github.run_id }} -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/uno-pack" -o artifacts/browser/showcase
+          dotnet publish samples/TreeDataGridUnoActivityMonitor/TreeDataGridUnoActivityMonitor.csproj -c Release -f net10.0-browserwasm -p:TreeDataGridUnoPackageVersion=1.0.0-ci.${{ github.run_id }} -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/uno-pack" -o artifacts/browser/monitor
       - name: Install pinned browser validation tools
         run: |
           python3 -m pip install playwright==1.57.0
@@ -202,17 +202,17 @@ jobs:
           }
       - name: Pack all Core and Uno framework assets
         run: |
-          dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=12.0.0.7-ci.${{ github.run_id }} -o artifacts/uno-pack
+          dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -o artifacts/uno-pack
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          msbuild src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj -restore -t:Pack -v:minimal -p:Configuration=Release -p:PackageVersion=12.0.0.7-ci.${{ github.run_id }} -p:PackageOutputPath="$env:GITHUB_WORKSPACE/artifacts/uno-pack"
+          msbuild src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj -restore -t:Pack -v:minimal -p:Configuration=Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -p:PackageOutputPath="$env:GITHUB_WORKSPACE/artifacts/uno-pack"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify the release layout of the Uno package
-        run: python build/verify-uno-package.py artifacts/uno-pack 12.0.0.7-ci.${{ github.run_id }}
+        run: python build/verify-uno-package.py artifacts/uno-pack 1.0.0-ci.${{ github.run_id }}
       - name: Publish native Windows package consumers
         run: |
           foreach ($item in @(@('TreeDataGridUnoSample', 'showcase'), @('TreeDataGridUnoActivityMonitor', 'monitor'))) {
             $project = "samples/$($item[0])/$($item[0]).csproj"
-            $common = @('-p:Configuration=Release', '-p:RuntimeIdentifier=win-x64', '-p:TreeDataGridUnoPackageVersion=12.0.0.7-ci.${{ github.run_id }}', "-p:RestoreAdditionalProjectSources=$env:GITHUB_WORKSPACE/artifacts/uno-pack")
+            $common = @('-p:Configuration=Release', '-p:RuntimeIdentifier=win-x64', '-p:TreeDataGridUnoPackageVersion=1.0.0-ci.${{ github.run_id }}', "-p:RestoreAdditionalProjectSources=$env:GITHUB_WORKSPACE/artifacts/uno-pack")
             msbuild $project -t:Restore -v:minimal @common
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             msbuild $project -t:Publish -v:minimal @common -p:TargetFramework=net10.0-windows10.0.26100 "-p:PublishDir=$env:GITHUB_WORKSPACE/artifacts/windows/$($item[1])/"
@@ -242,13 +242,13 @@ jobs:
         run: ./build/validate-winui.ps1 -Output artifacts/winui -SuiteTimeoutSeconds 300
       - name: Pack TreeDataGrid.WinUI
         run: |
-          dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=12.0.0.7-ci.${{ github.run_id }} -o artifacts/winui-pack
+          dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -o artifacts/winui-pack
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
-          & $msbuild src/TreeDataGrid.WinUI/TreeDataGrid.WinUI.csproj -restore -t:Pack -v:minimal -p:Configuration=Release -p:PackageVersion=12.0.0.7-ci.${{ github.run_id }} -p:PackageOutputPath="$env:GITHUB_WORKSPACE/artifacts/winui-pack"
+          & $msbuild src/TreeDataGrid.WinUI/TreeDataGrid.WinUI.csproj -restore -t:Pack -v:minimal -p:Configuration=Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -p:PackageOutputPath="$env:GITHUB_WORKSPACE/artifacts/winui-pack"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify the WinUI package
-        run: python build/verify-winui-package.py artifacts/winui-pack 12.0.0.7-ci.${{ github.run_id }}
+        run: python build/verify-winui-package.py artifacts/winui-pack 1.0.0-ci.${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -340,12 +340,12 @@ jobs:
         run: dotnet workload install wasm-tools
       - name: Pack the actual shared Core and native controls
         run: |
-          dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=12.0.0.7-ci.${{ github.run_id }} -o artifacts/engine-pack
-          dotnet pack src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj -c Release -p:PackageVersion=12.0.0.7-ci.${{ github.run_id }} -o artifacts/engine-pack
+          dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -o artifacts/engine-pack
+          dotnet pack src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj -c Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -o artifacts/engine-pack
       - name: Publish both trimmed NuGet consumers once
         run: |
-          dotnet publish samples/TreeDataGridUnoSample/TreeDataGridUnoSample.csproj -c Release -f net10.0-browserwasm -p:TreeDataGridUnoPackageVersion=12.0.0.7-ci.${{ github.run_id }} -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/engine-pack" -o artifacts/engine-consumers/showcase
-          dotnet publish samples/TreeDataGridUnoActivityMonitor/TreeDataGridUnoActivityMonitor.csproj -c Release -f net10.0-browserwasm -p:TreeDataGridUnoPackageVersion=12.0.0.7-ci.${{ github.run_id }} -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/engine-pack" -o artifacts/engine-consumers/monitor
+          dotnet publish samples/TreeDataGridUnoSample/TreeDataGridUnoSample.csproj -c Release -f net10.0-browserwasm -p:TreeDataGridUnoPackageVersion=1.0.0-ci.${{ github.run_id }} -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/engine-pack" -o artifacts/engine-consumers/showcase
+          dotnet publish samples/TreeDataGridUnoActivityMonitor/TreeDataGridUnoActivityMonitor.csproj -c Release -f net10.0-browserwasm -p:TreeDataGridUnoPackageVersion=1.0.0-ci.${{ github.run_id }} -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/engine-pack" -o artifacts/engine-consumers/monitor
       - name: Fingerprint every published file and exact revision
         run: |
           python3 build/uno_browser_artifacts.py create --bundle artifacts/engine-consumers

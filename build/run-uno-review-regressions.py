@@ -14,10 +14,9 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
-BASELINE = '5be0e5638cfd6be70ffe88839b695b790f013235'
+BASELINE = 'bbf44ad950caa7bc81ca7bb9938f6bbe544bad99'
 FIXTURES = {
-    'core': ('tests/TreeDataGrid.Abstractions.Tests/ReviewCleanupTests.cs', 'tests/TreeDataGrid.Abstractions.Tests', 'FullyQualifiedName~ReviewCleanupTests', 22),
-    'parity': ('tests/TreeDataGrid.Parity.Tests/FluentComparisonLifetimeParityTests.cs', 'tests/TreeDataGrid.Parity.Tests', 'FullyQualifiedName~FluentComparisonLifetimeParityTests', 12),
+    'parity': ('tests/TreeDataGrid.Parity.Tests/PostRebaseParityRegressionTests.cs', 'tests/TreeDataGrid.Parity.Tests', 'FullyQualifiedName~PostRebaseParityRegressionTests', 5),
 }
 
 

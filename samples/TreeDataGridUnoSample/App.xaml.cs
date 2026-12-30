@@ -145,6 +145,7 @@ public partial class App : Application
             await ColumnSizingRuntimeChecks.RunAsync(page.Grid);
             await RowSizingRuntimeChecks.RunAsync(page.Grid, (DataTemplate)page.Resources["WrappingTemplate"]);
             await ViewportCacheRuntimeChecks.RunAsync(page.Grid);
+            await MasterFeatureRuntimeChecks.RunAsync(page, (DataTemplate)page.Resources["RuntimeCellTemplate"]);
             Console.WriteLine("UNO_CORE_SAMPLE_SMOKE_PASSED");
             SampleRunContext.ReportResult(true);
             CompleteNativeValidation();

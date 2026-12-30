@@ -30,10 +30,6 @@
     "build/uno-parity-inputs/upstream/SelectionModelIndexesChangedEventArgs.cs.txt",
     "build/uno-parity-inputs/upstream/SelectionModelSelectionChangedEventArgs.cs.txt",
     "build/uno-parity-inputs/upstream/SelectionNodeBase.cs.txt",
-    "src/TreeDataGrid.Uno/Experimental/Data/Core/LightweightObservableBase.cs",
-    "src/TreeDataGrid.Uno/Experimental/Data/Core/Parsers/ExpressionChainVisitor.cs",
-    "src/TreeDataGrid.Uno/Selection/ITreeDataGridColumnSelectionModel.cs",
-    "src/TreeDataGrid.Uno/Selection/TreeDataGridColumnSelectionModel.cs",
     "src/TreeDataGrid.Abstractions/Selection/FlatReadOnlySelectionListBase.cs",
     "src/TreeDataGrid.Abstractions/Selection/FlatSelectedIndexes.cs",
     "src/TreeDataGrid.Abstractions/Selection/FlatSelectedItems.cs",
@@ -42,6 +38,10 @@
     "src/TreeDataGrid.Abstractions/Selection/SelectionModelIndexesChangedEventArgs.cs",
     "src/TreeDataGrid.Abstractions/Selection/SelectionModelSelectionChangedEventArgs.cs",
     "src/TreeDataGrid.Abstractions/Selection/SelectionNodeBase.cs",
+    "src/TreeDataGrid.Uno/Experimental/Data/Core/LightweightObservableBase.cs",
+    "src/TreeDataGrid.Uno/Experimental/Data/Core/Parsers/ExpressionChainVisitor.cs",
+    "src/TreeDataGrid.Uno/Selection/ITreeDataGridColumnSelectionModel.cs",
+    "src/TreeDataGrid.Uno/Selection/TreeDataGridColumnSelectionModel.cs",
     "tests/TreeDataGrid.Parity.Tests/FlatSelectionParityTests.cs",
     "tests/TreeDataGrid.Parity.Tests/ObservableContractParityTests.cs"
   ]

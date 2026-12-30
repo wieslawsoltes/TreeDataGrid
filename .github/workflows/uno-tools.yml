@@ -173,7 +173,8 @@ jobs:
           from pathlib import Path
           cache = Path.home()/'.nuget/packages'
           target = Path(os.environ['RUNNER_TEMP'])/'offline/nuget/packages'
-          paths = {'uno.sdk/6.7.30'}
+          uno_sdk = json.loads(Path('global.json').read_text())['msbuild-sdks']['Uno.Sdk']
+          paths = {f'uno.sdk/{uno_sdk}'}
           for assets in Path('.').rglob('project.assets.json'):
               for library in json.loads(assets.read_text())['libraries'].values():
                   if library.get('type') == 'package': paths.add(library['path'])

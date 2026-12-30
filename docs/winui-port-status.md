@@ -57,7 +57,7 @@ Requirements found on a clean Windows 11 ARM64 machine with Build Tools 2026:
 | 15 | Layout timing | `SizeChanged`, `EffectiveViewportChanged`, `Loaded`/`Unloaded` and focus events are raised after the layout pass, not during it | Raised synchronously | A grid resized and given a source in the same step measures once with its previous viewport (more cells are created than needed). Runtime checks let a resize settle and wait for the condition instead of assuming one layout pass |
 | 16 | Scrolling | `StartBringIntoView`/`ChangeView` are applied later; `UpdateLayout` right after still sees the previous viewport. `Arrange` outside a layout pass does not change an element's reported bounds | Applied during `UpdateLayout` | `BringIntoView` asks for the target's known or estimated position when the target is not realized, and keeps the request until the next viewport notification (at most one second and eight passes) to refine it |
 | 17 | Focus | Giving an element keyboard focus brings it into view asynchronously, after code that runs in the same turn | No deferred request | The focus checks let that request finish before scrolling away. Applications that focus and then scroll in the same turn see the same effect |
-| 18 | Layout rounding | Rounds a midpoint up | `Math.Round` (to even) | `TreeDataGridCellContentPanel` rounds the centered text offset the same way as the platform |
+| 18 | Layout rounding | Rounds a midpoint up | Rounds a midpoint up (Uno 7.0+; previously banker's rounding in 6.x) | `TreeDataGridCellContentPanel` uses midpoint-up rounding matching both WinUI 3 and Uno 7.0 |
 | 19 | Rendering | `RenderTargetBitmap` covers the layout slots of descendants, so it is taller than an element whose text is arranged in a slot extending below it | Covers the element | The template parity check crops to the element and requires the rest to be empty. On a machine without a GPU (CI) the same rounded border is antialiased one level differently at two screen positions, so the check accepts a difference of one level per channel on Windows |
 | 20 | Recycling | A horizontal jump is processed inside one layout pass, so recycled cells are reused directly without a `Visibility` change | Recycled before the measure, so cells are collapsed and shown again | The check asserts that no unused cell stays visible |
 | 21 | Interop | Every dependency property write crosses the WinRT boundary and allocates, even for an unchanged value | No allocation | Allocation budgets in `header-lifetime` and `cell-content-layout` are larger on Windows |
@@ -72,10 +72,10 @@ Windows 11 ARM64 VM (Parallels), Build Tools 2026 18.10, .NET 10.0.401.
 | Check | Status |
 | --- | --- |
 | Library, samples and test host build | Pass |
-| Linked Uno unit tests (`TreeDataGrid.WinUI.Tests`) | 1,101 pass (`NativeBindingMetadataTests` and `XamlNamespaceTests` are Uno-only and not linked) |
+| Linked Uno unit tests (`TreeDataGrid.WinUI.Tests`) | 1,130+ pass (`NativeBindingMetadataTests` and `XamlNamespaceTests` are Uno-only and not linked) |
 | Sample tests | Pass |
 | Activity Monitor smoke | Pass |
-| Native suites | 66 of 66 pass |
+| Native suites | 69 of 69 pass |
 
 `build/validate-winui.ps1` reports `WINUI_VALIDATION_PASSED`; the `winui` job in
 `.github/workflows/uno.yml` runs the same script, packs `TreeDataGrid.WinUI` and checks

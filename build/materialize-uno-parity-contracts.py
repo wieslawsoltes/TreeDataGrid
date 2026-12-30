@@ -165,10 +165,11 @@ def main() -> None:
             raise ValueError('Unexpected Core collection hook: ' + operation)
     put(base_path, core_base)
     for name in ('ITreeDataGridColumnSelectionModel.cs', 'TreeDataGridColumnSelectionModel.cs'):
-        original = (ROOT / 'src/Avalonia.Controls.TreeDataGrid/Selection' / name).read_text(encoding='utf-8-sig')
+        original = (ROOT / 'src/TreeDataGrid.A/Selection' / name).read_text(encoding='utf-8-sig')
+        original = original.replace('using Avalonia.Controls.Selection;\n', '')
         put('src/TreeDataGrid.Uno/Selection/' + name,
-            HEADER + 'using TreeDataGrid.Abstractions.Selection;\n' + original.replace('Avalonia.Controls', 'TreeDataGrid.Controls.Uno'))
-    visitor = (ROOT / 'src/Avalonia.Controls.TreeDataGrid/Experimental/Data/Core/Parsers/ExpressionChainVisitor.cs').read_text(encoding='utf-8-sig')
+            HEADER + 'using TreeDataGrid.Abstractions.Selection;\n' + original.replace('TreeDataGrid.Controls.A', 'TreeDataGrid.Controls.Uno'))
+    visitor = (ROOT / 'src/TreeDataGrid.A/Experimental/Data/Core/Parsers/ExpressionChainVisitor.cs').read_text(encoding='utf-8-sig')
     # Retain the pinned visitor's traversal and owner semantics. Only execution
     # policy changes: compile reusable links on JIT hosts, interpret on AOT/WASM.
     visitor = replace_once(visitor, 'using System.Linq.Expressions;',
@@ -196,9 +197,9 @@ def main() -> None:
         '        }\n\n'
         '        protected override Expression VisitBinary(BinaryExpression node)')
     put('src/TreeDataGrid.Uno/Experimental/Data/Core/Parsers/ExpressionChainVisitor.cs',
-        HEADER + visitor.replace('namespace Avalonia.Data.Core.Parsers', 'namespace TreeDataGrid.Controls.Uno.Data.Core.Parsers'))
-    observable = (ROOT / 'src/Avalonia.Controls.TreeDataGrid/Experimental/Data/Core/LightweightObservableBase.cs').read_text(encoding='utf-8-sig')
-    observable = observable.replace('namespace Avalonia.Experimental.Data.Core', 'namespace TreeDataGrid.Controls.Uno.Experimental.Data.Core')
+        HEADER + visitor.replace('namespace TreeDataGrid.Controls.A.Data.Core.Parsers', 'namespace TreeDataGrid.Controls.Uno.Data.Core.Parsers'))
+    observable = (ROOT / 'src/TreeDataGrid.A/Experimental/Data/Core/LightweightObservableBase.cs').read_text(encoding='utf-8-sig')
+    observable = observable.replace('namespace TreeDataGrid.Controls.A.Experimental.Data.Core', 'namespace TreeDataGrid.Controls.Uno.Experimental.Data.Core')
     observable = observable.replace('lock (this)', 'lock (_gate)').replace('return Disposable.Empty;', 'return EmptySubscription.Instance;')
     observable = replace_once(observable, '        private Exception? _error;',
         '        private readonly object _gate = new();\n        private sealed class EmptySubscription : IDisposable\n        {\n            internal static readonly EmptySubscription Instance = new();\n            public void Dispose() { }\n        }\n        private Exception? _error;')

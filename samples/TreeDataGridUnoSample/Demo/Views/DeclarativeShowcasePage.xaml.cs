@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using TreeDataGrid.Controls.Uno;
@@ -12,6 +13,8 @@ namespace TreeDataGridUnoSample.Demo.Views
     {
         private DeclarativeShowcasePageViewModel? _subscribedViewModel;
 
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(ShowcaseTaskItem))]
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(ShowcaseCategoryInfo))]
         public DeclarativeShowcasePage()
         {
             InitializeComponent();
