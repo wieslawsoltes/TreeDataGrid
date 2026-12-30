@@ -165,7 +165,7 @@ jobs:
           dotnet publish samples/TreeDataGridUnoActivityMonitor/TreeDataGridUnoActivityMonitor.csproj -c Release -f net10.0-browserwasm -p:TreeDataGridUnoPackageVersion=1.0.0-ci.${{ github.run_id }} -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/uno-pack" -o artifacts/browser/monitor
       - name: Install pinned browser validation tools
         run: |
-          python3 -m pip install playwright==1.57.0
+          python3 -m pip install playwright==1.66.1
           python3 -m playwright install --with-deps chromium
       - name: Execute published browser package consumers
         run: python3 build/run-uno-browser.py --showcase artifacts/browser/showcase --monitor artifacts/browser/monitor
@@ -387,7 +387,7 @@ jobs:
           path: artifacts/engine-consumers
       - name: Install the pinned selected engine without fallback
         run: |
-          python3 -m pip install playwright==1.57.0
+          python3 -m pip install playwright==1.66.1
           python3 -m playwright install --with-deps ${{ matrix.engine }}
       - name: Verify exact consumer inputs
         run: python3 build/uno_browser_artifacts.py verify --bundle artifacts/engine-consumers --output artifacts/engine-results/consumer-identity.json

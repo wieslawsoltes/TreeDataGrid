@@ -227,7 +227,7 @@ dotnet test samples/TreeDataGridUnoSample.Tests -c Release
 python3 build/run-uno-native-suites.py --jobs 3
 dotnet run --project samples/TreeDataGridUnoSample -c Release -f net10.0-desktop -- --smoke --suite selection
 
-# Published trimmed browser consumers with real input (Playwright 1.57.0)
+# Published trimmed browser consumers with real input (Playwright 1.66.1)
 python3 build/run-uno-browser.py --showcase <wwwroot> --monitor <wwwroot> --browser firefox
 
 # Paired performance against Avalonia (add --local on a desktop session)
