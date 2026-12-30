@@ -98,7 +98,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-menu.716ac0d6c3725bdc863ce0bbbf81fb77.html' data-lunet-menu-open='menu-id-menu-0,menu-id-menu-1686,menu-id-menu-1403' data-lunet-menu-active='menu-item-menu-1686,menu-item-menu-1403,menu-item-menu-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-menu.7dcceb04ddc749de26b7b841f93112be.html' data-lunet-menu-open='menu-id-menu-0,menu-id-menu-1687,menu-id-menu-1403' data-lunet-menu-active='menu-item-menu-1687,menu-item-menu-1403,menu-item-menu-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
         </div>
       </nav>
       <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
@@ -155,7 +155,7 @@
 <div><span class="api-dotnet-label">Implements</span> <span class="api-dotnet-inline-list"><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn-1/">IColumn&lt;TModel&gt;</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumnMeasurementOptions/">IColumnMeasurementOptions</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextSearchableColumn-1/">ITextSearchableColumn&lt;TModel&gt;</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Presentation.ICellColumn-1/">ICellColumn&lt;TModel&gt;</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IUpdateColumnLayout/">IUpdateColumnLayout</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn/">IColumn</a>, <a href="https://docs.microsoft.com/en-us/dotnet/api/System.ComponentModel.INotifyPropertyChanged">INotifyPropertyChanged</a></span></div>
 </div>
 <div class="api-dotnet-definition-actions">
-<a class="api-dotnet-action" href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/src/TreeDataGrid.A/Models/TreeDataGrid/TemplateColumn.cs#L13" target="_blank" rel="noopener">View source</a>
+<a class="api-dotnet-action" href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/src/TreeDataGrid.A/Models/TreeDataGrid/TemplateColumn.cs#L18" target="_blank" rel="noopener">View source</a>
 </div>
 </div>
 <details class="api-dotnet-inherited">
@@ -200,7 +200,7 @@
 </div>
 <p>A column in an <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ITreeDataGridSource/">ITreeDataGridSource</a> which displays its values using a data
 template.</p>
-<pre><code class="language-csharp">public class TemplateColumn&lt;TModel&gt; : ColumnBase&lt;TModel&gt;, IColumn&lt;TModel&gt;, IColumnMeasurementOptions, ITextSearchableColumn&lt;TModel&gt;, IReusableCellColumn&lt;TModel&gt;, ICellColumn&lt;TModel&gt;, IUpdateColumnLayout, IColumn, INotifyPropertyChanged
+<pre><code class="language-csharp">public class TemplateColumn&lt;TModel&gt; : ColumnBase&lt;TModel&gt;, IColumn&lt;TModel&gt;, IColumnMeasurementOptions, IColumnCellClassesProvider, ITextSearchableColumn&lt;TModel&gt;, IReusableCellColumn&lt;TModel&gt;, ICellColumn&lt;TModel&gt;, IUpdateColumnLayout, IColumn, INotifyPropertyChanged, IGeneratedColumnDisposable
 </code></pre>
 <h3 id="type-parameters">Type parameters</h3>
 <div class="api-dotnet-parameter">

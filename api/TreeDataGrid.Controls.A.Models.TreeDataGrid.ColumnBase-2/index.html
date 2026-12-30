@@ -98,7 +98,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-menu.716ac0d6c3725bdc863ce0bbbf81fb77.html' data-lunet-menu-open='menu-id-menu-0,menu-id-menu-1450,menu-id-menu-1403' data-lunet-menu-active='menu-item-menu-1450,menu-item-menu-1403,menu-item-menu-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-menu.7dcceb04ddc749de26b7b841f93112be.html' data-lunet-menu-open='menu-id-menu-0,menu-id-menu-1450,menu-id-menu-1403' data-lunet-menu-active='menu-item-menu-1450,menu-item-menu-1403,menu-item-menu-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
         </div>
       </nav>
       <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
@@ -201,7 +201,7 @@
 </details>
 </div>
 <p>Base class for columns which select cell values from a model.</p>
-<pre><code class="language-csharp">public abstract class ColumnBase&lt;TModel, TValue&gt; : ColumnBase&lt;TModel&gt;, IColumn&lt;TModel&gt;, IUpdateColumnLayout, IColumn, INotifyPropertyChanged, IColumnMeasurementOptions where TModel : class
+<pre><code class="language-csharp">public abstract class ColumnBase&lt;TModel, TValue&gt; : ColumnBase&lt;TModel&gt;, IColumn&lt;TModel&gt;, IUpdateColumnLayout, IColumn, INotifyPropertyChanged, IColumnMeasurementOptions, IColumnCellClassesProvider where TModel : class
 </code></pre>
 <h3 id="type-parameters">Type parameters</h3>
 <div class="api-dotnet-parameter">
@@ -223,9 +223,10 @@
 <div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Constructor"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase-2.-ctor-System.Object-System-fe98a528bd08/"><i class="bi bi-hammer api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">ColumnBase(Object?, Func&lt;TModel, TValue?&gt;, TypedBinding&lt;TModel, TValue?&gt;, Nullable&lt;GridLength&gt;, ColumnOptions&lt;TModel&gt;?)</code></a><span class="api-dotnet-member-summary">Initializes a new instance of the <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase-2/">ColumnBase&lt;TModel, TValue&gt;</a> class.</span></div>
 <div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Constructor"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase-2.-ctor-System.Object-System-0d3f4ce21c99/"><i class="bi bi-hammer api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">ColumnBase(Object?, Expression&lt;Func&lt;TModel, TValue?&gt;&gt;, Action&lt;TModel, TValue?&gt;?, Nullable&lt;GridLength&gt;, ColumnOptions&lt;TModel&gt;)</code></a><span class="api-dotnet-member-summary">Initializes a new instance of the <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase-2/">ColumnBase&lt;TModel, TValue&gt;</a> class.</span></div>
 </div>
-<h2 id="properties">Properties <span class="api-dotnet-count">(3)</span></h2>
+<h2 id="properties">Properties <span class="api-dotnet-count">(4)</span></h2>
 <div class="api-dotnet-members list-group list-group-flush" data-api-dotnet-members="properties">
 <div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase-2.Binding/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">Binding</code></a><span class="api-dotnet-member-summary">Gets a binding which selects the column value from the model.</span></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase-2.InferredSortMemberPath/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">InferredSortMemberPath</code></a></div>
 <div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase-2.SortMemberPath/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">SortMemberPath</code></a></div>
 <div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase-2.ValueSelector/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">ValueSelector</code></a><span class="api-dotnet-member-summary">Gets the function which selects the column value from the model.</span></div>
 </div>
