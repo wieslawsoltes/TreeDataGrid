@@ -69,6 +69,7 @@ namespace TreeDataGrid.Controls.A
             SubscribeSourceEvents();
             SubscribeSelectionModel();
             ReconcileSelectionOnPresentationChanged();
+            OnPendingScrollContextChanged();
             RaisePropertyChanged(PresentationProperty, old, presentation);
             old?.Dispose();
         }

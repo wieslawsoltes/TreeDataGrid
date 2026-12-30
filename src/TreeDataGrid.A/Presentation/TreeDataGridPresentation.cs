@@ -41,6 +41,7 @@ namespace TreeDataGrid.Controls.A.Presentation
             for (var i = 0; i < indexes.Count; ++i)
                 Select(indexes[i], replace: i == 0);
         }
+        internal virtual void ExpandAncestors(IndexPath indexPath) { }
         public abstract event PropertyChangedEventHandler? PropertyChanged;
         public abstract event Action? Sorted;
         public abstract bool SortBy(IColumn column, ListSortDirection direction);

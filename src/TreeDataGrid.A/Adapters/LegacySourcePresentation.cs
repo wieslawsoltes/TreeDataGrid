@@ -53,6 +53,25 @@ namespace TreeDataGrid.Controls.A.Adapters
                 selection.EndBatchUpdate();
             }
         }
+        internal override void ExpandAncestors(IndexPath indexPath)
+        {
+            if (!IsHierarchical || indexPath.Count <= 1)
+                return;
+
+            if (Source is IHierarchicalExpandableSource expandable)
+            {
+                expandable.Expand(indexPath.Slice(0, indexPath.Count - 1));
+                return;
+            }
+
+            var rows = Rows;
+            for (var depth = 1; depth < indexPath.Count; ++depth)
+            {
+                var rowIndex = rows.ModelIndexToRowIndex(indexPath.Slice(0, depth));
+                if (rowIndex >= 0 && rowIndex < rows.Count && rows[rowIndex] is global::TreeDataGrid.Abstractions.Models.IExpander expander && !expander.IsExpanded)
+                    expander.IsExpanded = true;
+            }
+        }
         public override event PropertyChangedEventHandler? PropertyChanged { add => Source.PropertyChanged += value; remove => Source.PropertyChanged -= value; }
         public override event Action? Sorted { add => Source.Sorted += value; remove => Source.Sorted -= value; }
         public override bool SortBy(IColumn column, ListSortDirection direction) => Source.SortBy(column, direction);

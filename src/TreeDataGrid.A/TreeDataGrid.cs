@@ -376,6 +376,7 @@ namespace TreeDataGrid.Controls.A
             RowsPresenter?.UpdateSelection(SelectionInteraction);
             RowsPresenter?.RecycleAllElements();
             RowsPresenter?.InvalidateMeasure();
+            OnPendingScrollAttached();
         }
 
         protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -411,6 +412,8 @@ namespace TreeDataGrid.Controls.A
                 s1.ScrollChanged += OnScrollChanged;
                 h1.ScrollChanged += OnHeaderScrollChanged;
             }
+
+            OnPendingScrollContextChanged();
         }
 
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -419,6 +422,7 @@ namespace TreeDataGrid.Controls.A
             UnsubscribeSelectionInteraction();
             UnsubscribeSelectionModelEvents();
             UnsubscribeSelectedItemsCollection();
+            OnPendingScrollDetached();
             _isAttachedToVisualTree = false;
             base.OnDetachedFromVisualTree(e);
             StopDrag();
@@ -1010,6 +1014,7 @@ namespace TreeDataGrid.Controls.A
                 Rows = _presentation?.Rows;
                 RowsPresenter?.RecycleAllElements();
                 RowsPresenter?.InvalidateMeasure();
+                OnPendingScrollContextChanged();
             }
             else if (e.PropertyName == nameof(ITreeDataGridSource.Columns))
             {
@@ -1023,6 +1028,7 @@ namespace TreeDataGrid.Controls.A
         {
             RowsPresenter?.RecycleAllElements();
             RowsPresenter?.InvalidateMeasure();
+            OnPendingScrollContextChanged();
         }
 
         private static TreeDataGridRowDropPosition GetDropPosition(

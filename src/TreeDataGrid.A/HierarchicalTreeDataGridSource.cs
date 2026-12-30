@@ -13,6 +13,11 @@ using TreeDataGrid.Controls.A.Utils;
 
 namespace TreeDataGrid.Controls.A
 {
+    internal interface IHierarchicalExpandableSource
+    {
+        void Expand(IndexPath index);
+    }
+
     /// <summary>
     /// A data source for a <see cref="TreeDataGrid"/> which displays a hierarchial tree where each
     /// row may have multiple columns.
@@ -22,7 +27,8 @@ namespace TreeDataGrid.Controls.A
         ITreeDataGridSource<TModel>,
         IDisposable,
         ITreeDataGridSelectionFactory,
-        IExpanderRowController<TModel>
+        IExpanderRowController<TModel>,
+        IHierarchicalExpandableSource
         where TModel: class
     {
         private IEnumerable<TModel> _items;

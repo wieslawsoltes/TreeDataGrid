@@ -105,6 +105,26 @@ namespace TreeDataGrid.Controls.A.Presentation
                 _selection.EndBatchUpdate();
             }
         }
+        internal override void ExpandAncestors(IndexPath indexPath)
+        {
+            if (!IsHierarchical || indexPath.Count <= 1)
+                return;
+
+            var corePath = indexPath.ToCore();
+            if (Model is Core.HierarchicalTreeDataGridSource<TModel> hierarchical)
+            {
+                hierarchical.Expand(corePath.Slice(0, corePath.Count - 1));
+                return;
+            }
+
+            var rows = Rows;
+            for (var depth = 1; depth < indexPath.Count; ++depth)
+            {
+                var rowIndex = rows.ModelIndexToRowIndex(indexPath.Slice(0, depth));
+                if (rowIndex >= 0 && rowIndex < rows.Count && rows[rowIndex] is Core.Models.IExpander expander && !expander.IsExpanded)
+                    expander.IsExpanded = true;
+            }
+        }
         public override event PropertyChangedEventHandler? PropertyChanged;
         public override event Action? Sorted;
         public override bool SortBy(IColumn column, ListSortDirection direction) => Model.SortBy(GetModel(column), direction);
