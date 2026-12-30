@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/overview</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/template-resource-keys-from-model</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -13,43 +13,11 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/theme-usage</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/selection-modes</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/build-and-package</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/theme-resource-keys-reference</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/column-checkbox</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/samples-walkthrough</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/theme-customization</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/expand-and-collapse</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/sorting</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/breaking-changes-v12</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/overview</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -57,7 +25,55 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/column-expander</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/breaking-changes-v12</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/installation</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/sorting</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/get-started-flat</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/samples</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/samples-walkthrough</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/template-resource-keys-from-model</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/filtering</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/intro</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/theme-usage</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/column-types</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/build-and-package</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/expand-and-collapse</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -65,11 +81,15 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/column-text</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/column-checkbox</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/control-theme-full-replacement</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/control-theme-overrides-basedon</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/column-text</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -77,11 +97,15 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/editing-and-begin-edit-gestures</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/column-expander</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/events-and-user-interaction</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/theme-customization</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -93,19 +117,11 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/selection-row</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
     <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/sorting-and-column-widths</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/sources-flat</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/sources-hierarchical</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/expansion-and-programmatic-navigation</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -113,15 +129,7 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/troubleshooting</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
     <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/validation-snippets</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/getting-started/installation</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -129,7 +137,19 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/getting-started/installation</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/sources-hierarchical</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/getting-started/overview</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/editing-and-begin-edit-gestures</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -141,19 +161,11 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/getting-started/quickstart-hierarchical</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/installation</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
     <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/license</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/concepts/indexing-and-addressing</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/concepts/columns-cells-rows</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -165,11 +177,7 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/control-theme-overrides-basedon</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/concepts/selection-models</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/sources-flat</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -177,11 +185,11 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/advanced/custom-element-factory</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/getting-started/quickstart-hierarchical</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/advanced/custom-rows-columns-pipeline</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/advanced/custom-element-factory</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -201,15 +209,23 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/concepts/indexing-and-addressing</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/advanced/selection-internals-and-batch-update</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/advanced/typed-binding</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/advanced/custom-rows-columns-pipeline</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/license</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/control-theme-full-replacement</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -221,15 +237,19 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-abstractions</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-automation-peers</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-controls-a</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-converters-and-models</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-converters-and-models</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-controls-a</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -257,15 +277,19 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/advanced/typed-binding</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-abstractions-models</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-presentation</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-primitives</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-models-treedatagrid</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/package-and-assembly</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -273,7 +297,7 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/column-types</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/package-and-assembly</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -281,23 +305,7 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/intro</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/get-started-flat</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/expansion-and-programmatic-navigation</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/samples</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/concepts/architecture-and-data-flow</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/xaml/theme-resource-keys-reference</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
@@ -305,19 +313,27 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-models-treedatagrid</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/selection-modes</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/troubleshooting</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/filtering</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/guides/selection-row</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/concepts/columns-cells-rows</loc>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/concepts/architecture-and-data-flow</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/concepts/selection-models</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://wieslawsoltes.github.io/TreeDataGrid/TreeDataGrid/articles/reference/namespace-abstractions-selection</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

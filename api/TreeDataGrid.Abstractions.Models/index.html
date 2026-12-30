@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="TreeDataGrid.Abstractions.Models Namespace | TreeDataGrid">
-<meta name="twitter:description" content="TreeDataGrid.Abstractions.Models Namespace Filter types: Classes (17) AnonymousSortableRows&lt;TModel>Exposes a sortable collection of models as anonymous rows. CheckBoxColumn&lt;TModel> ColumnBase&lt;TModel> ColumnList&lt;TModel> ColumnOptions&lt;TModel> HierarchicalExpanderColumn&lt;TModel> HierarchicalRow&lt;TModel>A row in a HierarchicalTreeDataGridSource&lt;TModel>. HierarchicalRows&lt;TModel> NotifyingBase NotifyingListBase&lt;T> ReadOnlyListBase&lt;T> RowEventArgs RowEventArgs&lt;TRow> SortableRowsBase&lt;TModel, TRow>An IRows collection which supports sorting. TemplateColumn&lt;TModel>...">
+<meta name="twitter:description" content="TreeDataGrid.Abstractions.Models Namespace Provides framework-neutral column definitions, row contracts, hierarchical expansion models, sorting bases, and notification helpers for TreeDataGrid.Abstractions sources. Filter types: Classes (17) AnonymousSortableRows&lt;TModel>Exposes a sortable collection of models as anonymous rows. CheckBoxColumn&lt;TModel> ColumnBase&lt;TModel> ColumnList&lt;TModel> ColumnOptions&lt;TModel> HierarchicalExpanderColumn&lt;TModel> HierarchicalRow&lt;TModel>A row in a HierarchicalTreeDataGridSource&lt;TModel>. HierarchicalRows&lt;TModel> NotifyingBase NotifyingListBase&lt;T>...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="TreeDataGrid.Abstractions.Models Namespace | TreeDataGrid">
 <meta property="og:title" content="TreeDataGrid.Abstractions.Models Namespace | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="TreeDataGrid.Abstractions.Models Namespace Filter types: Classes (17) AnonymousSortableRows&lt;TModel>Exposes a sortable collection of models as anonymous rows. CheckBoxColumn&lt;TModel> ColumnBase&lt;TModel> ColumnList&lt;TModel> ColumnOptions&lt;TModel> HierarchicalExpanderColumn&lt;TModel> HierarchicalRow&lt;TModel>A row in a HierarchicalTreeDataGridSource&lt;TModel>. HierarchicalRows&lt;TModel> NotifyingBase NotifyingListBase&lt;T> ReadOnlyListBase&lt;T> RowEventArgs RowEventArgs&lt;TRow> SortableRowsBase&lt;TModel, TRow>An IRows collection which supports sorting. TemplateColumn&lt;TModel>...">
+<meta property="og:description" content="TreeDataGrid.Abstractions.Models Namespace Provides framework-neutral column definitions, row contracts, hierarchical expansion models, sorting bases, and notification helpers for TreeDataGrid.Abstractions sources. Filter types: Classes (17) AnonymousSortableRows&lt;TModel>Exposes a sortable collection of models as anonymous rows. CheckBoxColumn&lt;TModel> ColumnBase&lt;TModel> ColumnList&lt;TModel> ColumnOptions&lt;TModel> HierarchicalExpanderColumn&lt;TModel> HierarchicalRow&lt;TModel>A row in a HierarchicalTreeDataGridSource&lt;TModel>. HierarchicalRows&lt;TModel> NotifyingBase NotifyingListBase&lt;T>...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="TreeDataGrid.Abstractions.Models Namespace | TreeDataGrid">
   </head>
@@ -143,6 +143,7 @@
 <!-- lunet:summarize -->
 <div class="api-dotnet">
 <h1 id="treedatagridabstractionsmodels-namespace">TreeDataGrid.Abstractions.Models Namespace</h1>
+<p>Provides framework-neutral column definitions, row contracts, hierarchical expansion models, sorting bases, and notification helpers for <code>TreeDataGrid.Abstractions</code> sources.</p>
 <div class="api-dotnet-member-filter" data-api-dotnet-filter>
 <div class="api-dotnet-member-filter-row">
 <label class="api-dotnet-member-filter-label" for="api-dotnet-member-filter-treedatagrid-abstractions-models">Filter types:</label>
@@ -185,6 +186,8 @@
 <div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Interface"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Abstractions.Models.IRow-1/"><i class="bi bi-diagram-3 api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">IRow&lt;TModel&gt;</code></a><span class="api-dotnet-member-summary">Represents a row in an <a href="/TreeDataGrid/api/TreeDataGrid.Abstractions.ITreeDataGridSource/">ITreeDataGridSource</a>.</span></div>
 <div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Interface"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Abstractions.Models.IRows/"><i class="bi bi-diagram-3 api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">IRows</code></a></div>
 </div>
+<h2 id="remarks">Remarks</h2>
+<p>Use <code>TextColumn&lt;TModel, TValue&gt;</code>, <code>ValueColumn&lt;TModel, TValue&gt;</code>, <code>CheckBoxColumn&lt;TModel&gt;</code>, <code>TemplateColumn&lt;TModel&gt;</code>, and <code>HierarchicalExpanderColumn&lt;TModel&gt;</code> without referencing any UI framework.</p>
 </div>
 
       </div>

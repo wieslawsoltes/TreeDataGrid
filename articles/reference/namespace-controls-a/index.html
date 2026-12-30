@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Namespace: TreeDataGrid.Controls.A | TreeDataGrid">
-<meta name="twitter:description" content="Namespace: TreeDataGrid.Controls.A This namespace contains the main control, source abstractions, indexing primitives, and control-level event args. Functional Groups These groups mirror how most applications interact with the control surface. Core Control TreeDataGrid Data Source Contracts and Implementations ITreeDataGridSource ITreeDataGridSource&lt;TModel> FlatTreeDataGridSource&lt;TModel> HierarchicalTreeDataGridSource&lt;TModel> Indexing and View Adaptation IndexPath CellIndex TreeDataGridItemsSourceView TreeDataGridItemsSourceView&lt;T> Interaction Event Args TreeDataGridCellEventArgs TreeDataGridRowEventArgs TreeDataGridRowDragStartedEventArgs TreeDataGridRowDragEventArgs TreeDataGridRowDropPosition Complete Type Index...">
+<meta name="twitter:description" content="Namespace: TreeDataGrid.Controls.A This namespace contains the main control, declarative XAML columns, fluent source builders, source abstractions, indexing primitives, diagnostics, and control-level event args. Functional Groups These groups mirror how most applications interact with the control surface. Core Control and Diagnostics TreeDataGrid TreeDataGridDiagnostics TreeDataGridSelectionMode Declarative XAML Columns and Fluent Builders TreeDataGridColumn TreeDataGridColumns TreeDataGridTextColumn TreeDataGridCheckBoxColumn TreeDataGridTemplateColumn TreeDataGridHierarchicalExpanderColumn TreeDataGridRowHeaderColumn TreeDataGridSourceExtensions ColumnCreateOptions ColumnCreateOptions&lt;TModel> TextColumnCreateOptions TextColumnCreateOptions&lt;TModel> CheckBoxColumnCreateOptions CheckBoxColumnCreateOptions&lt;TModel>...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Namespace: TreeDataGrid.Controls.A | TreeDataGrid">
 <meta property="og:title" content="Namespace: TreeDataGrid.Controls.A | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Namespace: TreeDataGrid.Controls.A This namespace contains the main control, source abstractions, indexing primitives, and control-level event args. Functional Groups These groups mirror how most applications interact with the control surface. Core Control TreeDataGrid Data Source Contracts and Implementations ITreeDataGridSource ITreeDataGridSource&lt;TModel> FlatTreeDataGridSource&lt;TModel> HierarchicalTreeDataGridSource&lt;TModel> Indexing and View Adaptation IndexPath CellIndex TreeDataGridItemsSourceView TreeDataGridItemsSourceView&lt;T> Interaction Event Args TreeDataGridCellEventArgs TreeDataGridRowEventArgs TreeDataGridRowDragStartedEventArgs TreeDataGridRowDragEventArgs TreeDataGridRowDropPosition Complete Type Index...">
+<meta property="og:description" content="Namespace: TreeDataGrid.Controls.A This namespace contains the main control, declarative XAML columns, fluent source builders, source abstractions, indexing primitives, diagnostics, and control-level event args. Functional Groups These groups mirror how most applications interact with the control surface. Core Control and Diagnostics TreeDataGrid TreeDataGridDiagnostics TreeDataGridSelectionMode Declarative XAML Columns and Fluent Builders TreeDataGridColumn TreeDataGridColumns TreeDataGridTextColumn TreeDataGridCheckBoxColumn TreeDataGridTemplateColumn TreeDataGridHierarchicalExpanderColumn TreeDataGridRowHeaderColumn TreeDataGridSourceExtensions ColumnCreateOptions ColumnCreateOptions&lt;TModel> TextColumnCreateOptions TextColumnCreateOptions&lt;TModel> CheckBoxColumnCreateOptions CheckBoxColumnCreateOptions&lt;TModel>...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Namespace: TreeDataGrid.Controls.A | TreeDataGrid">
   </head>
@@ -98,7 +98,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-reference.4e5c39b226663c4bf9e880a800e77978.html' data-lunet-menu-open='menu-id-reference-0' data-lunet-menu-active='menu-item-reference-5,menu-item-reference-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-reference.b304b9cab22cafc0a1f115112f7d9628.html' data-lunet-menu-open='menu-id-reference-0' data-lunet-menu-active='menu-item-reference-5,menu-item-reference-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
         </div>
       </nav>
       <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
@@ -144,12 +144,35 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="namespace-treedatagridcontrolsa">Namespace: TreeDataGrid.Controls.A</h1>
-<p>This namespace contains the main control, source abstractions, indexing primitives, and control-level event args.</p>
+<p>This namespace contains the main control, declarative XAML columns, fluent source builders, source abstractions, indexing primitives, diagnostics, and control-level event args.</p>
 <h2 id="functional-groups">Functional Groups</h2>
 <p>These groups mirror how most applications interact with the control surface.</p>
-<h3 id="core-control">Core Control</h3>
+<h3 id="core-control-and-diagnostics">Core Control and Diagnostics</h3>
 <ul>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/">TreeDataGrid</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridDiagnostics/">TreeDataGridDiagnostics</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridSelectionMode/">TreeDataGridSelectionMode</a></li>
+</ul>
+<h3 id="declarative-xaml-columns-and-fluent-builders">Declarative XAML Columns and Fluent Builders</h3>
+<ul>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridColumn/">TreeDataGridColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridColumns/">TreeDataGridColumns</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridTextColumn/">TreeDataGridTextColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridCheckBoxColumn/">TreeDataGridCheckBoxColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridTemplateColumn/">TreeDataGridTemplateColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridHierarchicalExpanderColumn/">TreeDataGridHierarchicalExpanderColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowHeaderColumn/">TreeDataGridRowHeaderColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridSourceExtensions/">TreeDataGridSourceExtensions</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ColumnCreateOptions/">ColumnCreateOptions</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ColumnCreateOptions-1/"><code>ColumnCreateOptions&lt;TModel&gt;</code></a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TextColumnCreateOptions/">TextColumnCreateOptions</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TextColumnCreateOptions-1/"><code>TextColumnCreateOptions&lt;TModel&gt;</code></a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.CheckBoxColumnCreateOptions/">CheckBoxColumnCreateOptions</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.CheckBoxColumnCreateOptions-1/"><code>CheckBoxColumnCreateOptions&lt;TModel&gt;</code></a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TemplateColumnCreateOptions/">TemplateColumnCreateOptions</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TemplateColumnCreateOptions-1/"><code>TemplateColumnCreateOptions&lt;TModel&gt;</code></a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.HierarchicalExpanderColumnCreateOptions/">HierarchicalExpanderColumnCreateOptions</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.HierarchicalExpanderColumnCreateOptions-1/"><code>HierarchicalExpanderColumnCreateOptions&lt;TModel&gt;</code></a></li>
 </ul>
 <h3 id="data-source-contracts-and-implementations">Data Source Contracts and Implementations</h3>
 <ul>
@@ -164,11 +187,15 @@
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.CellIndex/">CellIndex</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridItemsSourceView/">TreeDataGridItemsSourceView</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridItemsSourceView-1/"><code>TreeDataGridItemsSourceView&lt;T&gt;</code></a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowModel/">TreeDataGridRowModel</a></li>
 </ul>
-<h3 id="interaction-event-args">Interaction Event Args</h3>
+<h3 id="interaction-and-selection-event-args">Interaction and Selection Event Args</h3>
 <ul>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridCellEventArgs/">TreeDataGridCellEventArgs</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowEventArgs/">TreeDataGridRowEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowModelEventArgs/">TreeDataGridRowModelEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridSelectionChangedEventArgs/">TreeDataGridSelectionChangedEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridSelectionChangedEventArgs-1/"><code>TreeDataGridSelectionChangedEventArgs&lt;T&gt;</code></a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowDragStartedEventArgs/">TreeDataGridRowDragStartedEventArgs</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowDragEventArgs/">TreeDataGridRowDragEventArgs</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowDropPosition/">TreeDataGridRowDropPosition</a></li>
@@ -189,9 +216,39 @@
 <td><a href="/TreeDataGrid/articles/concepts/indexing-and-addressing">concepts/indexing-and-addressing.md</a></td>
 </tr>
 <tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.CheckBoxColumnCreateOptions/" title="CheckBoxColumnCreateOptions">CheckBoxColumnCreateOptions</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.CheckBoxColumnCreateOptions-1/" title="CheckBoxColumnCreateOptions&lt;TModel&gt;">CheckBoxColumnCreateOptions&lt;TModel&gt;</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ColumnCreateOptions/" title="ColumnCreateOptions">ColumnCreateOptions</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ColumnCreateOptions-1/" title="ColumnCreateOptions&lt;TModel&gt;">ColumnCreateOptions&lt;TModel&gt;</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
 <td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.FlatTreeDataGridSource-1/" title="FlatTreeDataGridSource&lt;TModel&gt;">FlatTreeDataGridSource&lt;TModel&gt;</a></td>
 <td>Class</td>
 <td><a href="/TreeDataGrid/articles/guides/sources-flat">guides/sources-flat.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.HierarchicalExpanderColumnCreateOptions/" title="HierarchicalExpanderColumnCreateOptions">HierarchicalExpanderColumnCreateOptions</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.HierarchicalExpanderColumnCreateOptions-1/" title="HierarchicalExpanderColumnCreateOptions&lt;TModel&gt;">HierarchicalExpanderColumnCreateOptions&lt;TModel&gt;</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
 </tr>
 <tr>
 <td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.HierarchicalTreeDataGridSource-1/" title="HierarchicalTreeDataGridSource&lt;TModel&gt;">HierarchicalTreeDataGridSource&lt;TModel&gt;</a></td>
@@ -199,12 +256,12 @@
 <td><a href="/TreeDataGrid/articles/guides/sources-hierarchical">guides/sources-hierarchical.md</a></td>
 </tr>
 <tr>
-<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ITreeDataGridSource-1/" title="ITreeDataGridSource&lt;TModel&gt;">ITreeDataGridSource&lt;TModel&gt;</a></td>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ITreeDataGridSource/" title="ITreeDataGridSource">ITreeDataGridSource</a></td>
 <td>Interface</td>
 <td><a href="/TreeDataGrid/articles/guides/sources-flat">guides/sources-flat.md</a></td>
 </tr>
 <tr>
-<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ITreeDataGridSource/" title="ITreeDataGridSource">ITreeDataGridSource</a></td>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ITreeDataGridSource-1/" title="ITreeDataGridSource&lt;TModel&gt;">ITreeDataGridSource&lt;TModel&gt;</a></td>
 <td>Interface</td>
 <td><a href="/TreeDataGrid/articles/guides/sources-flat">guides/sources-flat.md</a></td>
 </tr>
@@ -212,6 +269,26 @@
 <td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.IndexPath/" title="IndexPath">IndexPath</a></td>
 <td>Struct</td>
 <td><a href="/TreeDataGrid/articles/concepts/indexing-and-addressing">concepts/indexing-and-addressing.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TemplateColumnCreateOptions/" title="TemplateColumnCreateOptions">TemplateColumnCreateOptions</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TemplateColumnCreateOptions-1/" title="TemplateColumnCreateOptions&lt;TModel&gt;">TemplateColumnCreateOptions&lt;TModel&gt;</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TextColumnCreateOptions/" title="TextColumnCreateOptions">TextColumnCreateOptions</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TextColumnCreateOptions-1/" title="TextColumnCreateOptions&lt;TModel&gt;">TextColumnCreateOptions&lt;TModel&gt;</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
 </tr>
 <tr>
 <td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></td>
@@ -224,12 +301,37 @@
 <td><a href="/TreeDataGrid/articles/guides/events-and-user-interaction">guides/events-and-user-interaction.md</a></td>
 </tr>
 <tr>
-<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridItemsSourceView-1/" title="TreeDataGridItemsSourceView&lt;T&gt;">TreeDataGridItemsSourceView&lt;T&gt;</a></td>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridCheckBoxColumn/" title="TreeDataGridCheckBoxColumn">TreeDataGridCheckBoxColumn</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridColumn/" title="TreeDataGridColumn">TreeDataGridColumn</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridColumns/" title="TreeDataGridColumns">TreeDataGridColumns</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridDiagnostics/" title="TreeDataGridDiagnostics">TreeDataGridDiagnostics</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/advanced/diagnostics-and-testing">advanced/diagnostics-and-testing.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridHierarchicalExpanderColumn/" title="TreeDataGridHierarchicalExpanderColumn">TreeDataGridHierarchicalExpanderColumn</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridItemsSourceView/" title="TreeDataGridItemsSourceView">TreeDataGridItemsSourceView</a></td>
 <td>Class</td>
 <td><a href="/TreeDataGrid/articles/guides/working-with-itemssourceview">guides/working-with-itemssourceview.md</a></td>
 </tr>
 <tr>
-<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridItemsSourceView/" title="TreeDataGridItemsSourceView">TreeDataGridItemsSourceView</a></td>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridItemsSourceView-1/" title="TreeDataGridItemsSourceView&lt;T&gt;">TreeDataGridItemsSourceView&lt;T&gt;</a></td>
 <td>Class</td>
 <td><a href="/TreeDataGrid/articles/guides/working-with-itemssourceview">guides/working-with-itemssourceview.md</a></td>
 </tr>
@@ -252,6 +354,51 @@
 <td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowEventArgs/" title="TreeDataGridRowEventArgs">TreeDataGridRowEventArgs</a></td>
 <td>Class</td>
 <td><a href="/TreeDataGrid/articles/guides/events-and-user-interaction">guides/events-and-user-interaction.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowHeaderColumn/" title="TreeDataGridRowHeaderColumn">TreeDataGridRowHeaderColumn</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowModel/" title="TreeDataGridRowModel">TreeDataGridRowModel</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/expand-and-collapse">expand-and-collapse.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowModelEventArgs/" title="TreeDataGridRowModelEventArgs">TreeDataGridRowModelEventArgs</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/expand-and-collapse">expand-and-collapse.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridSelectionChangedEventArgs/" title="TreeDataGridSelectionChangedEventArgs">TreeDataGridSelectionChangedEventArgs</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/selection-modes">selection-modes.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridSelectionChangedEventArgs-1/" title="TreeDataGridSelectionChangedEventArgs&lt;TModel&gt;">TreeDataGridSelectionChangedEventArgs&lt;TModel&gt;</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/selection-modes">selection-modes.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridSelectionMode/" title="TreeDataGridSelectionMode">TreeDataGridSelectionMode</a></td>
+<td>Enum</td>
+<td><a href="/TreeDataGrid/articles/selection-modes">selection-modes.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridSourceExtensions/" title="TreeDataGridSourceExtensions">TreeDataGridSourceExtensions</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/breaking-changes-v12">breaking-changes-v12.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridTemplateColumn/" title="TreeDataGridTemplateColumn">TreeDataGridTemplateColumn</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridTextColumn/" title="TreeDataGridTextColumn">TreeDataGridTextColumn</a></td>
+<td>Class</td>
+<td><a href="/TreeDataGrid/articles/column-types">column-types.md</a></td>
 </tr>
 </tbody>
 </table>

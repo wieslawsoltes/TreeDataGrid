@@ -98,7 +98,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-reference.4e5c39b226663c4bf9e880a800e77978.html' data-lunet-menu-open='menu-id-reference-0' data-lunet-menu-active='menu-item-reference-14,menu-item-reference-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-reference.b304b9cab22cafc0a1f115112f7d9628.html' data-lunet-menu-open='menu-id-reference-0' data-lunet-menu-active='menu-item-reference-18,menu-item-reference-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
         </div>
       </nav>
       <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
@@ -161,7 +161,7 @@
 <li><code>site/images/**</code>: Images used by documentation</li>
 <li><code>site/.lunet/css/template-main.css</code>: precompiled template stylesheet (runtime Sass workaround)</li>
 <li><code>site/.lunet/css/site-overrides.css</code>: project-specific UI/UX customizations</li>
-<li><code>src/TreeDataGrid.A/apidocs/**</code>: Markdown merged into generated namespace/type API pages</li>
+<li><code>src/TreeDataGrid.A/apidocs/**</code> and <code>src/TreeDataGrid.Abstractions/apidocs/**</code>: Markdown merged into generated namespace/type API pages</li>
 </ul>
 <h2 id="api-generation">API generation</h2>
 <p>The API reference is generated from:</p>
@@ -179,7 +179,7 @@
 <li><code>external_apis</code> mappings for Avalonia assemblies to <code>https://api-docs.avaloniaui.net/docs</code></li>
 </ul>
 <p>This keeps TreeDataGrid APIs local while external Avalonia xrefs resolve to the official Avalonia API site.</p>
-<p>Namespace and selected type summaries are merged from <code>src/TreeDataGrid.A/apidocs/**</code> so the generated API pages can carry project-specific narrative text without modifying the Lunet templates.</p>
+<p>Namespace and selected type summaries are merged from <code>src/TreeDataGrid.A/apidocs/**</code> and <code>src/TreeDataGrid.Abstractions/apidocs/**</code> so the generated API pages can carry project-specific narrative text without modifying the Lunet templates.</p>
 <h2 id="styling-pipeline-note">Styling pipeline note</h2>
 <p>Lunet <code>1.0.10</code> on macOS 15 has a Dart Sass platform detection issue.
 To keep the full template visual quality:</p>
@@ -201,7 +201,7 @@ To keep the full template visual quality:</p>
 ./check-docs.sh
 ./serve-docs.sh
 </code></pre>
-<p><code>build-docs.sh</code>/<code>build-docs.ps1</code> now clean stale Lunet output and cached <code>TreeDataGrid.A.api.json</code> artifacts before rebuilding, so API/docs output always comes from the current source tree instead of prior build residue.</p>
+<p><code>build-docs.sh</code>/<code>build-docs.ps1</code> clean stale Lunet output and cached <code>TreeDataGrid.*.api.json</code> (<code>TreeDataGrid.A.api.json</code> and <code>TreeDataGrid.Abstractions.api.json</code>) artifacts before rebuilding, so API/docs output always comes from the current source tree instead of prior build residue.</p>
 <p><code>check-docs.sh</code>/<code>check-docs.ps1</code> build the site and then verify:</p>
 <ul>
 <li>required section and compatibility routes exist</li>

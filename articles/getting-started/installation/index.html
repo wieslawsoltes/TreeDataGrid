@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Installation | TreeDataGrid">
-<meta name="twitter:description" content="Installation This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly. 1. Add NuGet Package dotnet add package TreeDataGrid.A If you use PackageReference directly: &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;*&quot; /> &lt;/ItemGroup> The UI package uses these distribution identities: NuGet package: TreeDataGrid.A runtime assembly: TreeDataGrid.A.dll root namespace: TreeDataGrid.Controls.A theme URI root: avares://TreeDataGrid.A/ 2. Add TreeDataGrid Theme...">
+<meta name="twitter:description" content="Installation This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly. 1. Add NuGet Package dotnet add package TreeDataGrid.A If you use PackageReference directly: &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;*&quot; /> &lt;/ItemGroup> The UI package uses these distribution identities: NuGet package: TreeDataGrid.A (depends on TreeDataGrid.Abstractions for framework-neutral models) runtime assembly: TreeDataGrid.A.dll root namespace: TreeDataGrid.Controls.A XAML namespaces:...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Installation | TreeDataGrid">
 <meta property="og:title" content="Installation | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Installation This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly. 1. Add NuGet Package dotnet add package TreeDataGrid.A If you use PackageReference directly: &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;*&quot; /> &lt;/ItemGroup> The UI package uses these distribution identities: NuGet package: TreeDataGrid.A runtime assembly: TreeDataGrid.A.dll root namespace: TreeDataGrid.Controls.A theme URI root: avares://TreeDataGrid.A/ 2. Add TreeDataGrid Theme...">
+<meta property="og:description" content="Installation This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly. 1. Add NuGet Package dotnet add package TreeDataGrid.A If you use PackageReference directly: &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;*&quot; /> &lt;/ItemGroup> The UI package uses these distribution identities: NuGet package: TreeDataGrid.A (depends on TreeDataGrid.Abstractions for framework-neutral models) runtime assembly: TreeDataGrid.A.dll root namespace: TreeDataGrid.Controls.A XAML namespaces:...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Installation | TreeDataGrid">
   </head>
@@ -167,11 +167,15 @@
 </code></pre>
 <p>The UI package uses these distribution identities:</p>
 <ul>
-<li>NuGet package: <code>TreeDataGrid.A</code></li>
+<li>NuGet package: <code>TreeDataGrid.A</code> (depends on <code>TreeDataGrid.Abstractions</code> for framework-neutral models)</li>
 <li>runtime assembly: <code>TreeDataGrid.A.dll</code></li>
 <li>root namespace: <code>TreeDataGrid.Controls.A</code></li>
+<li>XAML namespaces: <code>https://github.com/wieslawsoltes/TreeDataGrid</code> (<code>tdg</code>) and <code>https://github.com/avaloniaui</code></li>
 <li>theme URI root: <code>avares://TreeDataGrid.A/</code></li>
 </ul>
+<p>In C#, because <code>TreeDataGrid</code> is also the top-level namespace segment, alias the control class when referencing it directly:</p>
+<pre><code class="language-csharp">using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
+</code></pre>
 <h2 id="2-add-treedatagrid-theme">2. Add TreeDataGrid Theme</h2>
 <p>Add the style include after your app theme in <code>App.axaml</code>. New Avalonia 12.2 projects use Fluent2 by default.</p>
 <pre><code class="language-xml">&lt;Application xmlns=&quot;https://github.com/avaloniaui&quot;

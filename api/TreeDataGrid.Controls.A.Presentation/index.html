@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="TreeDataGrid.Controls.A.Presentation Namespace | TreeDataGrid">
-<meta name="twitter:description" content="TreeDataGrid.Controls.A.Presentation Namespace Filter types: Classes (5) CellColumnBase&lt;TModel> CellColumnOptionsView-only sizing options. Sorting and value access belong to Core models. TreeDataGridPresentationView-owned layout, cell realization and input state. Never owns the source model. TreeDataGridPresentation&lt;TModel>Native presentation of Core models. Owns only UI columns and input state. TreeDataGridPresentationOptions&lt;TModel>Factories owned by the view. The Core model contains only presentation keys. Interfaces...">
+<meta name="twitter:description" content="TreeDataGrid.Controls.A.Presentation Namespace Provides native Avalonia presentation views, presentation options, and cell-column adapters over framework-neutral TreeDataGrid.Abstractions models. Filter types: Classes (5) CellColumnBase&lt;TModel> CellColumnOptionsView-only sizing options. Sorting and value access belong to Core models. TreeDataGridPresentationView-owned layout, cell realization and input state. Never owns the source model. TreeDataGridPresentation&lt;TModel>Native presentation of Core models. Owns only UI columns and input state....">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="TreeDataGrid.Controls.A.Presentation Namespace | TreeDataGrid">
 <meta property="og:title" content="TreeDataGrid.Controls.A.Presentation Namespace | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="TreeDataGrid.Controls.A.Presentation Namespace Filter types: Classes (5) CellColumnBase&lt;TModel> CellColumnOptionsView-only sizing options. Sorting and value access belong to Core models. TreeDataGridPresentationView-owned layout, cell realization and input state. Never owns the source model. TreeDataGridPresentation&lt;TModel>Native presentation of Core models. Owns only UI columns and input state. TreeDataGridPresentationOptions&lt;TModel>Factories owned by the view. The Core model contains only presentation keys. Interfaces...">
+<meta property="og:description" content="TreeDataGrid.Controls.A.Presentation Namespace Provides native Avalonia presentation views, presentation options, and cell-column adapters over framework-neutral TreeDataGrid.Abstractions models. Filter types: Classes (5) CellColumnBase&lt;TModel> CellColumnOptionsView-only sizing options. Sorting and value access belong to Core models. TreeDataGridPresentationView-owned layout, cell realization and input state. Never owns the source model. TreeDataGridPresentation&lt;TModel>Native presentation of Core models. Owns only UI columns and input state....">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="TreeDataGrid.Controls.A.Presentation Namespace | TreeDataGrid">
   </head>
@@ -143,6 +143,7 @@
 <!-- lunet:summarize -->
 <div class="api-dotnet">
 <h1 id="treedatagridcontrolsapresentation-namespace">TreeDataGrid.Controls.A.Presentation Namespace</h1>
+<p>Provides native Avalonia presentation views, presentation options, and cell-column adapters over framework-neutral <code>TreeDataGrid.Abstractions</code> models.</p>
 <div class="api-dotnet-member-filter" data-api-dotnet-filter>
 <div class="api-dotnet-member-filter-row">
 <label class="api-dotnet-member-filter-label" for="api-dotnet-member-filter-treedatagrid-controls-a-presentation">Filter types:</label>
@@ -163,6 +164,8 @@
 <div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Interface"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Presentation.ICellColumn-1/"><i class="bi bi-diagram-3 api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">ICellColumn&lt;TModel&gt;</code></a><span class="api-dotnet-member-summary">Creates view cells directly from Core rows, without a legacy row wrapper.</span></div>
 <div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Interface"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Presentation.ITreeDataGridPresentationOptions/"><i class="bi bi-diagram-3 api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">ITreeDataGridPresentationOptions</code></a></div>
 </div>
+<h2 id="remarks">Remarks</h2>
+<p>Use <code>TreeDataGridPresentationOptions&lt;TModel&gt;</code> to register named view templates or custom <code>ICellColumn&lt;TModel&gt;</code> implementations when binding <code>TreeDataGrid.Model</code>.</p>
 </div>
 
       </div>
