@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/Build/">
+    <File Path="Directory.Build.props" />
+  </Folder>
+  <Folder Name="/Props/">
+    <File Path="build/SharedVersion.props" />
+    <File Path="build/SourceLink.props" />
+  </Folder>
+  <Folder Name="/Samples/">
+    <Project Path="samples/TreeDataGridCoreDemo/TreeDataGridCoreDemo.csproj" />
+    <Project Path="samples/TreeDataGridDemo/TreeDataGridDemo.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="benchmarks/TreeDataGrid.A.Benchmarks/TreeDataGrid.A.Benchmarks.csproj" />
+    <Project Path="samples/TreeDataGridCoreDemo.Tests/TreeDataGridCoreDemo.Tests.csproj" />
+    <Project Path="samples/TreeDataGridDemo.Tests/TreeDataGridDemo.Tests.csproj" />
+    <Project Path="tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj" />
+  </Folder>
+  <Project Path="src/TreeDataGrid.A/TreeDataGrid.A.csproj" />
+  <Project Path="src/TreeDataGrid.Core/TreeDataGrid.Core.csproj" />
+  <Project Path="tests/TreeDataGrid.Core.Tests/TreeDataGrid.Core.Tests.csproj" />
+</Solution>

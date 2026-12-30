@@ -136,9 +136,9 @@ jobs:
       - name: Verify package layout
         run: python3 build/verify-package-layout.py artifacts/packages "${{ needs.build.outputs.version }}"
 
-      - name: Smoke-test TreeDataGrid.Controls.Avalonia package
+      - name: Smoke-test TreeDataGrid.A package
         run: >-
-          dotnet run --project tests/TreeDataGrid.Avalonia.PackageSmoke
+          dotnet run --project tests/TreeDataGrid.A.PackageSmoke
           -c Release
           -p:PackageSmokeVersion="${{ needs.build.outputs.version }}"
           -p:PackageSmokeSource="$GITHUB_WORKSPACE/artifacts/packages"

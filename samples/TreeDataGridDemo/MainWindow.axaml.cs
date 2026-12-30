@@ -2,6 +2,7 @@
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
@@ -10,6 +11,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using TreeDataGridDemo.Models;
 using TreeDataGridDemo.ViewModels;
+using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 namespace TreeDataGridDemo
 {
@@ -36,7 +38,7 @@ namespace TreeDataGridDemo
 
         public void AddCountryClick(object sender, RoutedEventArgs e)
         {
-            var countries = this.FindControl<TreeDataGrid>("countries");
+            var countries = this.FindControl<TreeDataGridControl>("countries");
             var countryTextBox = this.FindControl<TextBox>("countryTextBox");
             var regionTextBox = this.FindControl<TextBox>("regionTextBox");
             var populationTextBox = this.FindControl<TextBox>("populationTextBox");
@@ -119,8 +121,8 @@ namespace TreeDataGridDemo
             {
                 return;
             }
-            var treeDataGrid = (TreeDataGrid?)((Control)tabItem.Content!).GetLogicalDescendants()
-                .First(x => x is TreeDataGrid tl);
+            var treeDataGrid = (TreeDataGridControl?)((Control)tabItem.Content!).GetLogicalDescendants()
+                .First(x => x is TreeDataGridControl tl);
             var textBlock = (TextBlock)((Control)tabItem.Content!).GetLogicalDescendants()
                 .First(x => x is TextBlock tb && tb.Classes.Contains("realized-count"));
             var rows = treeDataGrid!.RowsPresenter!;

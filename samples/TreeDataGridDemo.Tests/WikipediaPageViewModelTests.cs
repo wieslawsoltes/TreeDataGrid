@@ -43,7 +43,7 @@ public class WikipediaPageViewModelTests
         await target.LoadingTask;
 
         Assert.NotNull(request);
-        Assert.Contains("AvaloniaTreeDataGridSample", request!.Headers.UserAgent.ToString());
+        Assert.Contains("TreeDataGridSample", request!.Headers.UserAgent.ToString());
         Assert.Single(target.Source.Rows);
         Assert.Null(target.LoadError);
     }

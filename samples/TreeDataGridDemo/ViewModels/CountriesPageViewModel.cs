@@ -1,8 +1,10 @@
 ﻿using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Avalonia.Controls.Selection;
+using TreeDataGrid.Controls.A.Selection;
 using ReactiveUI;
 using TreeDataGridDemo.Models;
 

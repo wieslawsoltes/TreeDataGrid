@@ -4,7 +4,7 @@
       "src": [
         {
           "files": [
-            "src/Avalonia.Controls.TreeDataGrid/Avalonia.Controls.TreeDataGrid.csproj",
+            "src/TreeDataGrid.A/TreeDataGrid.A.csproj",
             "src/TreeDataGrid.Core/TreeDataGrid.Core.csproj"
           ],
           "src": ".."
@@ -49,8 +49,9 @@
     ],
     "dest": "../_site",
     "globalMetadata": {
-      "_appTitle": "TreeDataGrid for Avalonia",
-      "_appLogoPath": "images/logo.svg"
+      "_appTitle": "TreeDataGrid",
+      "_appLogoPath": "images/logo.svg",
+      "_appFooter": "Licensed under MIT. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ."
     },
     "globalMetadataFiles": [],
     "fileMetadataFiles": [],

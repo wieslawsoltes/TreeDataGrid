@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Avalonia.Controls.Models;
+using TreeDataGrid.Controls.A.Models;
 using Avalonia.Media.Imaging;
 
 namespace TreeDataGridDemo.Models

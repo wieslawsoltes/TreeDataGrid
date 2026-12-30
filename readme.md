@@ -1,11 +1,11 @@
-[![NuGet Avalonia](https://img.shields.io/nuget/v/TreeDataGrid.Controls.Avalonia.svg)](https://www.nuget.org/packages/TreeDataGrid.Controls.Avalonia/)
-[![NuGet compatibility](https://img.shields.io/nuget/v/TreeDataGrid.svg)](https://www.nuget.org/packages/TreeDataGrid/)
+[![NuGet TreeDataGrid.A](https://img.shields.io/nuget/v/TreeDataGrid.A.svg)](https://www.nuget.org/packages/TreeDataGrid.A/)
+[![NuGet TreeDataGrid.Core](https://img.shields.io/nuget/v/TreeDataGrid.Core.svg)](https://www.nuget.org/packages/TreeDataGrid.Core/)
 
-# `TreeDataGrid` for Avalonia
+# `TreeDataGrid`
 
 ## Introduction
 
-`TreeDataGrid` is a control for the [Avalonia](https://github.com/AvaloniaUI/Avalonia) UI framework which displays hierarchical and tabular data together in a single view. It is a combination of a `TreeView` and `DataGrid` control.
+`TreeDataGrid` is an independent control for the [Avalonia®](https://github.com/AvaloniaUI/Avalonia) UI framework which displays hierarchical and tabular data together in a single view. It is a combination of a `TreeView` and `DataGrid` control.
 
 The control has two modes of operation:
 
@@ -26,17 +26,17 @@ We accept all issues and pull requests but we answer and review only pull reques
 
 ## Quick Start
 
-For new Avalonia applications, install the platform-specific package:
+Install the UI package:
 
 ```bash
-dotnet add package TreeDataGrid.Controls.Avalonia
+dotnet add package TreeDataGrid.A
 ```
 
 Or add a package reference:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="TreeDataGrid.Controls.Avalonia" Version="x.y.z" />
+  <PackageReference Include="TreeDataGrid.A" Version="x.y.z" />
 </ItemGroup>
 ```
 
@@ -48,7 +48,7 @@ Add the theme to `App.axaml`:
              x:Class="AvaloniaApplication.App">
   <Application.Styles>
     <FluentTheme/>
-    <StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml"/>
+    <StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml"/>
   </Application.Styles>
 </Application>
 ```
@@ -59,7 +59,8 @@ Add the theme to `App.axaml`:
 
 ```csharp
 using System.Collections.ObjectModel;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public class Person
 {
@@ -97,7 +98,8 @@ public class MainWindowViewModel
 
 ```csharp
 using System.Collections.ObjectModel;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public class Person
 {
@@ -141,18 +143,17 @@ Bind in XAML (both modes):
 Build, test, and pack the complete solution:
 
 ```bash
-dotnet restore Avalonia.Controls.TreeDataGrid.slnx
-dotnet build Avalonia.Controls.TreeDataGrid.slnx -c Release --no-restore
-dotnet test tests/Avalonia.Controls.TreeDataGrid.Tests/Avalonia.Controls.TreeDataGrid.Tests.csproj -c Release
-dotnet pack Avalonia.Controls.TreeDataGrid.slnx -c Release --no-build -o artifacts/packages
+dotnet restore TreeDataGrid.slnx
+dotnet build TreeDataGrid.slnx -c Release --no-restore
+dotnet test tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj -c Release
+dotnet pack TreeDataGrid.slnx -c Release --no-build -o artifacts/packages
 python3 build/verify-package-layout.py artifacts/packages
 ```
 
 Packages are generated in `artifacts/packages` (`.nupkg` and `.snupkg`). The
-solution produces `TreeDataGrid.Core`, `TreeDataGrid.Controls.Avalonia`, and the compatibility
-`TreeDataGrid` package. Existing applications may keep `TreeDataGrid` and its
-`avares://Avalonia.Controls.TreeDataGrid/` theme URI. Do not reference both UI
-packages in one application. See [Avalonia package identity](docs/avalonia-package.md).
+solution produces `TreeDataGrid.Core` and `TreeDataGrid.A` (shipping `TreeDataGrid.A.dll`
+and the `avares://TreeDataGrid.A/` theme URI under the `TreeDataGrid.Controls.A` namespace).
+See [Package and assembly identity](docs/package-identity.md).
 
 ## Build Documentation
 
@@ -178,11 +179,14 @@ Generated docs output is written to `_site`.
 - [Supported column types](docfx/articles/column-types.md)
 - [Selection](docfx/articles/selection.md)
 
-## License
+## License & Trademarks
 
 - Main project license: [licence.md](licence.md)
 - Preserved original upstream license: [LICENSE-AVALONIA](LICENSE-AVALONIA)
+- Independence and attribution notice: [NOTICE.md](NOTICE.md)
+
+TreeDataGrid is an independent project maintained by Wiesław Šoltés and is not affiliated with, sponsored by, or endorsed by AvaloniaUI OÜ. Avalonia is a registered trademark of AvaloniaUI OÜ. All other trademarks are the property of their respective owners.
 
 ## Framework-neutral ViewModels
 
-Use `TreeDataGrid.Core` for ViewModel-owned sources, columns, sorting, selection and expansion without an Avalonia dependency. New views should use the `TreeDataGrid.Controls.Avalonia` package; existing `TreeDataGrid` consumers remain supported. See [migration and ownership](docs/framework-neutral-core.md).
+Use `TreeDataGrid.Core` for ViewModel-owned sources, columns, sorting, selection and expansion without an Avalonia dependency. Views should use the `TreeDataGrid.A` package. See [migration and ownership](docs/framework-neutral-core.md).

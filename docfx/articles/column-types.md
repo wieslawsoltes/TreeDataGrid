@@ -1,10 +1,10 @@
 # TreeDataGrid column types
 
 TreeDataGrid currently supports four column types:
-- [TextColumn](https://github.com/AvaloniaUI/Avalonia.Controls.TreeDataGrid/blob/master/src/Avalonia.Controls.TreeDataGrid/Models/TreeDataGrid/TextColumn.cs) 
-- [CheckBoxColumn](https://github.com/AvaloniaUI/Avalonia.Controls.TreeDataGrid/blob/master/src/Avalonia.Controls.TreeDataGrid/Models/TreeDataGrid/CheckBoxColumn.cs)
-- [HierarchicalExpanderColumn](https://github.com/AvaloniaUI/Avalonia.Controls.TreeDataGrid/blob/master/src/Avalonia.Controls.TreeDataGrid/Models/TreeDataGrid/HierarchicalExpanderColumn.cs)
-- [TemplateColumn](https://github.com/AvaloniaUI/Avalonia.Controls.TreeDataGrid/blob/master/src/Avalonia.Controls.TreeDataGrid/Models/TreeDataGrid/TemplateColumn.cs)
+- [TextColumn](https://github.com/AvaloniaUI/TreeDataGrid.Controls.A.TreeDataGrid/blob/master/src/TreeDataGrid.Controls.A.TreeDataGrid/Models/TreeDataGrid/TextColumn.cs) 
+- [CheckBoxColumn](https://github.com/AvaloniaUI/TreeDataGrid.Controls.A.TreeDataGrid/blob/master/src/TreeDataGrid.Controls.A.TreeDataGrid/Models/TreeDataGrid/CheckBoxColumn.cs)
+- [HierarchicalExpanderColumn](https://github.com/AvaloniaUI/TreeDataGrid.Controls.A.TreeDataGrid/blob/master/src/TreeDataGrid.Controls.A.TreeDataGrid/Models/TreeDataGrid/HierarchicalExpanderColumn.cs)
+- [TemplateColumn](https://github.com/AvaloniaUI/TreeDataGrid.Controls.A.TreeDataGrid/blob/master/src/TreeDataGrid.Controls.A.TreeDataGrid/Models/TreeDataGrid/TemplateColumn.cs)
 
 ## TextColumn
 `TextColumn` is useful when you want all cells in the column to have only text values.

@@ -1,0 +1,1230 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Data;
+using System.Diagnostics;
+using System.Linq;
+using Avalonia.Controls.Presenters;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Logging;
+using Avalonia.LogicalTree;
+using Avalonia.Rendering;
+using Avalonia.Utilities;
+using Avalonia.VisualTree;
+using CollectionExtensions = TreeDataGrid.Controls.A.Models.TreeDataGrid.CollectionExtensions;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+
+namespace TreeDataGrid.Controls.A.Primitives
+{
+    public abstract class TreeDataGridPresenterBase<TItem> : Border
+    {
+        [Conditional("DEBUG")]
+        private void Trace(string message)
+        {
+            if (TreeDataGridDiagnostics.EnableTracing && this is TreeDataGridRowsPresenter)
+                Debug.WriteLine($"[{GetType().Name}] {message}");
+        }
+
+#pragma warning disable AVP1002
+        public static readonly DirectProperty<TreeDataGridPresenterBase<TItem>, TreeDataGridElementFactory?>
+            ElementFactoryProperty =
+                AvaloniaProperty.RegisterDirect<TreeDataGridPresenterBase<TItem>, TreeDataGridElementFactory?>(
+                    nameof(ElementFactory),
+                    o => o.ElementFactory,
+                    (o, v) => o.ElementFactory = v);
+
+        public static readonly DirectProperty<TreeDataGridPresenterBase<TItem>, IReadOnlyList<TItem>?> ItemsProperty =
+            AvaloniaProperty.RegisterDirect<TreeDataGridPresenterBase<TItem>, IReadOnlyList<TItem>?>(
+                nameof(Items),
+                o => o.Items,
+                (o, v) => o.Items = v);
+#pragma warning restore AVP1002
+        private static readonly Rect s_invalidViewport = new(double.PositiveInfinity, double.PositiveInfinity, 0, 0);
+        private readonly Action<Control, int> _recycleElement;
+        private readonly Action<Control> _recycleElementOnItemRemoved;
+        private readonly Action<Control, int, int> _updateElementIndex;
+        private int _scrollToIndex = -1;
+        private Control? _scrollToElement;
+        private TreeDataGridElementFactory? _elementFactory;
+        private bool _isInLayout;
+        private bool _isWaitingForViewportUpdate;
+        private IReadOnlyList<TItem>? _items;
+        private Rect _lastMeasureViewport = s_invalidViewport;
+        private bool _isSubscribedToItemChanges;
+        private RealizedStackElements? _measureElements;
+        private RealizedStackElements? _realizedElements;
+        private IScrollAnchorProvider? _scrollAnchorProvider;
+        private double _lastEstimatedElementSizeU = 25;
+        private Control? _focusedElement;
+        private int _focusedIndex = -1;
+        private bool _preserveRecycledElementLogicalTreeMembership;
+        private bool _preserveRecycledElementVisualTreeMembership;
+        private int _retainedRecycledElementCount;
+        // Cached state for fast reattachment (fixes for tab switching performance)
+        private Rect _cachedViewport;
+
+        public TreeDataGridPresenterBase()
+        {
+            _recycleElement = RecycleElement;
+            _recycleElementOnItemRemoved = RecycleElementOnItemRemoved;
+            _updateElementIndex = UpdateElementIndex;
+        }
+
+        public TreeDataGridElementFactory? ElementFactory
+        {
+            get => _elementFactory;
+            set => SetAndRaise(ElementFactoryProperty, ref _elementFactory, value);
+        }
+
+        public IReadOnlyList<TItem>? Items
+        {
+            get => _items;
+            set
+            {
+                if (_items != value)
+                {
+                    UnsubscribeFromItemChanges();
+
+                    var oldValue = _items;
+                    _items = value;
+
+                    SubscribeToItemChanges();
+
+                    RaisePropertyChanged(
+                        ItemsProperty,
+                        oldValue,
+                        _items);
+                    OnItemsCollectionChanged(null, CollectionExtensions.ResetEvent);
+                }
+            }
+        }
+
+        internal IReadOnlyList<Control?> RealizedElements => _realizedElements?.Elements ?? Array.Empty<Control>();
+
+        protected abstract Orientation Orientation { get; }
+        protected bool IsInLayout => _isInLayout;
+        internal bool IsLayoutInProgress => _isInLayout;
+
+        internal Rect Viewport { get; private set; } = s_invalidViewport;
+
+        /// <summary>
+        /// Gets the position of the first realized element on the primary axis.
+        /// </summary>
+        protected double StartU => _realizedElements?.StartU ?? 0;
+
+        protected int FirstIndex => _realizedElements?.FirstIndex ?? 0;
+
+        public Control? BringIntoView(int index, Rect? rect = null)
+        {
+            var items = Items;
+
+            if (_isInLayout ||
+                items is null ||
+                index < 0 ||
+                index >= items.Count ||
+                _realizedElements is null ||
+                !IsEffectivelyVisible)
+                return null;
+
+            if (GetRealizedElement(index) is Control element)
+            {
+                if (rect.HasValue)
+                    element.BringIntoView(rect.Value);
+                else
+                    element.BringIntoView();
+                return element;
+            }
+            else if (this.IsAttachedToVisualTree())
+            {
+                // Create and measure the element to be brought into view. Store it in a field so that
+                // it can be re-used in the layout pass.
+                var scrollToElement = GetOrCreateElement(items, index);
+                scrollToElement.Measure(Size.Infinity);
+
+                // Get the expected position of the element and put it in place.
+                var anchorU = _realizedElements.GetOrEstimateElementU(index, ref _lastEstimatedElementSizeU);
+                var elementRect = Orientation == Orientation.Horizontal ?
+                    new Rect(anchorU, 0, scrollToElement.DesiredSize.Width, scrollToElement.DesiredSize.Height) :
+                    new Rect(0, anchorU, scrollToElement.DesiredSize.Width, scrollToElement.DesiredSize.Height);
+                scrollToElement.Arrange(elementRect);
+
+                // Store the element and index so that they can be used in the layout pass.
+                _scrollToElement = scrollToElement;
+                _scrollToIndex = index;
+
+                // If the item being brought into view was added since the last layout pass then
+                // our bounds won't be updated, so any containing scroll viewers will not have an
+                // updated extent. Do a layout pass to ensure that the containing scroll viewers
+                // will be able to scroll the new item into view.
+                if (!Bounds.Contains(elementRect) && !Viewport.Contains(elementRect))
+                {
+                    _isWaitingForViewportUpdate = true;
+                    UpdateLayout();
+                    _isWaitingForViewportUpdate = false;
+                }
+
+                // Try to bring the item into view and do a layout pass.
+                if (rect.HasValue)
+                    scrollToElement.BringIntoView(rect.Value);
+                else
+                    scrollToElement.BringIntoView();
+
+                // If the viewport does not contain the item to scroll to, set _isWaitingForViewportUpdate:
+                // this should cause the following chain of events:
+                // - Measure is first done with the old viewport (which will be a no-op, see MeasureOverride)
+                // - The viewport is then updated by the layout system which invalidates our measure
+                // - Measure is then done with the new viewport.
+                _isWaitingForViewportUpdate = !Viewport.Contains(elementRect);
+                UpdateLayout();
+
+                // If for some reason the layout system didn't give us a new viewport during the layout, we
+                // need to do another layout pass as the one that took place was a no-op.
+                if (_isWaitingForViewportUpdate)
+                {
+                    _isWaitingForViewportUpdate = false;
+                    InvalidateMeasure();
+                    UpdateLayout();
+                }
+
+                // The first request can use an out-of-date cross-axis extent when elements have
+                // different sizes. The intervening layout has now updated that extent, so retry
+                // the same request with the final geometry.
+                if (rect.HasValue)
+                    scrollToElement.BringIntoView(rect.Value);
+                else
+                    scrollToElement.BringIntoView();
+
+                _scrollToElement = null;
+                _scrollToIndex = -1;
+                return scrollToElement;
+            }
+
+            return null;
+        }
+
+        public IEnumerable<Control> GetRealizedElements()
+        {
+            if (_realizedElements is not null)
+                return _realizedElements.Elements.Where(x => x is not null)!;
+            else
+                return Array.Empty<Control>();
+        }
+
+        public Control? TryGetElement(int index) => GetRealizedElement(index);
+
+        internal void RecycleAllElements(
+            bool preserveVisualTreeMembership = false,
+            bool preserveLogicalTreeMembership = false)
+        {
+            var previousVisualValue = _preserveRecycledElementVisualTreeMembership;
+            var previousLogicalValue = _preserveRecycledElementLogicalTreeMembership;
+            _preserveRecycledElementVisualTreeMembership = preserveVisualTreeMembership;
+            _preserveRecycledElementLogicalTreeMembership = preserveLogicalTreeMembership;
+
+            try
+            {
+                _realizedElements?.RecycleAllElements(_recycleElement);
+            }
+            finally
+            {
+                _preserveRecycledElementVisualTreeMembership = previousVisualValue;
+                _preserveRecycledElementLogicalTreeMembership = previousLogicalValue;
+            }
+        }
+
+        internal void RecycleAllElementsOnItemRemoved(
+            bool preserveVisualTreeMembership = false,
+            bool preserveLogicalTreeMembership = false)
+        {
+            var previousVisualValue = _preserveRecycledElementVisualTreeMembership;
+            var previousLogicalValue = _preserveRecycledElementLogicalTreeMembership;
+            _preserveRecycledElementVisualTreeMembership = preserveVisualTreeMembership;
+            _preserveRecycledElementLogicalTreeMembership = preserveLogicalTreeMembership;
+
+            try
+            {
+                if (_realizedElements?.Count > 0)
+                {
+                    _realizedElements.ItemsRemoved(
+                        _realizedElements.FirstIndex,
+                        _realizedElements.Count,
+                        _updateElementIndex,
+                        _recycleElementOnItemRemoved);
+                }
+            }
+            finally
+            {
+                _preserveRecycledElementVisualTreeMembership = previousVisualValue;
+                _preserveRecycledElementLogicalTreeMembership = previousLogicalValue;
+            }
+        }
+
+        protected virtual Rect ArrangeElement(int index, Control element, Rect rect)
+        {
+            element.Arrange(rect);
+            return rect;
+        }
+
+        protected virtual Size MeasureElement(int index, Control element, Size availableSize)
+        {
+            // Optimization: Skip measure if the element was already measured with the same constraint
+            // and its measure is still valid. This significantly improves reattachment performance.
+            var previousConstraint = LayoutInformation.GetPreviousMeasureConstraint(element);
+            if (previousConstraint.HasValue &&
+                previousConstraint.Value == availableSize &&
+                element.IsMeasureValid &&
+                element.DesiredSize != default)
+            {
+                return element.DesiredSize;
+            }
+
+            element.Measure(availableSize);
+            return element.DesiredSize;
+        }
+
+        /// <summary>
+        /// Gets the initial constraint for the first pass of the two-pass measure.
+        /// </summary>
+        /// <param name="element">The element being measured.</param>
+        /// <param name="index">The index of the element.</param>
+        /// <param name="availableSize">The available size.</param>
+        /// <returns>The measure constraint for the element.</returns>
+        /// <remarks>
+        /// The measure pass is split into two parts:
+        ///
+        /// - The initial pass is used to determine the "natural" size of the elements. In this
+        ///   pass, infinity can be used as the measure constraint if the element has no other
+        ///   constraints on its size.
+        /// - The final pass is made once the "natural" sizes of the elements are known and any
+        ///   layout logic has been run. This pass is needed because controls should not be
+        ///   arranged with a size less than that passed as the constraint during the measure
+        ///   pass. This pass is only run if <see cref="NeedsFinalMeasurePass(int, IReadOnlyList{Control})"/> returns
+        ///   true.
+        /// </remarks>
+        protected virtual Size GetInitialConstraint(
+            Control element,
+            int index,
+            Size availableSize)
+        {
+            return availableSize;
+        }
+
+        /// <summary>
+        /// Called when the initial pass of the two-pass measure has been completed, in order to determine
+        /// whether a final measure pass is necessary.
+        /// </summary>
+        /// <param name="firstIndex">The index of the first element in <paramref name="elements"/>.</param>
+        /// <param name="elements">The elements being measured.</param>
+        /// <returns>
+        /// true if a final pass should be run; otherwise false.
+        /// </returns>
+        /// <see cref="GetInitialConstraint(Control, int, Size)"/>
+        protected virtual bool NeedsFinalMeasurePass(
+            int firstIndex,
+            IReadOnlyList<Control?> elements) => false;
+
+        /// <summary>
+        /// Gets the final constraint for the second pass of the two-pass measure.
+        /// </summary>
+        /// <param name="element">The element being measured.</param>
+        /// <param name="index">The index of the element.</param>
+        /// <param name="availableSize">The available size.</param>
+        /// <returns>
+        /// The measure constraint for the element.
+        /// </returns>
+        /// <see cref="GetInitialConstraint(Control, int, Size)"/>
+        protected virtual Size GetFinalConstraint(
+            Control element,
+            int index,
+            Size availableSize)
+        {
+            return element.DesiredSize;
+        }
+
+        protected virtual Control GetElementFromFactory(TItem item, int index)
+        {
+            return GetElementFromFactory(item!, index, this);
+        }
+
+        protected Control GetElementFromFactory(object data, int index, Control parent)
+        {
+            return _elementFactory!.GetOrCreateElement(data, parent);
+        }
+
+        protected virtual (int index, double position) GetElementAt(double position) => (-1, -1);
+        protected virtual double GetElementPosition(int index) => -1;
+        protected abstract void RealizeElement(Control element, TItem item, int index);
+        protected abstract void UpdateElementIndex(Control element, int oldIndex, int newIndex);
+        protected abstract void UnrealizeElement(Control element);
+
+        protected virtual void FinalizeRecycledElement(Control element)
+        {
+        }
+
+        protected virtual double CalculateSizeU(Size availableSize)
+        {
+            if (Items is null)
+                return 0;
+
+            // Return the estimated size of all items based on the elements currently realized.
+            return EstimateElementSizeU() * Items.Count;
+        }
+
+        protected override Size MeasureOverride(Size availableSize)
+        {
+            var items = Items;
+
+            if (items is null || items.Count == 0)
+            {
+                TrimUnrealizedChildren();
+                return default;
+            }
+
+            // If we're bringing an item into view, ignore any layout passes until we receive a new
+            // effective viewport.
+            if (_isWaitingForViewportUpdate)
+                return EstimateDesiredSize(Orientation, items.Count);
+
+            _isInLayout = true;
+            var previousVisualValue = _preserveRecycledElementVisualTreeMembership;
+            var previousLogicalValue = _preserveRecycledElementLogicalTreeMembership;
+            _preserveRecycledElementVisualTreeMembership = true;
+            _preserveRecycledElementLogicalTreeMembership = true;
+
+            try
+            {
+                var orientation = Orientation;
+
+                var traceRealizedElements = this is TreeDataGridRowsPresenter;
+                _realizedElements ??= new(traceRealizedElements);
+                _measureElements ??= new(traceRealizedElements);
+
+                // We handle horizontal and vertical layouts here so X and Y are abstracted to:
+                // - Horizontal layouts: U = horizontal, V = vertical
+                // - Vertical layouts: U = vertical, V = horizontal
+                var viewport = CalculateMeasureViewport(items, availableSize);
+
+                // If the viewport is disjunct then we can recycle everything.
+                if (viewport.viewportIsDisjunct)
+                    _realizedElements.RecycleAllElements(_recycleElement);
+
+                // Do the measure, creating/recycling elements as necessary to fill the viewport. Don't
+                // write to _realizedElements yet, only _measureElements.
+                RealizeElements(items, availableSize, ref viewport);
+
+                // Run the final measure pass if necessary.
+                if (NeedsFinalMeasurePass(_measureElements.FirstIndex, _measureElements.Elements))
+                {
+                    var count = _measureElements.Count;
+
+                    for (var i = 0; i < count; ++i)
+                    {
+                        var e = _measureElements.Elements[i]!;
+                        var previous = LayoutInformation.GetPreviousMeasureConstraint(e)!.Value;
+
+                        var index = _measureElements.FirstIndex + i;
+                        var constraint = GetFinalConstraint(e, index, availableSize);
+
+                        var needsFinalMeasure = this is IFinalMeasureSelector selector ?
+                            selector.NeedsFinalMeasure(e, index) :
+                            HasInfinity(previous);
+
+                        if (needsFinalMeasure && previous != constraint)
+                        {
+                            e.Measure(constraint);
+                            viewport.measuredV = Math.Max(
+                                viewport.measuredV,
+                                Orientation == Orientation.Horizontal ?
+                                    e.DesiredSize.Height : e.DesiredSize.Width);
+                        }
+                    }
+                }
+
+                // Now swap the measureElements and realizedElements collection.
+                (_measureElements, _realizedElements) = (_realizedElements, _measureElements);
+                _measureElements.ResetForReuse();
+
+                // A focused element is retained when it leaves the realized range. Keep its
+                // measurement current so that it can be positioned safely outside the viewport
+                // and re-used without losing keyboard focus.
+                if (_focusedElement is not null && _focusedIndex >= 0)
+                {
+                    var constraint = GetInitialConstraint(_focusedElement, _focusedIndex, availableSize);
+                    MeasureElement(_focusedIndex, _focusedElement, constraint);
+                }
+
+                TrimUnrealizedChildren();
+
+                return CalculateDesiredSize(orientation, items.Count, viewport);
+            }
+            finally
+            {
+                _preserveRecycledElementVisualTreeMembership = previousVisualValue;
+                _preserveRecycledElementLogicalTreeMembership = previousLogicalValue;
+                _isInLayout = false;
+            }
+        }
+
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            if (_realizedElements is null)
+                return finalSize;
+
+            _isInLayout = true;
+
+            try
+            {
+                var orientation = Orientation;
+                var u = _realizedElements!.GetOrEstimateElementU(
+                    _realizedElements.FirstIndex,
+                    ref _lastEstimatedElementSizeU);
+
+                for (var i = 0; i < _realizedElements.Count; ++i)
+                {
+                    var e = _realizedElements.Elements[i];
+
+                    if (e is not null)
+                    {
+                        var sizeU = _realizedElements.SizeU[i];
+                        var rect = orientation == Orientation.Horizontal ?
+                            new Rect(u, 0, sizeU, finalSize.Height) :
+                            new Rect(0, u, finalSize.Width, sizeU);
+                        rect = ArrangeElement(i + _realizedElements.FirstIndex, e, rect);
+
+                        if (e.IsVisible && Viewport != s_invalidViewport && Viewport.Intersects(rect))
+                        {
+                            try
+                            {
+                                _scrollAnchorProvider?.RegisterAnchorCandidate(e);
+                            }
+                            catch (InvalidOperationException ex)
+                            {
+                                // The element may have been reparented during virtualization.
+                                // It is no longer a valid anchor candidate in that case.
+                                Logger.TryGet(LogEventLevel.Verbose, LogArea.Layout)?.Log(
+                                    this,
+                                    "RegisterAnchorCandidate ignored for {Element}: {Message}",
+                                    e,
+                                    ex.Message);
+                            }
+                        }
+
+                        u += orientation == Orientation.Horizontal ? rect.Width : rect.Height;
+                    }
+                }
+
+                // Keep a retained focused element outside the realized range. Position estimates
+                // for non-uniform items are approximate, so clamp them to the nearest realized
+                // boundary to prevent a retained element from rendering over live rows or cells.
+                if (_focusedElement is not null && _focusedIndex >= 0)
+                {
+                    var realizedEndU = u;
+                    var sizeU = orientation == Orientation.Horizontal ?
+                        _focusedElement.DesiredSize.Width :
+                        _focusedElement.DesiredSize.Height;
+
+                    u = _realizedElements.GetOrEstimateElementU(
+                        _focusedIndex,
+                        ref _lastEstimatedElementSizeU);
+
+                    if (_realizedElements.Count > 0)
+                    {
+                        if (_focusedIndex < _realizedElements.FirstIndex)
+                            u = Math.Min(u, _realizedElements.StartU - sizeU);
+                        else if (_focusedIndex > _realizedElements.LastIndex)
+                            u = Math.Max(u, realizedEndU);
+                    }
+
+                    var rect = orientation == Orientation.Horizontal ?
+                        new Rect(u, 0, sizeU, finalSize.Height) :
+                        new Rect(0, u, finalSize.Width, sizeU);
+                    ArrangeElement(_focusedIndex, _focusedElement, rect);
+                }
+
+                return finalSize;
+            }
+            finally
+            {
+                _isInLayout = false;
+            }
+        }
+
+        protected virtual (int index, double position) GetOrEstimateAnchorElementForViewport(
+            double viewportStart,
+            double viewportEnd,
+            int itemCount)
+        {
+            Debug.Assert(_realizedElements is not null);
+
+            return _realizedElements.GetOrEstimateAnchorElementForViewport(
+                viewportStart,
+                viewportEnd,
+                itemCount,
+                ref _lastEstimatedElementSizeU);
+        }
+
+        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnAttachedToVisualTree(e);
+            _scrollAnchorProvider = this.FindAncestorOfType<IScrollAnchorProvider>();
+            Trace($"OnAttachedToVisualTree: Viewport={Viewport}, IsInvalid={Viewport == s_invalidViewport}, ItemCount={Items?.Count ?? 0}, CachedViewport={_cachedViewport}");
+            // Subscribing to this event adds a reference to 'this' in the layout manager.
+            // so this must be unsubscribed to avoid memory leaks.
+            EffectiveViewportChanged += OnEffectiveViewportChanged;
+
+            SubscribeToItemChanges();
+        }
+
+        protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            Trace($"OnDetachedFromVisualTree: recycling {_realizedElements?.Count ?? 0} elements, Viewport={Viewport}, CachedViewport={_cachedViewport}");
+            base.OnDetachedFromVisualTree(e);
+
+            EffectiveViewportChanged -= OnEffectiveViewportChanged;
+
+            UnsubscribeFromItemChanges();
+
+            // The presenter is already leaving the visual tree, so keep recycled controls
+            // parented logically until the next measure can reuse or trim them.
+            RecycleAllElements(preserveLogicalTreeMembership: true);
+            _scrollAnchorProvider = null;
+        }
+
+        protected override void OnDetachedFromLogicalTree(LogicalTreeAttachmentEventArgs e)
+        {
+            base.OnDetachedFromLogicalTree(e);
+            RecycleAllElements();
+        }
+
+        protected virtual void OnEffectiveViewportChanged(object? sender, EffectiveViewportChangedEventArgs e)
+        {
+            Trace($"OnEffectiveViewportChanged: OldViewport={Viewport}, NewEffectiveViewport={e.EffectiveViewport}, BoundsSize={Bounds.Size}");
+            var vertical = Orientation == Orientation.Vertical;
+            var oldViewportWasInvalid = Viewport == s_invalidViewport;
+            var oldViewportStart = vertical ? Viewport.Top : Viewport.Left;
+            var oldViewportEnd = vertical ? Viewport.Bottom : Viewport.Right;
+
+            // We sometimes get sent a viewport of 0,0 because the EffectiveViewportChanged event
+            // is being raised when the parent control hasn't yet been arranged. This is a bug in
+            // Avalonia, but we can work around it by forcing MeasureOverride to estimate the
+            // viewport.
+            Viewport = e.EffectiveViewport.Size == default ?
+                s_invalidViewport :
+                Intersect(e.EffectiveViewport, new(Bounds.Size));
+
+            // Cache the viewport size for use when estimating viewport on reattachment
+            if (Viewport != s_invalidViewport && Viewport.Size != default)
+            {
+                _cachedViewport = Viewport;
+            }
+
+            _isWaitingForViewportUpdate = false;
+
+            var newViewportStart = vertical ? Viewport.Top : Viewport.Left;
+            var newViewportEnd = vertical ? Viewport.Bottom : Viewport.Right;
+            if (!MathUtilities.AreClose(oldViewportStart, newViewportStart) ||
+                !MathUtilities.AreClose(oldViewportEnd, newViewportEnd))
+            {
+                if (oldViewportWasInvalid || NeedsMeasureForViewportChange(_lastMeasureViewport, Viewport))
+                    InvalidateMeasure();
+            }
+        }
+
+        protected virtual void UnrealizeElementOnItemRemoved(Control element)
+        {
+            UnrealizeElement(element);
+        }
+
+        private void SubscribeToItemChanges()
+        {
+            if (!_isSubscribedToItemChanges && _items is INotifyCollectionChanged newIncc)
+            {
+                newIncc.CollectionChanged += OnItemsCollectionChanged;
+                _isSubscribedToItemChanges = true;
+            }
+        }
+
+        private void UnsubscribeFromItemChanges()
+        {
+            if (_isSubscribedToItemChanges && _items is INotifyCollectionChanged oldIncc)
+            {
+                oldIncc.CollectionChanged -= OnItemsCollectionChanged;
+                _isSubscribedToItemChanges = false;
+            }
+        }
+
+        private void RealizeElements(
+            IReadOnlyList<TItem> items,
+            Size availableSize,
+            ref MeasureViewport viewport)
+        {
+            Debug.Assert(_measureElements is not null);
+            Debug.Assert(_realizedElements is not null);
+            Debug.Assert(items.Count > 0);
+
+            var index = viewport.anchorIndex;
+            var horizontal = Orientation == Orientation.Horizontal;
+            var u = viewport.anchorU;
+
+            // If the anchor element is at the beginning of, or before, the start of the viewport
+            // then we can recycle all elements before it.
+            if (u <= viewport.anchorU)
+                _realizedElements.RecycleElementsBefore(viewport.anchorIndex, _recycleElement);
+
+            // Start at the anchor element and move forwards, realizing elements.
+            do
+            {
+                var e = GetOrCreateElement(items, index);
+                var constraint = GetInitialConstraint(e, index, availableSize);
+                var slot = MeasureElement(index, e, constraint);
+
+                var sizeU = horizontal ? slot.Width : slot.Height;
+                var sizeV = horizontal ? slot.Height : slot.Width;
+
+                _measureElements!.Add(index, e, u, sizeU);
+                viewport.measuredV = Math.Max(viewport.measuredV, sizeV);
+
+                u += sizeU;
+                ++index;
+            } while (u < viewport.viewportUEnd && index < items.Count);
+
+            // Store the last index and end U position for the desired size calculation.
+            viewport.lastIndex = index - 1;
+            viewport.realizedEndU = u;
+
+            // We can now recycle elements after the last element.
+            _realizedElements.RecycleElementsAfter(viewport.lastIndex, _recycleElement);
+
+            // Next move backwards from the anchor element, realizing elements.
+            index = viewport.anchorIndex - 1;
+            u = viewport.anchorU;
+
+            while (u > viewport.viewportUStart && index >= 0)
+            {
+                var e = GetOrCreateElement(items, index);
+                var constraint = GetInitialConstraint(e, index, availableSize);
+                var slot = MeasureElement(index, e, constraint);
+
+                var sizeU = horizontal ? slot.Width : slot.Height;
+                var sizeV = horizontal ? slot.Height : slot.Width;
+                u -= sizeU;
+
+                _measureElements.Add(index, e, u, sizeU);
+                viewport.measuredV = Math.Max(viewport.measuredV, sizeV);
+                --index;
+            }
+
+            // We can now recycle elements before the first element.
+            _realizedElements.RecycleElementsBefore(index + 1, _recycleElement);
+
+            Trace($"RealizeElements complete: realized {_measureElements.Count} elements from {_measureElements.FirstIndex} to {viewport.lastIndex}, viewportU=[{viewport.viewportUStart:F1}, {viewport.viewportUEnd:F1}]");
+        }
+
+        private Size CalculateDesiredSize(Orientation orientation, int itemCount, in MeasureViewport viewport)
+        {
+            var sizeU = 0.0;
+            var sizeV = viewport.measuredV;
+
+            if (viewport.lastIndex >= 0)
+            {
+                var remaining = itemCount - viewport.lastIndex - 1;
+                sizeU = viewport.realizedEndU + (remaining * EstimateElementSizeU());
+            }
+
+            return orientation == Orientation.Horizontal ? new(sizeU, sizeV) : new(sizeV, sizeU);
+        }
+
+        private Size EstimateDesiredSize(Orientation orientation, int itemCount)
+        {
+            if (_scrollToIndex >= 0 && _scrollToElement is not null)
+            {
+                var remaining = itemCount - _scrollToIndex - 1;
+                var realizedEndU = orientation == Orientation.Horizontal ?
+                    _scrollToElement.Bounds.Right :
+                    _scrollToElement.Bounds.Bottom;
+                var sizeU = realizedEndU + (remaining * _lastEstimatedElementSizeU);
+
+                return orientation == Orientation.Horizontal ?
+                    new Size(sizeU, DesiredSize.Height) :
+                    new Size(DesiredSize.Width, sizeU);
+            }
+
+            return DesiredSize;
+        }
+
+        private MeasureViewport CalculateMeasureViewport(IReadOnlyList<TItem> items, Size availableSize)
+        {
+            Debug.Assert(_realizedElements is not null);
+
+            // If the control has not yet been laid out then the effective viewport won't have been set.
+            // Try to work it out from an ancestor control.
+            var viewportIsInvalid = Viewport == s_invalidViewport;
+            var viewport = !viewportIsInvalid ? Viewport : EstimateViewport(availableSize);
+            viewport = GetMeasureViewport(viewport);
+            _lastMeasureViewport = viewport;
+
+            Trace($"CalculateMeasureViewport: ViewportIsInvalid={viewportIsInvalid}, Viewport={Viewport}, EstimatedViewport={viewport}, AvailableSize={availableSize}, ItemCount={items.Count}");
+
+            // Get the viewport in the orientation direction.
+            var viewportStart = Orientation == Orientation.Horizontal ? viewport.X : viewport.Y;
+            var viewportEnd = Orientation == Orientation.Horizontal ? viewport.Right : viewport.Bottom;
+
+            // Get or estimate the anchor element from which to start realization. If we are
+            // scrolling to an element, use that as the anchor so that it is consumed by the
+            // realization pass instead of being left as a disjoint visible child.
+            var itemCount = items.Count;
+            int anchorIndex;
+            double anchorU;
+
+            if (_scrollToIndex >= 0 && _scrollToElement is not null)
+            {
+                anchorIndex = _scrollToIndex;
+                anchorU = Orientation == Orientation.Horizontal ?
+                    _scrollToElement.Bounds.Left :
+                    _scrollToElement.Bounds.Top;
+            }
+            else
+            {
+                (anchorIndex, anchorU) = GetOrEstimateAnchorElementForViewport(
+                    viewportStart,
+                    viewportEnd,
+                    itemCount);
+            }
+
+            // Check if the anchor element is not within the currently realized elements.
+            var disjunct = anchorIndex < _realizedElements.FirstIndex ||
+                anchorIndex > _realizedElements.LastIndex;
+
+            return new MeasureViewport
+            {
+                anchorIndex = anchorIndex,
+                anchorU = anchorU,
+                viewportUStart = viewportStart,
+                viewportUEnd = viewportEnd,
+                viewportIsDisjunct = disjunct,
+            };
+        }
+
+        private Control GetOrCreateElement(IReadOnlyList<TItem> items, int index)
+        {
+            var e = GetRealizedElement(index) ??
+                GetRealizedElement(index, ref _focusedIndex, ref _focusedElement) ??
+                GetRealizedElement(index, ref _scrollToIndex, ref _scrollToElement) ??
+                GetRecycledOrCreateElement(items, index);
+            return e;
+        }
+
+        private Control? GetRealizedElement(int index)
+        {
+            return _realizedElements?.GetElement(index);
+        }
+
+        private static Control? GetRealizedElement(
+            int index,
+            ref int specialIndex,
+            ref Control? specialElement)
+        {
+            if (specialIndex == index)
+            {
+                Debug.Assert(specialElement is not null);
+
+                var result = specialElement;
+                specialIndex = -1;
+                specialElement = null;
+                return result;
+            }
+
+            return null;
+        }
+
+        private Control GetRecycledOrCreateElement(IReadOnlyList<TItem> items, int index)
+        {
+            var item = items[index];
+            var e = GetElementFromFactory(item, index);
+            var wasRetained = !e.IsVisible &&
+                (ReferenceEquals(e.Parent, this) || ReferenceEquals(e.GetVisualParent(), this));
+            e.SetCurrentValue(Visual.IsVisibleProperty, true);
+
+            if (wasRetained && _retainedRecycledElementCount > 0)
+                --_retainedRecycledElementCount;
+
+            RealizeElement(e, item, index);
+            if (e.Parent is null)
+            {
+                ((ISetLogicalParent)e).SetParent(this);
+                LogicalChildren.Add(e);
+            }
+
+            if (e.GetVisualParent() is null)
+            {
+                VisualChildren.Add(e);
+            }
+            return e;
+        }
+
+        protected virtual double EstimateElementSizeU()
+        {
+            if (_realizedElements is null)
+                return _lastEstimatedElementSizeU;
+
+            var result = _realizedElements.EstimateElementSizeU();
+            if (result >= 0)
+                _lastEstimatedElementSizeU = result;
+            return _lastEstimatedElementSizeU;
+        }
+
+        protected virtual Rect? GetParentPresenterViewPort()
+        {
+            return null;
+        }
+
+        protected virtual Rect GetMeasureViewport(Rect viewport)
+        {
+            return viewport;
+        }
+
+        protected bool IsViewportCoveredByRealizedElements(Rect viewport)
+        {
+            var viewportStart = Orientation == Orientation.Vertical ? viewport.Top : viewport.Left;
+            var viewportEnd = Orientation == Orientation.Vertical ? viewport.Bottom : viewport.Right;
+
+            return double.IsFinite(viewportStart) &&
+                double.IsFinite(viewportEnd) &&
+                _realizedElements?.TryGetStableRange(out var realizedStart, out var realizedEnd) == true &&
+                !MathUtilities.GreaterThan(realizedStart, viewportStart) &&
+                !MathUtilities.GreaterThan(viewportEnd, realizedEnd);
+        }
+
+        protected virtual bool NeedsMeasureForViewportChange(Rect measureViewport, Rect viewport)
+        {
+            return true;
+        }
+
+        private Rect EstimateViewport(Size availableSize)
+        {
+            if (GetParentPresenterViewPort() is { } parentViewport && parentViewport != s_invalidViewport)
+            {
+                return parentViewport;
+            }
+
+            // A parent presenter carries the current scroll offset and is therefore a safer
+            // estimate than a cached size. Use the cache only when no parent viewport exists.
+            if (_cachedViewport != default)
+            {
+                Trace($"EstimateViewport: Using cached viewport {_cachedViewport}");
+                return _cachedViewport;
+            }
+
+            var c = this.GetVisualParent();
+
+            if (c is null)
+            {
+                return default;
+            }
+
+            while (c is not null)
+            {
+                if (!c.Bounds.Equals(default) && c.TransformToVisual(this) is Matrix transform)
+                {
+                    var r = new Rect(0, 0, c.Bounds.Width, c.Bounds.Height).TransformToAABB(transform);
+                    return Intersect(r, new(0, 0, double.PositiveInfinity, double.PositiveInfinity));
+                }
+
+                c = c?.GetVisualParent();
+            }
+
+            return new Rect(
+                0,
+                0,
+                double.IsFinite(availableSize.Width) ? availableSize.Width : 0,
+                double.IsFinite(availableSize.Height) ? availableSize.Height : 0);
+        }
+
+        private void RecycleElement(Control element, int index)
+        {
+            _scrollAnchorProvider?.UnregisterAnchorCandidate(element);
+
+            if (element.IsKeyboardFocusWithin)
+            {
+                _focusedElement = element;
+                _focusedIndex = index;
+                _focusedElement.LostFocus += OnUnrealizedFocusedElementLostFocus;
+            }
+            else
+            {
+                UnrealizeElement(element);
+                element.SetCurrentValue(Visual.IsVisibleProperty, false);
+                DetachElement(element);
+                ElementFactory!.RecycleElement(element);
+            }
+        }
+
+        private void RecycleElementOnItemRemoved(Control element)
+        {
+            _scrollAnchorProvider?.UnregisterAnchorCandidate(element);
+
+            if (element == _focusedElement)
+            {
+                _focusedElement.LostFocus -= OnUnrealizedFocusedElementLostFocus;
+                _focusedElement = null;
+                _focusedIndex = -1;
+            }
+
+            UnrealizeElementOnItemRemoved(element);
+            element.SetCurrentValue(Visual.IsVisibleProperty, false);
+            DetachElement(element);
+            ElementFactory!.RecycleElement(element);
+        }
+
+        private void DetachElement(Control element)
+        {
+            if (_preserveRecycledElementVisualTreeMembership ||
+                _preserveRecycledElementLogicalTreeMembership)
+            {
+                ++_retainedRecycledElementCount;
+            }
+
+            if (!_preserveRecycledElementVisualTreeMembership &&
+                ReferenceEquals(element.GetVisualParent(), this))
+            {
+                VisualChildren.Remove(element);
+            }
+
+            if (!_preserveRecycledElementLogicalTreeMembership)
+            {
+                LogicalChildren.Remove(element);
+
+                if (ReferenceEquals(element.Parent, this))
+                    ((ISetLogicalParent)element).SetParent(null);
+            }
+        }
+
+        private void TrimUnrealizedChildren()
+        {
+            if (_retainedRecycledElementCount == 0)
+                return;
+
+            var itemCount = Items?.Count ?? 0;
+            var children = VisualChildren;
+
+            foreach (var child in LogicalChildren)
+            {
+                if (child is Control { IsVisible: false } control)
+                    FinalizeRecycledElement(control);
+            }
+
+            // Keep normally recycled controls parented and hidden so that a later layout pass can
+            // reuse them without reattaching their logical trees and reapplying styles. Only trim
+            // the pool when it can no longer correspond to the source collection.
+            var logicalChildren = LogicalChildren;
+            var trimVisualChildren = children.Count > itemCount;
+            var trimLogicalChildren = logicalChildren.Count > itemCount;
+
+            if (!trimVisualChildren && !trimLogicalChildren)
+                return;
+
+            if (trimVisualChildren)
+            {
+                for (var i = children.Count - 1; i >= 0; --i)
+                {
+                    var child = children[i];
+
+                    if (!child.IsVisible)
+                        children.RemoveAt(i);
+                }
+            }
+
+            if (trimLogicalChildren)
+            {
+                for (var i = logicalChildren.Count - 1; i >= 0; --i)
+                {
+                    var child = logicalChildren[i];
+
+                    if (child is Visual { IsVisible: false })
+                    {
+                        logicalChildren.RemoveAt(i);
+
+                        if (ReferenceEquals(child.LogicalParent, this))
+                            ((ISetLogicalParent)child).SetParent(null);
+                    }
+                }
+            }
+
+            _retainedRecycledElementCount = logicalChildren
+                .OfType<Control>()
+                .Count(x => !x.IsVisible && ReferenceEquals(x.Parent, this));
+        }
+
+        private void OnItemsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            InvalidateMeasure();
+
+            if (_realizedElements is null)
+                return;
+
+            var previousVisualValue = _preserveRecycledElementVisualTreeMembership;
+            var previousLogicalValue = _preserveRecycledElementLogicalTreeMembership;
+            _preserveRecycledElementVisualTreeMembership = true;
+            _preserveRecycledElementLogicalTreeMembership = true;
+
+            try
+            {
+                switch (e.Action)
+                {
+                    case NotifyCollectionChangedAction.Add:
+                        UpdateSpecialElementForInsert(ref _focusedElement, ref _focusedIndex, e.NewStartingIndex, e.NewItems!.Count);
+                        UpdateSpecialElementForInsert(ref _scrollToElement, ref _scrollToIndex, e.NewStartingIndex, e.NewItems.Count);
+                        _realizedElements.ItemsInserted(e.NewStartingIndex, e.NewItems.Count, _updateElementIndex, _recycleElementOnItemRemoved);
+                        break;
+                    case NotifyCollectionChangedAction.Remove:
+                        _realizedElements.ItemsRemoved(e.OldStartingIndex, e.OldItems!.Count, _updateElementIndex, _recycleElementOnItemRemoved);
+                        UpdateSpecialElementForRemove(ref _focusedElement, ref _focusedIndex, e.OldStartingIndex, e.OldItems.Count);
+                        UpdateSpecialElementForRemove(ref _scrollToElement, ref _scrollToIndex, e.OldStartingIndex, e.OldItems.Count);
+                        break;
+                    case NotifyCollectionChangedAction.Replace:
+                        _realizedElements.ItemsReplaced(e.OldStartingIndex, e.OldItems!.Count, _recycleElementOnItemRemoved);
+                        RecycleSpecialElementInRange(ref _focusedElement, ref _focusedIndex, e.OldStartingIndex, e.OldItems.Count);
+                        RecycleSpecialElementInRange(ref _scrollToElement, ref _scrollToIndex, e.OldStartingIndex, e.OldItems.Count);
+                        break;
+                    case NotifyCollectionChangedAction.Move:
+                        _realizedElements.ItemsMoved(e.OldStartingIndex, e.NewStartingIndex, e.OldItems!.Count, _updateElementIndex, _recycleElementOnItemRemoved);
+                        UpdateSpecialElementForMove(ref _focusedElement, ref _focusedIndex, e.OldStartingIndex, e.NewStartingIndex, e.OldItems.Count);
+                        UpdateSpecialElementForMove(ref _scrollToElement, ref _scrollToIndex, e.OldStartingIndex, e.NewStartingIndex, e.OldItems.Count);
+                        break;
+                    case NotifyCollectionChangedAction.Reset:
+                        _realizedElements.ItemsReset(_recycleElementOnItemRemoved);
+                        RecycleSpecialElement(ref _focusedElement, ref _focusedIndex);
+                        RecycleSpecialElement(ref _scrollToElement, ref _scrollToIndex);
+                        break;
+                }
+            }
+            finally
+            {
+                _preserveRecycledElementVisualTreeMembership = previousVisualValue;
+                _preserveRecycledElementLogicalTreeMembership = previousLogicalValue;
+            }
+        }
+
+        private void UpdateSpecialElementForInsert(
+            ref Control? element,
+            ref int elementIndex,
+            int index,
+            int count)
+        {
+            if (element is not null && elementIndex >= index)
+                UpdateSpecialElementIndex(element, ref elementIndex, elementIndex + count);
+        }
+
+        private void UpdateSpecialElementForRemove(
+            ref Control? element,
+            ref int elementIndex,
+            int index,
+            int count)
+        {
+            if (element is null)
+                return;
+
+            if (elementIndex >= index && elementIndex < index + count)
+                RecycleSpecialElement(ref element, ref elementIndex);
+            else if (elementIndex >= index + count)
+                UpdateSpecialElementIndex(element, ref elementIndex, elementIndex - count);
+        }
+
+        private void UpdateSpecialElementForMove(
+            ref Control? element,
+            ref int elementIndex,
+            int oldIndex,
+            int newIndex,
+            int count)
+        {
+            if (element is null)
+                return;
+
+            var updatedIndex = elementIndex;
+
+            if (elementIndex >= oldIndex && elementIndex < oldIndex + count)
+                updatedIndex = newIndex + elementIndex - oldIndex;
+            else if (oldIndex < newIndex && elementIndex >= oldIndex + count && elementIndex < newIndex + count)
+                updatedIndex -= count;
+            else if (oldIndex > newIndex && elementIndex >= newIndex && elementIndex < oldIndex)
+                updatedIndex += count;
+
+            UpdateSpecialElementIndex(element, ref elementIndex, updatedIndex);
+        }
+
+        private void RecycleSpecialElementInRange(
+            ref Control? element,
+            ref int elementIndex,
+            int index,
+            int count)
+        {
+            if (element is not null && elementIndex >= index && elementIndex < index + count)
+                RecycleSpecialElement(ref element, ref elementIndex);
+        }
+
+        private void RecycleSpecialElement(ref Control? element, ref int elementIndex)
+        {
+            if (element is { } value)
+                RecycleElementOnItemRemoved(value);
+
+            element = null;
+            elementIndex = -1;
+        }
+
+        private void UpdateSpecialElementIndex(Control element, ref int elementIndex, int newIndex)
+        {
+            if (elementIndex != newIndex)
+            {
+                var oldIndex = elementIndex;
+                elementIndex = newIndex;
+                UpdateElementIndex(element, oldIndex, newIndex);
+            }
+        }
+
+        private void OnUnrealizedFocusedElementLostFocus(object? sender, RoutedEventArgs e)
+        {
+            if (_focusedElement is null || sender != _focusedElement)
+                return;
+
+            _focusedElement.LostFocus -= OnUnrealizedFocusedElementLostFocus;
+            RecycleElement(_focusedElement, _focusedIndex);
+            _focusedElement = null;
+            _focusedIndex = -1;
+        }
+
+        private static bool HasInfinity(Size s) => double.IsInfinity(s.Width) || double.IsInfinity(s.Height);
+
+        private static Rect Intersect(Rect a, Rect b)
+        {
+            // Hack fix for https://github.com/AvaloniaUI/Avalonia/issues/15075
+            var newLeft = (a.X > b.X) ? a.X : b.X;
+            var newTop = (a.Y > b.Y) ? a.Y : b.Y;
+            var newRight = (a.Right < b.Right) ? a.Right : b.Right;
+            var newBottom = (a.Bottom < b.Bottom) ? a.Bottom : b.Bottom;
+
+            if ((newRight >= newLeft) && (newBottom >= newTop))
+            {
+                return new Rect(newLeft, newTop, newRight - newLeft, newBottom - newTop);
+            }
+            else
+            {
+                return default;
+            }
+        }
+
+        private struct MeasureViewport
+        {
+            public int anchorIndex;
+            public double anchorU;
+            public double viewportUStart;
+            public double viewportUEnd;
+            public double measuredV;
+            public double realizedEndU;
+            public int lastIndex;
+            public bool viewportIsDisjunct;
+        }
+    }
+}

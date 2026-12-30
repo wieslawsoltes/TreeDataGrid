@@ -1,7 +1,7 @@
-# `TreeDataGrid.Controls.Avalonia` Installation
+# `TreeDataGrid.A` Installation
 
-- Add the `TreeDataGrid.Controls.Avalonia` NuGet package to new projects.
-- Add its theme to `App.xaml` (the `StyleInclude` in the following markup):
+- Add the `TreeDataGrid.A` NuGet package to your UI project.
+- Add its theme to `App.axaml` (the `StyleInclude` in the following markup):
 
 ```xml
 <Application xmlns="https://github.com/avaloniaui"
@@ -9,12 +9,9 @@
              x:Class="AvaloniaApplication.App">
   <Application.Styles>
     <FluentTheme/>
-    <StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml"/>
+    <StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml"/>
   </Application.Styles>
 </Application>
 ```
 
-Existing applications may keep the `TreeDataGrid` package and
-`avares://Avalonia.Controls.TreeDataGrid/...` theme URI. Both packages expose the
-same Avalonia API; reference only one of them. See
-[Build and Package](build-and-package.md) for the package identity table.
+`TreeDataGrid.A` ships `TreeDataGrid.A.dll` under the `TreeDataGrid.Controls.A` root namespace and depends on the matching `TreeDataGrid.Core` package. See [Build and Package](build-and-package.md) for package and assembly details.
