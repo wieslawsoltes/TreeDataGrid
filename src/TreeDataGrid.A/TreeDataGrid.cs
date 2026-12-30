@@ -100,6 +100,17 @@ namespace TreeDataGrid.Controls.A
                 nameof(ColumnFittingMode),
                 TreeDataGridColumnFittingMode.Standard);
 
+        public static readonly StyledProperty<TreeDataGridGridLinesVisibility> GridLinesVisibilityProperty =
+            AvaloniaProperty.Register<TreeDataGrid, TreeDataGridGridLinesVisibility>(
+                nameof(GridLinesVisibility),
+                TreeDataGridGridLinesVisibility.None);
+
+        public static readonly StyledProperty<bool> AreAlternatingRowsEnabledProperty =
+            AvaloniaProperty.Register<TreeDataGrid, bool>(nameof(AreAlternatingRowsEnabled), false);
+
+        public static readonly StyledProperty<bool> ShowSelectionHighlightProperty =
+            AvaloniaProperty.Register<TreeDataGrid, bool>(nameof(ShowSelectionHighlight), true);
+
         public static readonly DirectProperty<TreeDataGrid, ITreeDataGridSource?> SourceProperty =
             AvaloniaProperty.RegisterDirect<TreeDataGrid, ITreeDataGridSource?>(
                 nameof(Source),
@@ -268,6 +279,24 @@ namespace TreeDataGrid.Controls.A
         {
             get => GetValue(ColumnFittingModeProperty);
             set => SetValue(ColumnFittingModeProperty, value);
+        }
+
+        public TreeDataGridGridLinesVisibility GridLinesVisibility
+        {
+            get => GetValue(GridLinesVisibilityProperty);
+            set => SetValue(GridLinesVisibilityProperty, value);
+        }
+
+        public bool AreAlternatingRowsEnabled
+        {
+            get => GetValue(AreAlternatingRowsEnabledProperty);
+            set => SetValue(AreAlternatingRowsEnabledProperty, value);
+        }
+
+        public bool ShowSelectionHighlight
+        {
+            get => GetValue(ShowSelectionHighlightProperty);
+            set => SetValue(ShowSelectionHighlightProperty, value);
         }
 
         public ITreeDataGridCellSelectionModel? ColumnSelection => Source?.Selection as ITreeDataGridCellSelectionModel;

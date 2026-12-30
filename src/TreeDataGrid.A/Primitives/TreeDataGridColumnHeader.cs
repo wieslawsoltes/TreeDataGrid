@@ -39,6 +39,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         private Thumb? _resizer;
         private IDataTemplate? _appliedHeaderTemplate;
         private string? _appliedAutomationId;
+        private string? _appliedHeaderToolTip;
 
         public bool CanUserResize
         {
@@ -261,6 +262,32 @@ namespace TreeDataGrid.Controls.A.Primitives
             SortDirection = _model?.SortDirection;
             UpdateHeaderTemplate(_model?.HeaderTemplate);
             UpdateAutomationId(_model?.AutomationId);
+            UpdateHeaderToolTip(_model?.Header as string);
+        }
+
+        private void UpdateHeaderToolTip(string? headerText)
+        {
+            var normalized = string.IsNullOrWhiteSpace(headerText) ? null : headerText;
+            if (string.Equals(_appliedHeaderToolTip, normalized, StringComparison.Ordinal))
+                return;
+
+            var currentTip = ToolTip.GetTip(this);
+            var canUpdate = currentTip is null ||
+                (_appliedHeaderToolTip is not null && Equals(currentTip, _appliedHeaderToolTip));
+
+            if (!canUpdate)
+                return;
+
+            if (normalized is not null)
+            {
+                ToolTip.SetTip(this, normalized);
+                _appliedHeaderToolTip = normalized;
+            }
+            else if (_appliedHeaderToolTip is not null)
+            {
+                ClearValue(ToolTip.TipProperty);
+                _appliedHeaderToolTip = null;
+            }
         }
 
         private void UpdateHeaderTemplate(IDataTemplate? template)
