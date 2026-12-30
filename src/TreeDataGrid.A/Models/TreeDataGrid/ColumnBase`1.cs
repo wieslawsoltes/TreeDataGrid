@@ -189,7 +189,28 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         }
 
         internal bool HasCustomComparison => Options.CompareAscending is not null || Options.CompareDescending is not null;
-        internal bool CanUserSort => Options.CanUserSortColumn != false;
+
+        /// <summary>
+        /// Gets a value indicating whether the user can sort this column.
+        /// </summary>
+        public bool CanUserSort => Options.CanUserSortColumn == true ||
+            (Options.CanUserSortColumn != false && GetComparison(ListSortDirection.Ascending) is not null);
+
+        /// <summary>
+        /// Gets or sets a value indicating whether clicking this column cycles through ascending, descending, and unsorted states.
+        /// </summary>
+        public bool AllowTriStateSorting
+        {
+            get => Options.AllowTriStateSorting;
+            set
+            {
+                if (Options.AllowTriStateSorting != value)
+                {
+                    Options.AllowTriStateSorting = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
 
         internal void SetCanUserResize(bool? value)
         {

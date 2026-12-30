@@ -66,6 +66,12 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         public bool? CanUserSortColumn { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether clicking the column header cycles through Ascending,
+        /// Descending, and Unsorted.
+        /// </summary>
+        public bool AllowTriStateSorting { get; set; }
+
+        /// <summary>
         /// Gets or sets the minimum width for a column.
         /// </summary>
         public GridLength MinWidth { get; set; } = new GridLength(30, GridUnitType.Pixel);

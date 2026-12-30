@@ -158,6 +158,8 @@ namespace TreeDataGrid.Controls.A
                 columnBase.SetCanUserResize(CanUserResize);
             if (changedProperty is null || changedProperty == CanUserSortColumnProperty)
                 columnBase.Options.CanUserSortColumn = CanUserSortColumn;
+            if (changedProperty is null || changedProperty == AllowTriStateSortingProperty)
+                columnBase.AllowTriStateSorting = AllowTriStateSorting;
             if (changedProperty is null || changedProperty == MinWidthProperty || changedProperty == MaxWidthProperty)
                 columnBase.SetWidthConstraints(MinWidth, MaxWidth);
             if (changedProperty is null || changedProperty == BeginEditGesturesProperty)
@@ -208,6 +210,7 @@ namespace TreeDataGrid.Controls.A
         {
             options.CanUserResizeColumn = CanUserResize;
             options.CanUserSortColumn = CanUserSortColumn;
+            options.AllowTriStateSorting = AllowTriStateSorting;
             options.MinWidth = MinWidth;
             options.MaxWidth = MaxWidth;
             options.BeginEditGestures = BeginEditGestures;
@@ -490,6 +493,8 @@ namespace TreeDataGrid.Controls.A
                 innerBase.SetCanUserResize(CanUserResize);
             if ((changedProperty is null || changedProperty == CanUserSortColumnProperty) && IsSet(CanUserSortColumnProperty))
                 innerBase.Options.CanUserSortColumn = CanUserSortColumn;
+            if ((changedProperty is null || changedProperty == AllowTriStateSortingProperty) && IsSet(AllowTriStateSortingProperty))
+                innerBase.AllowTriStateSorting = AllowTriStateSorting;
             if ((changedProperty is null || changedProperty == MinWidthProperty || changedProperty == MaxWidthProperty) &&
                 (IsSet(MinWidthProperty) || IsSet(MaxWidthProperty)))
             {

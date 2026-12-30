@@ -12,6 +12,7 @@ namespace TreeDataGrid.Abstractions.Models
         bool IsVisible { get; set; }
         string? PresentationKey { get; set; }
         string? SortMemberPath { get => null; set { } }
+        bool AllowTriStateSorting => false;
         ListSortDirection? SortDirection { get; set; }
         object? Tag { get; set; }
     }
@@ -29,6 +30,7 @@ namespace TreeDataGrid.Abstractions.Models
     {
         public bool? CanUserResizeColumn { get; set; }
         public bool? CanUserSortColumn { get; set; }
+        public bool AllowTriStateSorting { get; set; }
         public GridLength MinWidth { get; set; } = new GridLength(30);
         public GridLength? MaxWidth { get; set; }
         public Comparison<TModel?>? CompareAscending { get; set; }
@@ -145,6 +147,7 @@ namespace TreeDataGrid.Abstractions.Models
         }
         internal bool HasCustomComparison => Options.CompareAscending is not null || Options.CompareDescending is not null;
         internal bool CanUserSort => Options.CanUserSortColumn != false;
+        public bool AllowTriStateSorting => Options.AllowTriStateSorting;
         public ListSortDirection? SortDirection { get => _sortDirection; set => RaiseAndSetIfChanged(ref _sortDirection, value); }
         public object? Tag { get; set; }
         public abstract Comparison<TModel?>? GetComparison(ListSortDirection direction);
@@ -324,6 +327,7 @@ namespace TreeDataGrid.Abstractions.Models
         public bool IsVisible { get => Inner.IsVisible; set => Inner.IsVisible = value; }
         public string? PresentationKey { get => Inner.PresentationKey; set => Inner.PresentationKey = value; }
         public string? SortMemberPath { get => Inner.SortMemberPath; set => Inner.SortMemberPath = value; }
+        public bool AllowTriStateSorting => Inner.AllowTriStateSorting;
         public ListSortDirection? SortDirection { get => Inner.SortDirection; set => Inner.SortDirection = value; }
         public object? Tag { get => Inner.Tag; set => Inner.Tag = value; }
         public event PropertyChangedEventHandler? PropertyChanged { add => Inner.PropertyChanged += value; remove => Inner.PropertyChanged -= value; }

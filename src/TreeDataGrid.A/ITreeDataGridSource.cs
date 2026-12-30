@@ -83,6 +83,11 @@ namespace TreeDataGrid.Controls.A
         /// <param name="descriptions">The ordered sort criteria (primary first, followed by secondary tie-breakers).</param>
         /// <returns>True if the sort could be performed; otherwise false.</returns>
         bool SortBy(IReadOnlyList<TreeDataGridSortDescription> descriptions) => false;
+
+        /// <summary>
+        /// Clears active sorting, restores the underlying source order, and clears all column sort indicators.
+        /// </summary>
+        void ClearSort() { }
     }
 
     /// <summary>

@@ -81,5 +81,15 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// Gets the optional property path used for sorting when no explicit comparison delegate is supplied.
         /// </summary>
         string? SortMemberPath => null;
+
+        /// <summary>
+        /// Gets a value indicating whether clicking the column header cycles through Ascending, Descending, and Unsorted.
+        /// </summary>
+        bool AllowTriStateSorting => false;
+
+        /// <summary>
+        /// Gets a value indicating whether the user can sort this column.
+        /// </summary>
+        bool CanUserSort => true;
     }
 }

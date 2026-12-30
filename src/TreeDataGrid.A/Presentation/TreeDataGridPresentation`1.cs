@@ -120,6 +120,26 @@ namespace TreeDataGrid.Controls.A.Presentation
 
             return mapped.Count > 0 && Model.SortBy(mapped);
         }
+        public override void ClearSort() => Model.ClearSort();
+        internal override bool CanSortColumn(IColumn column)
+        {
+            var model = GetModel(column);
+            if (model is null)
+                return false;
+            var inner = model is Core.Models.HierarchicalExpanderColumn<TModel> expander ? expander.Inner : model;
+            if (inner is Core.Models.ColumnBase<TModel> columnBase)
+            {
+                if (columnBase.Options.CanUserSortColumn == false)
+                    return false;
+                if (columnBase.Options.CanUserSortColumn == true)
+                    return true;
+            }
+            return model.GetComparison(ListSortDirection.Ascending) is not null;
+        }
+        internal override bool AllowTriStateSortingForColumn(IColumn column) =>
+            GetModel(column)?.AllowTriStateSorting ?? false;
+        internal override string? GetSortMemberPath(IColumn column) =>
+            GetModel(column)?.SortMemberPath ?? column.SortMemberPath;
         private Core.Models.IColumn<TModel>? GetModel(IColumn column)
         {
             foreach (var pair in _cells) if (ReferenceEquals(pair.Value.Cell, column)) return pair.Key;

@@ -110,6 +110,8 @@ namespace TreeDataGrid.Controls.A
             Sorted?.Invoke();
         }
 
+        void ITreeDataGridSource.ClearSort() => ClearSort(null);
+
         public void Filter(Func<TModel, bool>? predicate)
         {
             _filter = predicate;

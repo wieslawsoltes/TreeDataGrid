@@ -28,6 +28,10 @@ namespace TreeDataGrid.Controls.A.Presentation
         public abstract event Action? Sorted;
         public abstract bool SortBy(IColumn column, ListSortDirection direction);
         public virtual bool SortBy(IReadOnlyList<TreeDataGridSortDescription> descriptions) => false;
+        public virtual void ClearSort() { }
+        internal virtual bool CanSortColumn(IColumn column) => column.CanUserSort;
+        internal virtual bool AllowTriStateSortingForColumn(IColumn column) => column.AllowTriStateSorting;
+        internal virtual string? GetSortMemberPath(IColumn column) => column.SortMemberPath;
         public abstract void MoveRows(IEnumerable<IndexPath> indexes, IndexPath target, TreeDataGridRowDropPosition position, DragDropEffects effects);
         public abstract void Dispose();
         internal virtual void Suspend() { }
