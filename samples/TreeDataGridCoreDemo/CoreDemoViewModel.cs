@@ -8,14 +8,15 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using Avalonia.Controls.Presentation;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Presentation;
 using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using ReactiveUI;
 using TreeDataGridDemo.Models;
 using Core = TreeDataGridCore;
 using CoreModels = TreeDataGridCore.Models;
-using UiModels = Avalonia.Controls.Models.TreeDataGrid;
+using UiModels = TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 namespace TreeDataGridCoreDemo;
 

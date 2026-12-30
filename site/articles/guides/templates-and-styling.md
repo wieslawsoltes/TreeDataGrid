@@ -55,14 +55,14 @@ Pattern used in sample:
 
 ## Indentation and Hierarchy Visuals
 
-`Avalonia.Controls.Converters.IndentConverter` can be used when creating custom hierarchical templates that need indentation thickness from depth.
+`TreeDataGrid.Controls.A.Converters.IndentConverter` can be used when creating custom hierarchical templates that need indentation thickness from depth.
 
 ## Theme Requirement
 
 TreeDataGrid style include must be present in `App.axaml`:
 
 ```xml
-<StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml"/>
+<StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml"/>
 ```
 
 ## Performance Tips
@@ -83,7 +83,7 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Converters.IndentConverter>
+- <xref:TreeDataGrid.Controls.A.Converters.IndentConverter>
 
 ## Related
 

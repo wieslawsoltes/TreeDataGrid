@@ -163,9 +163,9 @@ jobs:
       - name: Verify package layout
         run: python3 build/verify-package-layout.py artifacts/packages "${{ needs.build.outputs.version }}"
 
-      - name: Smoke-test TreeDataGrid.Controls.Avalonia package
+      - name: Smoke-test TreeDataGrid.A package
         run: >-
-          dotnet run --project tests/TreeDataGrid.Avalonia.PackageSmoke
+          dotnet run --project tests/TreeDataGrid.A.PackageSmoke
           -c Release
           -p:PackageSmokeVersion="${{ needs.build.outputs.version }}"
           -p:PackageSmokeSource="$GITHUB_WORKSPACE/artifacts/packages"
@@ -286,12 +286,12 @@ jobs:
 
       - name: Verify original DLL/PDB pair
         run: |
-          package="packages/TreeDataGrid.$RELEASE_VERSION.nupkg"
-          symbols="packages/TreeDataGrid.$RELEASE_VERSION.snupkg"
+          package="packages/TreeDataGrid.A.$RELEASE_VERSION.nupkg"
+          symbols="packages/TreeDataGrid.A.$RELEASE_VERSION.snupkg"
           test -f "$package"
           test -f "$symbols"
-          package_pdb=$(zipinfo -1 "$package" | grep -E '^lib/.+/Avalonia\.Controls\.TreeDataGrid\.pdb$')
-          symbols_pdb=$(zipinfo -1 "$symbols" | grep -E '^lib/.+/Avalonia\.Controls\.TreeDataGrid\.pdb$')
+          package_pdb=$(zipinfo -1 "$package" | grep -E '^lib/.+/TreeDataGrid\.A\.pdb$')
+          symbols_pdb=$(zipinfo -1 "$symbols" | grep -E '^lib/.+/TreeDataGrid\.A\.pdb$')
           test "$package_pdb" = "$symbols_pdb"
           cmp <(unzip -p "$package" "$package_pdb") <(unzip -p "$symbols" "$symbols_pdb")
 
@@ -311,6 +311,6 @@ jobs:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: >-
           dotnet nuget push
-          "packages/TreeDataGrid.$RELEASE_VERSION.snupkg"
+          "packages/TreeDataGrid.A.$RELEASE_VERSION.snupkg"
           --api-key "$NUGET_API_KEY"
           --source https://api.nuget.org/v3/index.json

@@ -90,7 +90,7 @@ This example replaces the entire `TreeDataGridColumnHeader` theme and keeps sort
 
   <Application.Styles>
     <FluentTheme/>
-    <StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml"/>
+    <StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml"/>
 
     <Style Selector="TreeDataGridColumnHeader">
       <Setter Property="Theme" Value="{DynamicResource NeoTreeDataGridColumnHeaderTheme}" />
@@ -143,7 +143,7 @@ When replacing `TreeDataGridTextCell`, keep a dedicated editing template with `P
 
   <Application.Styles>
     <FluentTheme/>
-    <StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml"/>
+    <StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml"/>
 
     <Style Selector="TreeDataGridTextCell">
       <Setter Property="Theme" Value="{DynamicResource NeoTreeDataGridTextCellTheme}" />
@@ -175,12 +175,12 @@ Fix: restore `PART_Content` host in the expander cell template.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeader>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridRow>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridExpanderCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridTextCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell>
 
 ## Related
 

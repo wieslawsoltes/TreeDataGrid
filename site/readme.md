@@ -1,12 +1,12 @@
 ---
-title: "TreeDataGrid for Avalonia"
+title: "TreeDataGrid"
 layout: simple
 og_type: website
 ---
 
 <div class="tdg-hero">
-  <div class="tdg-eyebrow"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i> Avalonia Control Library</div>
-  <h1>TreeDataGrid for Avalonia</h1>
+  <div class="tdg-eyebrow"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i> Independent Control Library for Avalonia®</div>
+  <h1>TreeDataGrid</h1>
 
   <p class="lead"><strong>TreeDataGrid</strong> combines DataGrid-style columns with hierarchical row expansion. It is designed for large data sets, strong typing, and predictable MVVM workflows.</p>
 

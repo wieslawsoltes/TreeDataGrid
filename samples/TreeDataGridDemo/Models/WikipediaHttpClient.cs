@@ -5,7 +5,7 @@ namespace TreeDataGridDemo.Models
     internal static class WikipediaHttpClient
     {
         private const string UserAgent =
-            "AvaloniaTreeDataGridSample/1.0 (https://avaloniaui.net; team@avaloniaui.net)";
+            "TreeDataGridSample/1.0 (https://github.com/wieslawsoltes/TreeDataGrid)";
 
         public static HttpClient Shared { get; } = Create();
 

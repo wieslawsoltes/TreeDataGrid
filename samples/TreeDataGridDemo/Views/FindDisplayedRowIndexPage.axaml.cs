@@ -2,12 +2,14 @@ using System;
 using System.Collections.Specialized;
 using Avalonia;
 using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using TreeDataGridDemo.Internal.TreeDataGrid;
 using TreeDataGridDemo.Models;
 using TreeDataGridDemo.ViewModels;
+using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 namespace TreeDataGridDemo.Views;
 
@@ -97,7 +99,7 @@ public partial class FindDisplayedRowIndexPage : UserControl
     private void BringSelectedCountryIntoView()
     {
         var countryList = this.FindControl<ListBox>("displayedRowCountryList");
-        var grid = this.FindControl<TreeDataGrid>("displayedRowGrid");
+        var grid = this.FindControl<TreeDataGridControl>("displayedRowGrid");
         var status = this.FindControl<TextBlock>("displayedRowStatus");
         var country = countryList?.SelectedItem as Country;
 

@@ -80,10 +80,10 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Models.TreeDataGrid.BeginEditGestures>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ICellOptions>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ITemplateCellOptions>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ITextCellOptions>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.BeginEditGestures>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ICellOptions>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITemplateCellOptions>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextCellOptions>
 
 ## Related
 

@@ -73,11 +73,11 @@ Fix: inspect nearest resource scope and remove or adjust local overrides.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeader>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridRow>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridExpanderCell>
-- <xref:Avalonia.Controls.Converters.IndentConverter>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell>
+- <xref:TreeDataGrid.Controls.A.Converters.IndentConverter>
 
 ## Related
 

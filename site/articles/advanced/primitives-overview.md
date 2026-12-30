@@ -8,13 +8,13 @@ This article covers the low-level visual primitives used by TreeDataGrid templat
 
 ## Primitive Roles
 
-- [TreeDataGridRow](xref:Avalonia.Controls.Primitives.TreeDataGridRow): row container and row-level interaction surface.
-- [TreeDataGridCell](xref:Avalonia.Controls.Primitives.TreeDataGridCell): base for all cell visuals and edit lifecycle.
-- [TreeDataGridTextCell](xref:Avalonia.Controls.Primitives.TreeDataGridTextCell): text rendering and text edit presentation.
-- [TreeDataGridCheckBoxCell](xref:Avalonia.Controls.Primitives.TreeDataGridCheckBoxCell): bool/tri-state cell UI.
-- [TreeDataGridTemplateCell](xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell): template-driven cell with editing template support.
-- [TreeDataGridExpanderCell](xref:Avalonia.Controls.Primitives.TreeDataGridExpanderCell): indentation and expand/collapse affordance.
-- [TreeDataGridColumnHeader](xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeader): header visual with sorting/resizing behavior.
+- [TreeDataGridRow](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow): row container and row-level interaction surface.
+- [TreeDataGridCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCell): base for all cell visuals and edit lifecycle.
+- [TreeDataGridTextCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell): text rendering and text edit presentation.
+- [TreeDataGridCheckBoxCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCheckBoxCell): bool/tri-state cell UI.
+- [TreeDataGridTemplateCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell): template-driven cell with editing template support.
+- [TreeDataGridExpanderCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell): indentation and expand/collapse affordance.
+- [TreeDataGridColumnHeader](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader): header visual with sorting/resizing behavior.
 
 ## Important State and Pseudoclasses
 
@@ -33,7 +33,7 @@ These are the key hooks for high-performance styling.
 - value synchronization to cell model
 - `CellValueChanged` signal through owner grid
 
-Begin-edit behavior is controlled by [BeginEditGestures](xref:Avalonia.Controls.Models.TreeDataGrid.BeginEditGestures).
+Begin-edit behavior is controlled by [BeginEditGestures](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.BeginEditGestures).
 
 ## Styling Example
 
@@ -53,9 +53,9 @@ Begin-edit behavior is controlled by [BeginEditGestures](xref:Avalonia.Controls.
 
 ## Interaction Notes
 
-- [TreeDataGridRow](xref:Avalonia.Controls.Primitives.TreeDataGridRow) detects pointer movement threshold and can start row drag.
-- [TreeDataGridExpanderCell](xref:Avalonia.Controls.Primitives.TreeDataGridExpanderCell) mirrors expansion state from [IExpanderCell](xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderCell).
-- [TreeDataGridTemplateCell](xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell) manages focus transitions for editing content.
+- [TreeDataGridRow](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow) detects pointer movement threshold and can start row drag.
+- [TreeDataGridExpanderCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell) mirrors expansion state from [IExpanderCell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCell).
+- [TreeDataGridTemplateCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell) manages focus transitions for editing content.
 
 ## Troubleshooting
 
@@ -70,13 +70,13 @@ Cause: pointer movement exceeds drag threshold while selection gestures are acti
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Primitives.TreeDataGridRow>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridTextCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridCheckBoxCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridExpanderCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeader>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCheckBoxCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader>
 
 ## Related
 
@@ -84,4 +84,4 @@ Cause: pointer movement exceeds drag threshold while selection gestures are acti
 - [Templates and Styling](../guides/templates-and-styling.md)
 - [Editing and Begin Edit Gestures](../guides/editing-and-begin-edit-gestures.md)
 - [TreeDataGrid Glossary](../concepts/glossary.md)
-- [Namespace: Avalonia.Controls.Primitives](../reference/namespace-primitives.md)
+- [Namespace: TreeDataGrid.Controls.A.Primitives](../reference/namespace-primitives.md)

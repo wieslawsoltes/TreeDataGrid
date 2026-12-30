@@ -2,15 +2,15 @@ reference:
   - {path: readme.md, title: "Reference"}
   - {path: package-and-assembly.md, title: "Package and Assembly"}
   - {path: api-coverage-index.md, title: "API Coverage Index"}
-  - {path: namespace-automation-peers.md, title: "Namespace Avalonia.Controls.Automation.Peers"}
-  - {path: namespace-avalonia-controls.md, title: "Namespace Avalonia.Controls"}
-  - {path: namespace-converters.md, title: "Namespace Avalonia.Controls.Converters"}
-  - {path: namespace-models.md, title: "Namespace Avalonia.Controls.Models"}
-  - {path: namespace-models-treedatagrid.md, title: "Namespace Avalonia.Controls.Models.TreeDataGrid"}
-  - {path: namespace-selection.md, title: "Namespace Avalonia.Controls.Selection"}
-  - {path: namespace-primitives.md, title: "Namespace Avalonia.Controls.Primitives"}
-  - {path: namespace-data-core-parsers.md, title: "Namespace Avalonia.Data.Core.Parsers"}
-  - {path: namespace-experimental-data.md, title: "Namespace Avalonia.Experimental.Data"}
-  - {path: namespace-experimental-data-core.md, title: "Namespace Avalonia.Experimental.Data.Core"}
+  - {path: namespace-automation-peers.md, title: "Namespace TreeDataGrid.Controls.A.Automation.Peers"}
+  - {path: namespace-avalonia-controls.md, title: "Namespace TreeDataGrid.Controls.A"}
+  - {path: namespace-converters.md, title: "Namespace TreeDataGrid.Controls.A.Converters"}
+  - {path: namespace-models.md, title: "Namespace TreeDataGrid.Controls.A.Models"}
+  - {path: namespace-models-treedatagrid.md, title: "Namespace TreeDataGrid.Controls.A.Models.TreeDataGrid"}
+  - {path: namespace-selection.md, title: "Namespace TreeDataGrid.Controls.A.Selection"}
+  - {path: namespace-primitives.md, title: "Namespace TreeDataGrid.Controls.A.Primitives"}
+  - {path: namespace-data-core-parsers.md, title: "Namespace TreeDataGrid.Controls.A.Data.Core.Parsers"}
+  - {path: namespace-experimental-data.md, title: "Namespace TreeDataGrid.Controls.A.Experimental.Data"}
+  - {path: namespace-experimental-data-core.md, title: "Namespace TreeDataGrid.Controls.A.Experimental.Data.Core"}
   - {path: lunet-docs-pipeline.md, title: "Lunet Docs Pipeline"}
   - {path: license.md, title: "License"}

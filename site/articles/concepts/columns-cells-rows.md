@@ -108,25 +108,25 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Models.TreeDataGrid.CheckBoxCell>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ColumnBase`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ColumnBase`2>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ColumnList`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ExpanderCell`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ICell>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IColumn`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IColumn>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IColumns>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IIndentedRow>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IModelIndexableRow>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IRow`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IRow>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IRows>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ITextCell>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ITextSearchableColumn`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IUpdateColumnLayout>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.TemplateCell>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.TextCell`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxCell>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase`2>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnList`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ExpanderCell`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ICell>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumns>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IIndentedRow>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IModelIndexableRow>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRows>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextCell>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextSearchableColumn`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IUpdateColumnLayout>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateCell>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TextCell`1>
 
 ## Related
 

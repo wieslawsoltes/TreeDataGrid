@@ -1,8 +1,8 @@
 ---
-title: "Namespace: Avalonia.Controls.Models"
+title: "Namespace: TreeDataGrid.Controls.A.Models"
 ---
 
-# Namespace: Avalonia.Controls.Models
+# Namespace: TreeDataGrid.Controls.A.Models
 
 This namespace contains foundational notification and collection base types used by higher-level TreeDataGrid models.
 
@@ -10,12 +10,12 @@ This namespace contains foundational notification and collection base types used
 
 ### Notification Base Types
 
-- [NotifyingBase](xref:Avalonia.Controls.Models.NotifyingBase)
+- [NotifyingBase](xref:TreeDataGrid.Controls.A.Models.NotifyingBase)
 
 ### Collection Adapters
 
-- [`NotifyingListBase<T>`](xref:Avalonia.Controls.Models.NotifyingListBase`1)
-- [`ReadOnlyListBase<T>`](xref:Avalonia.Controls.Models.ReadOnlyListBase`1)
+- [`NotifyingListBase<T>`](xref:TreeDataGrid.Controls.A.Models.NotifyingListBase`1)
+- [`ReadOnlyListBase<T>`](xref:TreeDataGrid.Controls.A.Models.ReadOnlyListBase`1)
 
 ## Guidance
 
@@ -25,12 +25,12 @@ Use these types when building custom row, column, or source infrastructure that 
 
 | Type | Kind | Primary Article |
 |---|---|---|
-| <xref:Avalonia.Controls.Models.NotifyingBase> | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
-| <xref:Avalonia.Controls.Models.NotifyingListBase`1> | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
-| <xref:Avalonia.Controls.Models.ReadOnlyListBase`1> | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
+| <xref:TreeDataGrid.Controls.A.Models.NotifyingBase> | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
+| <xref:TreeDataGrid.Controls.A.Models.NotifyingListBase`1> | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
+| <xref:TreeDataGrid.Controls.A.Models.ReadOnlyListBase`1> | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
 
 ## Related
 
 - [Advanced: Custom Rows and Columns Pipeline](../advanced/custom-rows-columns-pipeline.md)
-- [Namespace: Avalonia.Controls.Models.TreeDataGrid](namespace-models-treedatagrid.md)
+- [Namespace: TreeDataGrid.Controls.A.Models.TreeDataGrid](namespace-models-treedatagrid.md)
 - [API Coverage Index](api-coverage-index.md)

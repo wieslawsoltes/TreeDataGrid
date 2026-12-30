@@ -21,7 +21,7 @@ Use hierarchical source when:
 ```csharp
 using System.Collections.ObjectModel;
 using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public class Node
 {
@@ -171,7 +171,7 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.HierarchicalTreeDataGridSource`1>
+- <xref:TreeDataGrid.Controls.A.HierarchicalTreeDataGridSource`1>
 
 ## Related
 

@@ -11,7 +11,7 @@ This page provides small smoke-test snippets and commands to validate common Tre
 ```csharp
 using System.Collections.ObjectModel;
 using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public sealed class Person
 {
@@ -48,7 +48,7 @@ public sealed class FlatVm
 ```csharp
 using System.Collections.ObjectModel;
 using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public sealed class Node
 {
@@ -113,9 +113,9 @@ Use this to confirm realization is happening as expected.
 ## CI/Local Validation Commands
 
 ```bash
-dotnet restore Avalonia.Controls.TreeDataGrid.slnx
-dotnet build Avalonia.Controls.TreeDataGrid.slnx -c Release --no-restore
-dotnet test tests/Avalonia.Controls.TreeDataGrid.Tests/Avalonia.Controls.TreeDataGrid.Tests.csproj -c Release
+dotnet restore TreeDataGrid.slnx
+dotnet build TreeDataGrid.slnx -c Release --no-restore
+dotnet test tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj -c Release
 ./check-docs.sh
 ```
 
@@ -131,9 +131,9 @@ Fix: verify selection/source configuration and run targeted feature guide exampl
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
-- <xref:Avalonia.Controls.FlatTreeDataGridSource`1>
-- <xref:Avalonia.Controls.HierarchicalTreeDataGridSource`1>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.FlatTreeDataGridSource`1>
+- <xref:TreeDataGrid.Controls.A.HierarchicalTreeDataGridSource`1>
 
 ## Related
 

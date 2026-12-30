@@ -11,13 +11,13 @@ This article explains TreeDataGrid selection contracts below the basic row/cell 
 The internal stack has three levels:
 
 1. Data model contracts:
-   - [ITreeDataGridSelection](xref:Avalonia.Controls.Selection.ITreeDataGridSelection)
-   - [ITreeSelectionModel](xref:Avalonia.Controls.Selection.ITreeSelectionModel)
+   - [ITreeDataGridSelection](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelection)
+   - [ITreeSelectionModel](xref:TreeDataGrid.Controls.A.Selection.ITreeSelectionModel)
 2. Interaction adapter between control input and selection state:
-   - [ITreeDataGridSelectionInteraction](xref:Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction)
+   - [ITreeDataGridSelectionInteraction](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction)
 3. Concrete models:
-   - [`TreeSelectionModelBase<T>`](xref:Avalonia.Controls.Selection.TreeSelectionModelBase`1)
-   - [TreeDataGridColumnSelectionModel](xref:Avalonia.Controls.Selection.TreeDataGridColumnSelectionModel)
+   - [`TreeSelectionModelBase<T>`](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1)
+   - [TreeDataGridColumnSelectionModel](xref:TreeDataGrid.Controls.A.Selection.TreeDataGridColumnSelectionModel)
 
 ## Batch Update Semantics
 
@@ -25,14 +25,14 @@ Use batching when applying many selection changes.
 
 Two public patterns:
 
-- `BeginBatchUpdate()` / `EndBatchUpdate()` on [ITreeSelectionModel](xref:Avalonia.Controls.Selection.ITreeSelectionModel)
-- disposable [`TreeSelectionModelBase<T>.BatchUpdateOperation`](xref:Avalonia.Controls.Selection.TreeSelectionModelBase`1.BatchUpdateOperation) from `BatchUpdate()` on concrete model
+- `BeginBatchUpdate()` / `EndBatchUpdate()` on [ITreeSelectionModel](xref:TreeDataGrid.Controls.A.Selection.ITreeSelectionModel)
+- disposable [`TreeSelectionModelBase<T>.BatchUpdateOperation`](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1.BatchUpdateOperation) from `BatchUpdate()` on concrete model
 
 ### Example: Bulk Row Selection
 
 ```csharp
 using Avalonia.Controls;
-using Avalonia.Controls.Selection;
+using TreeDataGrid.Controls.A.Selection;
 
 if (source.RowSelection is TreeDataGridRowSelectionModel<Person> rows)
 {
@@ -51,10 +51,10 @@ Batching delays expensive notifications and keeps selection-change events cohere
 
 Key event args:
 
-- [TreeSelectionModelIndexesChangedEventArgs](xref:Avalonia.Controls.Selection.TreeSelectionModelIndexesChangedEventArgs)
-- [TreeSelectionModelSelectionChangedEventArgs](xref:Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs)
-- [`TreeSelectionModelSelectionChangedEventArgs<T>`](xref:Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs`1)
-- [TreeSelectionModelSourceResetEventArgs](xref:Avalonia.Controls.Selection.TreeSelectionModelSourceResetEventArgs)
+- [TreeSelectionModelIndexesChangedEventArgs](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelIndexesChangedEventArgs)
+- [TreeSelectionModelSelectionChangedEventArgs](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs)
+- [`TreeSelectionModelSelectionChangedEventArgs<T>`](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs`1)
+- [TreeSelectionModelSourceResetEventArgs](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSourceResetEventArgs)
 
 Important behavior:
 
@@ -63,13 +63,13 @@ Important behavior:
 
 ## Node-Level Infrastructure
 
-[`SelectionNodeBase<T>`](xref:Avalonia.Controls.Selection.SelectionNodeBase`1) manages range state for each tree level and updates selection ranges on source changes.
+[`SelectionNodeBase<T>`](xref:TreeDataGrid.Controls.A.Selection.SelectionNodeBase`1) manages range state for each tree level and updates selection ranges on source changes.
 
 You usually do not instantiate it directly, but it is the core reason hierarchical selection remains stable across add/remove/replace operations.
 
 ## Column Selection Model
 
-[ITreeDataGridColumnSelectionModel](xref:Avalonia.Controls.Selection.ITreeDataGridColumnSelectionModel) and [TreeDataGridColumnSelectionModel](xref:Avalonia.Controls.Selection.TreeDataGridColumnSelectionModel) represent selected columns and are composed by cell-selection logic.
+[ITreeDataGridColumnSelectionModel](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridColumnSelectionModel) and [TreeDataGridColumnSelectionModel](xref:TreeDataGrid.Controls.A.Selection.TreeDataGridColumnSelectionModel) represent selected columns and are composed by cell-selection logic.
 
 ## Troubleshooting
 
@@ -80,22 +80,22 @@ Cause: batch boundaries are missing during grouped updates.
 Cause: consumer listens only to `SelectionChanged` and ignores `SourceReset`.
 
 - Keyboard/pointer behavior differs after custom selection assignment
-Cause: assigned selection does not implement [ITreeDataGridSelectionInteraction](xref:Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction).
+Cause: assigned selection does not implement [ITreeDataGridSelectionInteraction](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction).
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Selection.ITreeDataGridColumnSelectionModel>
-- <xref:Avalonia.Controls.Selection.ITreeDataGridSelection>
-- <xref:Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction>
-- <xref:Avalonia.Controls.Selection.ITreeSelectionModel>
-- <xref:Avalonia.Controls.Selection.SelectionNodeBase`1>
-- <xref:Avalonia.Controls.Selection.TreeDataGridColumnSelectionModel>
-- <xref:Avalonia.Controls.Selection.TreeSelectionModelBase`1>
-- <xref:Avalonia.Controls.Selection.TreeSelectionModelBase`1.BatchUpdateOperation>
-- <xref:Avalonia.Controls.Selection.TreeSelectionModelIndexesChangedEventArgs>
-- <xref:Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs>
-- <xref:Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs`1>
-- <xref:Avalonia.Controls.Selection.TreeSelectionModelSourceResetEventArgs>
+- <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridColumnSelectionModel>
+- <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelection>
+- <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction>
+- <xref:TreeDataGrid.Controls.A.Selection.ITreeSelectionModel>
+- <xref:TreeDataGrid.Controls.A.Selection.SelectionNodeBase`1>
+- <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridColumnSelectionModel>
+- <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1>
+- <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1.BatchUpdateOperation>
+- <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelIndexesChangedEventArgs>
+- <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs>
+- <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs`1>
+- <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSourceResetEventArgs>
 
 ## Related
 
@@ -103,4 +103,4 @@ Cause: assigned selection does not implement [ITreeDataGridSelectionInteraction]
 - [Selection Cell](../guides/selection-cell.md)
 - [Selection Models](../concepts/selection-models.md)
 - [Troubleshooting Guide](../guides/troubleshooting.md)
-- [Namespace: Avalonia.Controls.Selection](../reference/namespace-selection.md)
+- [Namespace: TreeDataGrid.Controls.A.Selection](../reference/namespace-selection.md)

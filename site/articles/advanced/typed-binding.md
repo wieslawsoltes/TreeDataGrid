@@ -8,18 +8,18 @@ TreeDataGrid exposes typed-binding APIs for strongly typed read/write delegates 
 
 ## Public Typed-Binding Surface
 
-- [`TypedBinding<TIn>`](xref:Avalonia.Experimental.Data.TypedBinding`1): factory methods (`OneWay`, `TwoWay`, `Default`, `OneTime`).
-- [`TypedBinding<TIn,TOut>`](xref:Avalonia.Experimental.Data.TypedBinding`2): binding definition and bind/instance methods.
-- [`TypedBindingExpression<TIn,TOut>`](xref:Avalonia.Experimental.Data.Core.TypedBindingExpression`2): instantiated observable expression.
-- [`ExpressionChainVisitor<TIn>`](xref:Avalonia.Data.Core.Parsers.ExpressionChainVisitor`1): expression-chain link extraction.
-- [`LightweightObservableBase<T>`](xref:Avalonia.Experimental.Data.Core.LightweightObservableBase`1): low-allocation observable base used by expression pipeline.
+- [`TypedBinding<TIn>`](xref:TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`1): factory methods (`OneWay`, `TwoWay`, `Default`, `OneTime`).
+- [`TypedBinding<TIn,TOut>`](xref:TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`2): binding definition and bind/instance methods.
+- [`TypedBindingExpression<TIn,TOut>`](xref:TreeDataGrid.Controls.A.Experimental.Data.Core.TypedBindingExpression`2): instantiated observable expression.
+- [`ExpressionChainVisitor<TIn>`](xref:TreeDataGrid.Controls.A.Data.Core.Parsers.ExpressionChainVisitor`1): expression-chain link extraction.
+- [`LightweightObservableBase<T>`](xref:TreeDataGrid.Controls.A.Experimental.Data.Core.LightweightObservableBase`1): low-allocation observable base used by expression pipeline.
 
 ## Typical Usage in Columns
 
 TreeDataGrid column bases use typed bindings to connect model properties to cell models and edits.
 
 ```csharp
-using Avalonia.Experimental.Data;
+using TreeDataGrid.Controls.A.Experimental.Data;
 
 var oneWay = TypedBinding<Person>.OneWay(x => x.Name);
 var twoWay = TypedBinding<Person>.TwoWay(x => x.Name);
@@ -41,7 +41,7 @@ The chain is used to subscribe weakly to relevant property/collection changes an
 
 ## Binding Modes and Write Requirement
 
-In [`TypedBinding<TIn,TOut>`](xref:Avalonia.Experimental.Data.TypedBinding`2):
+In [`TypedBinding<TIn,TOut>`](xref:TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`2):
 
 - `OneWay` requires `Read` and `Links`
 - `TwoWay` also requires `Write`
@@ -51,7 +51,7 @@ If two-way mode is requested without `Write`, binding creation fails by design.
 
 ## Caveats
 
-- APIs are in `Avalonia.Experimental.Data*`; treat as advanced and version-sensitive.
+- APIs are in `TreeDataGrid.Controls.A.Experimental.Data*`; treat as advanced and version-sensitive.
 - `OneWayToSource` and `OneTime` paths are not fully implemented for all targets in this package.
 - Complex expression chains should be profiled under high-frequency updates.
 
@@ -68,15 +68,15 @@ Cause: expression chain includes frequently changing collections/objects.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Data.Core.Parsers.ExpressionChainVisitor`1>
-- <xref:Avalonia.Experimental.Data.Core.LightweightObservableBase`1>
-- <xref:Avalonia.Experimental.Data.Core.TypedBindingExpression`2>
-- <xref:Avalonia.Experimental.Data.TypedBinding`1>
-- <xref:Avalonia.Experimental.Data.TypedBinding`2>
+- <xref:TreeDataGrid.Controls.A.Data.Core.Parsers.ExpressionChainVisitor`1>
+- <xref:TreeDataGrid.Controls.A.Experimental.Data.Core.LightweightObservableBase`1>
+- <xref:TreeDataGrid.Controls.A.Experimental.Data.Core.TypedBindingExpression`2>
+- <xref:TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`1>
+- <xref:TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`2>
 
 ## Related
 
 - [Column Text](../guides/column-text.md)
 - [Column Template](../guides/column-template.md)
 - [Troubleshooting Guide](../guides/troubleshooting.md)
-- [Namespace: Avalonia.Experimental.Data / Avalonia.Experimental.Data.Core](../reference/namespace-experimental.md)
+- [Namespace: TreeDataGrid.Controls.A.Experimental.Data / TreeDataGrid.Controls.A.Experimental.Data.Core](../reference/namespace-experimental.md)

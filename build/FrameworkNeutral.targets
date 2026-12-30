@@ -1,8 +1,9 @@
 <Project>
   <Target Name="RejectAvaloniaReferences" AfterTargets="ResolveReferences">
     <ItemGroup>
-      <_UiReference Include="@(ReferencePath)" Condition="$([System.String]::Copy('%(ReferencePath.Filename)').StartsWith('Avalonia'))" />
+      <_UiReference Include="@(ReferencePath)"
+                    Condition="$([System.String]::Copy('%(ReferencePath.Filename)').StartsWith('Avalonia')) Or '%(ReferencePath.Filename)' == 'TreeDataGrid.A' Or '%(ReferencePath.Filename)' == 'TreeDataGrid'" />
     </ItemGroup>
-    <Error Condition="'@(_UiReference)' != ''" Text="TreeDataGrid.Core must not reference Avalonia: @(_UiReference)" />
+    <Error Condition="'@(_UiReference)' != ''" Text="TreeDataGrid.Core must not reference UI assemblies: @(_UiReference)" />
   </Target>
 </Project>

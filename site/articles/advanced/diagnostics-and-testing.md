@@ -22,16 +22,16 @@ Use sample scenarios to validate:
 ## Build, Test, and Docs
 
 ```bash
-dotnet restore Avalonia.Controls.TreeDataGrid.slnx
-dotnet build Avalonia.Controls.TreeDataGrid.slnx -c Release --no-restore
-dotnet test tests/Avalonia.Controls.TreeDataGrid.Tests/Avalonia.Controls.TreeDataGrid.Tests.csproj -c Release
+dotnet restore TreeDataGrid.slnx
+dotnet build TreeDataGrid.slnx -c Release --no-restore
+dotnet test tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj -c Release
 ./check-docs.sh
 ```
 
 ## Package Validation
 
 ```bash
-dotnet pack Avalonia.Controls.TreeDataGrid.slnx -c Release -o artifacts/packages
+dotnet pack TreeDataGrid.slnx -c Release -o artifacts/packages
 python3 build/verify-package-layout.py artifacts/packages
 ```
 
@@ -75,9 +75,9 @@ Cause: unresolved links or xrefs after API/article refactor.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
-- <xref:Avalonia.Controls.TreeDataGridCellEventArgs>
-- <xref:Avalonia.Controls.TreeDataGridRowEventArgs>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridCellEventArgs>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridRowEventArgs>
 
 ## Related
 

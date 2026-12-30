@@ -1,0 +1,4 @@
+interface:
+  display_name: "TreeDataGrid Usage"
+  short_description: "Use TreeDataGrid with Lunet-first workflows"
+  default_prompt: "Use $treedatagrid-usage to implement a TreeDataGrid feature using repository Lunet articles and generated API docs."

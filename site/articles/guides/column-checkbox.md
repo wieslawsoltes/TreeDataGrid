@@ -88,8 +88,8 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Models.TreeDataGrid.CheckBoxColumn`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.CheckBoxColumnOptions`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxColumn`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxColumnOptions`1>
 
 ## Related
 

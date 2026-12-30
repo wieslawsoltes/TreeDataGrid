@@ -1,8 +1,8 @@
 ---
-title: "Namespace: Avalonia.Controls.Primitives"
+title: "Namespace: TreeDataGrid.Controls.A.Primitives"
 ---
 
-# Namespace: Avalonia.Controls.Primitives
+# Namespace: TreeDataGrid.Controls.A.Primitives
 
 This namespace contains the visual-control and presenter internals that render TreeDataGrid.
 
@@ -12,25 +12,25 @@ These groups reflect how visual controls compose with presenter infrastructure.
 
 ### Core Visual Controls
 
-- [TreeDataGridRow](xref:Avalonia.Controls.Primitives.TreeDataGridRow)
-- [TreeDataGridCell](xref:Avalonia.Controls.Primitives.TreeDataGridCell)
-- [TreeDataGridTextCell](xref:Avalonia.Controls.Primitives.TreeDataGridTextCell)
-- [TreeDataGridCheckBoxCell](xref:Avalonia.Controls.Primitives.TreeDataGridCheckBoxCell)
-- [TreeDataGridTemplateCell](xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell)
-- [TreeDataGridExpanderCell](xref:Avalonia.Controls.Primitives.TreeDataGridExpanderCell)
-- [TreeDataGridColumnHeader](xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeader)
+- [TreeDataGridRow](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow)
+- [TreeDataGridCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCell)
+- [TreeDataGridTextCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell)
+- [TreeDataGridCheckBoxCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCheckBoxCell)
+- [TreeDataGridTemplateCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell)
+- [TreeDataGridExpanderCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell)
+- [TreeDataGridColumnHeader](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader)
 
 ### Presenter Infrastructure
 
-- [`TreeDataGridPresenterBase<TItem>`](xref:Avalonia.Controls.Primitives.TreeDataGridPresenterBase`1)
-- [`TreeDataGridColumnarPresenterBase<TItem>`](xref:Avalonia.Controls.Primitives.TreeDataGridColumnarPresenterBase`1)
-- [TreeDataGridRowsPresenter](xref:Avalonia.Controls.Primitives.TreeDataGridRowsPresenter)
-- [TreeDataGridCellsPresenter](xref:Avalonia.Controls.Primitives.TreeDataGridCellsPresenter)
-- [TreeDataGridColumnHeadersPresenter](xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeadersPresenter)
+- [`TreeDataGridPresenterBase<TItem>`](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridPresenterBase`1)
+- [`TreeDataGridColumnarPresenterBase<TItem>`](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnarPresenterBase`1)
+- [TreeDataGridRowsPresenter](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter)
+- [TreeDataGridCellsPresenter](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCellsPresenter)
+- [TreeDataGridColumnHeadersPresenter](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeadersPresenter)
 
 ### Factory and Reuse
 
-- [TreeDataGridElementFactory](xref:Avalonia.Controls.Primitives.TreeDataGridElementFactory)
+- [TreeDataGridElementFactory](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory)
 
 ## Guidance
 
@@ -40,19 +40,19 @@ Use this namespace for advanced theming and control customization. For normal us
 
 | Type | Kind | Primary Article |
 |---|---|---|
-| <xref:Avalonia.Controls.Primitives.TreeDataGridCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridCellsPresenter> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridCheckBoxCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeader> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeadersPresenter> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridColumnarPresenterBase`1> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridElementFactory> | Class | [advanced/custom-element-factory.md](../advanced/custom-element-factory.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridExpanderCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridPresenterBase`1> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridRow> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridRowsPresenter> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridTextCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCellsPresenter> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCheckBoxCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeadersPresenter> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnarPresenterBase`1> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory> | Class | [advanced/custom-element-factory.md](../advanced/custom-element-factory.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridPresenterBase`1> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter> | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell> | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
 
 ## Related
 

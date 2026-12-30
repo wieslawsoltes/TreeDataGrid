@@ -22,17 +22,14 @@ This repository migrated from DocFX to Lunet on `master`.
 - `site/images/**`: Images used by documentation
 - `site/.lunet/css/template-main.css`: precompiled template stylesheet (runtime Sass workaround)
 - `site/.lunet/css/site-overrides.css`: project-specific UI/UX customizations
-- `src/Avalonia.Controls.TreeDataGrid/apidocs/**`: Markdown merged into generated namespace/type API pages
+- `src/TreeDataGrid.A/apidocs/**`: Markdown merged into generated namespace/type API pages
 
 ## API generation
 
 The API reference is generated from:
 
-- `../src/Avalonia.Controls.TreeDataGrid/Avalonia.Controls.TreeDataGrid.csproj`
+- `../src/TreeDataGrid.A/TreeDataGrid.A.csproj`
 - `../src/TreeDataGrid.Core/TreeDataGrid.Core.csproj`
-
-`TreeDataGrid.Controls.Avalonia` source-links the first project's public API, so it is not
-added as a duplicate API input.
 
 via `with api.dotnet` in `config.scriban`.
 
@@ -40,13 +37,13 @@ Current API settings:
 
 - `TargetFramework: net8.0`
 - local API pages generated under `/api`
-- preferred package id advertised by the docs site: `TreeDataGrid.Controls.Avalonia`
-- compatibility package id: `TreeDataGrid`
+- UI package id advertised by the docs site: `TreeDataGrid.A`
+- Core package id: `TreeDataGrid.Core`
 - `external_apis` mappings for Avalonia assemblies to `https://api-docs.avaloniaui.net/docs`
 
 This keeps TreeDataGrid APIs local while external Avalonia xrefs resolve to the official Avalonia API site.
 
-Namespace and selected type summaries are merged from `src/Avalonia.Controls.TreeDataGrid/apidocs/**` so the generated API pages can carry project-specific narrative text without modifying the Lunet templates.
+Namespace and selected type summaries are merged from `src/TreeDataGrid.A/apidocs/**` so the generated API pages can carry project-specific narrative text without modifying the Lunet templates.
 
 ## Styling pipeline note
 
@@ -77,7 +74,7 @@ From repository root:
 ./serve-docs.sh
 ```
 
-`build-docs.sh`/`build-docs.ps1` now clean stale Lunet output and cached `Avalonia.Controls.TreeDataGrid.api.json` artifacts before rebuilding, so API/docs output always comes from the current source tree instead of prior build residue.
+`build-docs.sh`/`build-docs.ps1` now clean stale Lunet output and cached `TreeDataGrid.A.api.json` artifacts before rebuilding, so API/docs output always comes from the current source tree instead of prior build residue.
 
 `check-docs.sh`/`check-docs.ps1` build the site and then verify:
 

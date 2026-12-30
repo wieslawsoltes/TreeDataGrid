@@ -4,7 +4,7 @@ title: "Article Moved"
 
 # Column Types
 
-The v12-style API exposes non-generic column types in `Avalonia.Controls`.
+The v12-style API exposes non-generic column types in `TreeDataGrid.Controls.A`.
 
 ## Available Columns
 

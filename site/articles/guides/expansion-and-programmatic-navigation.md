@@ -92,15 +92,15 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Models.TreeDataGrid.HierarchicalRow`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.HierarchicalRows`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IExpander>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderCell>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderColumn`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderRow`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderRowController`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.RowEventArgs`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.RowEventArgs>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalRow`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalRows`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpander>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCell>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderColumn`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderRow`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderRowController`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs>
 
 ## Related
 

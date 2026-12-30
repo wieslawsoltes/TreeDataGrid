@@ -4,7 +4,7 @@ $hostAddress = if ($env:DOCS_HOST) { $env:DOCS_HOST } else { '127.0.0.1' }
 $port = if ($env:DOCS_PORT) { $env:DOCS_PORT } else { '8080' }
 
 function Clear-ServeDocsOutputs {
-    Get-ChildItem (Join-Path $PSScriptRoot 'src') -Filter 'Avalonia.Controls.TreeDataGrid.api.json' -Recurse -File |
+    Get-ChildItem (Join-Path $PSScriptRoot 'src') -Filter 'TreeDataGrid.A.api.json' -Recurse -File |
         Where-Object { $_.FullName.Replace('\', '/') -like '*/obj/Release/*' } |
         Remove-Item -Force
 

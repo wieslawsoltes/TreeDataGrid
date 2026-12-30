@@ -5,11 +5,11 @@ template_theme_default_mode = "system"
 
 site_project_baseurl = "https://wieslawsoltes.github.io"
 site_project_basepath = environment == "dev" ? "" : "/TreeDataGrid"
-site_project_name = "TreeDataGrid for Avalonia"
-site_project_description = "TreeDataGrid is an Avalonia control for tabular and hierarchical data together in a single view."
+site_project_name = "TreeDataGrid"
+site_project_description = "An independent TreeDataGrid control for the Avalonia® UI framework displaying hierarchical and tabular data together in a single view."
 site_project_logo_path = "/images/logo.svg"
 site_project_social_banner_path = "/images/logo.svg"
-site_project_package_id = "TreeDataGrid"
+site_project_package_id = "TreeDataGrid.A"
 site_project_github_user = "wieslawsoltes"
 site_project_github_repo = "TreeDataGrid"
 site_project_owner_name = "Wieslaw Soltes"
@@ -18,7 +18,7 @@ site_project_owner_url = "https://github.com/wieslawsoltes"
 site_project_twitter_user = "wieslawsoltes"
 site_project_content_license_name = "MIT"
 site_project_content_license_url = "https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md"
-template_footer_content_license_html = $"- Content licensed under the <a href=\"{site_project_content_license_url}\">MIT license</a>"
+template_footer_content_license_html = $"- Content licensed under the <a href=\"{site_project_content_license_url}\">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ."
 
 site_project_init
 
@@ -77,8 +77,8 @@ with api.dotnet
     }
     projects = [
         {
-            name: "TreeDataGrid",
-            path: "../src/Avalonia.Controls.TreeDataGrid/Avalonia.Controls.TreeDataGrid.csproj"
+            name: "TreeDataGrid.A",
+            path: "../src/TreeDataGrid.A/TreeDataGrid.A.csproj"
         },
         {
             name: "TreeDataGrid.Core",

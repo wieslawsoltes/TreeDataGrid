@@ -3,8 +3,8 @@
 set -eu
 
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-project="$repo_dir/benchmarks/Avalonia.Controls.TreeDataGrid.Benchmarks/Avalonia.Controls.TreeDataGrid.Benchmarks.csproj"
-dll="$repo_dir/benchmarks/Avalonia.Controls.TreeDataGrid.Benchmarks/bin/Release/net8.0/Avalonia.Controls.TreeDataGrid.Benchmarks.dll"
+project="$repo_dir/benchmarks/TreeDataGrid.A.Benchmarks/TreeDataGrid.A.Benchmarks.csproj"
+dll="$repo_dir/benchmarks/TreeDataGrid.A.Benchmarks/bin/Release/net8.0/TreeDataGrid.A.Benchmarks.dll"
 
 package_root=${NUGET_PACKAGES:-$(dotnet nuget locals global-packages --list | sed 's/^[^:]*: *//')}
 NUGET_PACKAGES="${package_root%/}/"

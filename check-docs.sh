@@ -84,7 +84,12 @@ if ! search_generated_fixed 'MIT license' "${DOC_ROOT}/index.html" >/dev/null; t
     exit 1
 fi
 
-TREE_DATAGRID_API_PAGE="${DOC_ROOT}/api/Avalonia.Controls.TreeDataGrid/index.html"
+if ! search_generated_fixed 'Avalonia is a registered trademark of AvaloniaUI' "${DOC_ROOT}/index.html" >/dev/null; then
+    echo "Generated site footer is missing the Avalonia trademark legend."
+    exit 1
+fi
+
+TREE_DATAGRID_API_PAGE="${DOC_ROOT}/api/TreeDataGrid.Controls.A.TreeDataGrid/index.html"
 if ! test -f "${TREE_DATAGRID_API_PAGE}"; then
     echo "Expected TreeDataGrid API page is missing: ${TREE_DATAGRID_API_PAGE}"
     exit 1

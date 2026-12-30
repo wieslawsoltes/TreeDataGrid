@@ -27,7 +27,7 @@ This pattern derives from built-in themes keyed by control type and applies the 
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <Application.Styles>
     <FluentTheme/>
-    <StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml"/>
+    <StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml"/>
 
     <Style Selector="TreeDataGrid">
       <Setter Property="Theme" Value="{DynamicResource BrandTreeDataGridTheme}" />
@@ -119,11 +119,11 @@ Fix: include `Fluent.axaml`/`Generic.axaml` in `Application.Styles` before custo
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeader>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridRow>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridTextCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell>
 
 ## Related
 

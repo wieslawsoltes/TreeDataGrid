@@ -6,6 +6,6 @@ title: "Article Moved"
 
 This combined page was split to match the actual public namespaces:
 
-- [Namespace: Avalonia.Data.Core.Parsers](namespace-data-core-parsers.md)
-- [Namespace: Avalonia.Experimental.Data](namespace-experimental-data.md)
-- [Namespace: Avalonia.Experimental.Data.Core](namespace-experimental-data-core.md)
+- [Namespace: TreeDataGrid.Controls.A.Data.Core.Parsers](namespace-data-core-parsers.md)
+- [Namespace: TreeDataGrid.Controls.A.Experimental.Data](namespace-experimental-data.md)
+- [Namespace: TreeDataGrid.Controls.A.Experimental.Data.Core](namespace-experimental-data-core.md)
