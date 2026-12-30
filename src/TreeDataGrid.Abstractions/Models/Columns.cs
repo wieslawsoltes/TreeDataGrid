@@ -108,17 +108,26 @@ namespace TreeDataGrid.Abstractions.Models
     }
     public abstract class ColumnBase<TModel> : NotifyingBase, IColumn<TModel>
     {
+        private object? _header;
         private GridLength _width;
         private bool _isVisible = true;
         private string? _presentationKey;
         private ListSortDirection? _sortDirection;
         protected ColumnBase(object? header, GridLength? width, ColumnOptions<TModel>? options, string? id)
-        { Header = header; Id = id ?? header?.ToString() ?? ""; _width = width ?? GridLength.Auto; Options = options ?? new ColumnOptions<TModel>(); }
+        { _header = header; Id = id ?? header?.ToString() ?? ""; _width = width ?? GridLength.Auto; Options = options ?? new ColumnOptions<TModel>(); }
         public string Id { get; }
-        public object? Header { get; }
+        public object? Header { get => _header; set => RaiseAndSetIfChanged(ref _header, value); }
         public ColumnOptions<TModel> Options { get; }
         public GridLength Width { get => _width; set => RaiseAndSetIfChanged(ref _width, value); }
-        public bool IsVisible { get => _isVisible; set => RaiseAndSetIfChanged(ref _isVisible, value); }
+        public bool IsVisible
+        {
+            get => _isVisible;
+            set
+            {
+                if (RaiseAndSetIfChanged(ref _isVisible, value) && !value)
+                    SortDirection = null;
+            }
+        }
         public string? PresentationKey { get => _presentationKey; set => RaiseAndSetIfChanged(ref _presentationKey, value); }
         public ListSortDirection? SortDirection { get => _sortDirection; set => RaiseAndSetIfChanged(ref _sortDirection, value); }
         public object? Tag { get; set; }

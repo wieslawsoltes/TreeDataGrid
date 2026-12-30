@@ -302,7 +302,9 @@ namespace TreeDataGrid.Controls.A.Presentation
             if (e.PropertyName == nameof(Core.Models.IColumn.PresentationKey))
                 SynchronizeColumns();
             else if (e.PropertyName == nameof(Core.Models.IColumn.IsVisible)) SynchronizeColumns();
-            else if (e.PropertyName == nameof(Core.Models.IColumn.Width) || e.PropertyName == nameof(Core.Models.IColumn.SortDirection))
+            else if (e.PropertyName == nameof(Core.Models.IColumn.Width) ||
+                e.PropertyName == nameof(Core.Models.IColumn.SortDirection) ||
+                e.PropertyName == nameof(Core.Models.IColumn.Header))
             {
                 // Expander models forward notifications with their inner model as sender.
                 foreach (var pair in _cells)
@@ -313,7 +315,19 @@ namespace TreeDataGrid.Controls.A.Presentation
                         if (index >= 0) _columns.SetColumnWidth(index, pair.Key.Width.ToAvalonia());
                         else ((IUpdateColumnLayout)pair.Value.Cell).SetWidth(pair.Key.Width.ToAvalonia());
                     }
-                    else if (e.PropertyName == nameof(Core.Models.IColumn.SortDirection)) pair.Value.Cell.SortDirection = pair.Key.SortDirection;
+                    else if (e.PropertyName == nameof(Core.Models.IColumn.SortDirection))
+                    {
+                        pair.Value.Cell.SortDirection = pair.Key.SortDirection;
+                    }
+                    else if (e.PropertyName == nameof(Core.Models.IColumn.Header))
+                    {
+                        if (pair.Value.Cell is ColumnBase<TModel> columnBase)
+                            columnBase.Header = pair.Key.Header;
+                        else if (pair.Value.Cell is CellColumnBase<TModel> cellColumnBase)
+                            cellColumnBase.Header = pair.Key.Header;
+                        else if (pair.Value.Cell is ExpanderColumnPresentation<TModel> expander)
+                            expander.NotifyHeaderChanged();
+                    }
                 }
             }
         }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Automation.Peers;
@@ -7,6 +8,7 @@ using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.LogicalTree;
+using Avalonia.Styling;
 using Avalonia.VisualTree;
 using TreeDataGrid.Controls.A.Automation.Peers;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
@@ -27,6 +29,9 @@ namespace TreeDataGrid.Controls.A.Primitives
         private bool _isSelected;
         private TreeDataGrid? _treeDataGrid;
         private Point _pressedPoint = s_invalidPoint;
+        private List<string>? _appliedCellClasses;
+        private ControlTheme? _appliedCellTheme;
+        private IColumn? _subscribedMetadataColumn;
 
         static TreeDataGridCell()
         {
@@ -86,6 +91,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             Model = model;
             ((INaturalWidthMeasureCache)this).NaturalDesiredSize = null;
             IsSelected = selection?.IsCellSelected(columnIndex, rowIndex) ?? false;
+            AttachColumnMetadata(RecyclingColumn);
 
             _treeDataGrid?.RaiseCellPrepared(this, columnIndex, RowIndex);
         }
@@ -93,6 +99,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         public virtual void Unrealize()
         {
             _treeDataGrid?.RaiseCellClearing(this, ColumnIndex, RowIndex);
+            DetachColumnMetadata();
             ColumnIndex = RowIndex = -1;
             Model = null;
             RecyclingColumn = null;
@@ -336,6 +343,92 @@ namespace TreeDataGrid.Controls.A.Primitives
 
             return enabledGestures.HasFlag(BeginEditGestures.WhenSelected) ?
                 IsEffectivelySelected : true;
+        }
+
+        private void AttachColumnMetadata(IColumn? column)
+        {
+            DetachColumnMetadata();
+
+            if (column is null)
+                return;
+
+            _subscribedMetadataColumn = column;
+            column.PropertyChanged += OnMetadataColumnPropertyChanged;
+            ApplyCellClasses(column.CellClasses);
+            ApplyCellTheme(column.CellTheme);
+        }
+
+        private void DetachColumnMetadata()
+        {
+            if (_subscribedMetadataColumn is not null)
+            {
+                _subscribedMetadataColumn.PropertyChanged -= OnMetadataColumnPropertyChanged;
+                _subscribedMetadataColumn = null;
+            }
+
+            ClearAppliedCellClasses();
+            ApplyCellTheme(null);
+        }
+
+        private void OnMetadataColumnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_subscribedMetadataColumn is null)
+                return;
+
+            if (e.PropertyName == nameof(IColumn.CellClasses))
+                ApplyCellClasses(_subscribedMetadataColumn.CellClasses);
+            else if (e.PropertyName == nameof(IColumn.CellTheme))
+                ApplyCellTheme(_subscribedMetadataColumn.CellTheme);
+        }
+
+        private void ApplyCellClasses(string? cellClasses)
+        {
+            ClearAppliedCellClasses();
+
+            if (string.IsNullOrWhiteSpace(cellClasses))
+                return;
+
+            var parts = cellClasses.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 0)
+                return;
+
+            foreach (var className in parts)
+            {
+                if (!Classes.Contains(className))
+                {
+                    Classes.Add(className);
+                    (_appliedCellClasses ??= new List<string>(parts.Length)).Add(className);
+                }
+            }
+        }
+
+        private void ClearAppliedCellClasses()
+        {
+            if (_appliedCellClasses is null || _appliedCellClasses.Count == 0)
+                return;
+
+            for (var i = 0; i < _appliedCellClasses.Count; ++i)
+                Classes.Remove(_appliedCellClasses[i]);
+
+            _appliedCellClasses.Clear();
+        }
+
+        private void ApplyCellTheme(ControlTheme? theme)
+        {
+            if (ReferenceEquals(_appliedCellTheme, theme))
+                return;
+
+            if (theme is not null)
+            {
+                SetCurrentValue(ThemeProperty, theme);
+                _appliedCellTheme = theme;
+            }
+            else if (_appliedCellTheme is not null)
+            {
+                if (ReferenceEquals(Theme, _appliedCellTheme))
+                    ClearValue(ThemeProperty);
+                _appliedCellTheme = null;
+            }
         }
     }
 }

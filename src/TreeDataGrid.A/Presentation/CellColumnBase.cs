@@ -161,7 +161,7 @@ namespace TreeDataGrid.Controls.A.Presentation
 
         private void SetWidth(GridLength width)
         {
-            _width = width;
+            Width = width;
 
             if (width.IsAbsolute)
                 ActualWidth = width.Value;

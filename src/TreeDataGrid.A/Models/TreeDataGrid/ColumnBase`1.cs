@@ -1,6 +1,8 @@
 ﻿using System;
 using System.ComponentModel;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
+using Avalonia.Styling;
 using TreeDataGrid.Controls.A.Utils;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
@@ -19,6 +21,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         private bool _starWidthWasConstrained;
         private object? _header;
         private ListSortDirection? _sortDirection;
+        private bool _isVisible = true;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ColumnBase{TModel, TValue}"/> class.
@@ -91,6 +94,98 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// Gets or sets a user-defined object attached to the column.
         /// </summary>
         public object? Tag { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the column is visible.
+        /// </summary>
+        public bool IsVisible
+        {
+            get => _isVisible;
+            set
+            {
+                if (RaiseAndSetIfChanged(ref _isVisible, value) && !value)
+                    SortDirection = null;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the optional template used to render the column header content.
+        /// </summary>
+        public IDataTemplate? HeaderTemplate
+        {
+            get => Options.HeaderTemplate;
+            set
+            {
+                if (!ReferenceEquals(Options.HeaderTemplate, value))
+                {
+                    Options.HeaderTemplate = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the optional UI automation identifier forwarded to the column header.
+        /// </summary>
+        public string? AutomationId
+        {
+            get => Options.AutomationId;
+            set
+            {
+                if (!string.Equals(Options.AutomationId, value, StringComparison.Ordinal))
+                {
+                    Options.AutomationId = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the optional whitespace-separated style classes applied to cells in this column.
+        /// </summary>
+        public string? CellClasses
+        {
+            get => Options.CellClasses;
+            set
+            {
+                if (!string.Equals(Options.CellClasses, value, StringComparison.Ordinal))
+                {
+                    Options.CellClasses = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the optional control theme applied to cells in this column.
+        /// </summary>
+        public ControlTheme? CellTheme
+        {
+            get => Options.CellTheme;
+            set
+            {
+                if (!ReferenceEquals(Options.CellTheme, value))
+                {
+                    Options.CellTheme = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        internal void SetCanUserResize(bool? value)
+        {
+            if (Options.CanUserResizeColumn != value)
+            {
+                Options.CanUserResizeColumn = value;
+                RaisePropertyChanged(nameof(IColumn.CanUserResize));
+            }
+        }
+
+        internal void SetWidthConstraints(GridLength minWidth, GridLength? maxWidth)
+        {
+            Options.MinWidth = minWidth;
+            Options.MaxWidth = maxWidth;
+        }
 
         bool? IColumn.CanUserResize => Options.CanUserResizeColumn;
         double IUpdateColumnLayout.MinActualWidth => CoerceActualWidth(0);
@@ -199,7 +294,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 
         private void SetWidth(GridLength width)
         {
-            _width = width;
+            Width = width;
 
             if (width.IsAbsolute)
                 ActualWidth = width.Value;

@@ -2,9 +2,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.Linq;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Metadata;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Selection;
 
 namespace TreeDataGrid.Controls.A
@@ -25,6 +28,12 @@ namespace TreeDataGrid.Controls.A
         private ITreeDataGridCellSelectionModel? _cellSelectionModel;
         private bool _updatingSelectionMode;
         private bool _selectionModelEventsSubscribed;
+        private readonly List<TreeDataGridColumn> _trackedColumnDefinitions = new();
+        private readonly Dictionary<TreeDataGridColumn, IColumn<object>> _generatedColumnMap = new();
+        private readonly Dictionary<IColumn<object>, TreeDataGridColumn> _reverseGeneratedColumnMap = new();
+        private readonly Dictionary<TreeDataGridColumn, GridLength> _userResizedWidths = new();
+        private readonly Dictionary<TreeDataGridColumn, GridLength> _lastConfiguredWidths = new();
+        private bool _applyingDefinitionWidth;
 
         [Content]
         public TreeDataGridColumns ColumnDefinitions { get; } = new();
@@ -50,15 +59,236 @@ namespace TreeDataGrid.Controls.A
 
         private void OnDeclarativeColumnsChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
+            SyncColumnDefinitionParenting();
             RebuildGeneratedSource();
+        }
+
+        private void SyncColumnDefinitionParenting()
+        {
+            for (var i = _trackedColumnDefinitions.Count - 1; i >= 0; --i)
+            {
+                var existing = _trackedColumnDefinitions[i];
+                if (!ColumnDefinitions.Contains(existing))
+                {
+                    existing.MetadataChanged -= OnColumnDefinitionMetadataChanged;
+                    LogicalChildren.Remove(existing);
+                    _userResizedWidths.Remove(existing);
+                    _lastConfiguredWidths.Remove(existing);
+                    _trackedColumnDefinitions.RemoveAt(i);
+                }
+            }
+
+            foreach (var column in ColumnDefinitions)
+            {
+                if (!_trackedColumnDefinitions.Contains(column))
+                {
+                    _trackedColumnDefinitions.Add(column);
+                    if (!LogicalChildren.Contains(column))
+                        LogicalChildren.Add(column);
+                    column.MetadataChanged += OnColumnDefinitionMetadataChanged;
+                }
+            }
+        }
+
+        private void OnColumnDefinitionMetadataChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+        {
+            if (sender is not TreeDataGridColumn definition)
+                return;
+
+            if (_generatedSource is null || !_generatedColumnMap.TryGetValue(definition, out var liveColumn))
+                return;
+
+            if (e.Property == TreeDataGridColumn.IsVisibleProperty)
+            {
+                ApplyColumnDefinitionVisibility(definition, liveColumn);
+                return;
+            }
+
+            if (e.Property == TreeDataGridColumn.WidthProperty)
+            {
+                var newWidth = GetEffectiveDefinitionWidth(definition);
+                _lastConfiguredWidths[definition] = newWidth;
+                _userResizedWidths.Remove(definition);
+                ApplyLiveColumnWidth(liveColumn, newWidth);
+                return;
+            }
+
+            definition.ApplyMetadataToColumn(liveColumn, e.Property);
+
+            if (e.Property == TreeDataGridColumn.MinWidthProperty ||
+                e.Property == TreeDataGridColumn.MaxWidthProperty)
+            {
+                (_generatedSource.Columns as ColumnListBase<IColumn<object>>)?.InvalidateColumnLayout();
+            }
+        }
+
+        private void ApplyColumnDefinitionVisibility(TreeDataGridColumn definition, IColumn<object> liveColumn)
+        {
+            if (_generatedSource is null)
+                return;
+
+            var columns = GetGeneratedColumnList(_generatedSource);
+            if (columns is null)
+                return;
+
+            var isVisible = GetEffectiveDefinitionIsVisible(definition);
+            var wasSorted = liveColumn.SortDirection is not null;
+            liveColumn.IsVisible = isVisible;
+
+            if (!isVisible)
+            {
+                liveColumn.SortDirection = null;
+
+                if (liveColumn is not IExpanderColumn<object>)
+                {
+                    var index = columns.IndexOf(liveColumn);
+                    if (index >= 0)
+                        columns.RemoveAt(index);
+                }
+
+                if (wasSorted)
+                {
+                    if (_generatedSource is FlatTreeDataGridSource<object> flat)
+                        flat.ClearSort();
+                    else if (_generatedSource is HierarchicalTreeDataGridSource<object> hierarchical)
+                        hierarchical.ClearSort();
+                }
+            }
+            else if (!columns.Contains(liveColumn))
+            {
+                var insertIndex = CalculateVisibleInsertIndex(definition, columns);
+                columns.Insert(insertIndex, liveColumn);
+            }
+        }
+
+        private int CalculateVisibleInsertIndex(TreeDataGridColumn targetDefinition, ColumnList<object> columns)
+        {
+            var insertIndex = 0;
+            foreach (var def in ColumnDefinitions)
+            {
+                if (ReferenceEquals(def, targetDefinition))
+                    break;
+
+                if (_generatedColumnMap.TryGetValue(def, out var col) && columns.Contains(col))
+                    ++insertIndex;
+            }
+
+            return Math.Min(insertIndex, columns.Count);
+        }
+
+        private void ApplyLiveColumnWidth(IColumn<object> liveColumn, GridLength width)
+        {
+            if (_generatedSource is null)
+                return;
+
+            var columns = GetGeneratedColumnList(_generatedSource);
+            if (columns is null)
+                return;
+
+            _applyingDefinitionWidth = true;
+            try
+            {
+                var index = columns.IndexOf(liveColumn);
+                if (index >= 0)
+                    columns.SetColumnWidth(index, width);
+                else if (liveColumn is IUpdateColumnLayout layout)
+                    layout.SetWidth(width);
+            }
+            finally
+            {
+                _applyingDefinitionWidth = false;
+            }
+        }
+
+        private void OnGeneratedColumnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_applyingDefinitionWidth || sender is not IColumn<object> column)
+                return;
+
+            if (e.PropertyName == nameof(IColumn.Width) &&
+                _reverseGeneratedColumnMap.TryGetValue(column, out var definition))
+            {
+                _userResizedWidths[definition] = column.Width;
+            }
+        }
+
+        private static GridLength GetEffectiveDefinitionWidth(TreeDataGridColumn definition)
+        {
+            if (definition is TreeDataGridHierarchicalExpanderColumn expander &&
+                !expander.IsSet(TreeDataGridColumn.WidthProperty) &&
+                expander.InnerColumn is not null)
+            {
+                return expander.InnerColumn.Width;
+            }
+
+            return definition.Width;
+        }
+
+        private static bool GetEffectiveDefinitionIsVisible(TreeDataGridColumn definition)
+        {
+            if (definition is TreeDataGridHierarchicalExpanderColumn expander &&
+                !expander.IsSet(TreeDataGridColumn.IsVisibleProperty) &&
+                expander.InnerColumn is not null)
+            {
+                return expander.InnerColumn.IsVisible;
+            }
+
+            return definition.IsVisible;
+        }
+
+        private void ReleaseGeneratedSource()
+        {
+            if (_generatedSource is null)
+                return;
+
+            var previousGenerated = _generatedSource;
+            UnsubscribeGeneratedColumns();
+            _generatedSource = null;
+            DisposeGeneratedSource(previousGenerated);
+        }
+
+        private static ColumnList<object>? GetGeneratedColumnList(ITreeDataGridSource source)
+        {
+            return source switch
+            {
+                FlatTreeDataGridSource<object> flat => flat.Columns,
+                HierarchicalTreeDataGridSource<object> hierarchical => hierarchical.Columns,
+                _ => null,
+            };
+        }
+
+        private void UnsubscribeGeneratedColumns()
+        {
+            foreach (var col in _reverseGeneratedColumnMap.Keys)
+                col.PropertyChanged -= OnGeneratedColumnPropertyChanged;
+
+            _generatedColumnMap.Clear();
+            _reverseGeneratedColumnMap.Clear();
+        }
+
+        private void DisposeGeneratedSource(ITreeDataGridSource? source)
+        {
+            if (source is null)
+                return;
+
+            if (source.Selection is { } selection)
+                selection.Source = null;
+
+            if (source is IDisposable disposable)
+                disposable.Dispose();
         }
 
         private void RebuildGeneratedSource()
         {
+            var previousGenerated = _generatedSource;
+            UnsubscribeGeneratedColumns();
+
             if (ItemsSource is null || ColumnDefinitions.Count == 0)
             {
                 _generatedSource = null;
                 UpdateActiveSource();
+                if (!ReferenceEquals(previousGenerated, _generatedSource))
+                    DisposeGeneratedSource(previousGenerated);
                 return;
             }
 
@@ -69,27 +299,54 @@ namespace TreeDataGrid.Controls.A
                 column.InitializeFromSample(sample, modelType);
 
             var items = GetSourceItems(ItemsSource);
+            var isHierarchical = ColumnDefinitions.Any(x => x is TreeDataGridHierarchicalExpanderColumn);
 
-            if (ColumnDefinitions.Any(x => x is TreeDataGridHierarchicalExpanderColumn))
+            ITreeDataGridSource nextSource;
+            ColumnList<object> targetColumns;
+
+            if (isHierarchical)
             {
                 var source = new HierarchicalTreeDataGridSource<object>(items);
-
-                foreach (var column in ColumnDefinitions)
-                    source.Columns.Add(column.CreateUntypedColumn());
-
-                _generatedSource = source;
+                nextSource = source;
+                targetColumns = source.Columns;
             }
             else
             {
                 var source = new FlatTreeDataGridSource<object>(items);
-
-                foreach (var column in ColumnDefinitions)
-                    source.Columns.Add(column.CreateUntypedColumn());
-
-                _generatedSource = source;
+                nextSource = source;
+                targetColumns = source.Columns;
             }
 
+            foreach (var definition in ColumnDefinitions)
+            {
+                var configuredWidth = GetEffectiveDefinitionWidth(definition);
+                var hadPreviousWidth = _lastConfiguredWidths.TryGetValue(definition, out var previousConfiguredWidth);
+                _lastConfiguredWidths[definition] = configuredWidth;
+
+                if (hadPreviousWidth && previousConfiguredWidth != configuredWidth)
+                    _userResizedWidths.Remove(definition);
+
+                var created = definition.CreateUntypedColumn();
+
+                if (_userResizedWidths.TryGetValue(definition, out var preservedWidth) &&
+                    created is IUpdateColumnLayout layout)
+                {
+                    layout.SetWidth(preservedWidth);
+                }
+
+                _generatedColumnMap[definition] = created;
+                _reverseGeneratedColumnMap[created] = definition;
+                created.PropertyChanged += OnGeneratedColumnPropertyChanged;
+
+                if (GetEffectiveDefinitionIsVisible(definition) || created is IExpanderColumn<object>)
+                    targetColumns.Add(created);
+            }
+
+            _generatedSource = nextSource;
             UpdateActiveSource();
+
+            if (!ReferenceEquals(previousGenerated, _generatedSource))
+                DisposeGeneratedSource(previousGenerated);
         }
 
         private void UpdateActiveSource()

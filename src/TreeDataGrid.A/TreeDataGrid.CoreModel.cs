@@ -35,6 +35,7 @@ namespace TreeDataGrid.Controls.A
             var oldSource = _source;
             _source = null;
             _explicitSource = null;
+            ReleaseGeneratedSource();
             if (oldSource is not null) RaisePropertyChanged(SourceProperty, oldSource, null);
             SetPresentation(TreeDataGridPresentation.Create(Model, PresentationOptions));
             ApplySelectionMode();
