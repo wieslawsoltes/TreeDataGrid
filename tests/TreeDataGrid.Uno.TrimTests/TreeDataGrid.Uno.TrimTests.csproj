@@ -11,6 +11,7 @@
     <NoWarn>$(NoWarn);UNOB0025</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../../src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj" />
     <ProjectReference Include="../../src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj" AdditionalProperties="TreeDataGridUnoTargetFrameworks=net10.0" />
     <RuntimeHostConfigurationOption Include="TreeDataGrid.Binding.ReflectionEnabled" Value="false" Trim="true" />
   </ItemGroup>

@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using TreeDataGrid.Abstractions;
 using TreeDataGrid.Controls.Uno;
 using TreeDataGrid.Controls.Uno.Presentation;
 
@@ -27,7 +30,23 @@ if (NativeBindingPathWriter.GetPathValueType(typeof(Model), "Children[0].Flag") 
     throw new InvalidOperationException("Indexed type discovery failed.");
 if (TreeDataGridBindingRegistry.FindCollectionItemType(typeof(List<Model>)) != typeof(Model))
     throw new InvalidOperationException("Empty collection type discovery failed.");
-Console.WriteLine("UNO_TRIMMED_BINDING_PASSED: typed nested/indexed writes, nullable/Guid/culture conversion, declared types; reflection fallback disabled");
+VerifyTrimmedSortMemberPath();
+Console.WriteLine("UNO_TRIMMED_BINDING_PASSED: typed nested/indexed writes, nullable/Guid/culture conversion, declared types, SortMemberPath; reflection fallback disabled");
+
+[DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(Model))]
+[DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(Amount))]
+static void VerifyTrimmedSortMemberPath()
+{
+    var a = new Model { Amount = new(30m) };
+    var b = new Model { Amount = new(10m) };
+    using var source = new FlatTreeDataGridSource<Model>(new[] { a, b })
+        .WithTemplateColumnFromResourceKeys("Amount", "AmountTpl", configure: o => o.SortMemberPath = "Amount.Value");
+    using var presentation = TreeDataGridPresentation.Create(source);
+    if (!presentation.SortBy(presentation.Columns[0], ListSortDirection.Ascending))
+        throw new InvalidOperationException("Trimmed SortMemberPath failed to sort.");
+    if (!ReferenceEquals(presentation.Rows[0].Model, b) || !ReferenceEquals(presentation.Rows[1].Model, a))
+        throw new InvalidOperationException("Trimmed SortMemberPath returned unexpected row order.");
+}
 
 internal sealed class Model
 {
