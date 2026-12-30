@@ -7,6 +7,7 @@ using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 using TreeDataGrid.Controls.A.Automation.Peers;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Selection;
@@ -207,8 +208,9 @@ namespace TreeDataGrid.Controls.A.Primitives
             ClearTransientClasses();
             OnUnrealizing(RowIndex, TreeDataGridRowUnrealizeReason.Recycle);
             RowIndex = -1;
-            DataContext = null;
             IsSelected = false;
+            if (this.GetVisualParent() is null)
+                DataContext = null;
             CellsPresenter?.Unrealize();
         }
 
@@ -243,7 +245,16 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         internal void FinalizeUnrealize()
         {
+            if (RowIndex < 0)
+                DataContext = null;
             CellsPresenter?.FinalizeUnrealize();
+        }
+
+        protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            if (RowIndex < 0)
+                DataContext = null;
+            base.OnDetachedFromVisualTree(e);
         }
 
         protected override AutomationPeer OnCreateAutomationPeer()
@@ -259,6 +270,8 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         protected override void OnDetachedFromLogicalTree(LogicalTreeAttachmentEventArgs e)
         {
+            if (RowIndex < 0)
+                DataContext = null;
             _treeDataGrid = null;
             base.OnDetachedFromLogicalTree(e);
         }

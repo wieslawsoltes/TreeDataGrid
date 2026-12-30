@@ -97,6 +97,18 @@ namespace TreeDataGrid.Controls.A.Primitives
             base.Unrealize();
         }
 
+        public override void BeginRebind()
+        {
+            base.BeginRebind();
+            (_contentContainer?.Child as TreeDataGridCell)?.BeginRebind();
+        }
+
+        public override void EndRebind(bool realized)
+        {
+            (_contentContainer?.Child as TreeDataGridCell)?.EndRebind(realized);
+            base.EndRebind(realized);
+        }
+
         protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
         {
             _contentContainer = e.NameScope.Find<Decorator>("PART_Content");

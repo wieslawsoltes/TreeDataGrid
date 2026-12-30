@@ -26,13 +26,18 @@ namespace TreeDataGrid.Controls.A.Primitives
                 o => o.Value,
                 (o, v) => o.Value = v);
 
-        public static readonly DirectProperty<TreeDataGridTextCell,TextAlignment> TextAlignmentProperty =
-            AvaloniaProperty.RegisterDirect < TreeDataGridTextCell, TextAlignment>(
+        public static readonly DirectProperty<TreeDataGridTextCell, TextAlignment> TextAlignmentProperty =
+            AvaloniaProperty.RegisterDirect<TreeDataGridTextCell, TextAlignment>(
                 nameof(TextAlignment),
                 o => o.TextAlignment,
-                (o,v)=> o.TextAlignment = v);
+                (o, v) => o.TextAlignment = v);
 
         private string? _value;
+        private TextBlock? _textBlock;
+        private bool _managesText;
+        private bool _managesTextTrimming;
+        private bool _managesTextWrapping;
+        private bool _managesTextAlignment;
         private TextBox? _edit;
         private bool _modelValueChanging;
         private TextTrimming _textTrimming = TextTrimming.CharacterEllipsis;
@@ -42,13 +47,21 @@ namespace TreeDataGrid.Controls.A.Primitives
         public TextTrimming TextTrimming
         {
             get => _textTrimming;
-            set => SetAndRaise(TextTrimmingProperty, ref _textTrimming, value);
+            set
+            {
+                if (SetAndRaise(TextTrimmingProperty, ref _textTrimming, value) && _managesTextTrimming && _textBlock is not null)
+                    _textBlock.TextTrimming = value;
+            }
         }
 
         public TextWrapping TextWrapping
         {
             get => _textWrapping;
-            set => SetAndRaise(TextWrappingProperty, ref _textWrapping, value);
+            set
+            {
+                if (SetAndRaise(TextWrappingProperty, ref _textWrapping, value) && _managesTextWrapping && _textBlock is not null)
+                    _textBlock.TextWrapping = value;
+            }
         }
 
         public string? Value
@@ -56,11 +69,17 @@ namespace TreeDataGrid.Controls.A.Primitives
             get => _value;
             set
             {
-                if (SetAndRaise(ValueProperty, ref _value, value) && Model is ITextCell cell && cell is not IRowNumberCell)
+                if (SetAndRaise(ValueProperty, ref _value, value))
                 {
-                    if (!_modelValueChanging)
-                        cell.Text = _value;
-                    RaiseCellValueChanged();
+                    if (_managesText && _textBlock is not null)
+                        _textBlock.Text = value;
+
+                    if (Model is ITextCell cell && cell is not IRowNumberCell)
+                    {
+                        if (!_modelValueChanging)
+                            cell.Text = _value;
+                        RaiseCellValueChanged();
+                    }
                 }
             }
         }
@@ -68,7 +87,11 @@ namespace TreeDataGrid.Controls.A.Primitives
         public TextAlignment TextAlignment
         {
             get => _textAlignment;
-            set => SetAndRaise(TextAlignmentProperty, ref _textAlignment, value);
+            set
+            {
+                if (SetAndRaise(TextAlignmentProperty, ref _textAlignment, value) && _managesTextAlignment && _textBlock is not null)
+                    _textBlock.TextAlignment = value;
+            }
         }
 
         public override void Realize(
@@ -78,12 +101,27 @@ namespace TreeDataGrid.Controls.A.Primitives
             int columnIndex,
             int rowIndex)
         {
-            Value = model is IRowNumberCell rowNumberCell
+            var nextValue = model is IRowNumberCell rowNumberCell
                 ? rowNumberCell.FormatRowIndex(rowIndex)
                 : (model as ITextCell)?.Text;
-            TextTrimming = (model as ITextCell)?.TextTrimming ?? TextTrimming.CharacterEllipsis;
-            TextWrapping = (model as ITextCell)?.TextWrapping ?? TextWrapping.NoWrap;
-            TextAlignment = (model as ITextCell)?.TextAlignment ?? TextAlignment.Left;
+            var textModel = model as ITextCell;
+            var nextTrimming = textModel?.TextTrimming ?? TextTrimming.CharacterEllipsis;
+            var nextWrapping = textModel?.TextWrapping ?? TextWrapping.NoWrap;
+            var nextAlignment = textModel?.TextAlignment ?? TextAlignment.Left;
+
+            _modelValueChanging = true;
+            try
+            {
+                Value = nextValue;
+                TextTrimming = nextTrimming;
+                TextWrapping = nextWrapping;
+                TextAlignment = nextAlignment;
+            }
+            finally
+            {
+                _modelValueChanging = false;
+            }
+
             base.Realize(factory, selection, model, columnIndex, rowIndex);
             SubscribeToModelChanges();
         }
@@ -92,7 +130,17 @@ namespace TreeDataGrid.Controls.A.Primitives
         {
             base.OnRowIndexChanged(oldRowIndex, newRowIndex);
             if (Model is IRowNumberCell rowNumberCell)
-                Value = rowNumberCell.FormatRowIndex(newRowIndex);
+            {
+                _modelValueChanging = true;
+                try
+                {
+                    Value = rowNumberCell.FormatRowIndex(newRowIndex);
+                }
+                finally
+                {
+                    _modelValueChanging = false;
+                }
+            }
         }
 
         public override void Unrealize()
@@ -112,12 +160,36 @@ namespace TreeDataGrid.Controls.A.Primitives
         {
             base.OnApplyTemplate(e);
 
-            _edit = e.NameScope.Find<TextBox>("PART_Edit");
+            _textBlock = e.NameScope.Find<TextBlock>("PART_TextBlock");
+            _managesText = _textBlock is not null && !_textBlock.IsSet(TextBlock.TextProperty);
+            _managesTextTrimming = _textBlock is not null && !_textBlock.IsSet(TextBlock.TextTrimmingProperty);
+            _managesTextWrapping = _textBlock is not null && !_textBlock.IsSet(TextBlock.TextWrappingProperty);
+            _managesTextAlignment = _textBlock is not null && !_textBlock.IsSet(TextBlock.TextAlignmentProperty);
 
-            if (_edit is not null)
+            if (_textBlock is not null)
             {
-                _edit.SelectAll();
-                _edit.Focus();
+                if (_managesText)
+                    _textBlock.Text = _value;
+                if (_managesTextTrimming)
+                    _textBlock.TextTrimming = _textTrimming;
+                if (_managesTextWrapping)
+                    _textBlock.TextWrapping = _textWrapping;
+                if (_managesTextAlignment)
+                    _textBlock.TextAlignment = _textAlignment;
+            }
+
+            if (IsEditing)
+            {
+                _edit = e.NameScope.Find<TextBox>("PART_Edit");
+                if (_edit is not null)
+                {
+                    _edit.SelectAll();
+                    _edit.Focus();
+                }
+            }
+            else
+            {
+                _edit = null;
             }
         }
 

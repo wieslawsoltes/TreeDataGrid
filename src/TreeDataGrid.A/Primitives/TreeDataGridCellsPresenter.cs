@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -20,6 +19,8 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         private ITreeDataGridRows? _rows;
         private bool _rebindRealizedCells;
+        private TreeDataGrid? _ownerGrid;
+        private TreeDataGridRowsPresenter? _parentRowsPresenter;
 
         public event EventHandler<ChildIndexChangedEventArgs>? ChildIndexChanged;
 
@@ -88,8 +89,7 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         protected override Rect? GetParentPresenterViewPort()
         {
-            var parentRowPresenter = this.GetVisualAncestors().OfType<TreeDataGridRowsPresenter>().FirstOrDefault();
-
+            var parentRowPresenter = _parentRowsPresenter ?? this.FindAncestorOfType<TreeDataGridRowsPresenter>();
             return parentRowPresenter?.Viewport;
         }
 
@@ -203,6 +203,13 @@ namespace TreeDataGrid.Controls.A.Primitives
             RecycleDeferredCells();
         }
 
+        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnAttachedToVisualTree(e);
+            _parentRowsPresenter = this.FindAncestorOfType<TreeDataGridRowsPresenter>();
+            _ownerGrid = this.FindAncestorOfType<TreeDataGrid>();
+        }
+
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
             // If the owning row was not reused during the layout pass, release the deferred cell
@@ -210,6 +217,8 @@ namespace TreeDataGrid.Controls.A.Primitives
             // already leaving the visual tree, so preserving the internal subtree avoids removing
             // and re-adding the same controls (and reapplying their styles) on reattachment.
             RecycleDeferredCells();
+            _parentRowsPresenter = null;
+            _ownerGrid = null;
             base.OnDetachedFromVisualTree(e);
         }
 
@@ -227,6 +236,8 @@ namespace TreeDataGrid.Controls.A.Primitives
                     preserveLogicalTreeMembership: true);
                 return;
             }
+
+            var selection = GetSelection();
 
             for (var i = 0; i < elements.Count; ++i)
             {
@@ -249,13 +260,13 @@ namespace TreeDataGrid.Controls.A.Primitives
                     if (_rows is IReusableCellRows reusableRows &&
                         reusableRows.TryReuseCell(items[columnIndex], model, RowIndex))
                     {
-                        cell.Realize(ElementFactory, GetSelection(), model, columnIndex, RowIndex);
+                        cell.Realize(ElementFactory, selection, model, columnIndex, RowIndex);
                     }
                     else
                     {
                         _rows.UnrealizeCell(model, oldColumnIndex, oldRowIndex);
                         model = _rows.RealizeCell(items[columnIndex], columnIndex, RowIndex);
-                        cell.Realize(ElementFactory, GetSelection(), model, columnIndex, RowIndex);
+                        cell.Realize(ElementFactory, selection, model, columnIndex, RowIndex);
                     }
 
                     realized = true;
@@ -281,7 +292,7 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         private ITreeDataGridSelectionInteraction? GetSelection()
         {
-            return this.FindAncestorOfType<TreeDataGrid>()?.SelectionInteraction;
+            return (_ownerGrid ?? this.FindAncestorOfType<TreeDataGrid>())?.SelectionInteraction;
         }
 
         public int GetChildIndex(ILogical child)
