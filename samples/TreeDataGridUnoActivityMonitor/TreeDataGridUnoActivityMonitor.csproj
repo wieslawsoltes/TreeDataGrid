@@ -33,7 +33,7 @@
     <EmccInitialHeapSize>268435456</EmccInitialHeapSize>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-browserwasm'">
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.12" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" />
     <RuntimeHostConfigurationOption Include="TreeDataGrid.Binding.ReflectionEnabled" Value="false" Trim="true" />
   </ItemGroup>
   <!-- A package reference imports this from buildTransitive; a project reference needs the import. -->

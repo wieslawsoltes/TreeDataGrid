@@ -367,24 +367,22 @@ internal static class MasterFeatureRuntimeChecks
             var showcasePage = new DeclarativeShowcasePage { DataContext = showcaseVm };
             page.Content = showcasePage;
             await Settle(showcasePage.Grid);
+            var sg = showcasePage.Grid;
+            var ownerCellObj = await EnsureCellRealizedAsync(sg, 3, 0);
             await SampleWait.UntilAsync(() =>
             {
-                var grid = showcasePage.Grid;
-                if (grid.TryGetCell(3, 0) is not TreeDataGridTextCell oc || grid.TryGetCell(6, 0) is not TreeDataGridTextCell)
-                    return false;
-                var tb = ShowcaseRuntimeChecks.Descendants(oc).OfType<TextBlock>()
+                var tb = ShowcaseRuntimeChecks.Descendants(ownerCellObj).OfType<TextBlock>()
                     .FirstOrDefault(t => t.Name == "PART_Text");
                 return tb is not null && tb.ActualWidth > 0;
-            }, showcasePage.Grid.UpdateLayout);
+            }, sg.UpdateLayout);
 
-            var sg = showcasePage.Grid;
             Check(sg.Presentation is not null && sg.Presentation.IsSorted, "DeclarativeShowcasePage initial multi-sort did not apply.");
             Check(sg.Rows!.Count == 250, $"DeclarativeShowcasePage expected 250 rows, got {sg.Rows.Count}.");
             var firstItem = (ShowcaseTaskItem)sg.Rows[0].Model!;
             Check(firstItem.IsPinned, "DeclarativeShowcasePage first row should be pinned (IsPinned DESC).");
 
             // Verify CellStyle keeps default template AND applies SemiBold on Owner column.
-            var ownerCell = (TreeDataGridTextCell)sg.TryGetCell(3, 0)!;
+            var ownerCell = (TreeDataGridTextCell)ownerCellObj;
             Check(ownerCell.FontWeight.Weight == FontWeights.SemiBold.Weight,
                 $"DeclarativeShowcasePage Owner cell did not apply CellStyle FontWeight (got {ownerCell.FontWeight.Weight}).");
             var ownerText = ShowcaseRuntimeChecks.Descendants(ownerCell).OfType<TextBlock>()
@@ -392,8 +390,8 @@ internal static class MasterFeatureRuntimeChecks
             Check(ownerText is not null && ownerText.ActualWidth > 0 && ownerText.Text == firstItem.Owner,
                 $"DeclarativeShowcasePage Owner cell template lost after CellStyle (text='{ownerText?.Text}', width={ownerText?.ActualWidth}).");
 
-            // Verify StringFormat="{}{0}%" on Progress % column.
-            var pctCell = (TreeDataGridTextCell)sg.TryGetCell(6, 0)!;
+            // Verify StringFormat="{}{0}%" on Progress % column (scroll horizontally if narrower viewport virtualized col 6).
+            var pctCell = (TreeDataGridTextCell)await EnsureCellRealizedAsync(sg, 6, 0);
             Check(pctCell.Value == $"{firstItem.Progress}%", $"DeclarativeShowcasePage Progress % format mismatch: '{pctCell.Value}'.");
 
             // Verify live Header & IsVisible updates and Empty ItemsSource keeps headers.
@@ -426,37 +424,37 @@ internal static class MasterFeatureRuntimeChecks
             page.Content = disabledPage;
             await Settle(disabledPage.CodeBehindTreeDataGrid);
             await Settle(disabledPage.DeclarativeTreeDataGrid);
-            await SampleWait.UntilAsync(
-                () => disabledPage.CodeBehindTreeDataGrid.TryGetCell(5, 4) is not null &&
-                      disabledPage.DeclarativeTreeDataGrid.TryGetCell(4, 4) is not null,
-                () => { disabledPage.CodeBehindTreeDataGrid.UpdateLayout(); disabledPage.DeclarativeTreeDataGrid.UpdateLayout(); });
 
             var cbg = disabledPage.CodeBehindTreeDataGrid;
             var dg = disabledPage.DeclarativeTreeDataGrid;
             Check(cbg.Rows!.Count == 8 && dg.Rows!.Count == 8, "DisabledCellsPage grids did not realize 8 rows.");
             // Sample row 0: Marker enabled, QC enabled.
-            Check(((TreeDataGridCell)cbg.TryGetCell(3, 0)!).IsEnabled, "DisabledCellsPage code-behind Sample Marker should be enabled.");
-            Check(((TreeDataGridCell)dg.TryGetCell(3, 0)!).IsEnabled, "DisabledCellsPage declarative Sample Marker should be enabled.");
+            Check((await EnsureCellRealizedAsync(cbg, 3, 0)).IsEnabled, "DisabledCellsPage code-behind Sample Marker should be enabled.");
+            Check((await EnsureCellRealizedAsync(dg, 3, 0)).IsEnabled, "DisabledCellsPage declarative Sample Marker should be enabled.");
             // Control row 2: Marker disabled, Threshold/QC enabled.
-            Check(!((TreeDataGridCell)cbg.TryGetCell(3, 2)!).IsEnabled, "DisabledCellsPage code-behind Control Marker should be disabled.");
-            Check(((TreeDataGridCell)cbg.TryGetCell(4, 2)!).IsEnabled, "DisabledCellsPage code-behind Control Threshold should be enabled.");
-            Check(!((TreeDataGridCell)dg.TryGetCell(3, 2)!).IsEnabled, "DisabledCellsPage declarative Control Marker should be disabled.");
-            Check(((TreeDataGridCell)dg.TryGetCell(4, 2)!).IsEnabled, "DisabledCellsPage declarative Control QC should be enabled.");
+            Check(!(await EnsureCellRealizedAsync(cbg, 3, 2)).IsEnabled, "DisabledCellsPage code-behind Control Marker should be disabled.");
+            Check((await EnsureCellRealizedAsync(cbg, 4, 2)).IsEnabled, "DisabledCellsPage code-behind Control Threshold should be enabled.");
+            Check(!(await EnsureCellRealizedAsync(dg, 3, 2)).IsEnabled, "DisabledCellsPage declarative Control Marker should be disabled.");
+            Check((await EnsureCellRealizedAsync(dg, 4, 2)).IsEnabled, "DisabledCellsPage declarative Control QC should be enabled.");
             // Blank row 4: Marker, Threshold, QC all disabled.
-            Check(!((TreeDataGridCell)cbg.TryGetCell(3, 4)!).IsEnabled && !((TreeDataGridCell)cbg.TryGetCell(4, 4)!).IsEnabled && !((TreeDataGridCell)cbg.TryGetCell(5, 4)!).IsEnabled,
+            Check(!(await EnsureCellRealizedAsync(cbg, 3, 4)).IsEnabled &&
+                  !(await EnsureCellRealizedAsync(cbg, 4, 4)).IsEnabled &&
+                  !(await EnsureCellRealizedAsync(cbg, 5, 4)).IsEnabled,
                 "DisabledCellsPage code-behind Blank cells should be disabled.");
-            Check(!((TreeDataGridCell)dg.TryGetCell(3, 4)!).IsEnabled && !((TreeDataGridCell)dg.TryGetCell(4, 4)!).IsEnabled,
+            Check(!(await EnsureCellRealizedAsync(dg, 3, 4)).IsEnabled &&
+                  !(await EnsureCellRealizedAsync(dg, 4, 4)).IsEnabled,
                 "DisabledCellsPage declarative Blank cells should be disabled.");
 
             // Live lock toggle disables Control row Threshold & QC immediately.
             disabledVm.LockControlRows = true;
             await Settle(cbg);
             await Settle(dg);
+            var cbgLockedThreshold = await EnsureCellRealizedAsync(cbg, 4, 2);
+            var dgLockedQc = await EnsureCellRealizedAsync(dg, 4, 2);
             await SampleWait.UntilAsync(
-                () => cbg.TryGetCell(4, 2) is TreeDataGridCell c1 && !c1.IsEnabled &&
-                      dg.TryGetCell(4, 2) is TreeDataGridCell c2 && !c2.IsEnabled,
+                () => !cbgLockedThreshold.IsEnabled && !dgLockedQc.IsEnabled,
                 () => { cbg.UpdateLayout(); dg.UpdateLayout(); });
-            Check(!((TreeDataGridCell)cbg.TryGetCell(4, 2)!).IsEnabled && !((TreeDataGridCell)dg.TryGetCell(4, 2)!).IsEnabled,
+            Check(!cbgLockedThreshold.IsEnabled && !dgLockedQc.IsEnabled,
                 "DisabledCellsPage LockControlRows=true did not disable Control cells live.");
         }
         finally
@@ -464,6 +462,39 @@ internal static class MasterFeatureRuntimeChecks
             page.Content = savedContent;
             await Settle(page.Grid);
         }
+    }
+
+    private static async Task<TreeDataGridCell> EnsureCellRealizedAsync(TreeDataGridControl grid, int columnIndex, int rowIndex)
+    {
+        if (grid.TryGetCell(columnIndex, rowIndex) is TreeDataGridCell existing)
+            return existing;
+
+        await SampleWait.UntilAsync(
+            () => grid.TryGetCell(columnIndex, rowIndex) is TreeDataGridCell ||
+                  (grid.Rows is { Count: > 0 } && grid.Columns is { Count: > 0 } && grid.Scroll is { ViewportWidth: > 0 }),
+            grid.UpdateLayout);
+
+        if (grid.TryGetCell(columnIndex, rowIndex) is TreeDataGridCell ready)
+            return ready;
+
+        grid.ScrollIntoView(rowIndex);
+        if (grid.Columns is { } cols && grid.Scroll is { } scroll && columnIndex >= 0 && columnIndex < cols.Count)
+        {
+            double x = 0;
+            for (var i = 0; i < columnIndex; ++i)
+                x += cols[i].ActualWidth;
+            var colWidth = cols[columnIndex].ActualWidth;
+            if (scroll.ViewportWidth > 0 && x + colWidth > scroll.HorizontalOffset + scroll.ViewportWidth)
+                scroll.ChangeView(Math.Max(0, x - 40), null, null, true);
+            else if (x < scroll.HorizontalOffset)
+                scroll.ChangeView(x, null, null, true);
+        }
+
+        await SampleWait.UntilAsync(() => grid.TryGetCell(columnIndex, rowIndex) is TreeDataGridCell, grid.UpdateLayout);
+        var cell = grid.TryGetCell(columnIndex, rowIndex) as TreeDataGridCell;
+        Check(cell is not null,
+            $"Cell ({columnIndex}, {rowIndex}) was not realized (rows={grid.Rows?.Count}, cols={grid.Columns?.Count}, viewport={grid.Scroll?.ViewportWidth}x{grid.Scroll?.ViewportHeight}, hOff={grid.Scroll?.HorizontalOffset}, vOff={grid.Scroll?.VerticalOffset}).");
+        return cell!;
     }
 
     private static async Task Settle(TreeDataGridControl grid)
