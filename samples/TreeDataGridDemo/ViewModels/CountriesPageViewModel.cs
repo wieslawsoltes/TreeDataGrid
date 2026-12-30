@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
 using Avalonia.Data;
 using ReactiveUI;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Selection;
 using TreeDataGridDemo.Models;
 
 namespace TreeDataGridDemo.ViewModels

@@ -2,17 +2,12 @@
 using System.Collections.Specialized;
 using System.Linq;
 using Avalonia.Collections;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
-using TreeDataGrid.A.Tests.Collections;
-using Avalonia.Controls.Utils;
-using TreeDataGrid.Controls.A.Utils;
-using Avalonia.Diagnostics;
 using Avalonia.Headless.XUnit;
-using Xunit;
-using Avalonia;
-using Avalonia.Controls;
+using TreeDataGrid.A.Tests.Collections;
 using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Selection;
+using TreeDataGrid.Controls.A.Utils;
+using Xunit;
 
 namespace TreeDataGrid.A.Tests.Selection
 {

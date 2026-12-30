@@ -3,10 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
+using Avalonia;
 using Avalonia.Data;
 using Avalonia.Data.Core;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A
 {

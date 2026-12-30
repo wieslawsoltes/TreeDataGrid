@@ -4,8 +4,6 @@ using System.Runtime.CompilerServices;
 using Avalonia.Data;
 using TreeDataGrid.Controls.A.Experimental.Data;
 using Core = global::TreeDataGrid.Abstractions;
-using Avalonia;
-using Avalonia.Controls;
 namespace TreeDataGrid.Controls.A.Presentation
 {
     internal static class CellBinding

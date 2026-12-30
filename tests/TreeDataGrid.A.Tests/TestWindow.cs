@@ -1,9 +1,8 @@
-﻿using Avalonia.Controls.Presenters;
+﻿using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Templates;
 using Avalonia.Threading;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 
 namespace TreeDataGrid.A.Tests
 {

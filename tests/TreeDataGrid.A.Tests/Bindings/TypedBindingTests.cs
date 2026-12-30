@@ -2,14 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using Avalonia;
 using Avalonia.Data;
+using Avalonia.Headless.XUnit;
 using TreeDataGrid.Controls.A.Experimental.Data;
 using TreeDataGrid.Controls.A.Experimental.Data.Core;
-using Avalonia.Headless.XUnit;
 using Xunit;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 
 namespace TreeDataGrid.A.Tests.Bindings;
 

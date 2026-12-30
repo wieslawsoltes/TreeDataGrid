@@ -22,10 +22,17 @@ If you use `PackageReference` directly:
 
 The UI package uses these distribution identities:
 
-- NuGet package: `TreeDataGrid.A`
+- NuGet package: `TreeDataGrid.A` (depends on `TreeDataGrid.Abstractions` for framework-neutral models)
 - runtime assembly: `TreeDataGrid.A.dll`
 - root namespace: `TreeDataGrid.Controls.A`
+- XAML namespaces: `https://github.com/wieslawsoltes/TreeDataGrid` (`tdg`) and `https://github.com/avaloniaui`
 - theme URI root: `avares://TreeDataGrid.A/`
+
+In C#, because `TreeDataGrid` is also the top-level namespace segment, alias the control class when referencing it directly:
+
+```csharp
+using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
+```
 
 ## 2. Add TreeDataGrid Theme
 

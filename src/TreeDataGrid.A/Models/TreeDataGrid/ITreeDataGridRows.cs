@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using Row = global::TreeDataGrid.Abstractions.Models.IRow;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {

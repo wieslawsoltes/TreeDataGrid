@@ -1,16 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Presenters;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
 using Avalonia.Input;
-using Avalonia.Input.Platform;
-using Avalonia.VisualTree;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.Selection;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 namespace TreeDataGrid.Controls.A.Selection
 {

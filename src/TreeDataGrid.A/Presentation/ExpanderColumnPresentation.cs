@@ -1,12 +1,10 @@
-using TreeDataGrid.Controls.A.Models;
 using System;
 using System.ComponentModel;
-using TreeDataGrid.Controls.A.Adapters;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using TreeDataGrid.Controls.A.Experimental.Data;
-using Core = global::TreeDataGrid.Abstractions;
-using Avalonia;
 using Avalonia.Controls;
+using TreeDataGrid.Controls.A.Experimental.Data;
+using TreeDataGrid.Controls.A.Models;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using Core = global::TreeDataGrid.Abstractions;
 namespace TreeDataGrid.Controls.A.Presentation
 {
     internal sealed class ExpanderColumnPresentation<T> : ICellColumn<T>, IUpdateColumnLayout,

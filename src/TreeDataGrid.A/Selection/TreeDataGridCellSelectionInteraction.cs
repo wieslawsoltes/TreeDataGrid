@@ -1,11 +1,9 @@
 using System;
-using Avalonia.Input;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
-using Core = global::TreeDataGrid.Abstractions;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Selection;
+using Avalonia.Input;
+using TreeDataGrid.Controls.A.Primitives;
+using Core = global::TreeDataGrid.Abstractions;
 
 namespace TreeDataGrid.Controls.A.Selection
 {

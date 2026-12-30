@@ -1,10 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.Reactive.Disposables;
-using Avalonia.Data;
 using TreeDataGrid.Controls.A.Experimental.Data.Core;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {

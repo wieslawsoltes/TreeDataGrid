@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {

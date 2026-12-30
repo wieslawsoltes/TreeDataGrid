@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using TreeDataGrid.Abstractions.Models;
 
 namespace TreeDataGrid.Abstractions.Models
 {

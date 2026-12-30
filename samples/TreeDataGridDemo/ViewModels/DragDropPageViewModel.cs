@@ -1,8 +1,8 @@
 ﻿using System.Collections.ObjectModel;
 using Avalonia.Controls;
+using ReactiveUI;
 using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using ReactiveUI;
 using TreeDataGridDemo.Models;
 
 namespace TreeDataGridDemo.ViewModels

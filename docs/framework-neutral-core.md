@@ -44,9 +44,10 @@ Named templates are registered in the view:
 
 ```csharp
 using TreeDataGrid.Controls.A.Presentation;
+using UiModels = global::TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 var options = new TreeDataGridPresentationOptions<Person>();
-options.Columns["person-card"] = column => new TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumn<Person>(
+options.Columns["person-card"] = column => new UiModels.TemplateColumn<Person>(
     column.Header, personTemplate);
 grid.PresentationOptions = options;
 grid.Model = viewModel.People;
@@ -112,4 +113,4 @@ Review fixes also ensure hierarchical presentations dispose their owned custom i
 
 Simple root expansion selectors retain direct model subscriptions; only nested selectors allocate a path subscription. Unbound hierarchy rows do not allocate a callback for expansion observation.
 
-On Avalonia 12, an explicitly set `SelectionMode` creates/configures Core row selection directly, and `TreeDataGrid.SelectionChanged` forwards Core selection changes. Declarative `ItemsSource`/`ColumnDefinitions` and legacy cell selection remain supported through `Source`. Core currently supports row selection; requesting cell selection with `Model` fails explicitly.
+On Avalonia 12, an explicitly set `SelectionMode` creates and configures `TreeDataGrid.Abstractions` row or cell selection directly (`TreeDataGridRowSelectionModel<TModel>` or `TreeDataGridCellSelectionModel<TModel>`), and `TreeDataGrid.SelectionChanged` forwards both row and cell selection deltas. Declarative `ItemsSource`/`ColumnDefinitions` and legacy selection models remain supported through `Source`.

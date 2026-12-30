@@ -5,8 +5,6 @@ using TreeDataGrid.Controls.A.Adapters;
 using TreeDataGrid.Controls.A.Models;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Core = global::TreeDataGrid.Abstractions;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A.Presentation
 {

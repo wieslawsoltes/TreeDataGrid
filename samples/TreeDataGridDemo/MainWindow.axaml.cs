@@ -1,14 +1,13 @@
 ﻿using System;
 using System.Linq;
-using Avalonia;
 using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using TreeDataGrid.Controls.A;
 using TreeDataGridDemo.Internal.TreeDataGrid;
 using TreeDataGridDemo.Models;
 using TreeDataGridDemo.ViewModels;

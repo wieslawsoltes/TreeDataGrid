@@ -1,12 +1,9 @@
 using System;
 using System.Diagnostics;
 using System.Reflection;
-using Avalonia.Controls.Primitives;
+using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Primitives;
 using Xunit;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 namespace TreeDataGrid.A.Tests

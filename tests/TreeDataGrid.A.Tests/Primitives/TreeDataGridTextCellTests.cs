@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
@@ -7,11 +9,8 @@ using Avalonia.Themes.Fluent;
 using Avalonia.Themes.Fluent2;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Xunit;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 using TreeDataGrid.Controls.A.Primitives;
+using Xunit;
 
 namespace TreeDataGrid.A.Tests.Primitives;
 

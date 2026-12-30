@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Globalization;
-using Avalonia.Data.Converters;
 using Avalonia;
-using Avalonia.Controls;
+using Avalonia.Data.Converters;
 
 namespace TreeDataGrid.Controls.A.Converters
 {

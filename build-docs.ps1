@@ -49,7 +49,7 @@ function Find-DocsMatches {
 }
 
 function Clear-DocsOutputs {
-    Get-ChildItem (Join-Path $PSScriptRoot 'src') -Filter 'TreeDataGrid.A.api.json' -Recurse -File |
+    Get-ChildItem (Join-Path $PSScriptRoot 'src') -Filter 'TreeDataGrid.*.api.json' -Recurse -File |
         Where-Object { $_.FullName.Replace('\', '/') -like '*/obj/Release/*' } |
         Remove-Item -Force
 

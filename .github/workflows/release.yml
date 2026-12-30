@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version to release (e.g., 11.0.10)"
+        description: "Version to release (e.g., 1.0.0)"
         required: true
         type: string
       prerelease:
@@ -116,6 +116,9 @@ jobs:
 
       - name: Test
         run: dotnet test -c Release --no-build --logger trx --results-directory artifacts/test
+
+      - name: Enforce neutral Abstractions dependencies
+        run: python3 build/check-neutral-dependencies.py
 
       - name: Upload test results
         uses: actions/upload-artifact@v4
@@ -284,16 +287,18 @@ jobs:
           repository: ${{ github.repository }}
           run-id: ${{ github.event.inputs.symbol_repair_run_id }}
 
-      - name: Verify original DLL/PDB pair
+      - name: Verify original DLL/PDB pairs
         run: |
-          package="packages/TreeDataGrid.A.$RELEASE_VERSION.nupkg"
-          symbols="packages/TreeDataGrid.A.$RELEASE_VERSION.snupkg"
-          test -f "$package"
-          test -f "$symbols"
-          package_pdb=$(zipinfo -1 "$package" | grep -E '^lib/.+/TreeDataGrid\.A\.pdb$')
-          symbols_pdb=$(zipinfo -1 "$symbols" | grep -E '^lib/.+/TreeDataGrid\.A\.pdb$')
-          test "$package_pdb" = "$symbols_pdb"
-          cmp <(unzip -p "$package" "$package_pdb") <(unzip -p "$symbols" "$symbols_pdb")
+          for pkg_id in TreeDataGrid.Abstractions TreeDataGrid.A; do
+            package="packages/$pkg_id.$RELEASE_VERSION.nupkg"
+            symbols="packages/$pkg_id.$RELEASE_VERSION.snupkg"
+            test -f "$package"
+            test -f "$symbols"
+            package_pdb=$(zipinfo -1 "$package" | grep -E "^lib/.+/${pkg_id//./\\.}\\.pdb$")
+            symbols_pdb=$(zipinfo -1 "$symbols" | grep -E "^lib/.+/${pkg_id//./\\.}\\.pdb$")
+            test "$package_pdb" = "$symbols_pdb"
+            cmp <(unzip -p "$package" "$package_pdb") <(unzip -p "$symbols" "$symbols_pdb")
+          done
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -306,11 +311,14 @@ jobs:
         with:
           user: ${{ secrets.NUGET_USER }}
 
-      - name: Re-upload matching symbol package
+      - name: Re-upload matching symbol packages
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
-        run: >-
-          dotnet nuget push
-          "packages/TreeDataGrid.A.$RELEASE_VERSION.snupkg"
-          --api-key "$NUGET_API_KEY"
-          --source https://api.nuget.org/v3/index.json
+        run: |
+          for pkg_id in TreeDataGrid.Abstractions TreeDataGrid.A; do
+            dotnet nuget push \
+              "packages/$pkg_id.$RELEASE_VERSION.snupkg" \
+              --api-key "$NUGET_API_KEY" \
+              --source https://api.nuget.org/v3/index.json \
+              --skip-duplicate
+          done

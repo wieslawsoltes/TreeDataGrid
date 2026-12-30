@@ -1,8 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Collections.Specialized;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 
 namespace TreeDataGrid.A.Tests.Collections
 {

@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Reactive.Disposables;
+using Avalonia;
 using Avalonia.Data;
 using TreeDataGrid.Controls.A.Experimental.Data.Core;
-using Avalonia.Reactive;
-using Avalonia.VisualTree;
-using Avalonia;
 
 #nullable enable
 

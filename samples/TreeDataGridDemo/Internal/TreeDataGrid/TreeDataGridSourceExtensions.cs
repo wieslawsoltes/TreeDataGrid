@@ -1,4 +1,3 @@
-using Avalonia.Controls;
 using TreeDataGrid.Controls.A;
 
 namespace TreeDataGridDemo.Internal.TreeDataGrid;

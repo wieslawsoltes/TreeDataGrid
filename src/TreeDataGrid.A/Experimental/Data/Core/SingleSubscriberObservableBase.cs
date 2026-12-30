@@ -1,7 +1,5 @@
 using System;
 using Avalonia.Threading;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A.Experimental.Data.Core;
 

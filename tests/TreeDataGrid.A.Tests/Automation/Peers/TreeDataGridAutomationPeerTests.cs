@@ -1,20 +1,15 @@
 // Copyright (c) Wiesław Šoltés. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for details.
 
-using Avalonia.Automation.Provider;
-using Avalonia.Automation.Peers;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
-using Avalonia.Controls.Automation.Peers;
-using TreeDataGrid.Controls.A.Automation.Peers;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
-using Avalonia.Threading;
-using Avalonia.Headless.XUnit;
 using System.Collections;
 using System.Collections.Generic;
+using Avalonia.Automation.Peers;
+using Avalonia.Automation.Provider;
+using Avalonia.Headless.XUnit;
+using Avalonia.Threading;
+using TreeDataGrid.Controls.A.Automation.Peers;
+using TreeDataGrid.Controls.A.Selection;
 using Xunit;
-using Avalonia;
 using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 namespace TreeDataGrid.A.Tests.Automation.Peers

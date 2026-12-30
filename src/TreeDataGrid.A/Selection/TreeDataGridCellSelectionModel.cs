@@ -2,13 +2,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
-using Avalonia.Input;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.Selection;
+using Avalonia.Input;
+using TreeDataGrid.Controls.A.Primitives;
 
 namespace TreeDataGrid.Controls.A.Selection
 {

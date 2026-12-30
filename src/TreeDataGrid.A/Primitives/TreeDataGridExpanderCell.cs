@@ -1,13 +1,11 @@
-using IExpanderCell = TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCellPresentation;
 using System;
 using System.ComponentModel;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Controls.Selection;
-using TreeDataGrid.Controls.A.Selection;
-using Avalonia.VisualTree;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Selection;
+using IExpanderCell = TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCellPresentation;
 
 namespace TreeDataGrid.Controls.A.Primitives
 {

@@ -1,18 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using System.Reactive.Subjects;
-using System.Text;
-using System.Threading.Tasks;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Avalonia.Data;
 using Avalonia.Headless.XUnit;
-using Avalonia.Media;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Xunit;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
 
 namespace TreeDataGrid.A.Tests.Models
 {

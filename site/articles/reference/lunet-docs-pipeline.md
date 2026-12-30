@@ -22,7 +22,7 @@ This repository migrated from DocFX to Lunet on `master`.
 - `site/images/**`: Images used by documentation
 - `site/.lunet/css/template-main.css`: precompiled template stylesheet (runtime Sass workaround)
 - `site/.lunet/css/site-overrides.css`: project-specific UI/UX customizations
-- `src/TreeDataGrid.A/apidocs/**`: Markdown merged into generated namespace/type API pages
+- `src/TreeDataGrid.A/apidocs/**` and `src/TreeDataGrid.Abstractions/apidocs/**`: Markdown merged into generated namespace/type API pages
 
 ## API generation
 
@@ -43,7 +43,7 @@ Current API settings:
 
 This keeps TreeDataGrid APIs local while external Avalonia xrefs resolve to the official Avalonia API site.
 
-Namespace and selected type summaries are merged from `src/TreeDataGrid.A/apidocs/**` so the generated API pages can carry project-specific narrative text without modifying the Lunet templates.
+Namespace and selected type summaries are merged from `src/TreeDataGrid.A/apidocs/**` and `src/TreeDataGrid.Abstractions/apidocs/**` so the generated API pages can carry project-specific narrative text without modifying the Lunet templates.
 
 ## Styling pipeline note
 
@@ -74,7 +74,7 @@ From repository root:
 ./serve-docs.sh
 ```
 
-`build-docs.sh`/`build-docs.ps1` now clean stale Lunet output and cached `TreeDataGrid.A.api.json` artifacts before rebuilding, so API/docs output always comes from the current source tree instead of prior build residue.
+`build-docs.sh`/`build-docs.ps1` clean stale Lunet output and cached `TreeDataGrid.*.api.json` (`TreeDataGrid.A.api.json` and `TreeDataGrid.Abstractions.api.json`) artifacts before rebuilding, so API/docs output always comes from the current source tree instead of prior build residue.
 
 `check-docs.sh`/`check-docs.ps1` build the site and then verify:
 

@@ -1,13 +1,12 @@
-using IExpanderCell = TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCellPresentation;
-using IRow = global::TreeDataGrid.Abstractions.Models.IRow;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using IExpanderCell = TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCellPresentation;
+using IRow = global::TreeDataGrid.Abstractions.Models.IRow;
 
 namespace TreeDataGrid.Controls.A.Primitives
 {

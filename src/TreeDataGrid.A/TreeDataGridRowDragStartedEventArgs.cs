@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia;
-using Avalonia.Controls;
 
 namespace TreeDataGrid.Controls.A
 {

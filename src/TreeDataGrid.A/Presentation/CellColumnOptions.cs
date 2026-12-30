@@ -1,5 +1,4 @@
 using Avalonia.Controls;
-using Avalonia;
 
 namespace TreeDataGrid.Controls.A.Presentation;
 

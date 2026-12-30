@@ -1,10 +1,8 @@
-﻿using System;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
-using Avalonia.Headless.XUnit;
-using Xunit;
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
+using Avalonia.Headless.XUnit;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using Xunit;
 
 namespace TreeDataGrid.A.Tests.Models
 {

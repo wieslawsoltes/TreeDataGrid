@@ -1,9 +1,6 @@
-﻿using TreeDataGrid.A.Tests;
+﻿using Avalonia;
 using Avalonia.Headless;
-using Avalonia.Markup.Xaml;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
+using TreeDataGrid.A.Tests;
 
 [assembly: AvaloniaTestApplication(typeof(TestApplication))]
 

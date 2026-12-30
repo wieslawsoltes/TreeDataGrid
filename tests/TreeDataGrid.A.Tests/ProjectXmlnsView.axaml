@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:tdg="https://github.com/wieslawsoltes/TreeDataGrid"
+             x:Class="TreeDataGrid.A.Tests.ProjectXmlnsView"
+             x:CompileBindings="False">
+  <StackPanel>
+    <tdg:TreeDataGrid Name="ProjectXmlnsGrid" SelectionMode="Row,Multiple">
+      <tdg:TreeDataGridTextColumn Header="Name" Binding="{Binding Name}" />
+      <tdg:TreeDataGridCheckBoxColumn Header="Active" Binding="{Binding IsActive}" />
+    </tdg:TreeDataGrid>
+    <tdg:TreeDataGridRow Name="ProjectXmlnsRow" />
+    <TreeDataGrid Name="DefaultXmlnsGrid">
+      <TreeDataGridTextColumn Header="Name" Binding="{Binding Name}" />
+    </TreeDataGrid>
+  </StackPanel>
+</UserControl>

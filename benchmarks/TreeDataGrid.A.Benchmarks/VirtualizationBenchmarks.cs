@@ -1,22 +1,20 @@
 using System;
-using System.Collections.Generic;
-using TreeDataGrid.Controls.A.Adapters;
-using Core = global::TreeDataGrid.Abstractions;
 using System.Linq;
 using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
-using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Primitives;
+using Core = global::TreeDataGrid.Abstractions;
 using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 namespace TreeDataGridBenchmarks;

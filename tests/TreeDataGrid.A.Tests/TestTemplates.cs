@@ -1,12 +1,10 @@
-﻿using Avalonia.Controls.Presenters;
+﻿using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
-using TreeDataGrid.Controls.A.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Styling;
-using Avalonia;
-using Avalonia.Controls;
-using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Primitives;
 using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 namespace TreeDataGrid.A.Tests
