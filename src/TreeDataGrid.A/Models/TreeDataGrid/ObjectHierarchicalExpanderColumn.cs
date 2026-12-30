@@ -55,6 +55,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         public string? CellClasses => _inner.CellClasses;
         public ControlTheme? CellTheme => _inner.CellTheme;
         public string? SortMemberPath => _inner.SortMemberPath;
+        public bool AllowTriStateSorting => _inner.AllowTriStateSorting;
+        public bool CanUserSort => _inner.CanUserSort;
 
         public ListSortDirection? SortDirection
         {

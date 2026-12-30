@@ -93,6 +93,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         public string? CellClasses => _inner.CellClasses;
         public ControlTheme? CellTheme => _inner.CellTheme;
         public string? SortMemberPath => _inner.SortMemberPath;
+        public bool AllowTriStateSorting => _inner.AllowTriStateSorting;
+        public bool CanUserSort => _inner.CanUserSort;
         public IColumn<TModel> Inner => _inner;
         double IUpdateColumnLayout.MinActualWidth => ((IUpdateColumnLayout)_inner).MinActualWidth;
         double IUpdateColumnLayout.MaxActualWidth => ((IUpdateColumnLayout)_inner).MaxActualWidth;

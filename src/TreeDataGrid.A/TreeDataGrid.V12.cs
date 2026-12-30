@@ -346,6 +346,12 @@ namespace TreeDataGrid.Controls.A
             _reverseGeneratedColumnMap.Clear();
         }
 
+        private void ClearHiddenGeneratedColumnSortDirections()
+        {
+            foreach (var col in _generatedColumnMap.Values)
+                col.SortDirection = null;
+        }
+
         private void DisposeGeneratedSource(ITreeDataGridSource? source)
         {
             if (source is null)

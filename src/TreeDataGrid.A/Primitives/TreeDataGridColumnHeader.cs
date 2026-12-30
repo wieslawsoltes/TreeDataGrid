@@ -47,6 +47,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         }
 
         public int ColumnIndex { get; private set; }
+        internal KeyModifiers LastClickKeyModifiers { get; private set; }
         Size? INaturalWidthMeasureCache.NaturalDesiredSize { get; set; }
 
         public object? Header
@@ -90,6 +91,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             _columns = null;
             _model = null;
             ColumnIndex = -1;
+            LastClickKeyModifiers = KeyModifiers.None;
             ((INaturalWidthMeasureCache)this).NaturalDesiredSize = null;
             UpdatePropertiesFromModel();
         }
@@ -97,6 +99,58 @@ namespace TreeDataGrid.Controls.A.Primitives
         protected override AutomationPeer OnCreateAutomationPeer()
         {
             return new TreeDataGridColumnHeaderAutomationPeer(this);
+        }
+
+        protected override void OnPointerPressed(PointerPressedEventArgs e)
+        {
+            LastClickKeyModifiers = e.KeyModifiers;
+            try
+            {
+                base.OnPointerPressed(e);
+            }
+            finally
+            {
+                LastClickKeyModifiers = KeyModifiers.None;
+            }
+        }
+
+        protected override void OnPointerReleased(PointerReleasedEventArgs e)
+        {
+            LastClickKeyModifiers = e.KeyModifiers;
+            try
+            {
+                base.OnPointerReleased(e);
+            }
+            finally
+            {
+                LastClickKeyModifiers = KeyModifiers.None;
+            }
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            LastClickKeyModifiers = e.KeyModifiers;
+            try
+            {
+                base.OnKeyDown(e);
+            }
+            finally
+            {
+                LastClickKeyModifiers = KeyModifiers.None;
+            }
+        }
+
+        protected override void OnKeyUp(KeyEventArgs e)
+        {
+            LastClickKeyModifiers = e.KeyModifiers;
+            try
+            {
+                base.OnKeyUp(e);
+            }
+            finally
+            {
+                LastClickKeyModifiers = KeyModifiers.None;
+            }
         }
 
         protected override void OnApplyTemplate(TemplateAppliedEventArgs e)

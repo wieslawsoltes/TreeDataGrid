@@ -317,7 +317,17 @@ namespace TreeDataGrid.Abstractions
         /// <summary>Restores the source order and clears all column sort indicators.</summary>
         public void ClearSort()
         {
-            if (_comparer is null)
+            var hadDirection = false;
+            foreach (var column in Columns)
+            {
+                if (column.SortDirection is not null)
+                {
+                    hadDirection = true;
+                    break;
+                }
+            }
+
+            if (_comparer is null && !hadDirection)
                 return;
             _comparer = null;
             _rows?.Sort(null);

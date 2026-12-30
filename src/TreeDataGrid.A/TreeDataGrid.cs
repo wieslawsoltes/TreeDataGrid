@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Windows.Input;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -32,6 +33,23 @@ namespace TreeDataGrid.Controls.A
 
         public static readonly StyledProperty<bool> CanUserSortColumnsProperty =
             AvaloniaProperty.Register<TreeDataGrid, bool>(nameof(CanUserSortColumns), true);
+
+        public static readonly StyledProperty<bool> CanUserResetSortProperty =
+            AvaloniaProperty.Register<TreeDataGrid, bool>(nameof(CanUserResetSort), true);
+
+        public static readonly StyledProperty<bool> AllowTriStateSortingProperty =
+            AvaloniaProperty.Register<TreeDataGrid, bool>(nameof(AllowTriStateSorting), false);
+
+        public static readonly StyledProperty<ICommand?> SortCommandProperty =
+            AvaloniaProperty.Register<TreeDataGrid, ICommand?>(nameof(SortCommand));
+
+        public static readonly StyledProperty<ICommand?> ResetSortCommandProperty =
+            AvaloniaProperty.Register<TreeDataGrid, ICommand?>(nameof(ResetSortCommand));
+
+        public static readonly RoutedEvent<TreeDataGridColumnSortingEventArgs> ColumnSortingEvent =
+            RoutedEvent.Register<TreeDataGrid, TreeDataGridColumnSortingEventArgs>(
+                nameof(ColumnSorting),
+                RoutingStrategies.Bubble);
 
         public static readonly DirectProperty<TreeDataGrid, IColumns?> ColumnsProperty =
             AvaloniaProperty.RegisterDirect<TreeDataGrid, IColumns?>(
@@ -131,6 +149,30 @@ namespace TreeDataGrid.Controls.A
             set => SetValue(CanUserSortColumnsProperty, value);
         }
 
+        public bool CanUserResetSort
+        {
+            get => GetValue(CanUserResetSortProperty);
+            set => SetValue(CanUserResetSortProperty, value);
+        }
+
+        public bool AllowTriStateSorting
+        {
+            get => GetValue(AllowTriStateSortingProperty);
+            set => SetValue(AllowTriStateSortingProperty, value);
+        }
+
+        public ICommand? SortCommand
+        {
+            get => GetValue(SortCommandProperty);
+            set => SetValue(SortCommandProperty, value);
+        }
+
+        public ICommand? ResetSortCommand
+        {
+            get => GetValue(ResetSortCommandProperty);
+            set => SetValue(ResetSortCommandProperty, value);
+        }
+
         public IColumns? Columns
         {
             get => _columns;
@@ -224,7 +266,19 @@ namespace TreeDataGrid.Controls.A
             remove => RemoveHandler(RowDropEvent, value!);
         }
 
+        public event EventHandler<TreeDataGridColumnSortingEventArgs>? ColumnSorting
+        {
+            add => AddHandler(ColumnSortingEvent, value!);
+            remove => RemoveHandler(ColumnSortingEvent, value!);
+        }
+
         public event CancelEventHandler? SelectionChanging;
+
+        public void ClearSort()
+        {
+            _presentation?.ClearSort();
+            ClearHiddenGeneratedColumnSortDirections();
+        }
 
         public Control? TryGetCell(int columnIndex, int rowIndex)
         {
@@ -588,10 +642,86 @@ namespace TreeDataGrid.Controls.A
                 CanUserSortColumns)
             {
                 var column = _presentation.Columns[columnHeader.ColumnIndex];
-                var nextDirection = column.SortDirection == ListSortDirection.Ascending
-                    ? ListSortDirection.Descending
-                    : ListSortDirection.Ascending;
-                _presentation.SortBy(column, nextDirection);
+                if (!_presentation.CanSortColumn(column))
+                    return;
+
+                var modifiers = columnHeader.LastClickKeyModifiers;
+                var commandModifiers = this.GetPlatformSettings()?.HotkeyConfiguration.CommandModifiers ?? KeyModifiers.None;
+                var isResetGesture = CanUserResetSort &&
+                    ((modifiers & KeyModifiers.Control) != 0 ||
+                     (modifiers & KeyModifiers.Meta) != 0 ||
+                     (commandModifiers != KeyModifiers.None && (modifiers & commandModifiers) != 0));
+
+                var currentDirection = column.SortDirection;
+                ListSortDirection? requestedDirection;
+                if (isResetGesture)
+                {
+                    requestedDirection = null;
+                }
+                else if (currentDirection == ListSortDirection.Ascending)
+                {
+                    requestedDirection = ListSortDirection.Descending;
+                }
+                else if (currentDirection == ListSortDirection.Descending &&
+                    (AllowTriStateSorting || _presentation.AllowTriStateSortingForColumn(column)))
+                {
+                    requestedDirection = null;
+                }
+                else
+                {
+                    requestedDirection = ListSortDirection.Ascending;
+                }
+
+                var args = new TreeDataGridColumnSortingEventArgs(
+                    ColumnSortingEvent,
+                    columnHeader,
+                    column,
+                    columnHeader.ColumnIndex,
+                    _presentation.GetSortMemberPath(column),
+                    currentDirection,
+                    requestedDirection,
+                    modifiers);
+                RaiseEvent(args);
+
+                if (args.Handled || args.Cancel)
+                {
+                    e.Handled = true;
+                    return;
+                }
+
+                if (args.IsResetRequested)
+                {
+                    if (ResetSortCommand is { } resetCommand)
+                    {
+                        if (resetCommand.CanExecute(args))
+                            resetCommand.Execute(args);
+                        e.Handled = true;
+                        return;
+                    }
+
+                    if (SortCommand is { } fallbackSortCommand)
+                    {
+                        if (fallbackSortCommand.CanExecute(args))
+                            fallbackSortCommand.Execute(args);
+                        e.Handled = true;
+                        return;
+                    }
+
+                    ClearSort();
+                    e.Handled = true;
+                    return;
+                }
+
+                if (SortCommand is { } sortCommand)
+                {
+                    if (sortCommand.CanExecute(args))
+                        sortCommand.Execute(args);
+                    e.Handled = true;
+                    return;
+                }
+
+                _presentation.SortBy(column, args.RequestedDirection!.Value);
+                e.Handled = true;
             }
         }
 
