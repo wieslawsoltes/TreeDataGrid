@@ -54,16 +54,48 @@ namespace TreeDataGrid.Controls.A.Presentation
         public abstract void Dispose();
         internal virtual void Suspend() { }
         internal virtual void Resume() { }
-        internal event EventHandler<TreeDataGridSelectionChangedEventArgs>? NativeSelectionChanged;
-        internal event EventHandler? NativeSourceReset;
+        private EventHandler<TreeDataGridSelectionChangedEventArgs>? _nativeSelectionChanged;
+        private EventHandler? _nativeSourceReset;
+        internal event EventHandler<TreeDataGridSelectionChangedEventArgs>? NativeSelectionChanged
+        {
+            add
+            {
+                var had = HasNativeSelectionSubscribers;
+                _nativeSelectionChanged += value;
+                if (!had && HasNativeSelectionSubscribers) OnNativeSelectionSubscribersChanged(true);
+            }
+            remove
+            {
+                var had = HasNativeSelectionSubscribers;
+                _nativeSelectionChanged -= value;
+                if (had && !HasNativeSelectionSubscribers) OnNativeSelectionSubscribersChanged(false);
+            }
+        }
+        internal event EventHandler? NativeSourceReset
+        {
+            add
+            {
+                var had = HasNativeSelectionSubscribers;
+                _nativeSourceReset += value;
+                if (!had && HasNativeSelectionSubscribers) OnNativeSelectionSubscribersChanged(true);
+            }
+            remove
+            {
+                var had = HasNativeSelectionSubscribers;
+                _nativeSourceReset -= value;
+                if (had && !HasNativeSelectionSubscribers) OnNativeSelectionSubscribersChanged(false);
+            }
+        }
+        protected bool HasNativeSelectionSubscribers => _nativeSelectionChanged is not null || _nativeSourceReset is not null;
+        protected virtual void OnNativeSelectionSubscribersChanged(bool hasSubscribers) { }
         internal virtual void ApplySelectionMode(TreeDataGridSelectionMode mode) { }
-        protected void RaiseNativeSourceReset() => NativeSourceReset?.Invoke(this, EventArgs.Empty);
+        protected void RaiseNativeSourceReset() => _nativeSourceReset?.Invoke(this, EventArgs.Empty);
         protected void RaiseNativeSelectionChanged(Core.Selection.TreeSelectionModelSelectionChangedEventArgs e) =>
-            NativeSelectionChanged?.Invoke(this, new TreeDataGridSelectionChangedEventArgs(
+            _nativeSelectionChanged?.Invoke(this, new TreeDataGridSelectionChangedEventArgs(
                 Adapters.CoreConversions.ToAvalonia(e.DeselectedIndexes),
                 Adapters.CoreConversions.ToAvalonia(e.SelectedIndexes), e.DeselectedItems, e.SelectedItems));
         protected void RaiseNativeCellSelectionChanged(IEnumerable<Core.CellIndex> deselected, IEnumerable<Core.CellIndex> selected) =>
-            NativeSelectionChanged?.Invoke(this, new TreeDataGridSelectionChangedEventArgs(
+            _nativeSelectionChanged?.Invoke(this, new TreeDataGridSelectionChangedEventArgs(
                 deselectedCellIndexes: deselected.Select(x => new CellIndex(x.ColumnIndex, Adapters.CoreConversions.ToAvalonia(x.RowIndex))).ToArray(),
                 selectedCellIndexes: selected.Select(x => new CellIndex(x.ColumnIndex, Adapters.CoreConversions.ToAvalonia(x.RowIndex))).ToArray()));
         public static TreeDataGridPresentation Create(Core.ITreeDataGridSource model, ITreeDataGridPresentationOptions? options = null) =>

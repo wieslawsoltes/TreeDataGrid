@@ -203,8 +203,25 @@
           </ControlTemplate>
         </Setter>
 
+        <Style Selector="^:alternating:odd">
+          <Setter Property="Background" Value="{DynamicResource TreeDataGridRowAlternateBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:horizontal-gridline">
+          <Setter Property="BorderBrush" Value="{DynamicResource TreeDataGridHorizontalGridLinesBrush}" />
+          <Setter Property="BorderThickness" Value="0,0,0,1" />
+        </Style>
+
         <Style Selector="^:pointerover /template/ Border#RowBorder">
           <Setter Property="Background" Value="{DynamicResource TreeDataGridRowBackgroundPointerOverBrush}" />
+        </Style>
+
+        <Style Selector="^:selected:not(:no-selection-highlight) /template/ Border#RowBorder">
+          <Setter Property="Background" Value="{DynamicResource TreeDataGridRowBackgroundSelectedBrush}" />
+        </Style>
+
+        <Style Selector="^:selected:pointerover:not(:no-selection-highlight) /template/ Border#RowBorder">
+          <Setter Property="Background" Value="{DynamicResource TreeDataGridRowBackgroundSelectedPointerOverBrush}" />
         </Style>
 
       </ControlTheme>
@@ -356,34 +373,17 @@
     </ResourceDictionary>
   </Styles.Resources>
 
-  <Style Selector="TreeDataGrid[AreAlternatingRowsEnabled=True] /template/ TreeDataGridRowsPresenter#PART_RowsPresenter > TreeDataGridRow:odd">
-    <Setter Property="Background" Value="{DynamicResource TreeDataGridRowAlternateBackgroundBrush}" />
-  </Style>
-
-  <Style Selector="TreeDataGrid[ShowSelectionHighlight=True] TreeDataGridRow:selected /template/ Border#RowBorder">
-    <Setter Property="Background" Value="{DynamicResource TreeDataGridRowBackgroundSelectedBrush}" />
-  </Style>
-
-  <Style Selector="TreeDataGrid[ShowSelectionHighlight=True] TreeDataGridRow:selected:pointerover /template/ Border#RowBorder">
-    <Setter Property="Background" Value="{DynamicResource TreeDataGridRowBackgroundSelectedPointerOverBrush}" />
-  </Style>
-
-  <Style Selector="TreeDataGrid[GridLinesVisibility=Horizontal] /template/ TreeDataGridRowsPresenter#PART_RowsPresenter > TreeDataGridRow, TreeDataGrid[GridLinesVisibility=All] /template/ TreeDataGridRowsPresenter#PART_RowsPresenter > TreeDataGridRow">
-    <Setter Property="BorderBrush" Value="{DynamicResource TreeDataGridHorizontalGridLinesBrush}" />
-    <Setter Property="BorderThickness" Value="0,0,0,1" />
-  </Style>
-
   <Style Selector=":is(TreeDataGridCell)">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="MinHeight" Value="25" />
   </Style>
 
-  <Style Selector="TreeDataGrid[GridLinesVisibility=Vertical] :is(TreeDataGridCell):not(:nth-last-child(1)), TreeDataGrid[GridLinesVisibility=All] :is(TreeDataGridCell):not(:nth-last-child(1))">
+  <Style Selector=":is(TreeDataGridCell):vertical-gridline">
     <Setter Property="BorderBrush" Value="{DynamicResource TreeDataGridVerticalGridLinesBrush}" />
     <Setter Property="BorderThickness" Value="0,0,1,0" />
   </Style>
 
-  <Style Selector="TreeDataGrid[ShowSelectionHighlight=True] :is(TreeDataGridCell):selected">
+  <Style Selector=":is(TreeDataGridCell):selected:not(:no-selection-highlight)">
     <Setter Property="Background" Value="{DynamicResource TreeDataGridSelectedCellBackgroundBrush}" />
   </Style>
 </Styles>

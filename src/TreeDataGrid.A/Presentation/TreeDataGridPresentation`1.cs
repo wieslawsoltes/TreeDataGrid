@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using Avalonia.Controls;
 using Avalonia.Input;
 using TreeDataGrid.Controls.A.Adapters;
@@ -29,6 +31,7 @@ namespace TreeDataGrid.Controls.A.Presentation
         private Core.Selection.ITreeDataGridRowSelectionModel<TModel>? _selection;
         private Core.Selection.ITreeDataGridCellSelectionModel<TModel>? _cellSelection;
         private Core.CellIndex[] _selectedCells = Array.Empty<Core.CellIndex>();
+        private bool _nativeSelectionSubscribed;
         private bool _disposed;
         private bool _suspended;
         public TreeDataGridPresentation(Core.ITreeDataGridSource<TModel> model, TreeDataGridPresentationOptions<TModel>? options = null)
@@ -188,7 +191,13 @@ namespace TreeDataGrid.Controls.A.Presentation
             foreach (var pair in _cells)
             {
                 pair.Value.Cell.SortDirection = null;
-                pair.Value.LastModelSortDirection = pair.Key.SortDirection;
+                var modelSortDirection = pair.Key.SortDirection;
+                if (pair.Value.LastModelSortDirection != modelSortDirection)
+                {
+                    ref var entry = ref CollectionsMarshal.GetValueRefOrNullRef(_cells, pair.Key);
+                    if (!Unsafe.IsNullRef(ref entry))
+                        entry = entry with { LastModelSortDirection = modelSortDirection };
+                }
             }
         }
         internal override bool CanSortColumn(IColumn column)
@@ -300,28 +309,49 @@ namespace TreeDataGrid.Controls.A.Presentation
                 Core.Selection.ITreeDataGridCellSelectionModel<TModel> cells => new TreeDataGridCellSelectionInteraction<TModel>(Model, cells),
                 _ => null
             };
+            _cellSelection = selection as Core.Selection.ITreeDataGridCellSelectionModel<TModel>;
+            if (HasNativeSelectionSubscribers)
+                SubscribeNativeSelection();
+            PropertyChanged?.Invoke(this, new(nameof(SelectionInteraction)));
+        }
+        protected override void OnNativeSelectionSubscribersChanged(bool hasSubscribers)
+        {
+            if (hasSubscribers && !_suspended && !_disposed)
+                SubscribeNativeSelection();
+            else
+                UnsubscribeNativeSelection();
+        }
+        private void SubscribeNativeSelection()
+        {
+            if (_nativeSelectionSubscribed)
+                return;
+
             if (_selection is not null)
             {
                 _selection.SelectionChanged += OnNativeSelectionChanged;
                 _selection.SourceReset += OnNativeSourceReset;
+                _nativeSelectionSubscribed = true;
             }
-            _cellSelection = selection as Core.Selection.ITreeDataGridCellSelectionModel<TModel>;
             if (_cellSelection is not null)
             {
                 _selectedCells = _cellSelection.SelectedIndexes.ToArray();
                 _cellSelection.SelectionChanged += OnNativeCellSelectionChanged;
+                _nativeSelectionSubscribed = true;
             }
-            PropertyChanged?.Invoke(this, new(nameof(SelectionInteraction)));
         }
         private void UnsubscribeNativeSelection()
         {
-            if (_selection is not null)
+            if (_nativeSelectionSubscribed)
             {
-                _selection.SelectionChanged -= OnNativeSelectionChanged;
-                _selection.SourceReset -= OnNativeSourceReset;
+                if (_selection is not null)
+                {
+                    _selection.SelectionChanged -= OnNativeSelectionChanged;
+                    _selection.SourceReset -= OnNativeSourceReset;
+                }
+                if (_cellSelection is not null)
+                    _cellSelection.SelectionChanged -= OnNativeCellSelectionChanged;
+                _nativeSelectionSubscribed = false;
             }
-            if (_cellSelection is not null) _cellSelection.SelectionChanged -= OnNativeCellSelectionChanged;
-            _cellSelection = null;
             _selectedCells = Array.Empty<Core.CellIndex>();
         }
         internal override void ApplySelectionMode(TreeDataGridSelectionMode mode)
@@ -516,14 +546,21 @@ namespace TreeDataGrid.Controls.A.Presentation
             if (propertyName == nameof(Core.Models.IColumn.SortDirection))
             {
                 view.Cell.SortDirection = model.SortDirection;
-                view.LastModelSortDirection = model.SortDirection;
+                if (view.LastModelSortDirection != model.SortDirection)
+                {
+                    ref var entry = ref CollectionsMarshal.GetValueRefOrNullRef(_cells, model);
+                    if (!Unsafe.IsNullRef(ref entry))
+                        entry = entry with { LastModelSortDirection = model.SortDirection };
+                }
             }
             else if (propertyName is null)
             {
                 if (model.SortDirection != view.LastModelSortDirection)
                 {
                     view.Cell.SortDirection = model.SortDirection;
-                    view.LastModelSortDirection = model.SortDirection;
+                    ref var entry = ref CollectionsMarshal.GetValueRefOrNullRef(_cells, model);
+                    if (!Unsafe.IsNullRef(ref entry))
+                        entry = entry with { LastModelSortDirection = model.SortDirection };
                 }
             }
 
@@ -543,18 +580,7 @@ namespace TreeDataGrid.Controls.A.Presentation
                     expander.NotifyHeaderChanged();
             }
         }
-        private sealed class ColumnView
-        {
-            public ColumnView(ICellColumn<TModel> cell, string? key, ListSortDirection? lastModelSortDirection)
-            {
-                Cell = cell;
-                Key = key;
-                LastModelSortDirection = lastModelSortDirection;
-            }
-            public ICellColumn<TModel> Cell { get; }
-            public string? Key { get; }
-            public ListSortDirection? LastModelSortDirection { get; set; }
-        }
+        private readonly record struct ColumnView(ICellColumn<TModel> Cell, string? Key, ListSortDirection? LastModelSortDirection);
         private sealed class PresentationColumns : ColumnListBase<ICellColumn<TModel>>, IColumns
         {
             private readonly TreeDataGridPresentation<TModel> _owner;

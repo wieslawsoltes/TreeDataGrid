@@ -29,6 +29,10 @@ namespace TreeDataGrid.Controls.A.Primitives
         private IColumns? _layoutInvalidatedColumns;
         private bool _isMeasuringColumnLayoutBatch;
         private bool _pendingColumnLayoutInvalidation;
+        private bool _areAlternatingRowsEnabled;
+        private bool _showHorizontalGridLines;
+        private bool _showVerticalGridLines;
+        private bool _hideSelectionHighlight;
 
         public event EventHandler<ChildIndexChangedEventArgs>? ChildIndexChanged;
 
@@ -89,6 +93,11 @@ namespace TreeDataGrid.Controls.A.Primitives
         protected override void RealizeElement(Control element, IRow rowModel, int index)
         {
             var row = (TreeDataGridRow)element;
+            row.UpdateVisualOptions(
+                _areAlternatingRowsEnabled,
+                _showHorizontalGridLines,
+                _showVerticalGridLines,
+                _hideSelectionHighlight);
             row.Realize(ElementFactory, GetSelection(), Columns, (ITreeDataGridRows?)Items, index);
             ChildIndexChanged?.Invoke(this, new ChildIndexChangedEventArgs(element, index));
         }
@@ -114,6 +123,11 @@ namespace TreeDataGrid.Controls.A.Primitives
         protected override void FinalizeRecycledElement(Control element)
         {
             ((TreeDataGridRow)element).FinalizeUnrealize();
+        }
+
+        protected override void OnItemsCountChanged()
+        {
+            ChildIndexChanged?.Invoke(this, ChildIndexChangedEventArgs.TotalCountChanged);
         }
 
         protected override Size MeasureOverride(Size availableSize)
@@ -247,6 +261,49 @@ namespace TreeDataGrid.Controls.A.Primitives
             {
                 if (elements[i] is TreeDataGridRow { RowIndex: >= 0 } row)
                     row.UpdateSelection(selection);
+            }
+        }
+
+        internal void UpdateVisualOptions(
+            bool areAlternatingRowsEnabled,
+            bool showHorizontalGridLines,
+            bool showVerticalGridLines,
+            bool hideSelectionHighlight)
+        {
+            if (_areAlternatingRowsEnabled == areAlternatingRowsEnabled &&
+                _showHorizontalGridLines == showHorizontalGridLines &&
+                _showVerticalGridLines == showVerticalGridLines &&
+                _hideSelectionHighlight == hideSelectionHighlight)
+            {
+                return;
+            }
+
+            _areAlternatingRowsEnabled = areAlternatingRowsEnabled;
+            _showHorizontalGridLines = showHorizontalGridLines;
+            _showVerticalGridLines = showVerticalGridLines;
+            _hideSelectionHighlight = hideSelectionHighlight;
+
+            var elements = RealizedElements;
+            for (var i = 0; i < elements.Count; ++i)
+            {
+                if (elements[i] is TreeDataGridRow row)
+                {
+                    row.UpdateVisualOptions(
+                        areAlternatingRowsEnabled,
+                        showHorizontalGridLines,
+                        showVerticalGridLines,
+                        hideSelectionHighlight);
+                }
+            }
+        }
+
+        internal void RefreshColumnMetadata(IColumn column, string propertyName)
+        {
+            var elements = RealizedElements;
+            for (var i = 0; i < elements.Count; ++i)
+            {
+                if (elements[i] is TreeDataGridRow { RowIndex: >= 0 } row)
+                    row.RefreshColumnMetadata(column, propertyName);
             }
         }
 

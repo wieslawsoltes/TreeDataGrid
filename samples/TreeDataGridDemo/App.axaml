@@ -7,7 +7,9 @@
   </Application.Styles>
   <!-- Uncomment to override resources -->
   <!-- <Application.Resources> -->
-  <!--   <SolidColorBrush x:Key="TreeDataGridGridLinesBrush" Color="Yellow" /> -->
+  <!--   <SolidColorBrush x:Key="TreeDataGridHorizontalGridLinesBrush" Color="Yellow" /> -->
+  <!--   <SolidColorBrush x:Key="TreeDataGridVerticalGridLinesBrush" Color="Yellow" /> -->
+  <!--   <SolidColorBrush x:Key="TreeDataGridHeaderSeparatorBrush" Color="Yellow" /> -->
   <!--   <SolidColorBrush x:Key="TreeDataGridSelectedCellBackgroundBrush" Color="Green" Opacity="0.4" /> -->
   <!--   <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPointerOverBrush" Color="Yellow" /> -->
   <!--   <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPressedBrush" Color="Red" /> -->

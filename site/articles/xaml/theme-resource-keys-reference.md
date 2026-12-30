@@ -12,7 +12,7 @@ Both `Generic.axaml` and `Fluent.axaml` define Light (`Default`) and `Dark` them
 
 | Key | Used For |
 |---|---|
-| `TreeDataGridGridLinesBrush` | general grid lines fallback brush |
+| `TreeDataGridGridLinesBrush` | retained for compatibility; override `TreeDataGridHorizontalGridLinesBrush`, `TreeDataGridVerticalGridLinesBrush`, or `TreeDataGridHeaderSeparatorBrush` for active gridlines and header dividers |
 | `TreeDataGridHorizontalGridLinesBrush` | horizontal row separator lines (`GridLinesVisibility` = `Horizontal` or `All`) |
 | `TreeDataGridVerticalGridLinesBrush` | vertical column separator lines (`GridLinesVisibility` = `Vertical` or `All`) |
 | `TreeDataGridHeaderForegroundBrush` | default column header foreground |

@@ -360,7 +360,7 @@ namespace TreeDataGrid.Controls.A
                 _activeSortKeys = null;
                 EnsureTrackingColumns();
                 Sort(comparison!);
-                LegacyMultiColumnSortHelper.ApplySingleColumnDirection(Columns, columnBase, direction);
+                LegacyMultiColumnSortHelper.ApplySingleColumnDirection(Columns, columnBase, in activeKey);
                 Sorted?.Invoke();
                 return true;
             }
