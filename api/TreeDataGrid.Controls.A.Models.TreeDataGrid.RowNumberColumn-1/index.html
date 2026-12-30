@@ -200,7 +200,7 @@
 </div>
 <p>A lightweight column that displays live-updating row numbers directly from the realized row index
 without visual-tree traversal or <a href="https://api-docs.avaloniaui.net/docs/Avalonia.LogicalTree.IChildIndexProvider/">Avalonia.LogicalTree.IChildIndexProvider</a> subscriptions.</p>
-<pre><code class="language-csharp">public class RowNumberColumn&lt;TModel&gt; : ColumnBase&lt;TModel&gt;, IColumn&lt;TModel&gt;, IUpdateColumnLayout, IColumn, INotifyPropertyChanged, IColumnMeasurementOptions, IColumnCellClassesProvider, IReusableCellColumn&lt;TModel&gt; where TModel : class
+<pre><code class="language-csharp">public class RowNumberColumn&lt;TModel&gt; : ColumnBase&lt;TModel&gt;, IColumn&lt;TModel&gt;, IUpdateColumnLayout, IColumn, INotifyPropertyChanged, IColumnMeasurementOptions, IColumnCellClassesProvider, IAutoWidthProvider, IReusableCellColumn&lt;TModel&gt; where TModel : class
 </code></pre>
 <h3 id="type-parameters">Type parameters</h3>
 <div class="api-dotnet-parameter">
