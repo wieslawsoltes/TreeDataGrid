@@ -213,6 +213,97 @@ namespace TreeDataGrid.Abstractions.Tests
             Assert.Equal(new[] { "A", "B" }, source.Rows.Cast<IRow<RecordItem>>().Select(r => r.Model.Name).ToArray());
         }
 
+        [Fact]
+        public void PropertyPathComparer_Supports_Generic_IComparable_Overloaded_Indexers_NullableHasValue_And_NonPublicGetters()
+        {
+            var items = new[]
+            {
+                new AdvancedPathItem(new GenericRank(20), null, "b"),
+                new AdvancedPathItem(new GenericRank(5), new DateTime(2026, 1, 1), "a"),
+                new AdvancedPathItem(new GenericRank(12), new DateTime(2025, 1, 1), "c"),
+            };
+
+            var source = new FlatTreeDataGridSource<AdvancedPathItem>(items);
+            source.Columns.Add(new TemplateColumn<AdvancedPathItem>("Rank", "r", options: new ColumnOptions<AdvancedPathItem> { SortMemberPath = "Rank" }));
+            source.Columns.Add(new TemplateColumn<AdvancedPathItem>("HasDate", "h", options: new ColumnOptions<AdvancedPathItem> { SortMemberPath = "UpdatedAt.HasValue" }));
+            source.Columns.Add(new TemplateColumn<AdvancedPathItem>("Indexer", "i", options: new ColumnOptions<AdvancedPathItem> { SortMemberPath = "Item" }));
+            source.Columns.Add(new TemplateColumn<AdvancedPathItem>("Secret", "s", options: new ColumnOptions<AdvancedPathItem> { SortMemberPath = "Secret" }));
+
+            // Generic IComparable<T> without non-generic IComparable sorts numerically (5, 12, 20), not lexically ("12", "20", "5").
+            Assert.True(source.SortBy(source.Columns[0], ListSortDirection.Ascending));
+            Assert.Equal(new[] { 5, 12, 20 }, source.Rows.Cast<IRow<AdvancedPathItem>>().Select(r => r.Model.Rank.Value).ToArray());
+
+            // Nullable<T>.HasValue evaluates false vs true cleanly without early null return.
+            Assert.True(source.SortBy(source.Columns[1], ListSortDirection.Ascending));
+            Assert.Equal(new[] { false, true, true }, source.Rows.Cast<IRow<AdvancedPathItem>>().Select(r => r.Model.UpdatedAt.HasValue).ToArray());
+
+            // Overloaded indexers ("Item") do not throw AmbiguousMatchException, and private getters are not accessed.
+            Assert.True(source.SortBy(source.Columns[2], ListSortDirection.Ascending));
+            Assert.True(source.SortBy(source.Columns[3], ListSortDirection.Ascending));
+        }
+
+        [Fact]
+        public void FlatSource_SortBy_Returns_False_On_Foreign_Or_Unsortable_And_Preserves_Primary_On_Duplicate_And_Reveal()
+        {
+            var items = new[]
+            {
+                new RecordItem("Bravo", new CategoryInfo("B"), 2, false),
+                new RecordItem("Alpha", new CategoryInfo("A"), 1, true),
+            };
+            var source = new FlatTreeDataGridSource<RecordItem>(items);
+            var colName = new TextColumn<RecordItem, string>("Name", x => x.Name,
+                options: new ColumnOptions<RecordItem> { SortMemberPath = " Name " });
+            var unsortable = new TemplateColumn<RecordItem>("Raw", "raw",
+                options: new ColumnOptions<RecordItem> { CanUserSortColumn = false });
+            var foreign = new TextColumn<RecordItem, string>("Foreign", x => x.Name);
+            source.Columns.Add(colName);
+            source.Columns.Add(unsortable);
+
+            Assert.False(source.SortBy(foreign, ListSortDirection.Ascending));
+            Assert.False(source.SortBy(unsortable, ListSortDirection.Ascending));
+
+            // Duplicate SortDescriptions keep the primary sort direction instead of overwriting with secondary.
+            Assert.True(source.SortBy(new[]
+            {
+                new SortDescription(colName, ListSortDirection.Ascending),
+                new SortDescription(colName, ListSortDirection.Descending),
+            }));
+            Assert.Equal(ListSortDirection.Ascending, colName.SortDirection);
+
+            // Hiding and revealing the sole sorted column restores its SortDirection from active sort keys.
+            colName.IsVisible = false;
+            Assert.Null(colName.SortDirection);
+            colName.IsVisible = true;
+            Assert.Equal(ListSortDirection.Ascending, colName.SortDirection);
+
+            // Changing SortMemberPath away clears stale indicator; changing back restores it.
+            colName.SortMemberPath = "Status";
+            Assert.Null(colName.SortDirection);
+            colName.SortMemberPath = "Name";
+            Assert.Equal(ListSortDirection.Ascending, colName.SortDirection);
+        }
+
+        private readonly record struct GenericRank(int Value) : IComparable<GenericRank>
+        {
+            public int CompareTo(GenericRank other) => Value.CompareTo(other.Value);
+            public override string ToString() => Value.ToString();
+        }
+
+        private sealed class AdvancedPathItem
+        {
+            public AdvancedPathItem(GenericRank rank, DateTime? updatedAt, string secret)
+            {
+                Rank = rank;
+                UpdatedAt = updatedAt;
+                Secret = secret;
+            }
+            public GenericRank Rank { get; }
+            public DateTime? UpdatedAt { get; }
+            public string Secret { private get; set; }
+            public string this[int index] => index.ToString();
+            public string this[string key] => key;
+        }
+
         private class BaseShadowRecord
         {
             public int Tag => 0;

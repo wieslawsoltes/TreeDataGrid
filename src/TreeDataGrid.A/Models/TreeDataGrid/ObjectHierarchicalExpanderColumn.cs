@@ -9,7 +9,7 @@ using TreeDataGrid.Controls.A.Experimental.Data;
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {
     internal class ObjectHierarchicalExpanderColumn : NotifyingBase, IColumn<object>, IExpanderColumn<object>,
-        IUpdateColumnLayout, IColumnMeasurementOptions
+        IUpdateColumnLayout, IColumnMeasurementOptions, IExpanderColumnInnerProvider, IColumnCellClassesProvider, IDisposable
     {
         private readonly IColumn<object> _inner;
         private readonly Func<object, IEnumerable<object>?> _childSelector;
@@ -18,6 +18,9 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         private readonly Func<object, bool>? _isExpandedGetter;
         private readonly Action<object, bool>? _isExpandedSetter;
         private readonly Func<object, object>[]? _isExpandedLinks;
+        private readonly IDisposable? _childrenAccessor;
+        private readonly IDisposable? _hasChildrenAccessor;
+        private readonly IDisposable? _isExpandedAccessor;
         private double _actualWidth = double.NaN;
 
         public ObjectHierarchicalExpanderColumn(
@@ -27,7 +30,10 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             Func<object, bool>? isExpandedGetter,
             Action<object, bool>? isExpandedSetter,
             Func<object, object>[]? hasChildrenLinks,
-            Func<object, object>[]? isExpandedLinks)
+            Func<object, object>[]? isExpandedLinks,
+            IDisposable? childrenAccessor = null,
+            IDisposable? hasChildrenAccessor = null,
+            IDisposable? isExpandedAccessor = null)
         {
             _inner = inner;
             _inner.PropertyChanged += OnInnerPropertyChanged;
@@ -37,6 +43,9 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             _isExpandedGetter = isExpandedGetter;
             _isExpandedSetter = isExpandedSetter;
             _isExpandedLinks = isExpandedLinks;
+            _childrenAccessor = childrenAccessor;
+            _hasChildrenAccessor = hasChildrenAccessor;
+            _isExpandedAccessor = isExpandedAccessor;
             _actualWidth = inner.ActualWidth;
         }
 
@@ -71,6 +80,17 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         }
 
         public IColumn<object> Inner => _inner;
+        IColumn IExpanderColumnInnerProvider.InnerColumn => _inner;
+        string[]? IColumnCellClassesProvider.ParsedCellClasses => (_inner as IColumnCellClassesProvider)?.ParsedCellClasses;
+
+        public void Dispose()
+        {
+            _inner.PropertyChanged -= OnInnerPropertyChanged;
+            _childrenAccessor?.Dispose();
+            _hasChildrenAccessor?.Dispose();
+            _isExpandedAccessor?.Dispose();
+            (_inner as IDisposable)?.Dispose();
+        }
         double IUpdateColumnLayout.MinActualWidth => ((IUpdateColumnLayout)_inner).MinActualWidth;
         double IUpdateColumnLayout.MaxActualWidth => ((IUpdateColumnLayout)_inner).MaxActualWidth;
         bool IUpdateColumnLayout.StarWidthWasConstrained => ((IUpdateColumnLayout)_inner).StarWidthWasConstrained;

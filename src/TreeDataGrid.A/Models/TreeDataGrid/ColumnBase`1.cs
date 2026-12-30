@@ -7,12 +7,22 @@ using TreeDataGrid.Controls.A.Utils;
 
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {
+    internal interface IColumnCellClassesProvider
+    {
+        string[]? ParsedCellClasses { get; }
+    }
+
+    internal interface IExpanderColumnInnerProvider
+    {
+        IColumn InnerColumn { get; }
+    }
+
     /// <summary>
     /// Base class for columns which select cell values from a model.
     /// </summary>
     /// <typeparam name="TModel">The model type.</typeparam>
     public abstract class ColumnBase<TModel> : NotifyingBase, IColumn<TModel>, IUpdateColumnLayout,
-        IColumnMeasurementOptions
+        IColumnMeasurementOptions, IColumnCellClassesProvider
     {
         private double _actualWidth = double.NaN;
         private GridLength _width;
@@ -22,6 +32,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         private object? _header;
         private ListSortDirection? _sortDirection;
         private bool _isVisible = true;
+        private string? _parsedCellClassesSource;
+        private string[]? _parsedCellClasses;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ColumnBase{TModel, TValue}"/> class.
@@ -151,8 +163,28 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
                 if (!string.Equals(Options.CellClasses, value, StringComparison.Ordinal))
                 {
                     Options.CellClasses = value;
+                    _parsedCellClassesSource = null;
+                    _parsedCellClasses = null;
                     RaisePropertyChanged();
                 }
+            }
+        }
+
+        string[]? IColumnCellClassesProvider.ParsedCellClasses
+        {
+            get
+            {
+                var raw = Options.CellClasses;
+                if (string.IsNullOrWhiteSpace(raw))
+                    return null;
+
+                if (ReferenceEquals(_parsedCellClassesSource, raw))
+                    return _parsedCellClasses;
+
+                var parts = raw.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+                _parsedCellClassesSource = raw;
+                _parsedCellClasses = parts.Length > 0 ? parts : null;
+                return _parsedCellClasses;
             }
         }
 

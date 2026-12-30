@@ -6,40 +6,134 @@ using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 namespace TreeDataGrid.Controls.A.Utils
 {
+    internal readonly struct LegacyActiveSortKey
+    {
+        public LegacyActiveSortKey(IColumn? column, string? normalizedSortMemberPath, bool canSharePath, ListSortDirection direction)
+        {
+            Column = column;
+            NormalizedSortMemberPath = normalizedSortMemberPath;
+            CanSharePath = canSharePath;
+            Direction = direction;
+        }
+
+        public IColumn? Column { get; }
+        public string? NormalizedSortMemberPath { get; }
+        public bool CanSharePath { get; }
+        public ListSortDirection Direction { get; }
+    }
+
     internal static class LegacyMultiColumnSortHelper
     {
+        public static string? NormalizePath(string? path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+                return null;
+
+            var trimmed = path.Trim();
+            return trimmed.Length == 0 ? null : trimmed;
+        }
+
         public static bool CanSyncSharedPath<TModel>(IColumn<TModel> column)
             where TModel : class
         {
             var inner = Unwrap(column);
             if (inner is ColumnBase<TModel> columnBase)
-                return columnBase.IsVisible && columnBase.CanUserSort && !columnBase.HasCustomComparison && !string.IsNullOrWhiteSpace(columnBase.SortMemberPath);
+            {
+                return columnBase.IsVisible &&
+                    columnBase.Options.CanUserSortColumn != false &&
+                    !columnBase.HasCustomComparison &&
+                    NormalizePath(columnBase.SortMemberPath) is not null &&
+                    columnBase.GetComparison(ListSortDirection.Ascending) is not null;
+            }
 
-            return column.IsVisible && !string.IsNullOrWhiteSpace(column.SortMemberPath) && column.GetComparison(ListSortDirection.Ascending) is not null;
+            return column.IsVisible &&
+                NormalizePath(column.SortMemberPath) is not null &&
+                column.GetComparison(ListSortDirection.Ascending) is not null;
+        }
+
+        public static bool TryBuildSingleColumnSort<TModel>(
+            IList<IColumn<TModel>> columns,
+            IColumn<TModel> column,
+            ListSortDirection direction,
+            out Comparison<TModel?>? comparison,
+            out LegacyActiveSortKey activeKey)
+            where TModel : class
+        {
+            comparison = null;
+            activeKey = default;
+
+            if (!ContainsColumn(columns, column))
+                return false;
+
+            comparison = column.GetComparison(direction);
+            if (comparison is null)
+                return false;
+
+            var canShare = CanSharePathMetadata(column);
+            var normalizedPath = canShare ? NormalizePath(column.SortMemberPath) : null;
+            activeKey = new LegacyActiveSortKey(Unwrap(column), normalizedPath, canShare, direction);
+            return true;
+        }
+
+        public static void ApplySingleColumnDirection<TModel>(
+            IList<IColumn<TModel>> columns,
+            IColumn<TModel> primary,
+            ListSortDirection direction)
+            where TModel : class
+        {
+            var unwrappedPrimary = Unwrap(primary);
+            var canShare = CanSharePathMetadata(primary);
+            var primaryPath = canShare ? NormalizePath(primary.SortMemberPath) : null;
+
+            for (var i = 0; i < columns.Count; ++i)
+            {
+                var column = columns[i];
+                if (ReferenceEquals(Unwrap(column), unwrappedPrimary))
+                {
+                    column.SortDirection = column.IsVisible ? direction : null;
+                }
+                else if (primaryPath is not null &&
+                    CanSyncSharedPath(column) &&
+                    string.Equals(NormalizePath(column.SortMemberPath), primaryPath, StringComparison.Ordinal))
+                {
+                    column.SortDirection = direction;
+                }
+                else
+                {
+                    column.SortDirection = null;
+                }
+            }
         }
 
         public static bool TryBuildCompositeComparison<TModel>(
             IList<IColumn<TModel>> columns,
             IReadOnlyList<TreeDataGridSortDescription> descriptions,
             out Comparison<TModel?>? comparison,
-            out Dictionary<IColumn<TModel>, ListSortDirection> directions)
+            out Dictionary<IColumn<TModel>, ListSortDirection> directions,
+            out LegacyActiveSortKey[] activeKeys)
             where TModel : class
         {
             comparison = null;
             directions = new Dictionary<IColumn<TModel>, ListSortDirection>(ReferenceEqualityComparer.Instance);
+            activeKeys = Array.Empty<LegacyActiveSortKey>();
 
             if (descriptions is null || descriptions.Count == 0)
                 return false;
 
             var comparisons = new List<Comparison<TModel?>>(descriptions.Count);
+            var keys = new List<LegacyActiveSortKey>(descriptions.Count);
 
             for (var i = 0; i < descriptions.Count; ++i)
             {
                 var desc = descriptions[i];
+                if (desc is null)
+                    continue;
+
                 if (desc.Column is not null && !ContainsColumn(columns, desc.Column))
                     continue;
 
                 var matchedColumn = ResolveColumn(columns, desc);
+                var normalizedDescPath = NormalizePath(desc.SortMemberPath);
 
                 Comparison<TModel?>? comp = null;
                 if (matchedColumn is not null)
@@ -47,14 +141,18 @@ namespace TreeDataGrid.Controls.A.Utils
                     comp = matchedColumn.GetComparison(desc.Direction);
                     if (comp is not null)
                     {
-                        if (matchedColumn.IsVisible)
+                        var canShare = CanSharePathMetadata(matchedColumn);
+                        var normalizedColPath = canShare ? NormalizePath(matchedColumn.SortMemberPath) : null;
+                        keys.Add(new LegacyActiveSortKey(Unwrap(matchedColumn), normalizedColPath, canShare, desc.Direction));
+                        if (matchedColumn.IsVisible && !directions.ContainsKey(matchedColumn))
                             directions[matchedColumn] = desc.Direction;
                         SyncSharedPathPeers(columns, matchedColumn, desc.Direction, directions);
                     }
                 }
-                else if (!string.IsNullOrWhiteSpace(desc.SortMemberPath))
+                else if (normalizedDescPath is not null)
                 {
-                    comp = PropertyPathComparer.Create<TModel>(desc.SortMemberPath!, desc.Direction);
+                    comp = PropertyPathComparer.Create<TModel>(normalizedDescPath, desc.Direction);
+                    keys.Add(new LegacyActiveSortKey(null, normalizedDescPath, canSharePath: true, desc.Direction));
                 }
 
                 if (comp is not null)
@@ -83,6 +181,7 @@ namespace TreeDataGrid.Controls.A.Utils
                 };
             }
 
+            activeKeys = keys.ToArray();
             return true;
         }
 
@@ -98,27 +197,103 @@ namespace TreeDataGrid.Controls.A.Utils
             }
         }
 
+        public static void SyncColumnDirection<TModel>(
+            IList<IColumn<TModel>> columns,
+            IColumn<TModel> target,
+            bool hasSingleKey,
+            in LegacyActiveSortKey singleKey,
+            LegacyActiveSortKey[]? activeKeys,
+            bool clearIfUnmatched)
+            where TModel : class
+        {
+            var resolvedTarget = ResolveOwnerColumn(columns, target);
+            if (!resolvedTarget.IsVisible)
+            {
+                resolvedTarget.SortDirection = null;
+                return;
+            }
+
+            var unwrappedTarget = Unwrap(resolvedTarget);
+            var canSync = CanSyncSharedPath(resolvedTarget);
+            var targetPath = canSync ? NormalizePath(resolvedTarget.SortMemberPath) : null;
+
+            if (hasSingleKey)
+            {
+                if (MatchesActiveKey(singleKey, unwrappedTarget, canSync, targetPath))
+                {
+                    resolvedTarget.SortDirection = singleKey.Direction;
+                    return;
+                }
+            }
+            else if (activeKeys is { Length: > 0 })
+            {
+                for (var i = 0; i < activeKeys.Length; ++i)
+                {
+                    if (MatchesActiveKey(activeKeys[i], unwrappedTarget, canSync, targetPath))
+                    {
+                        resolvedTarget.SortDirection = activeKeys[i].Direction;
+                        return;
+                    }
+                }
+            }
+
+            if (canSync && targetPath is not null)
+            {
+                for (var i = 0; i < columns.Count; ++i)
+                {
+                    var other = columns[i];
+                    if (!ReferenceEquals(Unwrap(other), unwrappedTarget) &&
+                        other.SortDirection is { } dir &&
+                        CanSyncSharedPath(other) &&
+                        string.Equals(NormalizePath(other.SortMemberPath), targetPath, StringComparison.Ordinal))
+                    {
+                        resolvedTarget.SortDirection = dir;
+                        return;
+                    }
+                }
+            }
+
+            if (clearIfUnmatched)
+                resolvedTarget.SortDirection = null;
+        }
+
         public static void SyncSharedPathForColumn<TModel>(
             IList<IColumn<TModel>> columns,
             IColumn<TModel> target)
             where TModel : class
         {
-            if (!CanSyncSharedPath(target))
-                return;
+            SyncColumnDirection(columns, target, hasSingleKey: false, singleKey: default, activeKeys: null, clearIfUnmatched: false);
+        }
 
-            var path = target.SortMemberPath;
+        private static bool MatchesActiveKey<TModel>(
+            in LegacyActiveSortKey key,
+            IColumn<TModel> unwrappedTarget,
+            bool canSync,
+            string? targetPath)
+            where TModel : class
+        {
+            if (key.CanSharePath && key.NormalizedSortMemberPath is not null)
+            {
+                return canSync &&
+                    string.Equals(key.NormalizedSortMemberPath, targetPath, StringComparison.Ordinal);
+            }
+
+            return key.Column is not null && ReferenceEquals(key.Column, unwrappedTarget);
+        }
+
+        private static IColumn<TModel> ResolveOwnerColumn<TModel>(
+            IList<IColumn<TModel>> columns,
+            IColumn<TModel> candidate)
+            where TModel : class
+        {
             for (var i = 0; i < columns.Count; ++i)
             {
-                var other = columns[i];
-                if (!ReferenceEquals(other, target) &&
-                    other.SortDirection is { } dir &&
-                    CanSyncSharedPath(other) &&
-                    string.Equals(other.SortMemberPath, path, StringComparison.Ordinal))
-                {
-                    target.SortDirection = dir;
-                    return;
-                }
+                var col = columns[i];
+                if (ReferenceEquals(col, candidate) || ReferenceEquals(Unwrap(col), candidate))
+                    return col;
             }
+
+            return candidate;
         }
 
         private static bool ContainsColumn<TModel>(IList<IColumn<TModel>> columns, IColumn column)
@@ -147,13 +322,14 @@ namespace TreeDataGrid.Controls.A.Utils
             if (desc.ColumnIndex is { } idx && idx >= 0 && idx < columns.Count)
                 return columns[idx];
 
-            if (!string.IsNullOrWhiteSpace(desc.SortMemberPath))
+            var normalizedPath = NormalizePath(desc.SortMemberPath);
+            if (normalizedPath is not null)
             {
                 IColumn<TModel>? fallbackSortable = null;
                 for (var i = 0; i < columns.Count; ++i)
                 {
                     var col = columns[i];
-                    if (!string.Equals(col.SortMemberPath, desc.SortMemberPath, StringComparison.Ordinal))
+                    if (!string.Equals(NormalizePath(col.SortMemberPath), normalizedPath, StringComparison.Ordinal))
                         continue;
 
                     if (col.GetComparison(desc.Direction) is null)
@@ -186,9 +362,15 @@ namespace TreeDataGrid.Controls.A.Utils
         {
             var inner = Unwrap(column);
             if (inner is ColumnBase<TModel> columnBase)
-                return columnBase.CanUserSort && !columnBase.HasCustomComparison && !string.IsNullOrWhiteSpace(columnBase.SortMemberPath);
+            {
+                return columnBase.Options.CanUserSortColumn != false &&
+                    !columnBase.HasCustomComparison &&
+                    NormalizePath(columnBase.SortMemberPath) is not null &&
+                    columnBase.GetComparison(ListSortDirection.Ascending) is not null;
+            }
 
-            return !string.IsNullOrWhiteSpace(column.SortMemberPath) && column.GetComparison(ListSortDirection.Ascending) is not null;
+            return NormalizePath(column.SortMemberPath) is not null &&
+                column.GetComparison(ListSortDirection.Ascending) is not null;
         }
 
         private static void SyncSharedPathPeers<TModel>(
@@ -201,13 +383,17 @@ namespace TreeDataGrid.Controls.A.Utils
             if (!CanSharePathMetadata(primary))
                 return;
 
-            var path = primary.SortMemberPath;
+            var unwrappedPrimary = Unwrap(primary);
+            var path = NormalizePath(primary.SortMemberPath);
+            if (path is null)
+                return;
+
             for (var i = 0; i < columns.Count; ++i)
             {
                 var peer = columns[i];
-                if (!ReferenceEquals(peer, primary) &&
+                if (!ReferenceEquals(Unwrap(peer), unwrappedPrimary) &&
                     CanSyncSharedPath(peer) &&
-                    string.Equals(peer.SortMemberPath, path, StringComparison.Ordinal) &&
+                    string.Equals(NormalizePath(peer.SortMemberPath), path, StringComparison.Ordinal) &&
                     !directions.ContainsKey(peer))
                 {
                     directions[peer] = direction;

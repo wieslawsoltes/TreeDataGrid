@@ -134,7 +134,13 @@ namespace TreeDataGrid.Controls.A.Primitives
                 }
 
                 if (_contentContainer.Child is ITreeDataGridCell innerCell)
+                {
+                    if (innerCell is TreeDataGridCell innerGridCell)
+                    {
+                        innerGridCell.RecyclingColumn = (RecyclingColumn as IExpanderColumnInnerProvider)?.InnerColumn;
+                    }
                     innerCell.Realize(factory, null, innerModel, ColumnIndex, RowIndex);
+                }
             }
             else if (_contentContainer.Child is ITreeDataGridCell innerCell)
             {

@@ -371,6 +371,7 @@ namespace TreeDataGrid.Controls.A
 
         public void ClearSort()
         {
+            _hasAppliedSortDescriptions = false;
             _presentation?.ClearSort();
             ClearHiddenGeneratedColumnSortDirections();
         }
@@ -467,6 +468,7 @@ namespace TreeDataGrid.Controls.A
             SubscribeSelectionInteraction();
             SubscribeSelectionModel();
             SubscribeSelectedItemsCollection();
+            SubscribeSortDescriptionTracking();
             ReconcileSelectionOnPresentationChanged();
             RowsPresenter?.UpdateSelection(SelectionInteraction);
             RowsPresenter?.RecycleAllElements();
@@ -517,6 +519,7 @@ namespace TreeDataGrid.Controls.A
             UnsubscribeSelectionInteraction();
             UnsubscribeSelectionModelEvents();
             UnsubscribeSelectedItemsCollection();
+            UnsubscribeSortDescriptionTracking();
             OnPendingScrollDetached();
             _isAttachedToVisualTree = false;
             base.OnDetachedFromVisualTree(e);
@@ -918,14 +921,16 @@ namespace TreeDataGrid.Controls.A
 
         private void OnClick(object? sender, RoutedEventArgs e)
         {
-            if (_presentation is object &&
+            if (_presentation is { } presentation &&
                 e.Source is TreeDataGridColumnHeader columnHeader &&
+                ReferenceEquals(columnHeader.OwnerColumns, Columns) &&
+                ReferenceEquals(columnHeader.Owner ?? columnHeader.FindAncestorOfType<TreeDataGrid>(), this) &&
                 columnHeader.ColumnIndex >= 0 &&
-                columnHeader.ColumnIndex < _presentation.Columns.Count &&
+                columnHeader.ColumnIndex < presentation.Columns.Count &&
                 CanUserSortColumns)
             {
-                var column = _presentation.Columns[columnHeader.ColumnIndex];
-                if (!_presentation.CanSortColumn(column))
+                var column = presentation.Columns[columnHeader.ColumnIndex];
+                if (!presentation.CanSortColumn(column))
                     return;
 
                 var modifiers = columnHeader.LastClickKeyModifiers;
@@ -946,7 +951,7 @@ namespace TreeDataGrid.Controls.A
                     requestedDirection = ListSortDirection.Descending;
                 }
                 else if (currentDirection == ListSortDirection.Descending &&
-                    (AllowTriStateSorting || _presentation.AllowTriStateSortingForColumn(column)))
+                    (AllowTriStateSorting || presentation.AllowTriStateSortingForColumn(column)))
                 {
                     requestedDirection = null;
                 }
@@ -960,7 +965,7 @@ namespace TreeDataGrid.Controls.A
                     columnHeader,
                     column,
                     columnHeader.ColumnIndex,
-                    _presentation.GetSortMemberPath(column),
+                    presentation.GetSortMemberPath(column),
                     currentDirection,
                     requestedDirection,
                     modifiers);
@@ -1003,7 +1008,11 @@ namespace TreeDataGrid.Controls.A
                     return;
                 }
 
-                _presentation.SortBy(column, args.RequestedDirection!.Value);
+                if (ReferenceEquals(_presentation, presentation) && args.RequestedDirection is { } dir)
+                {
+                    _hasAppliedSortDescriptions = false;
+                    presentation.SortBy(column, dir);
+                }
                 e.Handled = true;
             }
         }

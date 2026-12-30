@@ -17,6 +17,8 @@ namespace TreeDataGrid.Controls.A.Presentation
     {
         private readonly CellColumnFactory<TModel> _factory;
         private readonly Dictionary<Core.Models.IColumn<TModel>, ColumnView> _cells;
+        private Dictionary<IColumn, Core.Models.IColumn<TModel>>? _modelByCell;
+        private Dictionary<Core.Models.IColumn, Core.Models.IColumn<TModel>>? _ownerByInnerModel;
         private readonly HashSet<Core.Models.IColumn<TModel>> _failedColumns;
         private readonly PropertyChangedEventHandler _columnChanged;
         private readonly INotifyCollectionChanged? _columnNotifications;
@@ -137,11 +139,19 @@ namespace TreeDataGrid.Controls.A.Presentation
             for (var i = 0; i < descriptions.Count; ++i)
             {
                 var desc = descriptions[i];
-                Core.Models.IColumn? target = null;
+                if (desc is null)
+                    continue;
 
                 if (desc.Column is not null)
-                    target = GetModel(desc.Column);
-                else if (desc.ColumnIndex is { } idx && idx >= 0 && idx < _columns.Count)
+                {
+                    var modelColumn = GetModel(desc.Column);
+                    if (modelColumn is not null)
+                        mapped.Add(new Core.SortDescription(modelColumn, desc.Direction));
+                    continue;
+                }
+
+                Core.Models.IColumn? target = null;
+                if (desc.ColumnIndex is { } idx && idx >= 0 && idx < _columns.Count)
                     target = GetModel(_columns[idx]);
 
                 if (target is not null)
@@ -167,7 +177,15 @@ namespace TreeDataGrid.Controls.A.Presentation
 
             return mapped.Count > 0 && Model.SortBy(mapped);
         }
-        public override void ClearSort() => Model.ClearSort();
+        public override void ClearSort()
+        {
+            Model.ClearSort();
+            foreach (var pair in _cells)
+            {
+                pair.Value.Cell.SortDirection = null;
+                pair.Value.LastModelSortDirection = pair.Key.SortDirection;
+            }
+        }
         internal override bool CanSortColumn(IColumn column)
         {
             var model = GetModel(column);
@@ -189,8 +207,29 @@ namespace TreeDataGrid.Controls.A.Presentation
             GetModel(column)?.SortMemberPath ?? column.SortMemberPath;
         private Core.Models.IColumn<TModel>? GetModel(IColumn column)
         {
-            foreach (var pair in _cells) if (ReferenceEquals(pair.Value.Cell, column)) return pair.Key;
-            return null;
+            EnsureLookupMaps();
+            return _modelByCell!.TryGetValue(column, out var model) ? model : null;
+        }
+        private void EnsureLookupMaps()
+        {
+            if (_modelByCell is not null)
+                return;
+
+            _modelByCell = new Dictionary<IColumn, Core.Models.IColumn<TModel>>(_cells.Count, ReferenceEqualityComparer.Instance);
+            foreach (var pair in _cells)
+            {
+                _modelByCell[pair.Value.Cell] = pair.Key;
+                if (pair.Key is Core.Models.HierarchicalExpanderColumn<TModel> expander)
+                {
+                    _ownerByInnerModel ??= new Dictionary<Core.Models.IColumn, Core.Models.IColumn<TModel>>(ReferenceEqualityComparer.Instance);
+                    _ownerByInnerModel[expander.Inner] = pair.Key;
+                }
+            }
+        }
+        private void InvalidateLookupMaps()
+        {
+            _modelByCell = null;
+            _ownerByInnerModel = null;
         }
         public override void MoveRows(IEnumerable<IndexPath> indexes, IndexPath target, TreeDataGridRowDropPosition position, DragDropEffects effects) =>
             Model.MoveRows(Model, indexes.Select(x => x.ToCore()), target.ToCore(), (Core.RowDropPosition)position, (Core.RowMoveEffects)effects);
@@ -217,10 +256,7 @@ namespace TreeDataGrid.Controls.A.Presentation
             SynchronizeColumns();
             foreach (var pair in _cells)
             {
-                var index = _columns.IndexOf(pair.Value.Cell);
-                if (index >= 0) _columns.SetColumnWidth(index, pair.Key.Width.ToAvalonia());
-                else pair.Value.Cell.SetWidth(pair.Key.Width.ToAvalonia());
-                pair.Value.Cell.SortDirection = pair.Key.SortDirection;
+                SyncColumnFromModel(pair.Key, pair.Value, propertyName: null);
                 pair.Key.PropertyChanged += _columnChanged;
             }
             _suspended = false;
@@ -239,6 +275,7 @@ namespace TreeDataGrid.Controls.A.Presentation
             _rows?.Dispose();
             foreach (var pair in _cells) (pair.Value.Cell as IDisposable)?.Dispose();
             _cells.Clear();
+            InvalidateLookupMaps();
             _failedColumns.Clear();
         }
         private void UpdateSelection()
@@ -326,7 +363,8 @@ namespace TreeDataGrid.Controls.A.Presentation
             try
             {
                 cell = CreateCell(model);
-                _cells.Add(model, new(cell, model.PresentationKey));
+                _cells.Add(model, new(cell, model.PresentationKey, model.SortDirection));
+                InvalidateLookupMaps();
                 var wasFailed = _failedColumns.Remove(model);
                 if (!_suspended && !wasFailed) model.PropertyChanged += _columnChanged;
                 return cell;
@@ -334,7 +372,10 @@ namespace TreeDataGrid.Controls.A.Presentation
             catch
             {
                 if (_cells.Remove(model))
+                {
+                    InvalidateLookupMaps();
                     model.PropertyChanged -= _columnChanged;
+                }
                 if (!_suspended && _failedColumns.Add(model))
                     model.PropertyChanged += _columnChanged;
                 (cell as IDisposable)?.Dispose();
@@ -361,13 +402,15 @@ namespace TreeDataGrid.Controls.A.Presentation
             model.PropertyChanged -= _columnChanged;
             var cell = _cells[model].Cell;
             _cells.Remove(model);
+            InvalidateLookupMaps();
             (cell as IDisposable)?.Dispose();
         }
         private void ReplaceColumn(Core.Models.IColumn<TModel> model)
         {
             var previous = _cells[model];
             var replacement = CreateCell(model);
-            _cells[model] = new(replacement, model.PresentationKey);
+            _cells[model] = new(replacement, model.PresentationKey, model.SortDirection);
+            InvalidateLookupMaps();
             var index = _columns.IndexOf(previous.Cell);
             if (index >= 0) _columns.RemoveAt(index);
             (previous.Cell as IDisposable)?.Dispose();
@@ -415,49 +458,97 @@ namespace TreeDataGrid.Controls.A.Presentation
         private void SynchronizeRows() => _rows?.SetRows(Model.Rows);
         private void OnColumnPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(Core.Models.IColumn.PresentationKey))
-                SynchronizeColumns();
-            else if (e.PropertyName == nameof(Core.Models.IColumn.IsVisible)) SynchronizeColumns();
-            else if (e.PropertyName == nameof(Core.Models.IColumn.Width) ||
-                e.PropertyName == nameof(Core.Models.IColumn.SortDirection) ||
-                e.PropertyName == nameof(Core.Models.IColumn.SortMemberPath) ||
-                e.PropertyName == nameof(Core.Models.IColumn.Header))
+            if (e.PropertyName == nameof(Core.Models.IColumn.PresentationKey) ||
+                e.PropertyName == nameof(Core.Models.IColumn.IsVisible))
             {
-                // Expander models forward notifications with their inner model as sender.
-                foreach (var pair in _cells)
+                SynchronizeColumns();
+                return;
+            }
+
+            if (e.PropertyName != nameof(Core.Models.IColumn.Width) &&
+                e.PropertyName != nameof(Core.Models.IColumn.SortDirection) &&
+                e.PropertyName != nameof(Core.Models.IColumn.SortMemberPath) &&
+                e.PropertyName != nameof(Core.Models.IColumn.Header))
+            {
+                return;
+            }
+
+            if (sender is Core.Models.IColumn<TModel> directModel && _cells.TryGetValue(directModel, out var directView))
+            {
+                SyncColumnFromModel(directModel, directView, e.PropertyName);
+                return;
+            }
+
+            if (sender is Core.Models.IColumn innerSender)
+            {
+                EnsureLookupMaps();
+                if (_ownerByInnerModel is not null &&
+                    _ownerByInnerModel.TryGetValue(innerSender, out var ownerModel) &&
+                    _cells.TryGetValue(ownerModel, out var ownerView))
                 {
-                    if (e.PropertyName == nameof(Core.Models.IColumn.Width) && pair.Value.Cell.Width != pair.Key.Width.ToAvalonia())
-                    {
-                        var index = _columns.IndexOf(pair.Value.Cell);
-                        if (index >= 0) _columns.SetColumnWidth(index, pair.Key.Width.ToAvalonia());
-                        else ((IUpdateColumnLayout)pair.Value.Cell).SetWidth(pair.Key.Width.ToAvalonia());
-                    }
-                    else if (e.PropertyName == nameof(Core.Models.IColumn.SortDirection))
-                    {
-                        pair.Value.Cell.SortDirection = pair.Key.SortDirection;
-                    }
-                    else if (e.PropertyName == nameof(Core.Models.IColumn.SortMemberPath))
-                    {
-                        if (pair.Value.Cell is ColumnBase<TModel> columnBase)
-                            columnBase.SortMemberPath = pair.Key.SortMemberPath;
-                    }
-                    else if (e.PropertyName == nameof(Core.Models.IColumn.Header))
-                    {
-                        if (pair.Value.Cell is ColumnBase<TModel> columnBase)
-                            columnBase.Header = pair.Key.Header;
-                        else if (pair.Value.Cell is CellColumnBase<TModel> cellColumnBase)
-                            cellColumnBase.Header = pair.Key.Header;
-                        else if (pair.Value.Cell is ExpanderColumnPresentation<TModel> expander)
-                            expander.NotifyHeaderChanged();
-                    }
+                    SyncColumnFromModel(ownerModel, ownerView, e.PropertyName);
+                    return;
                 }
             }
+
+            foreach (var pair in _cells)
+                SyncColumnFromModel(pair.Key, pair.Value, e.PropertyName);
         }
-        private readonly struct ColumnView
+
+        private void SyncColumnFromModel(Core.Models.IColumn<TModel> model, ColumnView view, string? propertyName)
         {
-            public ColumnView(ICellColumn<TModel> cell, string? key) { Cell = cell; Key = key; }
+            if (propertyName is null || propertyName == nameof(Core.Models.IColumn.Width))
+            {
+                var avaloniaWidth = model.Width.ToAvalonia();
+                if (view.Cell.Width != avaloniaWidth)
+                {
+                    var index = _columns.IndexOf(view.Cell);
+                    if (index >= 0) _columns.SetColumnWidth(index, avaloniaWidth);
+                    else ((IUpdateColumnLayout)view.Cell).SetWidth(avaloniaWidth);
+                }
+            }
+
+            if (propertyName == nameof(Core.Models.IColumn.SortDirection))
+            {
+                view.Cell.SortDirection = model.SortDirection;
+                view.LastModelSortDirection = model.SortDirection;
+            }
+            else if (propertyName is null)
+            {
+                if (model.SortDirection != view.LastModelSortDirection)
+                {
+                    view.Cell.SortDirection = model.SortDirection;
+                    view.LastModelSortDirection = model.SortDirection;
+                }
+            }
+
+            if (propertyName is null || propertyName == nameof(Core.Models.IColumn.SortMemberPath))
+            {
+                if (view.Cell is ColumnBase<TModel> columnBase)
+                    columnBase.SortMemberPath = model.SortMemberPath;
+            }
+
+            if (propertyName is null || propertyName == nameof(Core.Models.IColumn.Header))
+            {
+                if (view.Cell is ColumnBase<TModel> columnBase)
+                    columnBase.Header = model.Header;
+                else if (view.Cell is CellColumnBase<TModel> cellColumnBase)
+                    cellColumnBase.Header = model.Header;
+                else if (view.Cell is ExpanderColumnPresentation<TModel> expander)
+                    expander.NotifyHeaderChanged();
+            }
+        }
+        private sealed class ColumnView
+        {
+            public ColumnView(ICellColumn<TModel> cell, string? key, ListSortDirection? lastModelSortDirection)
+            {
+                Cell = cell;
+                Key = key;
+                LastModelSortDirection = lastModelSortDirection;
+            }
             public ICellColumn<TModel> Cell { get; }
             public string? Key { get; }
+            public ListSortDirection? LastModelSortDirection { get; set; }
         }
         private sealed class PresentationColumns : ColumnListBase<ICellColumn<TModel>>, IColumns
         {

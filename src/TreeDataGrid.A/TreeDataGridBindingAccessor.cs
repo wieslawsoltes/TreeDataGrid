@@ -51,6 +51,8 @@ namespace TreeDataGrid.Controls.A
             if (binding is CompiledBinding compiled)
             {
                 if (compiled.Converter is not null ||
+                    !string.IsNullOrEmpty(compiled.StringFormat) ||
+                    !ReferenceEquals(compiled.TargetNullValue, AvaloniaProperty.UnsetValue) ||
                     !ReferenceEquals(compiled.Source, AvaloniaProperty.UnsetValue))
                 {
                     return null;
@@ -69,6 +71,8 @@ namespace TreeDataGrid.Controls.A
             if (binding is ReflectionBinding reflection)
             {
                 if (reflection.Converter is not null ||
+                    !string.IsNullOrEmpty(reflection.StringFormat) ||
+                    !ReferenceEquals(reflection.TargetNullValue, AvaloniaProperty.UnsetValue) ||
                     GetReflectionBindingSource(reflection) is not null ||
                     reflection.RelativeSource is not null ||
                     !string.IsNullOrEmpty(reflection.ElementName) ||
@@ -88,6 +92,7 @@ namespace TreeDataGrid.Controls.A
                         part.Contains('!') ||
                         part.Contains('#') ||
                         part.Contains('$') ||
+                        part.Contains('^') ||
                         part.Contains('/'))
                     {
                         return null;
@@ -104,10 +109,20 @@ namespace TreeDataGrid.Controls.A
         public static Func<TModel, string?>? TryCreateTextSelector<TModel>(BindingBase? binding)
             where TModel : class
         {
+            return TryCreateTextSelector<TModel>(binding, out _);
+        }
+
+        public static Func<TModel, string?>? TryCreateTextSelector<TModel>(BindingBase? binding, out IDisposable? lifetime)
+            where TModel : class
+        {
             if (binding is null)
+            {
+                lifetime = null;
                 return null;
+            }
 
             var accessor = new TreeDataGridBindingAccessor(binding);
+            lifetime = accessor;
             return model => accessor.ReadAsString(model);
         }
 
@@ -157,6 +172,7 @@ namespace TreeDataGrid.Controls.A
         public void Dispose()
         {
             _bindingDisposable.Dispose();
+            _probe.DataContext = null;
         }
 
         private static BindingMode GetMode(BindingBase binding)

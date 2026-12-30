@@ -375,7 +375,7 @@ namespace TreeDataGrid.Controls.A.Primitives
 
             _subscribedMetadataColumn = column;
             column.PropertyChanged += OnMetadataColumnPropertyChanged;
-            ApplyCellClasses(column.CellClasses);
+            ApplyCellClasses(column);
             ApplyCellTheme(column.CellTheme);
         }
 
@@ -397,24 +397,34 @@ namespace TreeDataGrid.Controls.A.Primitives
                 return;
 
             if (e.PropertyName == nameof(IColumn.CellClasses))
-                ApplyCellClasses(_subscribedMetadataColumn.CellClasses);
+                ApplyCellClasses(_subscribedMetadataColumn);
             else if (e.PropertyName == nameof(IColumn.CellTheme))
                 ApplyCellTheme(_subscribedMetadataColumn.CellTheme);
         }
 
-        private void ApplyCellClasses(string? cellClasses)
+        private void ApplyCellClasses(IColumn column)
         {
             ClearAppliedCellClasses();
 
-            if (string.IsNullOrWhiteSpace(cellClasses))
-                return;
-
-            var parts = cellClasses.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length == 0)
-                return;
-
-            foreach (var className in parts)
+            string[]? parts;
+            if (column is IColumnCellClassesProvider provider)
             {
+                parts = provider.ParsedCellClasses;
+            }
+            else
+            {
+                var cellClasses = column.CellClasses;
+                if (string.IsNullOrWhiteSpace(cellClasses))
+                    return;
+                parts = cellClasses.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            }
+
+            if (parts is null || parts.Length == 0)
+                return;
+
+            for (var i = 0; i < parts.Length; ++i)
+            {
+                var className = parts[i];
                 if (!Classes.Contains(className))
                 {
                     Classes.Add(className);
@@ -436,6 +446,13 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         private void ApplyCellTheme(ControlTheme? theme)
         {
+            if (theme is not null &&
+                theme.TargetType is not null &&
+                !theme.TargetType.IsAssignableFrom(GetType()))
+            {
+                theme = null;
+            }
+
             if (ReferenceEquals(_appliedCellTheme, theme))
                 return;
 

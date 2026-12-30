@@ -57,10 +57,24 @@ namespace TreeDataGrid.Controls.A
             Direction = direction;
         }
 
+        private IColumn? _column;
+        internal event EventHandler? ColumnChanged;
+
         /// <summary>
         /// Gets or sets the optional explicit column instance to sort by.
         /// </summary>
-        public IColumn? Column { get; set; }
+        public IColumn? Column
+        {
+            get => _column;
+            set
+            {
+                if (!ReferenceEquals(_column, value))
+                {
+                    _column = value;
+                    ColumnChanged?.Invoke(this, EventArgs.Empty);
+                }
+            }
+        }
 
         /// <summary>
         /// Gets or sets the property path used to resolve and sort column values.

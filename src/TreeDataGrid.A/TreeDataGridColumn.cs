@@ -144,6 +144,10 @@ namespace TreeDataGrid.Controls.A
         {
         }
 
+        internal virtual void ClearSampleModel()
+        {
+        }
+
         internal virtual void ApplyMetadataToColumn(IColumn<object> column, AvaloniaProperty? changedProperty = null)
         {
             if (column is ColumnBase<object> columnBase)
@@ -214,8 +218,18 @@ namespace TreeDataGrid.Controls.A
             options.MinWidth = MinWidth;
             options.MaxWidth = MaxWidth;
             options.BeginEditGestures = BeginEditGestures;
-            options.CompareAscending = CompareAscending is null ? null : (a, b) => CompareAscending(a, b);
-            options.CompareDescending = CompareDescending is null ? null : (a, b) => CompareDescending(a, b);
+            var compareAsc = CompareAscending;
+            var compareDesc = CompareDescending;
+            if (options is ColumnOptions<object> objectOptions)
+            {
+                objectOptions.CompareAscending = compareAsc;
+                objectOptions.CompareDescending = compareDesc;
+            }
+            else
+            {
+                options.CompareAscending = compareAsc is null ? null : (a, b) => compareAsc(a, b);
+                options.CompareDescending = compareDesc is null ? null : (a, b) => compareDesc(a, b);
+            }
             options.HeaderTemplate = HeaderTemplate;
             options.AutomationId = AutomationProperties.GetAutomationId(this);
             options.CellClasses = CellClasses;
@@ -268,10 +282,11 @@ namespace TreeDataGrid.Controls.A
             };
             PopulateCommonOptions(options);
 
-            var column = new ReflectionTextColumn(Header, getter, setter, accessor.Links, Width, options, accessor.PropertyPath)
+            var column = new ReflectionTextColumn(Header, getter, setter, accessor.Links, Width, options, accessor.PropertyPath, accessor)
             {
                 IsVisible = IsVisible,
             };
+            _sampleModel = null;
             return column;
         }
 
@@ -279,6 +294,11 @@ namespace TreeDataGrid.Controls.A
         {
             _sampleModel = sampleModel;
             _sampleModelType = modelType;
+        }
+
+        internal override void ClearSampleModel()
+        {
+            _sampleModel = null;
         }
     }
 
@@ -309,10 +329,11 @@ namespace TreeDataGrid.Controls.A
             var options = new CheckBoxColumnOptions<object>();
             PopulateCommonOptions(options);
 
-            var column = new ReflectionCheckBoxColumn(Header, getter, setter, accessor.Links, Width, options, _isThreeState, accessor.PropertyPath)
+            var column = new ReflectionCheckBoxColumn(Header, getter, setter, accessor.Links, Width, options, _isThreeState, accessor.PropertyPath, accessor)
             {
                 IsVisible = IsVisible,
             };
+            _sampleModel = null;
             return column;
         }
 
@@ -321,6 +342,11 @@ namespace TreeDataGrid.Controls.A
             _sampleModel = sampleModel;
             _sampleModelType = modelType;
             _isThreeState = false;
+        }
+
+        internal override void ClearSampleModel()
+        {
+            _sampleModel = null;
         }
     }
 
@@ -348,7 +374,7 @@ namespace TreeDataGrid.Controls.A
         {
             var options = new TemplateColumnOptions<object>
             {
-                TextSearchValueSelector = TreeDataGridBindingAccessor.TryCreateTextSelector<object>(TextSearchBinding),
+                TextSearchValueSelector = TreeDataGridBindingAccessor.TryCreateTextSelector<object>(TextSearchBinding, out var textSearchLifetime),
                 IsTextSearchEnabled = TextSearchBinding is not null,
             };
             PopulateCommonOptions(options);
@@ -359,8 +385,12 @@ namespace TreeDataGrid.Controls.A
             else if (CellTemplateResourceKey is not null)
                 column = new TemplateColumn<object>(Header, CellTemplateResourceKey, CellEditingTemplateResourceKey, Width, options);
             else
+            {
+                textSearchLifetime?.Dispose();
                 throw new InvalidOperationException("TreeDataGridTemplateColumn requires CellTemplate or CellTemplateResourceKey.");
+            }
 
+            column.TextSearchLifetime = textSearchLifetime;
             column.IsVisible = IsVisible;
             return column;
         }
@@ -369,7 +399,7 @@ namespace TreeDataGrid.Controls.A
         {
             var options = new TemplateColumnOptions<TModel>
             {
-                TextSearchValueSelector = TreeDataGridBindingAccessor.TryCreateTextSelector<TModel>(TextSearchBinding),
+                TextSearchValueSelector = TreeDataGridBindingAccessor.TryCreateTextSelector<TModel>(TextSearchBinding, out var textSearchLifetime),
                 IsTextSearchEnabled = TextSearchBinding is not null,
             };
             PopulateCommonOptions(options);
@@ -380,8 +410,12 @@ namespace TreeDataGrid.Controls.A
             else if (CellTemplateResourceKey is not null)
                 column = new TemplateColumn<TModel>(Header, CellTemplateResourceKey, CellEditingTemplateResourceKey, Width, options);
             else
+            {
+                textSearchLifetime?.Dispose();
                 throw new InvalidOperationException("TreeDataGridTemplateColumn requires CellTemplate or CellTemplateResourceKey.");
+            }
 
+            column.TextSearchLifetime = textSearchLifetime;
             column.IsVisible = IsVisible;
             return column;
         }
@@ -484,7 +518,7 @@ namespace TreeDataGrid.Controls.A
                 ApplyExpanderOverrides(innerBase, changedProperty: null);
             }
 
-            return new ObjectHierarchicalExpanderColumn(
+            var column = new ObjectHierarchicalExpanderColumn(
                 inner,
                 model => childrenAccessor.Read(model) is IEnumerable items
                     ? items.Cast<object>()
@@ -495,7 +529,12 @@ namespace TreeDataGrid.Controls.A
                     ? null
                     : (model, value) => isExpandedAccessor.Write(model, value),
                 hasChildrenAccessor?.Links,
-                isExpandedAccessor?.Links);
+                isExpandedAccessor?.Links,
+                childrenAccessor,
+                hasChildrenAccessor,
+                isExpandedAccessor);
+            _sampleModel = null;
+            return column;
         }
 
         internal override void ApplyMetadataToColumn(IColumn<object> column, AvaloniaProperty? changedProperty = null)
@@ -515,16 +554,31 @@ namespace TreeDataGrid.Controls.A
             InnerColumn?.InitializeFromSample(sampleModel, modelType);
         }
 
+        internal override void ClearSampleModel()
+        {
+            _sampleModel = null;
+            InnerColumn?.ClearSampleModel();
+        }
+
         private void ApplyExpanderOverrides(ColumnBase<object> innerBase, AvaloniaProperty? changedProperty)
         {
             if ((changedProperty is null || changedProperty == HeaderProperty) && IsSet(HeaderProperty))
                 innerBase.Header = Header;
+            if ((changedProperty is null || changedProperty == WidthProperty) && IsSet(WidthProperty))
+                ((IUpdateColumnLayout)innerBase).SetWidth(Width);
             if ((changedProperty is null || changedProperty == CanUserResizeProperty) && IsSet(CanUserResizeProperty))
                 innerBase.SetCanUserResize(CanUserResize);
             if ((changedProperty is null || changedProperty == CanUserSortColumnProperty) && IsSet(CanUserSortColumnProperty))
                 innerBase.Options.CanUserSortColumn = CanUserSortColumn;
             if ((changedProperty is null || changedProperty == AllowTriStateSortingProperty) && IsSet(AllowTriStateSortingProperty))
                 innerBase.AllowTriStateSorting = AllowTriStateSorting;
+            if (changedProperty is null)
+            {
+                if (CompareAscending is { } compareAsc)
+                    innerBase.Options.CompareAscending = compareAsc;
+                if (CompareDescending is { } compareDesc)
+                    innerBase.Options.CompareDescending = compareDesc;
+            }
             if ((changedProperty is null || changedProperty == MinWidthProperty || changedProperty == MaxWidthProperty) &&
                 (IsSet(MinWidthProperty) || IsSet(MaxWidthProperty)))
             {

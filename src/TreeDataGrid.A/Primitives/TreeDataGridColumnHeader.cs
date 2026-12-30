@@ -48,6 +48,8 @@ namespace TreeDataGrid.Controls.A.Primitives
         }
 
         public int ColumnIndex { get; private set; }
+        internal IColumns? OwnerColumns => _columns;
+        internal TreeDataGrid? Owner => _owner;
         internal KeyModifiers LastClickKeyModifiers { get; private set; }
         Size? INaturalWidthMeasureCache.NaturalDesiredSize { get; set; }
 

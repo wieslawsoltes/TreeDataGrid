@@ -21,11 +21,13 @@ namespace TreeDataGrid.Controls.A.Presentation
         private static TOptions CopyOptions<TValue, TOptions>(Core.Models.ValueColumn<TModel, TValue> column, TOptions options) where TOptions : ColumnOptions<TModel>
         {
             options.CanUserResizeColumn = column.Options.CanUserResizeColumn;
-            options.CanUserSortColumn = false;
+            options.CanUserSortColumn = column.Options.CanUserSortColumn ??
+                (column.GetComparison(System.ComponentModel.ListSortDirection.Ascending) is not null);
+            options.AllowTriStateSorting = column.Options.AllowTriStateSorting;
             options.SortMemberPath = column.SortMemberPath;
             options.MinWidth = column.Options.MinWidth.ToAvalonia();
             options.MaxWidth = column.Options.MaxWidth?.ToAvalonia();
-            // Sorting belongs to Core; these columns contain only view binding and layout state.
+            // Sorting execution belongs to Core; these options mirror sort metadata for UI/events/commands.
             return options;
         }
     }
