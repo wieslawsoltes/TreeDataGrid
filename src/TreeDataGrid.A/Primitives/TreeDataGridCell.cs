@@ -32,6 +32,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         private List<string>? _appliedCellClasses;
         private ControlTheme? _appliedCellTheme;
         private IColumn? _subscribedMetadataColumn;
+        private bool _isRebinding;
 
         static TreeDataGridCell()
         {
@@ -42,6 +43,7 @@ namespace TreeDataGrid.Controls.A.Primitives
         public int ColumnIndex { get; private set; } = -1;
         public int RowIndex { get; private set; } = -1;
         public bool IsEditing { get; private set; }
+        protected bool IsRebinding => _isRebinding;
         public ICell? Model { get; private set; }
         internal IColumn? RecyclingColumn { get; set; }
         Size? INaturalWidthMeasureCache.NaturalDesiredSize { get; set; }
@@ -62,7 +64,10 @@ namespace TreeDataGrid.Controls.A.Primitives
         /// Unrealize and Realize, including their normal clearing/prepared events.
         /// This hook is not called when a cell is merely returned to the recycle pool.
         /// </summary>
-        public virtual void BeginRebind() { }
+        public virtual void BeginRebind()
+        {
+            _isRebinding = true;
+        }
 
         /// <summary>
         /// Ends the synchronous replacement, including when a lifecycle callback throws.
@@ -70,7 +75,12 @@ namespace TreeDataGrid.Controls.A.Primitives
         /// <param name="realized">True only when Realize completed successfully. On false,
         /// release any presentation state retained by BeginRebind. Do not assume the model
         /// or indexes were reset if a callback failed partway through.</param>
-        public virtual void EndRebind(bool realized) { }
+        public virtual void EndRebind(bool realized)
+        {
+            _isRebinding = false;
+            if (!realized)
+                DetachColumnMetadata();
+        }
 
         public virtual void Realize(
             TreeDataGridElementFactory factory,
@@ -99,7 +109,8 @@ namespace TreeDataGrid.Controls.A.Primitives
         public virtual void Unrealize()
         {
             _treeDataGrid?.RaiseCellClearing(this, ColumnIndex, RowIndex);
-            DetachColumnMetadata();
+            if (!_isRebinding)
+                DetachColumnMetadata();
             ColumnIndex = RowIndex = -1;
             Model = null;
             RecyclingColumn = null;
@@ -354,6 +365,9 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         private void AttachColumnMetadata(IColumn? column)
         {
+            if (ReferenceEquals(_subscribedMetadataColumn, column))
+                return;
+
             DetachColumnMetadata();
 
             if (column is null)

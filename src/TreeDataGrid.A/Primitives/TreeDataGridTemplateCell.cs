@@ -7,6 +7,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.LogicalTree;
+using Avalonia.Markup.Xaml.Templates;
 using Avalonia.VisualTree;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Selection;
@@ -33,8 +34,14 @@ namespace TreeDataGrid.Controls.A.Primitives
         private object? _content;
         private IDataTemplate? _contentTemplate;
         private IDataTemplate? _editingTemplate;
+        private ContentPresenter? _contentPresenter;
+        private bool _managesContentPresenter;
         private ContentPresenter? _editingContentPresenter;
         private IDataTemplate? _sourceContentTemplate;
+        private Control? _recycledChild;
+        private Type? _lastMatchedContentType;
+        private bool _templateChangedSinceSync;
+        private bool _templateForbidsReuse;
 
         public object? Content
         {
@@ -46,8 +53,8 @@ namespace TreeDataGrid.Controls.A.Primitives
             }
         }
 
-        public IDataTemplate? ContentTemplate 
-        { 
+        public IDataTemplate? ContentTemplate
+        {
             get => _contentTemplate;
             set => SetAndRaise(ContentTemplateProperty, ref _contentTemplate, value);
         }
@@ -60,25 +67,69 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         public override void Realize(
             TreeDataGridElementFactory factory,
-            ITreeDataGridSelectionInteraction? selection, 
+            ITreeDataGridSelectionInteraction? selection,
             ICell model,
             int columnIndex,
             int rowIndex)
         {
-            DataContext = model;
+            if (ReferenceEquals(DataContext, model))
+            {
+                if (model is TemplateCell reusedCell)
+                    ApplyTemplateCell(reusedCell);
+            }
+            else
+            {
+                DataContext = model;
+            }
+
             base.Realize(factory, selection, model, columnIndex, rowIndex);
         }
 
         public override void Unrealize()
         {
-            DataContext = null;
+            if (!IsRebinding)
+                DataContext = null;
             base.Unrealize();
+        }
+
+        public override void EndRebind(bool realized)
+        {
+            base.EndRebind(realized);
+            if (!realized)
+            {
+                DataContext = null;
+                ClearContentIfDetached();
+            }
         }
 
         internal void FinalizeUnrealize()
         {
             if (DataContext is null)
-                Content = null;
+            {
+                if (_recycledChild is { } child)
+                {
+                    child.DataContext = null;
+                    if (_content is not null)
+                    {
+                        var old = _content;
+                        _content = null;
+                        RaisePropertyChanged(ContentProperty, old, null);
+                    }
+
+                    if (Parent is null && this.GetVisualParent() is null)
+                    {
+                        _recycledChild = null;
+                        if (_managesContentPresenter && _contentPresenter is not null)
+                            _contentPresenter.Content = null;
+                    }
+                }
+                else
+                {
+                    Content = null;
+                    if (_managesContentPresenter && _contentPresenter is not null)
+                        _contentPresenter.Content = null;
+                }
+            }
         }
 
         protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -88,7 +139,20 @@ namespace TreeDataGrid.Controls.A.Primitives
             if (_editingContentPresenter is not null)
                 _editingContentPresenter.LostFocus -= EditingContentPresenterLostFocus;
 
-            _editingContentPresenter = e.NameScope.Find<ContentPresenter>("PART_EditingContentPresenter");
+            _contentPresenter = e.NameScope.Find<ContentPresenter>("PART_ContentPresenter");
+            _managesContentPresenter = _contentPresenter is not null &&
+                !_contentPresenter.IsSet(ContentPresenter.ContentProperty);
+            _recycledChild = null;
+
+            if (_managesContentPresenter && _contentPresenter is not null)
+            {
+                _templateChangedSinceSync = true;
+                UpdateCellContent(_content, forceSync: true);
+            }
+
+            _editingContentPresenter = IsEditing
+                ? e.NameScope.Find<ContentPresenter>("PART_EditingContentPresenter")
+                : null;
 
             if (_editingContentPresenter is not null)
             {
@@ -112,6 +176,7 @@ namespace TreeDataGrid.Controls.A.Primitives
             {
                 SetCellTemplate(cell.GetCellTemplate(this));
                 EditingTemplate = cell.GetCellEditingTemplate?.Invoke(this);
+                UpdateCellContent(cell.Value, forceSync: true);
             }
         }
 
@@ -125,18 +190,24 @@ namespace TreeDataGrid.Controls.A.Primitives
             // to be rebuilt, slowing everything down.
             if (cell is not null)
             {
-                Content = cell.Value;
-
-                if (((ILogical)this).IsAttachedToLogicalTree)
-                {
-                    SetCellTemplate(cell.GetCellTemplate(this));
-                    EditingTemplate = cell.GetCellEditingTemplate?.Invoke(this);
-                }
+                ApplyTemplateCell(cell);
             }
             else
             {
                 ClearContentIfDetached();
             }
+        }
+
+        private void ApplyTemplateCell(TemplateCell cell)
+        {
+            if (((ILogical)this).IsAttachedToLogicalTree)
+            {
+                SetCellTemplate(cell.GetCellTemplate(this));
+                if (cell.GetCellEditingTemplate is not null || _editingTemplate is not null)
+                    EditingTemplate = cell.GetCellEditingTemplate?.Invoke(this);
+            }
+
+            UpdateCellContent(cell.Value);
         }
 
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -155,6 +226,122 @@ namespace TreeDataGrid.Controls.A.Primitives
             {
                 base.OnLostFocus(e);
             }
+        }
+
+        private void UpdateCellContent(object? value, bool forceSync = false)
+        {
+            if (_managesContentPresenter &&
+                !IsEditing &&
+                _contentPresenter is not null &&
+                _sourceContentTemplate is not null &&
+                !_templateForbidsReuse &&
+                value is not Control &&
+                _content is not Control &&
+                TryUpdateRecycledChild(value, forceSync))
+            {
+                return;
+            }
+
+            _recycledChild = null;
+            Content = value;
+            SyncManagedPresenter(value);
+        }
+
+        private bool TryUpdateRecycledChild(object? value, bool forceSync)
+        {
+            var template = _sourceContentTemplate;
+            if (template is null || _contentPresenter is null)
+                return false;
+
+            if (template is DataTemplate xamlTemplate)
+            {
+                var valueType = value?.GetType();
+                var matches = (!forceSync && !_templateChangedSinceSync && valueType is not null && ReferenceEquals(valueType, _lastMatchedContentType)) ||
+                    xamlTemplate.Match(value);
+
+                if (!matches)
+                    return false;
+
+                if (_recycledChild is null || _templateChangedSinceSync)
+                {
+                    var built = xamlTemplate.Build(value);
+                    if (built is null)
+                        return false;
+
+                    built.DataContext = value;
+                    _recycledChild = built;
+                    _contentPresenter.ContentTemplate = null;
+                    _contentPresenter.Content = built;
+                    _templateChangedSinceSync = false;
+                }
+                else if (!ReferenceEquals(_recycledChild.DataContext, value))
+                {
+                    _recycledChild.DataContext = value;
+                }
+
+                _lastMatchedContentType = valueType;
+                Content = value;
+                return true;
+            }
+
+            if (template is IRecyclingDataTemplate recycling)
+            {
+                if (!recycling.Match(value))
+                    return false;
+
+                if (_recycledChild is null || _templateChangedSinceSync)
+                {
+                    var built = recycling.Build(value, null);
+                    if (built is null)
+                        return false;
+
+                    built.DataContext = value;
+                    _recycledChild = built;
+                    _contentPresenter.ContentTemplate = null;
+                    _contentPresenter.Content = built;
+                    _templateChangedSinceSync = false;
+                    Content = value;
+                    return true;
+                }
+
+                var updated = recycling.Build(value, _recycledChild);
+                if (ReferenceEquals(updated, _recycledChild))
+                {
+                    if (!ReferenceEquals(_recycledChild.DataContext, value))
+                        _recycledChild.DataContext = value;
+                    Content = value;
+                    return true;
+                }
+
+                // Template returned a new control rather than reusing existing (e.g., FuncDataTemplate with supportsRecycling=false).
+                _templateForbidsReuse = true;
+                _recycledChild = null;
+                if (updated is not null)
+                {
+                    updated.DataContext = value;
+                    _contentPresenter.ContentTemplate = null;
+                    _contentPresenter.Content = updated;
+                    Content = value;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void SyncManagedPresenter(object? value)
+        {
+            if (!_managesContentPresenter || _contentPresenter is null || IsEditing)
+                return;
+
+            if (_templateChangedSinceSync || !ReferenceEquals(_contentPresenter.ContentTemplate, ContentTemplate))
+            {
+                _contentPresenter.ContentTemplate = ContentTemplate;
+                _templateChangedSinceSync = false;
+            }
+
+            _contentPresenter.Content = value;
+            _lastMatchedContentType = value?.GetType();
         }
 
         private void EditingContentPresenterLostFocus(object? sender, FocusChangedEventArgs e) => EndEditIfFocusLost();
@@ -197,6 +384,10 @@ namespace TreeDataGrid.Controls.A.Primitives
                 return;
 
             _sourceContentTemplate = template;
+            _recycledChild = null;
+            _templateChangedSinceSync = true;
+            _templateForbidsReuse = false;
+            _lastMatchedContentType = null;
             ContentTemplate = template is IRecyclingDataTemplate recyclingTemplate ?
                 new ReattachableRecyclingDataTemplate(recyclingTemplate) :
                 template;
