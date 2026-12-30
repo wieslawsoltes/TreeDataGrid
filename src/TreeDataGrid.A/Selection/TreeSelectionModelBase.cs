@@ -25,6 +25,7 @@ namespace TreeDataGrid.Controls.A.Selection
         private TreeSelectedIndexes<T>? _selectedIndexes;
         private TreeSelectedItems<T>? _selectedItems;
         private int _collectionChanging;
+        private int _commitDepth;
         private EventHandler<TreeDataGridSelectionChangedEventArgs>? _untypedSelectionChanged;
         private IndexPath _oldSelectedIndexDuringSourceChange;
         private IndexPath _oldAnchorIndexDuringSourceChange;
@@ -330,13 +331,13 @@ namespace TreeDataGrid.Controls.A.Selection
             if (Source is null)
                 throw new InvalidOperationException("Cannot get item from null Source.");
 
-            if (path != default)
-            {
-                var node = GetNode(path[..^1]);
+            var node = GetNode(path[..^1]);
 
-                if (node is not null)
-                    return node.ItemsView![path[^1]];
-            }
+            if (node?.ItemsView is { } itemsView && path[^1] >= 0 && path[^1] < itemsView.Count)
+                return itemsView[path[^1]];
+
+            if (TryGetItemAt(path, out var item))
+                return item!;
 
             throw new ArgumentOutOfRangeException(nameof(path));
         }
@@ -886,33 +887,42 @@ namespace TreeDataGrid.Controls.A.Selection
                 operation.SelectedRanges?.Count > 0 ||
                 operation.DeselectedItems is object;
 
-            if (hasSelectionChange)
+            ++_commitDepth;
+            try
             {
-                if (SelectionChanged is not null || _untypedSelectionChanged is not null)
+                if (hasSelectionChange)
                 {
-                    var deselectedIndexes = operation.DeselectedRanges;
-                    var selectedIndexes = operation.SelectedRanges;
-                    var deselectedItems = operation.DeselectedItems ??
-                        TreeSelectionChangedItems<T>.Create(this, deselectedIndexes);
+                    if (SelectionChanged is not null || _untypedSelectionChanged is not null)
+                    {
+                        var deselectedIndexes = operation.DeselectedRanges;
+                        var selectedIndexes = operation.SelectedRanges;
+                        var deselectedItems = operation.DeselectedItems ??
+                            TreeSelectionChangedItems<T>.Create(this, deselectedIndexes);
 
-                    var typed = new TreeDataGridSelectionChangedEventArgs<T>(
-                        deselectedIndexes,
-                        selectedIndexes,
-                        deselectedItems,
-                        TreeSelectionChangedItems<T>.Create(this, selectedIndexes));
-                    SelectionChanged?.Invoke(this, typed);
-                    _untypedSelectionChanged?.Invoke(
-                        this,
-                        new TreeDataGridSelectionChangedEventArgs(
-                            typed.DeselectedIndexes,
-                            typed.SelectedIndexes,
-                            Untype(typed.DeselectedItems),
-                            Untype(typed.SelectedItems)));
+                        var typed = new TreeDataGridSelectionChangedEventArgs<T>(
+                            deselectedIndexes,
+                            selectedIndexes,
+                            deselectedItems,
+                            TreeSelectionChangedItems<T>.Create(this, selectedIndexes));
+                        TreeDataGridSelectionChangedEventArgs? untyped = _untypedSelectionChanged is not null
+                            ? new TreeDataGridSelectionChangedEventArgs(
+                                typed.DeselectedIndexes,
+                                typed.SelectedIndexes,
+                                Untype(typed.DeselectedItems),
+                                Untype(typed.SelectedItems))
+                            : null;
+                        SelectionChanged?.Invoke(this, typed);
+                        if (untyped is not null)
+                            _untypedSelectionChanged?.Invoke(this, untyped);
+                    }
+                    OnSelectionChangedCore();
                 }
-                OnSelectionChangedCore();
             }
-
-            _root.PruneEmptyChildren();
+            finally
+            {
+                if (--_commitDepth == 0)
+                    _root.PruneEmptyChildren();
+            }
 
             if (oldSelectedIndex != _selectedIndex)
             {
