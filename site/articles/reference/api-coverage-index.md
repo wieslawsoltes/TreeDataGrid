@@ -8,7 +8,7 @@ This index tracks article-layer coverage for the complete public API surface acr
 
 ## Coverage Summary
 
-- public API types across both packages: `200` (`141` in `TreeDataGrid.A`, `59` in `TreeDataGrid.Abstractions`)
+- public API types across both packages: `210` (`150` in `TreeDataGrid.A`, `60` in `TreeDataGrid.Abstractions`)
 - public namespaces across both packages: `14` (`11` in `TreeDataGrid.A`, `3` in `TreeDataGrid.Abstractions`)
 - shipped NuGet packages: `TreeDataGrid.A` and `TreeDataGrid.Abstractions`
 - runtime assemblies: `TreeDataGrid.A.dll` and `TreeDataGrid.Abstractions.dll`
@@ -56,11 +56,17 @@ This index tracks article-layer coverage for the complete public API surface acr
 | <xref:TreeDataGrid.Controls.A.TreeDataGridCellEventArgs> | `TreeDataGrid.Controls.A` | Class | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridCheckBoxColumn> | `TreeDataGrid.Controls.A` | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridColumn> | `TreeDataGrid.Controls.A` | Class | [column-types.md](../column-types.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridColumnFittingMode> | `TreeDataGrid.Controls.A` | Enum | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridColumns> | `TreeDataGrid.Controls.A` | Class | [column-types.md](../column-types.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridColumnSortingEventArgs> | `TreeDataGrid.Controls.A` | Class | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridDiagnostics> | `TreeDataGrid.Controls.A` | Class | [advanced/diagnostics-and-testing.md](../advanced/diagnostics-and-testing.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridGridLinesVisibility> | `TreeDataGrid.Controls.A` | Enum | [guides/templates-and-styling.md](../guides/templates-and-styling.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridHierarchicalExpanderColumn> | `TreeDataGrid.Controls.A` | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView> | `TreeDataGrid.Controls.A` | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView`1> | `TreeDataGrid.Controls.A` | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowActivatedEventArgs> | `TreeDataGrid.Controls.A` | Class | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowActivationGestures> | `TreeDataGrid.Controls.A` | Enum | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowActivationTrigger> | `TreeDataGrid.Controls.A` | Enum | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowDragEventArgs> | `TreeDataGrid.Controls.A` | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowDragStartedEventArgs> | `TreeDataGrid.Controls.A` | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowDropPosition> | `TreeDataGrid.Controls.A` | Enum | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
@@ -68,9 +74,11 @@ This index tracks article-layer coverage for the complete public API surface acr
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowHeaderColumn> | `TreeDataGrid.Controls.A` | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowModel> | `TreeDataGrid.Controls.A` | Class | [expand-and-collapse.md](../expand-and-collapse.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowModelEventArgs> | `TreeDataGrid.Controls.A` | Class | [expand-and-collapse.md](../expand-and-collapse.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowNumberColumn> | `TreeDataGrid.Controls.A` | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridSelectionChangedEventArgs> | `TreeDataGrid.Controls.A` | Class | [selection-modes.md](../selection-modes.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridSelectionChangedEventArgs`1> | `TreeDataGrid.Controls.A` | Class | [selection-modes.md](../selection-modes.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridSelectionMode> | `TreeDataGrid.Controls.A` | Enum | [selection-modes.md](../selection-modes.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridSortDescription> | `TreeDataGrid.Controls.A` | Class | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridSourceExtensions> | `TreeDataGrid.Controls.A` | Class | [breaking-changes-v12.md](../breaking-changes-v12.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridTemplateColumn> | `TreeDataGrid.Controls.A` | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridTextColumn> | `TreeDataGrid.Controls.A` | Class | [column-types.md](../column-types.md) |
@@ -129,6 +137,7 @@ This index tracks article-layer coverage for the complete public API surface acr
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IUpdateColumnLayout> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowNumberColumn`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.SortableRowsBase`2> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateCell> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumnOptions`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/column-template.md](../guides/column-template.md) |
@@ -188,6 +197,7 @@ This index tracks article-layer coverage for the complete public API surface acr
 | <xref:TreeDataGrid.Abstractions.IndexPath> | `TreeDataGrid.Abstractions` | Struct | [concepts/indexing-and-addressing.md](../concepts/indexing-and-addressing.md) |
 | <xref:TreeDataGrid.Abstractions.RowDropPosition> | `TreeDataGrid.Abstractions` | Enum | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
 | <xref:TreeDataGrid.Abstractions.RowMoveEffects> | `TreeDataGrid.Abstractions` | Enum | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
+| <xref:TreeDataGrid.Abstractions.SortDescription> | `TreeDataGrid.Abstractions` | Struct | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
 | <xref:TreeDataGrid.Abstractions.TreeDataGridItemsSourceView> | `TreeDataGrid.Abstractions` | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
 | <xref:TreeDataGrid.Abstractions.TreeDataGridItemsSourceView`1> | `TreeDataGrid.Abstractions` | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
 | <xref:TreeDataGrid.Abstractions.Models.AnonymousSortableRows`1> | `TreeDataGrid.Abstractions.Models` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |

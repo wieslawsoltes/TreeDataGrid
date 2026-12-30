@@ -28,14 +28,26 @@ At runtime presenters:
 
 `BringIntoView(index)` can realize a non-visible target temporarily to force accurate scroll positioning.
 
-## Two-Pass Measurement
+## Two-Pass Measurement and Steady-State Scroll Fast Paths
 
-Column presenters can run two measure passes:
+Column presenters can run two measure passes when column widths change:
 
 - pass 1: natural size discovery
 - pass 2: constrained final width after column width commit
 
-This is important for star/auto sizing and avoids layout drift between headers and cells.
+During steady-state vertical scrolling when committed column widths have not changed, `ColumnListBase<TColumn>.CommitActualWidths` skips redundant invalidation and layout passes with zero allocations.
+
+## High-Density Cell Recycling Optimizations
+
+For large flat and hierarchical datasets, built-in presenters and cell controls apply several fast paths to eliminate allocation and binding churn while scrolling:
+
+- **`TreeDataGridTemplateCell`:** manages `PART_ContentPresenter` directly when `ContentTemplate` is unchanged across rebinds—updating `Child.DataContext` in place instead of tearing down/rebuilding the template child, removing per-cell `TemplateBinding` overhead, and avoiding intermediate `null` `DataContext` cascades during `RebindRealizedCells`. Full fallback remains active when templates switch, content is a raw `Control`, or the cell enters `:editing`.
+- **`TreeDataGridTextCell`:** updates the managed `PART_TextBlock` directly for read-only cells without per-property `TemplateBinding` subscriptions and skips `PART_Edit` template lookup until editing begins.
+- **`TreeDataGridCell`:** tracks synchronous same-column rebinds (`IsRebinding`) so `CellClasses` and `CellTheme` stay intact without repeated string splitting or class-list churn.
+- **`TreeDataGridCellsPresenter`:** caches the owning `TreeDataGrid` and parent `TreeDataGridRowsPresenter` references on attachment instead of walking visual ancestors per cell, and hoists selection model lookup outside `RebindRealizedCells` loops.
+- **`TreeDataGridRow`:** defers `DataContext = null` on transient recycle (`Unrealize()`) until final pool retirement or detachment (`FinalizeUnrealize()` / `UnrealizeOnItemRemoved()`), avoiding wasted binding detach/reattach cycles when a row is immediately reused.
+
+See `benchmarks/TreeDataGrid.A.Benchmarks/HighDensityScrollingBenchmarks.cs` for steady-state scrolling benchmark coverage across mixed text, checkbox, and template columns.
 
 ## Practical Optimization Rules
 

@@ -1,0 +1,194 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:m="using:TreeDataGridDemo.Models"
+             xmlns:vm="using:TreeDataGridDemo.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="1040"
+             d:DesignHeight="640"
+             x:Class="TreeDataGridDemo.Views.DeclarativeShowcasePage"
+             x:CompileBindings="True"
+             x:DataType="vm:DeclarativeShowcasePageViewModel">
+  <DockPanel Margin="8">
+    <Border DockPanel.Dock="Bottom"
+            Padding="8 6"
+            Margin="0 8 0 0"
+            CornerRadius="4"
+            Background="#14808080">
+      <StackPanel Spacing="2">
+        <TextBlock Text="{Binding SelectionSummary}" FontWeight="SemiBold"/>
+        <TextBlock Text="{Binding LastSortLog}" FontSize="12"/>
+        <TextBlock Text="{Binding LastActivationLog}" FontSize="12"/>
+        <TextBlock Classes="realized-count" FontSize="11" Opacity="0.75"/>
+      </StackPanel>
+    </Border>
+
+    <ScrollViewer DockPanel.Dock="Right" Width="250" Margin="8 0 0 0">
+      <StackPanel Spacing="6">
+        <TextBlock Text="Filter &amp; Selection (#38)" FontWeight="SemiBold"/>
+        <TextBox PlaceholderText="Filter title, owner, category…"
+                 Text="{Binding FilterText}"/>
+        <Button Content="Select Top 3 (Two-Way)" Click="SelectTopThreeClick"/>
+
+        <Separator Margin="0 4"/>
+        <TextBlock Text="Columns &amp; Layout (#35, #40)" FontWeight="SemiBold"/>
+        <CheckBox Content="Show Category Column" IsChecked="{Binding ShowCategoryColumn}"/>
+        <Button Content="Toggle Owner Header" Click="ToggleOwnerHeaderClick"/>
+        <CheckBox Content="Null ItemsSource (Keep Headers)" IsChecked="{Binding UseEmptyItemsSource}"/>
+        <TextBlock Text="Column Fitting Mode:" FontSize="12"/>
+        <ComboBox ItemsSource="{Binding ColumnFittingModes}"
+                  SelectedItem="{Binding ColumnFittingMode}"
+                  HorizontalAlignment="Stretch"/>
+
+        <Separator Margin="0 4"/>
+        <TextBlock Text="Sorting (#36, #37)" FontWeight="SemiBold"/>
+        <CheckBox Content="Tri-State Sorting" IsChecked="{Binding AllowTriStateSorting}"/>
+        <CheckBox Content="Cancel ColumnSorting Event" IsChecked="{Binding BlockSorting}"/>
+        <Button Content="Clear Sort (or Ctrl/Cmd+Click)" Click="ClearSortClick"/>
+
+        <Separator Margin="0 4"/>
+        <TextBlock Text="Navigation (#39)" FontWeight="SemiBold"/>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <Button Content="Scroll #1" Click="ScrollToFirstClick"/>
+          <Button Content="Scroll #200" Click="ScrollToItem200Click"/>
+        </StackPanel>
+
+        <Separator Margin="0 4"/>
+        <TextBlock Text="Theme &amp; Visuals (#42)" FontWeight="SemiBold"/>
+        <CheckBox Content="Alternating Rows" IsChecked="{Binding AreAlternatingRowsEnabled}"/>
+        <CheckBox Content="Selection Highlight" IsChecked="{Binding ShowSelectionHighlight}"/>
+        <TextBlock Text="Gridlines Visibility:" FontSize="12"/>
+        <ComboBox ItemsSource="{Binding GridLinesVisibilities}"
+                  SelectedItem="{Binding GridLinesVisibility}"
+                  HorizontalAlignment="Stretch"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <TreeDataGrid Name="ShowcaseGrid"
+                  ItemsSource="{Binding ItemsSource}"
+                  SelectionMode="Row,Multiple"
+                  SelectedItem="{Binding SelectedTask, Mode=TwoWay}"
+                  SelectedItems="{Binding SelectedTasks}"
+                  CanUserSortColumns="True"
+                  CanUserResetSort="True"
+                  AllowTriStateSorting="{Binding AllowTriStateSorting}"
+                  ColumnFittingMode="{Binding ColumnFittingMode}"
+                  GridLinesVisibility="{Binding GridLinesVisibility}"
+                  AreAlternatingRowsEnabled="{Binding AreAlternatingRowsEnabled}"
+                  ShowSelectionHighlight="{Binding ShowSelectionHighlight}"
+                  RowActivationGestures="DoubleTap,Enter"
+                  RowActivationCommand="{Binding RowActivationCommand}"
+                  ColumnSorting="ShowcaseGrid_ColumnSorting">
+      <TreeDataGrid.Styles>
+        <Style Selector=":is(TreeDataGridCell).owner-cell">
+          <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector=":is(TreeDataGridCell).numeric-cell">
+          <Setter Property="FontFamily" Value="Consolas, Menlo, monospace"/>
+        </Style>
+      </TreeDataGrid.Styles>
+
+      <TreeDataGrid.SortDescriptions>
+        <TreeDataGridSortDescription SortMemberPath="IsPinned" Direction="Descending"/>
+        <TreeDataGridSortDescription SortMemberPath="Title" Direction="Ascending"/>
+      </TreeDataGrid.SortDescriptions>
+
+      <TreeDataGridRowNumberColumn Header="#" Width="48"/>
+
+      <TreeDataGridCheckBoxColumn Header="Pin"
+                                  Width="64"
+                                  Binding="{CompiledBinding IsPinned, DataType={x:Type m:ShowcaseTaskItem}}"
+                                  SortMemberPath="IsPinned"/>
+
+      <TreeDataGridTextColumn Header="Title"
+                              Width="2*"
+                              MinWidth="140"
+                              IsReadOnly="True"
+                              Binding="{CompiledBinding Title, DataType={x:Type m:ShowcaseTaskItem}}"/>
+
+      <TreeDataGridTextColumn Header="{Binding OwnerColumnHeader}"
+                              Width="*"
+                              MinWidth="96"
+                              IsReadOnly="True"
+                              AutomationProperties.AutomationId="ShowcaseOwnerColumn"
+                              CellClasses="owner-cell"
+                              Binding="{CompiledBinding Owner, DataType={x:Type m:ShowcaseTaskItem}}"/>
+
+      <TreeDataGridTemplateColumn Header="Category"
+                                  Width="126"
+                                  MinWidth="84"
+                                  IsVisible="{Binding ShowCategoryColumn}"
+                                  SortMemberPath="Category.Name"
+                                  TextSearchBinding="{CompiledBinding Category.Name, DataType={x:Type m:ShowcaseTaskItem}}">
+        <TreeDataGridTemplateColumn.HeaderTemplate>
+          <DataTemplate x:DataType="x:String">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <TextBlock Text="★" Foreground="#D9822B"/>
+              <TextBlock Text="{Binding}" FontWeight="SemiBold"/>
+            </StackPanel>
+          </DataTemplate>
+        </TreeDataGridTemplateColumn.HeaderTemplate>
+        <TreeDataGridTemplateColumn.CellTemplate>
+          <DataTemplate x:DataType="m:ShowcaseTaskItem">
+            <Border Background="#204088C5"
+                    CornerRadius="10"
+                    Padding="8 2"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center">
+              <TextBlock Text="{Binding Category.Name}" FontSize="12"/>
+            </Border>
+          </DataTemplate>
+        </TreeDataGridTemplateColumn.CellTemplate>
+      </TreeDataGridTemplateColumn>
+
+      <TreeDataGridTemplateColumn Header="Progress Bar"
+                                  Width="132"
+                                  MinWidth="90"
+                                  SortMemberPath="Progress">
+        <TreeDataGridTemplateColumn.CellTemplate>
+          <DataTemplate x:DataType="m:ShowcaseTaskItem">
+            <ProgressBar Minimum="0"
+                         Maximum="100"
+                         Value="{Binding Progress}"
+                         Height="10"
+                         Margin="4 0"
+                         VerticalAlignment="Center"/>
+          </DataTemplate>
+        </TreeDataGridTemplateColumn.CellTemplate>
+      </TreeDataGridTemplateColumn>
+
+      <TreeDataGridTextColumn Header="Progress %"
+                              Width="92"
+                              MinWidth="70"
+                              IsReadOnly="True"
+                              CellClasses="numeric-cell"
+                              StringFormat="{}{0}%"
+                              SortMemberPath="Progress"
+                              Binding="{CompiledBinding Progress, DataType={x:Type m:ShowcaseTaskItem}}"/>
+
+      <TreeDataGridTemplateColumn Header="Actions"
+                                  Width="112"
+                                  MinWidth="92"
+                                  CanUserSortColumn="False">
+        <TreeDataGridTemplateColumn.CellTemplate>
+          <DataTemplate x:DataType="m:ShowcaseTaskItem">
+            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+              <Button Content="Pin"
+                      Padding="6 2"
+                      FontSize="11"
+                      Click="TogglePinRowButtonClick"/>
+              <Border TreeDataGrid.IgnoreRowActivation="True"
+                      Background="#18808080"
+                      CornerRadius="4"
+                      Padding="4 2"
+                      ToolTip.Tip="IgnoreRowActivation=True">
+                <TextBlock Text="Safe" FontSize="10"/>
+              </Border>
+            </StackPanel>
+          </DataTemplate>
+        </TreeDataGridTemplateColumn.CellTemplate>
+      </TreeDataGridTemplateColumn>
+    </TreeDataGrid>
+  </DockPanel>
+</UserControl>

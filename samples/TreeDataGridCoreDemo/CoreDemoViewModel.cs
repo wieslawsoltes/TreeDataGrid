@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -27,6 +28,7 @@ internal sealed class CoreDemoViewModel : ReactiveObject
     private string _filesStatus = "";
     private string _findStatus = "No country selected.";
     private string _wikipediaStatus = "Loading Wikipedia's On This Day feed…";
+    private string _showcaseStatus = "Multi-sort applied: Region ASC, Population DESC (SortMemberPath).";
     private bool _filesFlat;
     private readonly Core.HierarchicalTreeDataGridSource<FileTreeNodeModel> _fileTreeSource;
     private Core.FlatTreeDataGridSource<FileTreeNodeModel>? _fileFlatSource;
@@ -64,6 +66,7 @@ internal sealed class CoreDemoViewModel : ReactiveObject
         PeopleSource = CreatePeopleSource();
         TemplateSource = CreateTemplateSource();
         TemplateOptions = CreateTemplateOptions();
+        ShowcaseSource = CreateShowcaseSource(_visibleCountries);
         CountryStatus = $"{_visibleCountries.Count} rows through global::TreeDataGrid.Abstractions";
     }
 
@@ -84,6 +87,7 @@ internal sealed class CoreDemoViewModel : ReactiveObject
     public Core.HierarchicalTreeDataGridSource<DemoPerson> PeopleSource { get; }
     public Core.FlatTreeDataGridSource<DemoTemplateItem> TemplateSource { get; }
     public TreeDataGridPresentationOptions<DemoTemplateItem> TemplateOptions { get; }
+    public Core.FlatTreeDataGridSource<Country> ShowcaseSource { get; }
     public Task LoadingTask { get; }
 
     public bool FilesFlat
@@ -122,6 +126,28 @@ internal sealed class CoreDemoViewModel : ReactiveObject
     {
         get => _wikipediaStatus;
         private set => this.RaiseAndSetIfChanged(ref _wikipediaStatus, value);
+    }
+
+    public string ShowcaseStatus
+    {
+        get => _showcaseStatus;
+        set => this.RaiseAndSetIfChanged(ref _showcaseStatus, value);
+    }
+
+    public void ApplyShowcaseMultiSort()
+    {
+        ShowcaseSource.SortBy(new[]
+        {
+            new Core.SortDescription("Region", ListSortDirection.Ascending),
+            new Core.SortDescription("Population", ListSortDirection.Descending),
+        });
+        ShowcaseStatus = "Multi-sort applied: Region ASC, Population DESC.";
+    }
+
+    public void ClearShowcaseSort()
+    {
+        ShowcaseSource.ClearSort();
+        ShowcaseStatus = "Sort cleared via ITreeDataGridSource.ClearSort().";
     }
 
     public void ApplyCountryFilter(string? text)
@@ -178,6 +204,31 @@ internal sealed class CoreDemoViewModel : ReactiveObject
         source.Columns.Add(new CoreModels.TextColumn<Country, int>("GDP", x => x.GDP,
             new Core.GridLength(1, Core.GridUnitType.Star)));
         source.RowSelection!.SingleSelect = false;
+        return source;
+    }
+
+    private static Core.FlatTreeDataGridSource<Country> CreateShowcaseSource(IEnumerable<Country> items)
+    {
+        var source = new Core.FlatTreeDataGridSource<Country>(items);
+        source.Columns.Add(new CoreModels.TextColumn<Country, string?>("Country", x => x.Name,
+            new Core.GridLength(2, Core.GridUnitType.Star),
+            new CoreModels.ColumnOptions<Country> { SortMemberPath = "Name" }));
+        source.Columns.Add(new CoreModels.TextColumn<Country, string>("Region", x => x.Region,
+            new Core.GridLength(2, Core.GridUnitType.Star),
+            new CoreModels.ColumnOptions<Country> { SortMemberPath = "Region" }));
+        source.Columns.Add(new CoreModels.TextColumn<Country, int>("Population", x => x.Population,
+            new Core.GridLength(1, Core.GridUnitType.Star),
+            new CoreModels.ColumnOptions<Country> { SortMemberPath = "Population", AllowTriStateSorting = true }));
+        source.Columns.Add(new CoreModels.TextColumn<Country, int>("Area", x => x.Area,
+            new Core.GridLength(1, Core.GridUnitType.Star),
+            new CoreModels.ColumnOptions<Country> { SortMemberPath = "Area" }));
+        source.RowSelection!.SingleSelect = false;
+        source.RowSelection.PreserveSelectionOnSourceReset = true;
+        source.SortBy(new[]
+        {
+            new Core.SortDescription("Region", ListSortDirection.Ascending),
+            new Core.SortDescription("Population", ListSortDirection.Descending),
+        });
         return source;
     }
 

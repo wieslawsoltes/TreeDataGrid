@@ -24,7 +24,14 @@ public FlatTreeDataGridSource<Person> People { get; } = new(people)
 };
 ```
 
-Flat and hierarchical sources own items, sorting, row index paths, selection and expansion. Columns contain visibility, order, requested sizes, presentation keys, comparisons and accessors. VirtualGrid retains its existing grouping, sorting and keyed selection engine and supplies its projected rows to a Core flat source with TreeDataGrid selection disabled.
+Flat and hierarchical sources own items, sorting, row index paths, selection and expansion. Columns contain visibility, order, requested sizes, presentation keys, comparisons, `SortMemberPath`, `AllowTriStateSorting`, `AutomationId`, and accessors. Both sources expose:
+
+- `SortBy(IReadOnlyList<SortDescription>)` for multi-column primary/secondary sorting and `ClearSort()` to restore natural source order
+- `SortMemberPath` cached property-path comparison (including nested dotted paths like `"Category.Name"`) and shared-path `SortDirection` synchronization across sibling columns
+- `FindModelIndex(object?)` for model lookup across flat and hierarchical sources (including collapsed descendants), and `IRows.FindRowIndex(object?)` for lookup among currently displayed rows
+- `PreserveSelectionOnSourceReset` on `TreeSelectionModelBase<T>` so surviving selected items stay selected across `CollectionChangedAction.Reset` / filter updates
+
+VirtualGrid retains its existing grouping, sorting and keyed selection engine and supplies its projected rows to a Core flat source with TreeDataGrid selection disabled.
 
 `ValueColumn<TModel, TValue>.FromDelegate` accepts an existing accessor without building or compiling an expression. Its default view binding observes `INotifyPropertyChanged` on the row model; expression-based columns also support observation through nested property paths. Generated consumers such as VirtualGrid can retain their compiled delegates.
 
@@ -93,7 +100,7 @@ auto min/max constraints require natural-width measurement.
 
 ## Complete Core sample
 
-`samples/TreeDataGridCoreDemo` mirrors the full demo catalog while using `TreeDataGrid.Model` and Core sources/columns exclusively. It source-links the legacy demo's common country, file-system, Wikipedia, and drag/drop models, keeping Avalonia templates in `TreeDataGridPresentationOptions`. Its headless test verifies all eight grids avoid the legacy `Source` path and captures Countries and nested People renderings.
+`samples/TreeDataGridCoreDemo` mirrors the full demo catalog while using `TreeDataGrid.Model` and Core sources/columns exclusively, including a **Multi-Sort & Features** tab exercising `SortMemberPath`, `SortBy(IReadOnlyList<SortDescription>)`, `ClearSort()`, `PreserveSelectionOnSourceReset`, `FindModelIndex`, `ScrollIntoView`, `AreAlternatingRowsEnabled`, `GridLinesVisibility`, and `ColumnFittingMode`. It source-links the legacy demo's common country, file-system, Wikipedia, and drag/drop models, keeping Avalonia templates in `TreeDataGridPresentationOptions`. Its headless test verifies all nine grids avoid the legacy `Source` path and captures Countries and nested People renderings.
 
 ## Validation
 

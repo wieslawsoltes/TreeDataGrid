@@ -26,12 +26,37 @@ grid.CellValueChanged += (_, e) =>
 };
 ```
 
-## Row Lifecycle Events
+## Row Lifecycle, Row Indexing, and Transient Classes
 
 - `RowPrepared`
 - `RowClearing`
 
-Useful for row-level instrumentation.
+Each realized `TreeDataGridRow` exposes:
+
+- `RowIndex`: zero-based displayed row index (`DirectProperty<TreeDataGridRow, int>`)
+- `DisplayIndex`: one-based displayed row index (`RowIndex + 1`, useful for row numbering)
+- `AddTransientClass`, `SetTransientClass`, and `ClearTransientClasses`: attach per-row styling classes during `RowPrepared` that are automatically cleared when the row is recycled
+
+## Row Activation and Interactive Cell Tap Isolation
+
+React to row double-click, single tap, Enter key, or keyboard navigation without custom pointer handlers:
+
+```xml
+<TreeDataGrid ItemsSource="{Binding Tasks}"
+              RowActivationGestures="DoubleTap,Enter"
+              RowActivationCommand="{Binding OpenTaskCommand}"
+              RowActivated="OnRowActivated"/>
+```
+
+- `RowActivationGestures` (`TreeDataGridRowActivationGestures`): flags enum combining `None`, `Tap`, `DoubleTap`, `Enter`, `KeyboardNavigation`, and `Default` (`DoubleTap | Enter`).
+- `RowActivated` (`TreeDataGridRowActivatedEventArgs`): exposes `Row`, `RowIndex`, `ModelIndexPath`, `Model`, and `Trigger` (`TreeDataGridRowActivationTrigger`).
+- `RowActivationCommand`: executes with the activated row model when `CanExecute` returns `true` and `RowActivated` was not marked `Handled`.
+- **Interactive cell tap isolation:** pointer taps inside interactive descendants (`Button`, `CheckBox`, `ToggleButton`, `TextBox`, `ComboBox`, `Slider`, etc.) or actively editing cells automatically avoid triggering `RowActivated`. Set the inheritable attached property `TreeDataGrid.IgnoreRowActivation="True"` on any custom interactive element inside a template cell to opt out of row activation as well.
+
+## Column Sorting Events and Commands
+
+- `ColumnSorting` (`TreeDataGridColumnSortingEventArgs`): cancelable routed event raised before built-in column sorting or `Ctrl/Cmd+Click` sort reset.
+- `SortCommand` and `ResetSortCommand`: delegate sorting/resetting to a ViewModel command.
 
 ## Selection Intercept Hook
 
@@ -82,8 +107,15 @@ if (grid.TryGetRow(10) is { } row)
 Common behavior toggles:
 
 - `CanUserSortColumns`
+- `CanUserResetSort`
+- `AllowTriStateSorting`
 - `CanUserResizeColumns`
+- `ColumnFittingMode`
 - `ShowColumnHeaders`
+- `AreAlternatingRowsEnabled`
+- `GridLinesVisibility`
+- `ShowSelectionHighlight`
+- `RowActivationGestures`
 - `AutoDragDropRows`
 
 ## Routed Events and Template Parts
@@ -107,6 +139,10 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 - <xref:TreeDataGrid.Controls.A.TreeDataGrid>
 - <xref:TreeDataGrid.Controls.A.TreeDataGridCellEventArgs>
 - <xref:TreeDataGrid.Controls.A.TreeDataGridRowEventArgs>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridRowActivatedEventArgs>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridRowActivationGestures>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridRowActivationTrigger>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridColumnSortingEventArgs>
 
 ## Related
 

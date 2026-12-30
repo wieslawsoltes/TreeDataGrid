@@ -55,7 +55,28 @@ if (Source.TryGetModelAt(new IndexPath(0, 1, 3), out var model))
 
 Use this for actions driven from saved `IndexPath` values.
 
-## Scroll to a Hierarchical Row
+## Scroll Into View
+
+`TreeDataGrid` exposes first-class `ScrollIntoView` overloads that work across `ItemsSource`, `Source`, and `Model` modes—even before the visual tree has completed its initial layout pass:
+
+```csharp
+// Scroll by model instance (automatically expands collapsed ancestors in hierarchical sources)
+grid.ScrollIntoView(targetItem, focusRow: true);
+
+// Scroll by model IndexPath
+grid.ScrollIntoView(new IndexPath(0, 1, 3), focusRow: false);
+
+// Scroll by displayed row index
+grid.ScrollIntoView(displayedRowIndex);
+```
+
+Key guarantees:
+
+- **Automatic ancestor expansion:** in hierarchical sources, `ScrollIntoView(item)` and `ScrollIntoView(IndexPath)` expand collapsed parent nodes on demand before computing the displayed row index.
+- **Deferred realization:** if `RowsPresenter` is not yet realized or `ItemsSource` is still populating, the latest request supersedes any earlier pending request and retries automatically once layout, rows, or visual-tree attachment completes.
+- **Safe focus behavior:** when `focusRow: true`, row focus is applied only if keyboard focus is already within the `TreeDataGrid` (preventing unwanted focus stealing from filter boxes or toolbars).
+
+Low-level presenter navigation remains available when you already have a displayed index:
 
 ```csharp
 var path = new IndexPath(0, 1, 3);

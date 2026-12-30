@@ -25,10 +25,11 @@ This framework-neutral namespace provides the primary data sources, indexing pri
 - [TreeDataGridItemsSourceView](xref:TreeDataGrid.Abstractions.TreeDataGridItemsSourceView)
 - [`TreeDataGridItemsSourceView<T>`](xref:TreeDataGrid.Abstractions.TreeDataGridItemsSourceView`1)
 
-### Row Move Contracts
+### Row Move and Sorting Contracts
 
 - [RowDropPosition](xref:TreeDataGrid.Abstractions.RowDropPosition)
 - [RowMoveEffects](xref:TreeDataGrid.Abstractions.RowMoveEffects)
+- [SortDescription](xref:TreeDataGrid.Abstractions.SortDescription)
 
 ## Complete Type Index
 
@@ -45,6 +46,7 @@ This framework-neutral namespace provides the primary data sources, indexing pri
 | <xref:TreeDataGrid.Abstractions.IndexPath> | Struct | [concepts/indexing-and-addressing.md](../concepts/indexing-and-addressing.md) |
 | <xref:TreeDataGrid.Abstractions.RowDropPosition> | Enum | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
 | <xref:TreeDataGrid.Abstractions.RowMoveEffects> | Enum | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
+| <xref:TreeDataGrid.Abstractions.SortDescription> | Struct | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
 | <xref:TreeDataGrid.Abstractions.TreeDataGridItemsSourceView> | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
 | <xref:TreeDataGrid.Abstractions.TreeDataGridItemsSourceView`1> | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
 

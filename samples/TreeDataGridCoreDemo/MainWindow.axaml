@@ -106,6 +106,23 @@
                         Model="{Binding TemplateSource}"/>
         </DockPanel>
       </TabItem>
+
+      <TabItem Header="Multi-Sort &amp; Features">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0 0 0 8">
+            <Button Content="Multi-Sort (Region + Pop)" Click="ApplyShowcaseMultiSort"/>
+            <Button Content="Clear Sort" Click="ClearShowcaseSort"/>
+            <Button Content="Scroll to Last" Click="ScrollShowcaseToLast"/>
+            <TextBlock VerticalAlignment="Center" Text="{Binding ShowcaseStatus}"/>
+          </StackPanel>
+          <TreeDataGrid Name="ShowcaseCoreGrid"
+                        Model="{Binding ShowcaseSource}"
+                        AreAlternatingRowsEnabled="True"
+                        GridLinesVisibility="Horizontal"
+                        ColumnFittingMode="FitToViewport"
+                        AllowTriStateSorting="True"/>
+        </DockPanel>
+      </TabItem>
     </TabControl>
   </DockPanel>
 </Window>

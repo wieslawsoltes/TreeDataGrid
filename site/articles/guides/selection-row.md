@@ -87,8 +87,12 @@ Base model events (advanced):
 
 From `TreeDataGrid` control:
 
-- `RowSelection` property returns active row selection model when in row mode
-- keyboard and pointer interactions route through selection interaction contract
+- `SelectedItem` and `SelectedItems` provide direct two-way bindings synchronized with the active row selection model (with re-entrancy guards and `INotifyCollectionChanged` tracking).
+- `Ctrl+A` (`Cmd+A` on macOS) selects all visible rows when `SingleSelect` is `false`.
+- `RowSelection` property returns the active row selection model when in row mode.
+- `PreserveSelectionOnSourceReset` on `TreeSelectionModelBase<T>` preserves surviving selected items across `SourceReset` / filter updates instead of dropping selection.
+- `ITreeDataGridSource.FindModelIndex(object?)` locates a model item across flat and hierarchical sources (including collapsed descendants), while `ITreeDataGridRows.FindRowIndex(object?)` locates an item among currently displayed rows.
+- keyboard and pointer interactions route through the selection interaction contract.
 
 ## Common Pitfalls
 
