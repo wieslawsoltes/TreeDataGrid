@@ -95,6 +95,11 @@ namespace TreeDataGrid.Controls.A.Presentation
                 _selection.Clear();
                 return;
             }
+            if (!CanSelectMultiple)
+            {
+                _selection.SelectedIndex = indexes[indexes.Count - 1].ToCore();
+                return;
+            }
             _selection.BeginBatchUpdate();
             try
             {

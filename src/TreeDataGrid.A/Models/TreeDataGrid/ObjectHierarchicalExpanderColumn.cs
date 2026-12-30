@@ -9,7 +9,7 @@ using TreeDataGrid.Controls.A.Experimental.Data;
 namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 {
     internal class ObjectHierarchicalExpanderColumn : NotifyingBase, IColumn<object>, IExpanderColumn<object>,
-        IUpdateColumnLayout, IColumnMeasurementOptions, IExpanderColumnInnerProvider, IColumnCellClassesProvider, IDisposable
+        IUpdateColumnLayout, IColumnMeasurementOptions, IExpanderColumnInnerProvider, IColumnCellClassesProvider, IAutoWidthProvider, IDisposable
     {
         private readonly IColumn<object> _inner;
         private readonly Func<object, IEnumerable<object>?> _childSelector;
@@ -82,6 +82,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         public IColumn<object> Inner => _inner;
         IColumn IExpanderColumnInnerProvider.InnerColumn => _inner;
         string[]? IColumnCellClassesProvider.ParsedCellClasses => (_inner as IColumnCellClassesProvider)?.ParsedCellClasses;
+        double IAutoWidthProvider.MeasuredAutoWidth => (_inner as IAutoWidthProvider)?.MeasuredAutoWidth ?? double.NaN;
 
         public void Dispose()
         {

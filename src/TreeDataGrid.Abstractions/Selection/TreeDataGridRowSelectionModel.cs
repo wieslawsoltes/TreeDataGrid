@@ -12,9 +12,6 @@ namespace TreeDataGrid.Abstractions.Selection
         public TreeDataGridRowSelectionModel(ITreeDataGridSource<TModel> source) : base(source.Items)
         {
             _source = source;
-            SelectionChanged += (_, _) => NotifyStateChanged();
-            IndexesChanged += (_, _) => NotifyStateChanged();
-            SourceReset += (_, _) => NotifyStateChanged();
         }
         private void NotifyStateChanged()
         {
@@ -23,6 +20,14 @@ namespace TreeDataGrid.Abstractions.Selection
             else
                 StateChanged?.Invoke(this, EventArgs.Empty);
         }
+        internal override void OnSelectionChangedCore() => NotifyStateChanged();
+        internal override void OnIndexesChangedCore()
+        {
+            if (Count > 0)
+                NotifyStateChanged();
+        }
+        internal override void OnSourceResetCore() => NotifyStateChanged();
+        internal override void OnSelectionReconciled() => NotifyStateChanged();
         protected override void OnSourceCollectionChangeFinished()
         {
             if (!_stateChanged)

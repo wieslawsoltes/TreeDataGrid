@@ -29,7 +29,10 @@ namespace TreeDataGrid.Controls.A
         {
             if (Model is null)
             {
-                UpdateActiveSource();
+                if (HasColumnDefinitions && _explicitSource is null)
+                    RebuildGeneratedSource();
+                else
+                    UpdateActiveSource();
                 return;
             }
             var oldSource = _source;
@@ -37,8 +40,14 @@ namespace TreeDataGrid.Controls.A
             _explicitSource = null;
             ReleaseGeneratedSource();
             if (oldSource is not null) RaisePropertyChanged(SourceProperty, oldSource, null);
-            SetPresentation(TreeDataGridPresentation.Create(Model, PresentationOptions));
-            ApplySelectionMode();
+            var presentation = TreeDataGridPresentation.Create(Model, PresentationOptions);
+            if (!_updatingSelectionMode && IsSet(SelectionModeProperty))
+            {
+                _updatingSelectionMode = true;
+                try { presentation.ApplySelectionMode(SelectionMode); }
+                finally { _updatingSelectionMode = false; }
+            }
+            SetPresentation(presentation);
         }
         private void ReleaseCorePresentation()
         {
@@ -72,7 +81,10 @@ namespace TreeDataGrid.Controls.A
             SelectionInteraction = presentation?.SelectionInteraction;
             SubscribeSourceEvents();
             SubscribeSelectionModel();
-            ReconcileSelectionOnPresentationChanged();
+            if (presentation is null && old is not null)
+                ClearSelectionPropertiesOnPresentationRemoved();
+            else
+                ReconcileSelectionOnPresentationChanged();
             OnPendingScrollContextChanged();
             RaisePropertyChanged(PresentationProperty, old, presentation);
             old?.Dispose();

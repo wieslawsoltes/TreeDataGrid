@@ -279,13 +279,24 @@ namespace TreeDataGrid.Controls.A
 
             if (_rows is not null)
             {
-                var visibleRowIndex = ((ITreeDataGridRows)_rows).FindRowIndex(model);
-                if (visibleRowIndex >= 0)
-                    return _rows.RowIndexToModelIndex(visibleRowIndex);
+                for (var i = 0; i < _rows.Count; ++i)
+                {
+                    if (ReferenceEquals(_rows[i].Model, model))
+                        return _rows.RowIndexToModelIndex(i);
+                }
             }
 
             if (TryFindModelPath(_itemsView, model, useReferenceEquality: true, out var refPath))
                 return refPath;
+
+            if (_rows is not null)
+            {
+                for (var i = 0; i < _rows.Count; ++i)
+                {
+                    if (Equals(_rows[i].Model, model))
+                        return _rows.RowIndexToModelIndex(i);
+                }
+            }
 
             if (TryFindModelPath(_itemsView, model, useReferenceEquality: false, out var eqPath))
                 return eqPath;

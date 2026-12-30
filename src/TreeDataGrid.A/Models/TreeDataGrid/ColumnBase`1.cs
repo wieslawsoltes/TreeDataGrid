@@ -22,7 +22,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     /// </summary>
     /// <typeparam name="TModel">The model type.</typeparam>
     public abstract class ColumnBase<TModel> : NotifyingBase, IColumn<TModel>, IUpdateColumnLayout,
-        IColumnMeasurementOptions, IColumnCellClassesProvider
+        IColumnMeasurementOptions, IColumnCellClassesProvider, IAutoWidthProvider
     {
         private double _actualWidth = double.NaN;
         private GridLength _width;
@@ -259,6 +259,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             Options.MaxWidth = maxWidth;
         }
 
+        double IAutoWidthProvider.MeasuredAutoWidth => _autoWidth;
         bool? IColumn.CanUserResize => Options.CanUserResizeColumn;
         double IUpdateColumnLayout.MinActualWidth => CoerceActualWidth(0);
         double IUpdateColumnLayout.MaxActualWidth => CoerceActualWidth(double.PositiveInfinity);
@@ -319,6 +320,9 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             ActualWidth = width;
             _starWidthWasConstrained = false;
 
+            if (double.IsNaN(oldWidth) && double.IsNaN(ActualWidth))
+                return false;
+
             return !DoubleUtils.AreClose(oldWidth, ActualWidth);
         }
 
@@ -328,6 +332,10 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             var oldWidth = ActualWidth;
             ActualWidth = width;
             _starWidthWasConstrained = false;
+
+            if (double.IsNaN(oldWidth) && double.IsNaN(ActualWidth))
+                return false;
+
             return !DoubleUtils.AreClose(oldWidth, ActualWidth);
         }
 

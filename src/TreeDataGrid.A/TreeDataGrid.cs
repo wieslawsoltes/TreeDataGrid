@@ -310,9 +310,20 @@ namespace TreeDataGrid.Controls.A
             {
                 if (!ReferenceEquals(_explicitSource, value) || Model is not null)
                 {
-                    if (Model is not null) SetCurrentValue(ModelProperty, null);
                     _explicitSource = value;
-                    UpdateActiveSource();
+                    if (value is not null)
+                        ReleaseGeneratedSource();
+
+                    if (Model is not null)
+                    {
+                        SetCurrentValue(ModelProperty, null);
+                        return;
+                    }
+
+                    if (value is null && HasColumnDefinitions)
+                        RebuildGeneratedSource();
+                    else
+                        UpdateActiveSource();
                 }
             }
         }
@@ -510,6 +521,9 @@ namespace TreeDataGrid.Controls.A
                 h1.ScrollChanged += OnHeaderScrollChanged;
             }
 
+            _lastEmptyHeaderState = false;
+            _lastEmptyHeaderViewportWidth = double.NaN;
+            SyncEmptyStateHeaderViewport();
             OnPendingScrollContextChanged();
         }
 
@@ -1300,6 +1314,9 @@ namespace TreeDataGrid.Controls.A
             {
                 Columns = _presentation?.Columns;
                 ApplyColumnFittingMode();
+                _lastEmptyHeaderState = false;
+                _lastEmptyHeaderViewportWidth = double.NaN;
+                SyncEmptyStateHeaderViewport();
                 RowsPresenter?.RecycleAllElements();
                 RowsPresenter?.InvalidateMeasure();
             }

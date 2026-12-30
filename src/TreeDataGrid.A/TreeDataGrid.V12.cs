@@ -45,6 +45,8 @@ namespace TreeDataGrid.Controls.A
         private bool _updatingSelectionMode;
         private bool _selectionModelEventsSubscribed;
         private bool _syncingSelection;
+        private bool _hasExternalSelectedItem;
+        private List<TreeDataGridSelectionChangedEventArgs>? _deferredSelectionChangedEvents;
         private bool _deferredSelectedItemsSyncPending;
         private bool _isUsingPlaceholderItems;
         private TreeDataGridColumns? _columnDefinitions;
@@ -52,7 +54,7 @@ namespace TreeDataGrid.Controls.A
         private List<TreeDataGridColumn>? _trackedColumnDefinitions;
         private Dictionary<TreeDataGridColumn, IColumn<object>>? _generatedColumnMap;
         private Dictionary<IColumn<object>, TreeDataGridColumn>? _reverseGeneratedColumnMap;
-        private Dictionary<TreeDataGridColumn, GridLength>? _userResizedWidths;
+        private Dictionary<TreeDataGridColumn, (GridLength Width, bool LockFit)>? _userResizedWidths;
         private Dictionary<TreeDataGridColumn, GridLength>? _lastConfiguredWidths;
         private List<TreeDataGridSortDescription>? _trackedSortDescriptions;
         private bool _applyingDefinitionWidth;
@@ -284,7 +286,8 @@ namespace TreeDataGrid.Controls.A
             definition.ApplyMetadataToColumn(liveColumn, e.Property);
 
             if (e.Property == TreeDataGridColumn.MinWidthProperty ||
-                e.Property == TreeDataGridColumn.MaxWidthProperty)
+                e.Property == TreeDataGridColumn.MaxWidthProperty ||
+                e.Property == TreeDataGridColumn.CanUserResizeProperty)
             {
                 (_generatedSource.Columns as ColumnListBase<IColumn<object>>)?.InvalidateColumnLayout();
             }
@@ -367,6 +370,13 @@ namespace TreeDataGrid.Controls.A
             {
                 var insertIndex = CalculateVisibleInsertIndex(definition, columns);
                 columns.Insert(insertIndex, liveColumn);
+                if (_userResizedWidths is not null &&
+                    _userResizedWidths.TryGetValue(definition, out var preserved) &&
+                    preserved.LockFit &&
+                    columns is IColumnFittingPolicy fittingPolicy)
+                {
+                    fittingPolicy.MarkUserResized(insertIndex);
+                }
                 if (_generatedSource is FlatTreeDataGridSource<object> flat)
                     flat.SyncColumnDirection(liveColumn);
                 else if (_generatedSource is HierarchicalTreeDataGridSource<object> hierarchical)
@@ -427,7 +437,16 @@ namespace TreeDataGrid.Controls.A
                 _reverseGeneratedColumnMap is not null &&
                 _reverseGeneratedColumnMap.TryGetValue(column, out var definition))
             {
-                (_userResizedWidths ??= new())[definition] = column.Width;
+                var isUserResized = _generatedSource is not null &&
+                    GetGeneratedColumnList(_generatedSource) is IColumnFittingPolicy fittingPolicy &&
+                    fittingPolicy.IsUserResized(column);
+
+                if (isUserResized)
+                    (_userResizedWidths ??= new())[definition] = (column.Width, true);
+                else if (column.Width.IsAbsolute)
+                    (_userResizedWidths ??= new())[definition] = (column.Width, false);
+                else
+                    _userResizedWidths?.Remove(definition);
             }
         }
 
@@ -576,13 +595,13 @@ namespace TreeDataGrid.Controls.A
 
                 var created = definition.CreateUntypedColumn();
 
-                var hasPreservedUserWidth = false;
+                var lockUserResized = false;
                 if (_userResizedWidths is not null &&
-                    _userResizedWidths.TryGetValue(definition, out var preservedWidth) &&
+                    _userResizedWidths.TryGetValue(definition, out var preserved) &&
                     created is IUpdateColumnLayout layout)
                 {
-                    layout.SetWidth(preservedWidth);
-                    hasPreservedUserWidth = true;
+                    layout.SetWidth(preserved.Width);
+                    lockUserResized = preserved.LockFit;
                 }
 
                 generatedMap[definition] = created;
@@ -594,7 +613,7 @@ namespace TreeDataGrid.Controls.A
                     if (created is IExpanderColumn<object>)
                         created.IsVisible = true;
                     targetColumns.Add(created);
-                    if (hasPreservedUserWidth && targetColumns is IColumnFittingPolicy fittingPolicy)
+                    if (lockUserResized && targetColumns is IColumnFittingPolicy fittingPolicy)
                         fittingPolicy.MarkUserResized(targetColumns.Count - 1);
                 }
             }
@@ -640,6 +659,13 @@ namespace TreeDataGrid.Controls.A
 
         private void OnNativeSelectionChanged(object? sender, TreeDataGridSelectionChangedEventArgs e)
         {
+            if (_syncingSelection)
+            {
+                if (_isAttachedToVisualTree)
+                    (_deferredSelectionChangedEvents ??= new()).Add(e);
+                return;
+            }
+
             SyncSelectionFromPresentation();
             if (_isAttachedToVisualTree) SelectionChanged?.Invoke(this, e);
         }
@@ -649,24 +675,7 @@ namespace TreeDataGrid.Controls.A
             if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection)
                 return;
 
-            if (_presentation.PreservesSelectionOnSourceReset)
-            {
-                SyncSelectionFromPresentation();
-                return;
-            }
-
-            if (IsSet(SelectedItemsProperty) && SelectedItems is { Count: > 0 })
-            {
-                ApplySelectedItemsToPresentation();
-            }
-            else if (IsSet(SelectedItemProperty) && SelectedItem is not null)
-            {
-                ApplySelectedItemToPresentation();
-            }
-            else
-            {
-                SyncSelectionFromPresentation();
-            }
+            SyncSelectionFromPresentation();
         }
 
         private void OnSelectedItemPropertyChanged()
@@ -674,6 +683,7 @@ namespace TreeDataGrid.Controls.A
             if (_syncingSelection)
                 return;
 
+            _hasExternalSelectedItem = IsSet(SelectedItemProperty);
             ApplySelectedItemToPresentation();
         }
 
@@ -688,7 +698,7 @@ namespace TreeDataGrid.Controls.A
             if (oldValue is null &&
                 newValue is { Count: 0 } &&
                 (_presentation?.SelectedItems is { Count: > 0 } ||
-                 (IsSet(SelectedItemProperty) && SelectedItem is not null)))
+                 (_hasExternalSelectedItem && SelectedItem is not null)))
             {
                 SyncSelectionFromPresentation();
                 return;
@@ -729,6 +739,31 @@ namespace TreeDataGrid.Controls.A
         private bool IsUsingPlaceholderItems =>
             _isUsingPlaceholderItems && Model is null && ReferenceEquals(_source, _generatedSource);
 
+        private void ClearSelectionPropertiesOnPresentationRemoved()
+        {
+            if (_syncingSelection || IsUsingPlaceholderItems)
+                return;
+
+            _syncingSelection = true;
+            try
+            {
+                if (SelectedItem is not null)
+                    SetCurrentValue(SelectedItemProperty, null);
+
+                if (SelectedItems is { Count: > 0 } target)
+                {
+                    if (!target.IsReadOnly && !target.IsFixedSize)
+                        target.Clear();
+                    else
+                        SetCurrentValue(SelectedItemsProperty, new List<object?>());
+                }
+            }
+            finally
+            {
+                _syncingSelection = false;
+            }
+        }
+
         private void ReconcileSelectionOnPresentationChanged()
         {
             if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection || IsUsingPlaceholderItems)
@@ -738,7 +773,7 @@ namespace TreeDataGrid.Controls.A
             {
                 ApplySelectedItemsToPresentation();
             }
-            else if (IsSet(SelectedItemProperty) && SelectedItem is not null)
+            else if (_hasExternalSelectedItem && SelectedItem is not null)
             {
                 ApplySelectedItemToPresentation();
             }
@@ -783,6 +818,8 @@ namespace TreeDataGrid.Controls.A
             {
                 _syncingSelection = false;
             }
+
+            FlushDeferredSelectionChangedEvents();
         }
 
         private void ApplySelectedItemsToPresentation(bool deferListWriteback = false)
@@ -825,6 +862,27 @@ namespace TreeDataGrid.Controls.A
             {
                 _syncingSelection = false;
             }
+
+            FlushDeferredSelectionChangedEvents();
+        }
+
+        private void FlushDeferredSelectionChangedEvents()
+        {
+            if (_deferredSelectionChangedEvents is null || _deferredSelectionChangedEvents.Count == 0)
+                return;
+
+            if (_deferredSelectionChangedEvents.Count == 1)
+            {
+                var single = _deferredSelectionChangedEvents[0];
+                _deferredSelectionChangedEvents.Clear();
+                SelectionChanged?.Invoke(this, single);
+                return;
+            }
+
+            var events = _deferredSelectionChangedEvents.ToArray();
+            _deferredSelectionChangedEvents.Clear();
+            for (var i = 0; i < events.Length; ++i)
+                SelectionChanged?.Invoke(this, events[i]);
         }
 
         private void ScheduleDeferredSelectedItemsSync()
@@ -842,7 +900,7 @@ namespace TreeDataGrid.Controls.A
 
         private void SyncSelectionFromPresentation()
         {
-            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection)
+            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection || IsUsingPlaceholderItems)
                 return;
 
             _syncingSelection = true;
@@ -1002,6 +1060,12 @@ namespace TreeDataGrid.Controls.A
 
         private void OnRowSelectionChanged(object? sender, TreeDataGridSelectionChangedEventArgs e)
         {
+            if (_syncingSelection)
+            {
+                (_deferredSelectionChangedEvents ??= new()).Add(e);
+                return;
+            }
+
             SyncSelectionFromPresentation();
             SelectionChanged?.Invoke(this, e);
         }

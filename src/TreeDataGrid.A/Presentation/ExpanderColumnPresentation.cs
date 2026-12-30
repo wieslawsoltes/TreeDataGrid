@@ -8,7 +8,7 @@ using Core = global::TreeDataGrid.Abstractions;
 namespace TreeDataGrid.Controls.A.Presentation
 {
     internal sealed class ExpanderColumnPresentation<T> : ICellColumn<T>, IUpdateColumnLayout,
-        IColumnMeasurementOptions, ITextSearchableColumn<T>, IExpanderColumnInnerProvider, IColumnCellClassesProvider, IDisposable where T : class
+        IColumnMeasurementOptions, ITextSearchableColumn<T>, IExpanderColumnInnerProvider, IColumnCellClassesProvider, IAutoWidthProvider, IDisposable where T : class
     {
         private readonly Core.Models.HierarchicalExpanderColumn<T> _model;
         private readonly ICellColumn<T> _inner;
@@ -37,6 +37,7 @@ namespace TreeDataGrid.Controls.A.Presentation
         public ListSortDirection? SortDirection { get => _inner.SortDirection; set => _inner.SortDirection = value; }
         IColumn IExpanderColumnInnerProvider.InnerColumn => _inner;
         string[]? IColumnCellClassesProvider.ParsedCellClasses => (_inner as IColumnCellClassesProvider)?.ParsedCellClasses;
+        double IAutoWidthProvider.MeasuredAutoWidth => (_inner as IAutoWidthProvider)?.MeasuredAutoWidth ?? double.NaN;
         public event PropertyChangedEventHandler? PropertyChanged { add => _inner.PropertyChanged += value; remove => _inner.PropertyChanged -= value; }
         public ICell CreateCell(Core.Models.IRow<T> row) => new CoreExpanderCell<T>(_inner.CreateCell(row), (Core.Models.IExpanderRow<T>)row,
             new ShowExpanderObservable<T>(_model.GetChildModels, _hasChildren, row.Model));

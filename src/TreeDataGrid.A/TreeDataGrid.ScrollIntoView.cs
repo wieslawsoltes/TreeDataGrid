@@ -128,10 +128,10 @@ namespace TreeDataGrid.Controls.A
             return null;
         }
 
-        private bool TryExecuteScrollRequest(PendingScrollRequest request, out Control? realized, out bool gridReadyAndPopulated)
+        private bool TryExecuteScrollRequest(PendingScrollRequest request, out Control? realized, out bool targetMissing)
         {
             realized = null;
-            gridReadyAndPopulated = false;
+            targetMissing = false;
 
             if (!_isAttachedToVisualTree ||
                 !IsEffectivelyVisible ||
@@ -150,8 +150,6 @@ namespace TreeDataGrid.Controls.A
             if (rows.Count == 0)
                 return false;
 
-            gridReadyAndPopulated = true;
-
             // Capture focus state BEFORE expanding/scrolling, because virtualized scrolling
             // can unrealize the previously focused row and clear FocusManager state.
             var hadFocusWithinGrid = false;
@@ -162,13 +160,17 @@ namespace TreeDataGrid.Controls.A
             var initialRowCount = rows.Count;
             var rowIndex = ResolveScrollRowIndex(request);
             if (rowIndex < 0 || rowIndex >= rows.Count)
+            {
+                targetMissing = true;
                 return false;
+            }
 
-            if (rows.Count != initialRowCount)
+            if (rows.Count != initialRowCount || presenter.RealizedElements.Count == 0)
             {
                 presenter.InvalidateMeasure();
-                if (IsMeasureValid && IsArrangeValid)
-                    UpdateLayout();
+                UpdateLayout();
+                if (rowIndex < 0 || rowIndex >= rows.Count)
+                    return false;
             }
 
             realized = presenter.BringIntoView(rowIndex);
@@ -201,9 +203,14 @@ namespace TreeDataGrid.Controls.A
                     return rows.ModelIndexToRowIndex(request.IndexPath);
 
                 case PendingScrollKind.Item:
-                    var visibleIndex = rows.FindRowIndex(request.Item);
-                    if (visibleIndex >= 0)
-                        return visibleIndex;
+                    if (request.Item is null)
+                        return -1;
+
+                    for (var i = 0; i < rows.Count; ++i)
+                    {
+                        if (ReferenceEquals(rows[i].Model, request.Item))
+                            return i;
+                    }
 
                     if (_presentation.IsHierarchical)
                     {
@@ -216,7 +223,7 @@ namespace TreeDataGrid.Controls.A
                         }
                     }
 
-                    return -1;
+                    return rows.FindRowIndex(request.Item);
 
                 default:
                     return -1;
@@ -358,12 +365,12 @@ namespace TreeDataGrid.Controls.A
                     return;
 
                 // Always execute the latest pending request (superseding older versions).
-                if (TryExecuteScrollRequest(request, out _, out var gridReadyAndPopulated))
+                if (TryExecuteScrollRequest(request, out _, out var targetMissing))
                 {
                     if (_pendingScrollRequest?.Version == request.Version)
                         ClearPendingScrollRequest();
                 }
-                else if (gridReadyAndPopulated && _pendingScrollRequest?.Version == request.Version)
+                else if (targetMissing && _pendingScrollRequest?.Version == request.Version)
                 {
                     // Grid is visible, laid out, and populated, yet target could not be resolved
                     // (e.g. item is absent or filtered out). Drop the pending request so we do not

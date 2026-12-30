@@ -11,7 +11,7 @@ using CoreModels = TreeDataGrid.Abstractions.Models;
 
 namespace TreeDataGrid.Controls.A.Presentation
 {
-    public abstract class CellColumnBase<TModel> : NotifyingBase, ICellColumn<TModel>, IColumnMeasurementOptions
+    public abstract class CellColumnBase<TModel> : NotifyingBase, ICellColumn<TModel>, IColumnMeasurementOptions, IAutoWidthProvider
     {
         private double _actualWidth = double.NaN;
         private GridLength _width;
@@ -52,6 +52,7 @@ namespace TreeDataGrid.Controls.A.Presentation
         }
         public object? Tag { get; set; }
 
+        double IAutoWidthProvider.MeasuredAutoWidth => _autoWidth;
         bool? IColumn.CanUserResize => Options.CanUserResizeColumn;
         double IUpdateColumnLayout.MinActualWidth => CoerceActualWidth(0);
         double IUpdateColumnLayout.MaxActualWidth => CoerceActualWidth(double.PositiveInfinity);
