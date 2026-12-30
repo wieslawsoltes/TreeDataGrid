@@ -9,7 +9,7 @@ Use cell selection when interactions should target individual cells rather than 
 ## Enable Cell Selection
 
 ```csharp
-using Avalonia.Controls.Selection;
+using TreeDataGrid.Controls.A.Selection;
 
 Source.Selection = new TreeDataGridCellSelectionModel<Person>(Source)
 {
@@ -92,11 +92,11 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Selection.ITreeDataGridCellSelectionModel`1>
-- <xref:Avalonia.Controls.Selection.ITreeDataGridCellSelectionModel>
-- <xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionChangedEventArgs`1>
-- <xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionChangedEventArgs>
-- <xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionModel`1>
+- <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridCellSelectionModel`1>
+- <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridCellSelectionModel>
+- <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionChangedEventArgs`1>
+- <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionChangedEventArgs>
+- <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionModel`1>
 
 ## Related
 

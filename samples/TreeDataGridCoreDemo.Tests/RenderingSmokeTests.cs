@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.LogicalTree;
@@ -12,6 +13,7 @@ using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using Xunit;
+using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 [assembly: AvaloniaTestApplication(typeof(TreeDataGridCoreDemo.Tests.TestApplication))]
 
@@ -24,7 +26,7 @@ public sealed class TestApplication : Application
         Styles.Add(new FluentTheme());
         Styles.Add(new StyleInclude(new Uri("avares://TreeDataGridCoreDemo.Tests/"))
         {
-            Source = new Uri("avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml")
+            Source = new Uri("avares://TreeDataGrid.A/Themes/Fluent.axaml")
         });
     }
 
@@ -50,7 +52,7 @@ public sealed class RenderingSmokeTests
             {
                 "CountriesGrid", "FindGrid", "VariableGrid", "FilesGrid",
                 "WikipediaGrid", "DragDropGrid", "PeopleGrid", "TemplateGrid"
-            }.Select(name => window.FindControl<TreeDataGrid>(name)!).ToArray();
+            }.Select(name => window.FindControl<TreeDataGridControl>(name)!).ToArray();
             Assert.Equal(8, grids.Length);
             Assert.All(grids, grid =>
             {

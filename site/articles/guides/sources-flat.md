@@ -22,8 +22,8 @@ Use hierarchical source when each row can expose child collections.
 
 ```csharp
 using System.Collections.ObjectModel;
-using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public class PeopleViewModel
 {
@@ -90,7 +90,7 @@ Source.RowSelection!.SingleSelect = false;
 Switch to cell selection:
 
 ```csharp
-using Avalonia.Controls.Selection;
+using TreeDataGrid.Controls.A.Selection;
 
 Source.Selection = new TreeDataGridCellSelectionModel<Person>(Source)
 {
@@ -153,9 +153,9 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.FlatTreeDataGridSource`1>
-- <xref:Avalonia.Controls.ITreeDataGridSource`1>
-- <xref:Avalonia.Controls.ITreeDataGridSource>
+- <xref:TreeDataGrid.Controls.A.FlatTreeDataGridSource`1>
+- <xref:TreeDataGrid.Controls.A.ITreeDataGridSource`1>
+- <xref:TreeDataGrid.Controls.A.ITreeDataGridSource>
 
 ## Related
 

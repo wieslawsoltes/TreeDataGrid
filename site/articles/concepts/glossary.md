@@ -22,25 +22,25 @@ A flags enum that controls how a cell enters edit mode, for example `F2`, `Tap`,
 
 ### Cell Model
 
-An object implementing [ICell](xref:Avalonia.Controls.Models.TreeDataGrid.ICell) (or specialized interfaces such as [ITextCell](xref:Avalonia.Controls.Models.TreeDataGrid.ITextCell) and [IExpanderCell](xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderCell)) representing a cell's data/edit state.
+An object implementing [ICell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ICell) (or specialized interfaces such as [ITextCell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextCell) and [IExpanderCell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCell)) representing a cell's data/edit state.
 
 ### `CellIndex`
 
-A struct that addresses a cell by `(ColumnIndex, RowIndex)` where `RowIndex` is an [IndexPath](xref:Avalonia.Controls.IndexPath).
+A struct that addresses a cell by `(ColumnIndex, RowIndex)` where `RowIndex` is an [IndexPath](xref:TreeDataGrid.Controls.A.IndexPath).
 
 ### Column Model
 
-An object implementing [IColumn](xref:Avalonia.Controls.Models.TreeDataGrid.IColumn), typically one of the built-in column types (`TextColumn`, `TemplateColumn`, `CheckBoxColumn`, `HierarchicalExpanderColumn`).
+An object implementing [IColumn](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn), typically one of the built-in column types (`TextColumn`, `TemplateColumn`, `CheckBoxColumn`, `HierarchicalExpanderColumn`).
 
 ## E
 
 ### Element Factory
 
-[TreeDataGridElementFactory](xref:Avalonia.Controls.Primitives.TreeDataGridElementFactory), responsible for creating and recycling row/cell/header controls.
+[TreeDataGridElementFactory](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory), responsible for creating and recycling row/cell/header controls.
 
 ### Expander Column
 
-A hierarchical column implementing [`IExpanderColumn<TModel>`](xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderColumn`1), usually [`HierarchicalExpanderColumn<TModel>`](xref:Avalonia.Controls.Models.TreeDataGrid.HierarchicalExpanderColumn`1), used to display expand/collapse affordances and navigate child models.
+A hierarchical column implementing [`IExpanderColumn<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderColumn`1), usually [`HierarchicalExpanderColumn<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalExpanderColumn`1), used to display expand/collapse affordances and navigate child models.
 
 ## I
 
@@ -50,7 +50,7 @@ A hierarchical model index path (for example `0`, `0,1`, `0,1,2`) used as the ca
 
 ### `ItemsSourceView`
 
-[TreeDataGridItemsSourceView](xref:Avalonia.Controls.TreeDataGridItemsSourceView) and [`TreeDataGridItemsSourceView<T>`](xref:Avalonia.Controls.TreeDataGridItemsSourceView`1), wrappers that normalize item collection access and notifications.
+[TreeDataGridItemsSourceView](xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView) and [`TreeDataGridItemsSourceView<T>`](xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView`1), wrappers that normalize item collection access and notifications.
 
 ## M
 
@@ -72,7 +72,7 @@ The process of materializing a visual control for a model row/cell/header in the
 
 ### Row Model
 
-An object implementing [IRow](xref:Avalonia.Controls.Models.TreeDataGrid.IRow), accessed through [IRows](xref:Avalonia.Controls.Models.TreeDataGrid.IRows).
+An object implementing [IRow](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow), accessed through [IRows](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRows).
 
 ### Row Index (Visible Index)
 
@@ -82,17 +82,17 @@ An `int` index into currently visible rows. It can differ from model index when 
 
 ### Selection Interaction
 
-The input-behavior adapter interface [ITreeDataGridSelectionInteraction](xref:Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction), used by `TreeDataGrid` to delegate keyboard/pointer/text selection handling.
+The input-behavior adapter interface [ITreeDataGridSelectionInteraction](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction), used by `TreeDataGrid` to delegate keyboard/pointer/text selection handling.
 
 ### Source
 
-A data source implementing [ITreeDataGridSource](xref:Avalonia.Controls.ITreeDataGridSource), typically [`FlatTreeDataGridSource<TModel>`](xref:Avalonia.Controls.FlatTreeDataGridSource`1) or [`HierarchicalTreeDataGridSource<TModel>`](xref:Avalonia.Controls.HierarchicalTreeDataGridSource`1).
+A data source implementing [ITreeDataGridSource](xref:TreeDataGrid.Controls.A.ITreeDataGridSource), typically [`FlatTreeDataGridSource<TModel>`](xref:TreeDataGrid.Controls.A.FlatTreeDataGridSource`1) or [`HierarchicalTreeDataGridSource<TModel>`](xref:TreeDataGrid.Controls.A.HierarchicalTreeDataGridSource`1).
 
 ## T
 
 ### Typed Binding
 
-Strongly typed binding APIs in `Avalonia.Experimental.Data*`, including [`TypedBinding<TIn>`](xref:Avalonia.Experimental.Data.TypedBinding`1) and [`TypedBinding<TIn,TOut>`](xref:Avalonia.Experimental.Data.TypedBinding`2).
+Strongly typed binding APIs in `TreeDataGrid.Controls.A.Experimental.Data*`, including [`TypedBinding<TIn>`](xref:TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`1) and [`TypedBinding<TIn,TOut>`](xref:TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`2).
 
 ## V
 
@@ -112,9 +112,9 @@ Fix: add the term and link it to the namespace reference article.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
-- <xref:Avalonia.Controls.IndexPath>
-- <xref:Avalonia.Controls.CellIndex>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.IndexPath>
+- <xref:TreeDataGrid.Controls.A.CellIndex>
 
 ## Related
 

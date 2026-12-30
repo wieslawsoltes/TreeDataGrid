@@ -64,13 +64,13 @@ Fix: validate geometry syntax and test with a known-good path first.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeader>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridExpanderCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridTextCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridCheckBoxCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridRow>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCheckBoxCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow>
 
 ## Related
 

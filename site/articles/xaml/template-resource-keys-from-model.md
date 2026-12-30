@@ -69,10 +69,10 @@ Fix: define the editing template key in scope or remove editing-key usage.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Models.TreeDataGrid.TemplateColumn`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.TemplateColumnOptions`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.TemplateCell>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumn`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumnOptions`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateCell>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell>
 
 ## Related
 

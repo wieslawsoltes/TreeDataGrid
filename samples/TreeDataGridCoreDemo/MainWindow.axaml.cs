@@ -1,11 +1,13 @@
 using System;
 using System.Linq;
 using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using TreeDataGridDemo.Models;
+using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 namespace TreeDataGridCoreDemo;
 
@@ -35,7 +37,7 @@ public sealed partial class MainWindow : Window
     private void AddCountry(object? sender, RoutedEventArgs e)
     {
         ViewModel.AddCountry();
-        var grid = this.FindControl<TreeDataGrid>("CountriesGrid");
+        var grid = this.FindControl<TreeDataGridControl>("CountriesGrid");
         Dispatcher.UIThread.Post(() =>
         {
             var last = ViewModel.CountriesSource.Rows.Count - 1;
@@ -66,7 +68,7 @@ public sealed partial class MainWindow : Window
             ? $"Model index {country.Name}: displayed Core row {index}"
             : $"{country.Name} is filtered out";
         if (index >= 0)
-            this.FindControl<TreeDataGrid>("FindGrid")?.RowsPresenter?.BringIntoView(index);
+            this.FindControl<TreeDataGridControl>("FindGrid")?.RowsPresenter?.BringIntoView(index);
     }
 
     private void BringCountryIntoView(object? sender, SelectionChangedEventArgs e)
@@ -78,7 +80,7 @@ public sealed partial class MainWindow : Window
         if (index >= 0)
         {
             Dispatcher.UIThread.Post(() =>
-                this.FindControl<TreeDataGrid>("VariableGrid")?.RowsPresenter?.BringIntoView(index),
+                this.FindControl<TreeDataGridControl>("VariableGrid")?.RowsPresenter?.BringIntoView(index),
                 DispatcherPriority.Loaded);
         }
     }

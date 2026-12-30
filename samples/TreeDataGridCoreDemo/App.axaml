@@ -3,6 +3,6 @@
              x:Class="TreeDataGridCoreDemo.App">
   <Application.Styles>
     <FluentTheme/>
-    <StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml"/>
+    <StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml"/>
   </Application.Styles>
 </Application>

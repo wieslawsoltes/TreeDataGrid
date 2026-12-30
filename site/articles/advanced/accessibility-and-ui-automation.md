@@ -14,11 +14,11 @@ Use this layer when you need:
 
 ## Automation Peer Namespace
 
-The public automation peer types live in [Namespace: Avalonia.Controls.Automation.Peers](../reference/namespace-automation-peers.md).
+The public automation peer types live in [Namespace: TreeDataGrid.Controls.A.Automation.Peers](../reference/namespace-automation-peers.md).
 
 ## Root Control Automation
 
-[TreeDataGridAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridAutomationPeer) represents the grid itself.
+[TreeDataGridAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridAutomationPeer) represents the grid itself.
 
 It exposes:
 
@@ -30,9 +30,9 @@ It exposes:
 
 Realized rows and cells expose dedicated peers:
 
-- [TreeDataGridRowAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridRowAutomationPeer)
-- [TreeDataGridCellAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridCellAutomationPeer)
-- [TreeDataGridCheckBoxCellAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer)
+- [TreeDataGridRowAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridRowAutomationPeer)
+- [TreeDataGridCellAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCellAutomationPeer)
+- [TreeDataGridCheckBoxCellAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer)
 
 These peers bridge TreeDataGrid concepts to standard automation patterns:
 
@@ -45,8 +45,8 @@ These peers bridge TreeDataGrid concepts to standard automation patterns:
 
 Column headers are surfaced separately:
 
-- [TreeDataGridColumnHeaderAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer)
-- [TreeDataGridColumnHeadersPresenterAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer)
+- [TreeDataGridColumnHeaderAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer)
+- [TreeDataGridColumnHeadersPresenterAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer)
 
 This keeps header navigation and sortable-column discovery visible to automation clients without mixing that behavior into row peers.
 
@@ -58,15 +58,15 @@ This keeps header navigation and sortable-column discovery visible to automation
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Automation.Peers.TreeDataGridAutomationPeer>
-- <xref:Avalonia.Controls.Automation.Peers.TreeDataGridRowAutomationPeer>
-- <xref:Avalonia.Controls.Automation.Peers.TreeDataGridCellAutomationPeer>
-- <xref:Avalonia.Controls.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer>
-- <xref:Avalonia.Controls.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer>
-- <xref:Avalonia.Controls.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer>
+- <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridAutomationPeer>
+- <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridRowAutomationPeer>
+- <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCellAutomationPeer>
+- <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer>
+- <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer>
+- <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer>
 
 ## Related
 
-- [Namespace: Avalonia.Controls.Automation.Peers](../reference/namespace-automation-peers.md)
+- [Namespace: TreeDataGrid.Controls.A.Automation.Peers](../reference/namespace-automation-peers.md)
 - [Guides: Events and User Interaction](../guides/events-and-user-interaction.md)
 - [Advanced: Diagnostics and Testing](diagnostics-and-testing.md)

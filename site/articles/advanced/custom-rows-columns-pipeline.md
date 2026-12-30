@@ -18,20 +18,20 @@ Typical reasons:
 
 ## Foundation Types
 
-- [NotifyingBase](xref:Avalonia.Controls.Models.NotifyingBase): lightweight property change base class.
-- [`NotifyingListBase<T>`](xref:Avalonia.Controls.Models.NotifyingListBase`1): notifying list with range helpers (`InsertRange`, `RemoveRange`, `Reset`).
-- [`ReadOnlyListBase<T>`](xref:Avalonia.Controls.Models.ReadOnlyListBase`1): base for read-only list adapters.
+- [NotifyingBase](xref:TreeDataGrid.Controls.A.Models.NotifyingBase): lightweight property change base class.
+- [`NotifyingListBase<T>`](xref:TreeDataGrid.Controls.A.Models.NotifyingListBase`1): notifying list with range helpers (`InsertRange`, `RemoveRange`, `Reset`).
+- [`ReadOnlyListBase<T>`](xref:TreeDataGrid.Controls.A.Models.ReadOnlyListBase`1): base for read-only list adapters.
 
 These are used heavily by row and column pipeline implementations.
 
 ## Row Pipeline Types
 
-- [`SortableRowsBase<TModel,TRow>`](xref:Avalonia.Controls.Models.TreeDataGrid.SortableRowsBase`2): reusable sorted/unsorted row collection core.
-- [`AnonymousSortableRows<TModel>`](xref:Avalonia.Controls.Models.TreeDataGrid.AnonymousSortableRows`1): allocation-light flat-row implementation used by [`FlatTreeDataGridSource<TModel>`](xref:Avalonia.Controls.FlatTreeDataGridSource`1).
+- [`SortableRowsBase<TModel,TRow>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.SortableRowsBase`2): reusable sorted/unsorted row collection core.
+- [`AnonymousSortableRows<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.AnonymousSortableRows`1): allocation-light flat-row implementation used by [`FlatTreeDataGridSource<TModel>`](xref:TreeDataGrid.Controls.A.FlatTreeDataGridSource`1).
 
 `SortableRowsBase` handles:
 
-- source tracking via [`TreeDataGridItemsSourceView<T>`](xref:Avalonia.Controls.TreeDataGridItemsSourceView`1)
+- source tracking via [`TreeDataGridItemsSourceView<T>`](xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView`1)
 - stable sorting map maintenance
 - index shift handling on collection changes
 
@@ -42,8 +42,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Avalonia.Controls;
-using Avalonia.Controls.Models;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 
 public sealed class PersonRow : NotifyingBase, IRow<Person>, IModelIndexableRow, IDisposable
 {
@@ -120,11 +121,11 @@ Cause: sorted and model indexes are mixed without conversion.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Models.NotifyingBase>
-- <xref:Avalonia.Controls.Models.NotifyingListBase`1>
-- <xref:Avalonia.Controls.Models.ReadOnlyListBase`1>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.SortableRowsBase`2>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.AnonymousSortableRows`1>
+- <xref:TreeDataGrid.Controls.A.Models.NotifyingBase>
+- <xref:TreeDataGrid.Controls.A.Models.NotifyingListBase`1>
+- <xref:TreeDataGrid.Controls.A.Models.ReadOnlyListBase`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.SortableRowsBase`2>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.AnonymousSortableRows`1>
 
 ## Related
 
@@ -132,4 +133,4 @@ Cause: sorted and model indexes are mixed without conversion.
 - [Sources Hierarchical](../guides/sources-hierarchical.md)
 - [Validation Snippets](../guides/validation-snippets.md)
 - [Namespace: Converters and Base Models](../reference/namespace-converters-and-models.md)
-- [Namespace: Avalonia.Controls.Models.TreeDataGrid](../reference/namespace-models-treedatagrid.md)
+- [Namespace: TreeDataGrid.Controls.A.Models.TreeDataGrid](../reference/namespace-models-treedatagrid.md)

@@ -13,7 +13,7 @@ This article explains the TreeDataGrid XAML patterns used in `samples/TreeDataGr
 ```xml
 <Application.Styles>
   <FluentTheme/>
-  <StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml"/>
+  <StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml"/>
 </Application.Styles>
 ```
 
@@ -96,10 +96,10 @@ Fix: add the keyed editing template or use the non-editing constructor path.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
-- <xref:Avalonia.Controls.Models.TreeDataGrid.TemplateColumn`1>
-- <xref:Avalonia.Controls.TreeDataGridRowDragStartedEventArgs>
-- <xref:Avalonia.Controls.TreeDataGridRowDragEventArgs>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumn`1>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridRowDragStartedEventArgs>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridRowDragEventArgs>
 
 ## Related
 

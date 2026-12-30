@@ -2,6 +2,7 @@
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
@@ -11,6 +12,7 @@ using Avalonia.VisualTree;
 using TreeDataGridDemo.Internal.TreeDataGrid;
 using TreeDataGridDemo.Models;
 using TreeDataGridDemo.ViewModels;
+using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 namespace TreeDataGridDemo
 {
@@ -36,7 +38,7 @@ namespace TreeDataGridDemo
 
         public void AddCountryClick(object sender, RoutedEventArgs e)
         {
-            var countries = this.FindControl<TreeDataGrid>("countries");
+            var countries = this.FindControl<TreeDataGridControl>("countries");
             var countryTextBox = this.FindControl<TextBox>("countryTextBox");
             var regionTextBox = this.FindControl<TextBox>("regionTextBox");
             var populationTextBox = this.FindControl<TextBox>("populationTextBox");
@@ -92,7 +94,7 @@ namespace TreeDataGridDemo
             if (textBlock is null)
                 return;
 
-            var currentSelection = (sender as TreeDataGrid)?.RowSelection?.SelectedItems.OfType<Person>().Select(x => x.Name).ToArray();
+            var currentSelection = (sender as TreeDataGridControl)?.RowSelection?.SelectedItems.OfType<Person>().Select(x => x.Name).ToArray();
 
             textBlock.Text = currentSelection is { Length: > 0 }
                 ? $"Selection: {string.Join(", ", currentSelection)}"
@@ -144,7 +146,7 @@ namespace TreeDataGridDemo
                 return;
             }
             var content = (Control)tabItem.Content!;
-            var treeDataGrid = content.GetLogicalDescendants().OfType<TreeDataGrid>().FirstOrDefault();
+            var treeDataGrid = content.GetLogicalDescendants().OfType<TreeDataGridControl>().FirstOrDefault();
             var textBlock = content.GetLogicalDescendants().OfType<TextBlock>()
                 .FirstOrDefault(x => x.Classes.Contains("realized-count"));
             var rows = treeDataGrid?.RowsPresenter;
@@ -158,7 +160,7 @@ namespace TreeDataGridDemo
 
         private void BringIntoViewNonUniformRows_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
-            var treeDataGrid = this.FindControl<TreeDataGrid>("bringIntoViewNonUniformRowsGrid");
+            var treeDataGrid = this.FindControl<TreeDataGridControl>("bringIntoViewNonUniformRowsGrid");
             if (treeDataGrid is null)
                 return;
 

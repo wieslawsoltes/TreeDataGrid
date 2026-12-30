@@ -5,8 +5,9 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Collections;
 using Avalonia.Controls;
-using Avalonia.Controls.Models;
-using Avalonia.Controls.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using Avalonia.Media;
 using TreeDataGridDemo.Models;
 

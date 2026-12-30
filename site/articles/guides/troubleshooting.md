@@ -27,7 +27,7 @@ Likely cause:
 
 Fix:
 
-- add `avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml` or `Generic.axaml`
+- add `avares://TreeDataGrid.A/Themes/Fluent.axaml` or `Generic.axaml`
 - ensure include is loaded before window containing `TreeDataGrid`
 
 ## Rows Do Not Appear
@@ -42,7 +42,7 @@ Fix:
 
 - bind `Source` and verify DataContext creation path
 - ensure at least one column exists
-- for hierarchical sources, include exactly one [`HierarchicalExpanderColumn<TModel>`](xref:Avalonia.Controls.Models.TreeDataGrid.HierarchicalExpanderColumn`1)
+- for hierarchical sources, include exactly one [`HierarchicalExpanderColumn<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalExpanderColumn`1)
 
 ## Selection Behaves Incorrectly
 
@@ -116,8 +116,8 @@ Fix:
 ## Helpful Validation Commands
 
 ```bash
-dotnet build Avalonia.Controls.TreeDataGrid.slnx -c Release
-dotnet test tests/Avalonia.Controls.TreeDataGrid.Tests/Avalonia.Controls.TreeDataGrid.Tests.csproj -c Release
+dotnet build TreeDataGrid.slnx -c Release
+dotnet test tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj -c Release
 ./check-docs.sh
 ```
 
@@ -133,9 +133,9 @@ Fix: validate using the snippets page and minimal source setup.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
-- <xref:Avalonia.Controls.ITreeDataGridSource>
-- <xref:Avalonia.Controls.IndexPath>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.ITreeDataGridSource>
+- <xref:TreeDataGrid.Controls.A.IndexPath>
 
 ## Related
 

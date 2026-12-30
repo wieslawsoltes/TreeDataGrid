@@ -11,132 +11,132 @@ This index tracks article-layer coverage for the complete public API surface.
 - public API types in package: `105`
 - public namespaces in package: `10`
 - shipped NuGet package: `TreeDataGrid`
-- runtime assembly: `Avalonia.Controls.TreeDataGrid.dll`
+- runtime assembly: `TreeDataGrid.A.dll`
 - target: each public type linked and mapped to at least one primary article
 
 ## Namespace Entry Points
 
 - [Package and Assembly](package-and-assembly.md)
-- [Namespace: Avalonia.Controls.Automation.Peers](namespace-automation-peers.md)
-- [Namespace: Avalonia.Controls](namespace-avalonia-controls.md)
-- [Namespace: Avalonia.Controls.Converters](namespace-converters.md)
-- [Namespace: Avalonia.Controls.Models](namespace-models.md)
-- [Namespace: Avalonia.Controls.Models.TreeDataGrid](namespace-models-treedatagrid.md)
-- [Namespace: Avalonia.Controls.Selection](namespace-selection.md)
-- [Namespace: Avalonia.Controls.Primitives](namespace-primitives.md)
-- [Namespace: Avalonia.Data.Core.Parsers](namespace-data-core-parsers.md)
-- [Namespace: Avalonia.Experimental.Data](namespace-experimental-data.md)
-- [Namespace: Avalonia.Experimental.Data.Core](namespace-experimental-data-core.md)
+- [Namespace: TreeDataGrid.Controls.A.Automation.Peers](namespace-automation-peers.md)
+- [Namespace: TreeDataGrid.Controls.A](namespace-controls-a.md)
+- [Namespace: TreeDataGrid.Controls.A.Converters](namespace-converters.md)
+- [Namespace: TreeDataGrid.Controls.A.Models](namespace-models.md)
+- [Namespace: TreeDataGrid.Controls.A.Models.TreeDataGrid](namespace-models-treedatagrid.md)
+- [Namespace: TreeDataGrid.Controls.A.Selection](namespace-selection.md)
+- [Namespace: TreeDataGrid.Controls.A.Primitives](namespace-primitives.md)
+- [Namespace: TreeDataGrid.Controls.A.Data.Core.Parsers](namespace-data-core-parsers.md)
+- [Namespace: TreeDataGrid.Controls.A.Experimental.Data](namespace-experimental-data.md)
+- [Namespace: TreeDataGrid.Controls.A.Experimental.Data.Core](namespace-experimental-data-core.md)
 
 ## Complete Public Type Mapping
 
 | Type | Namespace | Kind | Primary Article |
 |---|---|---|---|
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridAutomationPeer> | `Avalonia.Controls.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridCellAutomationPeer> | `Avalonia.Controls.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer> | `Avalonia.Controls.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer> | `Avalonia.Controls.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer> | `Avalonia.Controls.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridRowAutomationPeer> | `Avalonia.Controls.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.CellIndex> | `Avalonia.Controls` | Struct | [concepts/indexing-and-addressing.md](../concepts/indexing-and-addressing.md) |
-| <xref:Avalonia.Controls.Converters.IndentConverter> | `Avalonia.Controls.Converters` | Class | [guides/templates-and-styling.md](../guides/templates-and-styling.md) |
-| <xref:Avalonia.Controls.FlatTreeDataGridSource`1> | `Avalonia.Controls` | Class | [guides/sources-flat.md](../guides/sources-flat.md) |
-| <xref:Avalonia.Controls.HierarchicalTreeDataGridSource`1> | `Avalonia.Controls` | Class | [guides/sources-hierarchical.md](../guides/sources-hierarchical.md) |
-| <xref:Avalonia.Controls.ITreeDataGridSource`1> | `Avalonia.Controls` | Interface | [guides/sources-flat.md](../guides/sources-flat.md) |
-| <xref:Avalonia.Controls.ITreeDataGridSource> | `Avalonia.Controls` | Interface | [guides/sources-flat.md](../guides/sources-flat.md) |
-| <xref:Avalonia.Controls.IndexPath> | `Avalonia.Controls` | Struct | [concepts/indexing-and-addressing.md](../concepts/indexing-and-addressing.md) |
-| <xref:Avalonia.Controls.Models.NotifyingBase> | `Avalonia.Controls.Models` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
-| <xref:Avalonia.Controls.Models.NotifyingListBase`1> | `Avalonia.Controls.Models` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
-| <xref:Avalonia.Controls.Models.ReadOnlyListBase`1> | `Avalonia.Controls.Models` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.AnonymousSortableRows`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.BeginEditGestures> | `Avalonia.Controls.Models.TreeDataGrid` | Enum | [guides/editing-and-begin-edit-gestures.md](../guides/editing-and-begin-edit-gestures.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.CheckBoxCell> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.CheckBoxColumn`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/column-checkbox.md](../guides/column-checkbox.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.CheckBoxColumnOptions`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/column-checkbox.md](../guides/column-checkbox.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ColumnBase`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ColumnBase`2> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ColumnList`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ColumnOptions`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.DragInfo> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ExpanderCell`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.HierarchicalExpanderColumn`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/column-expander.md](../guides/column-expander.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.HierarchicalRow`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.HierarchicalRows`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ICell> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ICellOptions> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [guides/editing-and-begin-edit-gestures.md](../guides/editing-and-begin-edit-gestures.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IColumn`1> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IColumn> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IColumns> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IExpander> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderCell> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderColumn`1> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderRow`1> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderRowController`1> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IIndentedRow> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IModelIndexableRow> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IRow`1> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IRow> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IRows> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ITemplateCellOptions> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [guides/editing-and-begin-edit-gestures.md](../guides/editing-and-begin-edit-gestures.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ITextCell> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ITextCellOptions> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [guides/editing-and-begin-edit-gestures.md](../guides/editing-and-begin-edit-gestures.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.ITextSearchableColumn`1> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.IUpdateColumnLayout> | `Avalonia.Controls.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.RowEventArgs`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.RowEventArgs> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.SortableRowsBase`2> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.TemplateCell> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.TemplateColumn`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/column-template.md](../guides/column-template.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.TemplateColumnOptions`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/column-template.md](../guides/column-template.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.TextCell`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.TextColumn`2> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/column-text.md](../guides/column-text.md) |
-| <xref:Avalonia.Controls.Models.TreeDataGrid.TextColumnOptions`1> | `Avalonia.Controls.Models.TreeDataGrid` | Class | [guides/column-text.md](../guides/column-text.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridCell> | `Avalonia.Controls.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridCellsPresenter> | `Avalonia.Controls.Primitives` | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridCheckBoxCell> | `Avalonia.Controls.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeader> | `Avalonia.Controls.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeadersPresenter> | `Avalonia.Controls.Primitives` | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridColumnarPresenterBase`1> | `Avalonia.Controls.Primitives` | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridElementFactory> | `Avalonia.Controls.Primitives` | Class | [advanced/custom-element-factory.md](../advanced/custom-element-factory.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridExpanderCell> | `Avalonia.Controls.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridPresenterBase`1> | `Avalonia.Controls.Primitives` | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridRow> | `Avalonia.Controls.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridRowsPresenter> | `Avalonia.Controls.Primitives` | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell> | `Avalonia.Controls.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Primitives.TreeDataGridTextCell> | `Avalonia.Controls.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridCellSelectionModel`1> | `Avalonia.Controls.Selection` | Interface | [guides/selection-cell.md](../guides/selection-cell.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridCellSelectionModel> | `Avalonia.Controls.Selection` | Interface | [guides/selection-cell.md](../guides/selection-cell.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridColumnSelectionModel> | `Avalonia.Controls.Selection` | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridRowSelectionModel`1> | `Avalonia.Controls.Selection` | Interface | [guides/selection-row.md](../guides/selection-row.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridRowSelectionModel> | `Avalonia.Controls.Selection` | Interface | [guides/selection-row.md](../guides/selection-row.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridSelection> | `Avalonia.Controls.Selection` | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction> | `Avalonia.Controls.Selection` | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.ITreeSelectionModel> | `Avalonia.Controls.Selection` | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.SelectionNodeBase`1> | `Avalonia.Controls.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionChangedEventArgs`1> | `Avalonia.Controls.Selection` | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
-| <xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionChangedEventArgs> | `Avalonia.Controls.Selection` | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
-| <xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionModel`1> | `Avalonia.Controls.Selection` | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
-| <xref:Avalonia.Controls.Selection.TreeDataGridColumnSelectionModel> | `Avalonia.Controls.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeDataGridRowSelectionModel`1> | `Avalonia.Controls.Selection` | Class | [guides/selection-row.md](../guides/selection-row.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelBase`1.BatchUpdateOperation> | `Avalonia.Controls.Selection` | Struct | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelBase`1> | `Avalonia.Controls.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelIndexesChangedEventArgs> | `Avalonia.Controls.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs`1> | `Avalonia.Controls.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs> | `Avalonia.Controls.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelSourceResetEventArgs> | `Avalonia.Controls.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.TreeDataGrid> | `Avalonia.Controls` | Class | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
-| <xref:Avalonia.Controls.TreeDataGridCellEventArgs> | `Avalonia.Controls` | Class | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
-| <xref:Avalonia.Controls.TreeDataGridItemsSourceView`1> | `Avalonia.Controls` | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
-| <xref:Avalonia.Controls.TreeDataGridItemsSourceView> | `Avalonia.Controls` | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
-| <xref:Avalonia.Controls.TreeDataGridRowDragEventArgs> | `Avalonia.Controls` | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
-| <xref:Avalonia.Controls.TreeDataGridRowDragStartedEventArgs> | `Avalonia.Controls` | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
-| <xref:Avalonia.Controls.TreeDataGridRowDropPosition> | `Avalonia.Controls` | Enum | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
-| <xref:Avalonia.Controls.TreeDataGridRowEventArgs> | `Avalonia.Controls` | Class | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
-| <xref:Avalonia.Data.Core.Parsers.ExpressionChainVisitor`1> | `Avalonia.Data.Core.Parsers` | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
-| <xref:Avalonia.Experimental.Data.Core.LightweightObservableBase`1> | `Avalonia.Experimental.Data.Core` | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
-| <xref:Avalonia.Experimental.Data.Core.TypedBindingExpression`2> | `Avalonia.Experimental.Data.Core` | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
-| <xref:Avalonia.Experimental.Data.TypedBinding`1> | `Avalonia.Experimental.Data` | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
-| <xref:Avalonia.Experimental.Data.TypedBinding`2> | `Avalonia.Experimental.Data` | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridAutomationPeer> | `TreeDataGrid.Controls.A.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCellAutomationPeer> | `TreeDataGrid.Controls.A.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer> | `TreeDataGrid.Controls.A.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer> | `TreeDataGrid.Controls.A.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer> | `TreeDataGrid.Controls.A.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridRowAutomationPeer> | `TreeDataGrid.Controls.A.Automation.Peers` | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.CellIndex> | `TreeDataGrid.Controls.A` | Struct | [concepts/indexing-and-addressing.md](../concepts/indexing-and-addressing.md) |
+| <xref:TreeDataGrid.Controls.A.Converters.IndentConverter> | `TreeDataGrid.Controls.A.Converters` | Class | [guides/templates-and-styling.md](../guides/templates-and-styling.md) |
+| <xref:TreeDataGrid.Controls.A.FlatTreeDataGridSource`1> | `TreeDataGrid.Controls.A` | Class | [guides/sources-flat.md](../guides/sources-flat.md) |
+| <xref:TreeDataGrid.Controls.A.HierarchicalTreeDataGridSource`1> | `TreeDataGrid.Controls.A` | Class | [guides/sources-hierarchical.md](../guides/sources-hierarchical.md) |
+| <xref:TreeDataGrid.Controls.A.ITreeDataGridSource`1> | `TreeDataGrid.Controls.A` | Interface | [guides/sources-flat.md](../guides/sources-flat.md) |
+| <xref:TreeDataGrid.Controls.A.ITreeDataGridSource> | `TreeDataGrid.Controls.A` | Interface | [guides/sources-flat.md](../guides/sources-flat.md) |
+| <xref:TreeDataGrid.Controls.A.IndexPath> | `TreeDataGrid.Controls.A` | Struct | [concepts/indexing-and-addressing.md](../concepts/indexing-and-addressing.md) |
+| <xref:TreeDataGrid.Controls.A.Models.NotifyingBase> | `TreeDataGrid.Controls.A.Models` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
+| <xref:TreeDataGrid.Controls.A.Models.NotifyingListBase`1> | `TreeDataGrid.Controls.A.Models` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
+| <xref:TreeDataGrid.Controls.A.Models.ReadOnlyListBase`1> | `TreeDataGrid.Controls.A.Models` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.AnonymousSortableRows`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.BeginEditGestures> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Enum | [guides/editing-and-begin-edit-gestures.md](../guides/editing-and-begin-edit-gestures.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxCell> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxColumn`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/column-checkbox.md](../guides/column-checkbox.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxColumnOptions`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/column-checkbox.md](../guides/column-checkbox.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnBase`2> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnList`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnOptions`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.DragInfo> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ExpanderCell`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalExpanderColumn`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/column-expander.md](../guides/column-expander.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalRow`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalRows`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ICell> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ICellOptions> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [guides/editing-and-begin-edit-gestures.md](../guides/editing-and-begin-edit-gestures.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumns> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpander> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCell> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderColumn`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderRow`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderRowController`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IIndentedRow> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IModelIndexableRow> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRows> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITemplateCellOptions> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [guides/editing-and-begin-edit-gestures.md](../guides/editing-and-begin-edit-gestures.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextCell> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextCellOptions> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [guides/editing-and-begin-edit-gestures.md](../guides/editing-and-begin-edit-gestures.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ITextSearchableColumn`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IUpdateColumnLayout> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.SortableRowsBase`2> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateCell> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumn`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/column-template.md](../guides/column-template.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumnOptions`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/column-template.md](../guides/column-template.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TextCell`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TextColumn`2> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/column-text.md](../guides/column-text.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TextColumnOptions`1> | `TreeDataGrid.Controls.A.Models.TreeDataGrid` | Class | [guides/column-text.md](../guides/column-text.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCell> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCellsPresenter> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCheckBoxCell> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeadersPresenter> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnarPresenterBase`1> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/custom-element-factory.md](../advanced/custom-element-factory.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridPresenterBase`1> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/performance-virtualization-and-realization.md](../advanced/performance-virtualization-and-realization.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell> | `TreeDataGrid.Controls.A.Primitives` | Class | [advanced/primitives-overview.md](../advanced/primitives-overview.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridCellSelectionModel`1> | `TreeDataGrid.Controls.A.Selection` | Interface | [guides/selection-cell.md](../guides/selection-cell.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridCellSelectionModel> | `TreeDataGrid.Controls.A.Selection` | Interface | [guides/selection-cell.md](../guides/selection-cell.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridColumnSelectionModel> | `TreeDataGrid.Controls.A.Selection` | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridRowSelectionModel`1> | `TreeDataGrid.Controls.A.Selection` | Interface | [guides/selection-row.md](../guides/selection-row.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridRowSelectionModel> | `TreeDataGrid.Controls.A.Selection` | Interface | [guides/selection-row.md](../guides/selection-row.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelection> | `TreeDataGrid.Controls.A.Selection` | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction> | `TreeDataGrid.Controls.A.Selection` | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeSelectionModel> | `TreeDataGrid.Controls.A.Selection` | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.SelectionNodeBase`1> | `TreeDataGrid.Controls.A.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionChangedEventArgs`1> | `TreeDataGrid.Controls.A.Selection` | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionChangedEventArgs> | `TreeDataGrid.Controls.A.Selection` | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionModel`1> | `TreeDataGrid.Controls.A.Selection` | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridColumnSelectionModel> | `TreeDataGrid.Controls.A.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridRowSelectionModel`1> | `TreeDataGrid.Controls.A.Selection` | Class | [guides/selection-row.md](../guides/selection-row.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1.BatchUpdateOperation> | `TreeDataGrid.Controls.A.Selection` | Struct | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1> | `TreeDataGrid.Controls.A.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelIndexesChangedEventArgs> | `TreeDataGrid.Controls.A.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs`1> | `TreeDataGrid.Controls.A.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs> | `TreeDataGrid.Controls.A.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSourceResetEventArgs> | `TreeDataGrid.Controls.A.Selection` | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGrid> | `TreeDataGrid.Controls.A` | Class | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridCellEventArgs> | `TreeDataGrid.Controls.A` | Class | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView`1> | `TreeDataGrid.Controls.A` | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView> | `TreeDataGrid.Controls.A` | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowDragEventArgs> | `TreeDataGrid.Controls.A` | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowDragStartedEventArgs> | `TreeDataGrid.Controls.A` | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowDropPosition> | `TreeDataGrid.Controls.A` | Enum | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowEventArgs> | `TreeDataGrid.Controls.A` | Class | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
+| <xref:TreeDataGrid.Controls.A.Data.Core.Parsers.ExpressionChainVisitor`1> | `TreeDataGrid.Controls.A.Data.Core.Parsers` | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
+| <xref:TreeDataGrid.Controls.A.Experimental.Data.Core.LightweightObservableBase`1> | `TreeDataGrid.Controls.A.Experimental.Data.Core` | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
+| <xref:TreeDataGrid.Controls.A.Experimental.Data.Core.TypedBindingExpression`2> | `TreeDataGrid.Controls.A.Experimental.Data.Core` | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
+| <xref:TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`1> | `TreeDataGrid.Controls.A.Experimental.Data` | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
+| <xref:TreeDataGrid.Controls.A.Experimental.Data.TypedBinding`2> | `TreeDataGrid.Controls.A.Experimental.Data` | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
 
 ## Notes
 
@@ -148,8 +148,8 @@ This index tracks article-layer coverage for the complete public API surface.
 ## Related
 
 - [Package and Assembly](package-and-assembly.md)
-- [Namespace: Avalonia.Controls.Automation.Peers](namespace-automation-peers.md)
-- [Namespace: Avalonia.Controls](namespace-avalonia-controls.md)
+- [Namespace: TreeDataGrid.Controls.A.Automation.Peers](namespace-automation-peers.md)
+- [Namespace: TreeDataGrid.Controls.A](namespace-controls-a.md)
 - [Advanced: Diagnostics and Testing](../advanced/diagnostics-and-testing.md)
 - [TreeDataGrid Glossary](../concepts/glossary.md)
 - [Troubleshooting Guide](../guides/troubleshooting.md)

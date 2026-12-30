@@ -1,18 +1,18 @@
 # Framework-neutral models
 
-`TreeDataGrid.Core` is the primary model API. It uses the `TreeDataGridCore` namespace and has no Avalonia dependency. The namespace differs from the package name so it does not shadow Avalonia's `TreeDataGrid` control.
+`TreeDataGrid.Abstractions` is the primary model API. It uses the `TreeDataGrid.Abstractions` namespace and has no Avalonia® dependency.
 
 The control consumes Core rows directly. Each view owns its column layout, cell bindings and input handling. Core models are not converted into legacy sources, rows, columns or selection models. The earlier unpublished `TreeDataGridSourceAdapter` API has been removed.
 
-New Avalonia views should reference `TreeDataGrid.Controls.Avalonia`. The existing `TreeDataGrid` package, assembly, source and column APIs remain available for compatibility. Existing applications can continue to bind `Source`; the compatibility presentation connects those sources to the same renderer. Binary compatibility is broken, so rebuild consumers. Legacy sources retain their model behavior and share keyboard, pointer and search handling with Core. See [Avalonia package identity](avalonia-package.md).
+Views should reference `TreeDataGrid.A` (shipping `TreeDataGrid.A.dll` and the `TreeDataGrid.Controls.A` namespaces). Existing applications can continue to bind `Source`; the compatibility presentation connects those sources to the same renderer. Legacy sources retain their model behavior and share keyboard, pointer and search handling with Core. See [Package and assembly identity](package-identity.md).
 
 ## ViewModel
 
-Reference only `TreeDataGrid.Core`:
+Reference only `TreeDataGrid.Abstractions`:
 
 ```csharp
-using TreeDataGridCore;
-using TreeDataGridCore.Models;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Abstractions.Models;
 
 public FlatTreeDataGridSource<Person> People { get; } = new(people)
 {
@@ -32,7 +32,7 @@ Flat and hierarchical sources own items, sorting, row index paths, selection and
 
 ## View
 
-Reference `TreeDataGrid.Controls.Avalonia` and bind the Core source directly:
+Reference `TreeDataGrid.A` and bind the Core source directly:
 
 ```xml
 <TreeDataGrid Model="{Binding People}" />
@@ -43,16 +43,16 @@ No adapter is required. The control creates view state using typed visitors with
 Named templates are registered in the view:
 
 ```csharp
-using Avalonia.Controls.Presentation;
+using TreeDataGrid.Controls.A.Presentation;
 
 var options = new TreeDataGridPresentationOptions<Person>();
-options.Columns["person-card"] = column => new Avalonia.Controls.Models.TreeDataGrid.TemplateColumn<Person>(
+options.Columns["person-card"] = column => new TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumn<Person>(
     column.Header, personTemplate);
 grid.PresentationOptions = options;
 grid.Model = viewModel.People;
 ```
 
-The model supplies `new TreeDataGridCore.Models.TemplateColumn<Person>("Person", "person-card")`. Set view options before assigning a model that needs custom presentations. Built-in text, checkbox and hierarchy columns need no options.
+The model supplies `new TreeDataGrid.Abstractions.Models.TemplateColumn<Person>("Person", "person-card")`. Set view options before assigning a model that needs custom presentations. Built-in text, checkbox and hierarchy columns need no options.
 
 Custom cell presentations implement `ICellColumn<TModel>`, which creates cells directly from Core rows and supplies UI layout behavior. The existing UI text, checkbox and template column classes implement this contract, so their cell implementations are shared. Requested widths, visibility and sorting belong to Core; actual measured widths belong to each view. Multiple views have separate cell/layout objects over the same models.
 
@@ -62,14 +62,14 @@ A custom renderer or overlay can explicitly own `TreeDataGridPresentation.Create
 
 Normal legacy source construction and `Source` binding continue to work. Existing custom `IColumn<TModel>`, `IRow<TModel>` and `IExpanderCell` implementations remain supported on that path. Their neutral row contracts use default interface implementations without allocating row wrappers.
 
-Low-level renderer customizations should use `ITreeDataGridRows` and `TreeDataGridCore.Models.IRow`: the control and row presenters now render this common row contract. `IExpanderCellPresentation` is the corresponding native expander-cell contract. Legacy interfaces remain available. For drag data, old sources continue to use `DragInfo.Source`; Core sources use `DragInfo.Model`.
+Low-level renderer customizations should use `ITreeDataGridRows` and `TreeDataGrid.Abstractions.Models.IRow`: the control and row presenters now render this common row contract. `IExpanderCellPresentation` is the corresponding native expander-cell contract. Legacy interfaces remain available. For drag data, old sources continue to use `DragInfo.Source`; Core sources use `DragInfo.Model`.
 
 Core also provides `TreeDataGridCellSelectionModel<TModel>`. Assign it to `source.Selection`
 and set `SingleSelect = false` for rectangular cell or whole-column ranges:
 
 ```csharp
-using TreeDataGridCore;
-using TreeDataGridCore.Selection;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Abstractions.Selection;
 
 var selection = new TreeDataGridCellSelectionModel<Person>(people) { SingleSelect = false };
 people.Selection = selection;
@@ -82,8 +82,8 @@ children. The native presentation maps visible columns for mouse and keyboard in
 suspends its selection subscription on detach. Cell selection does not enable row dragging.
 Dispose an explicitly owned cell selection model when it is no longer needed.
 
-Custom presentations can derive from `Avalonia.Controls.Presentation.CellColumnBase<TModel>`
-and override only `CreateCell(TreeDataGridCore.Models.IRow<TModel>)`. Its `CellColumnOptions`
+Custom presentations can derive from `TreeDataGrid.Controls.A.Presentation.CellColumnBase<TModel>`
+and override only `CreateCell(TreeDataGrid.Abstractions.Models.IRow<TModel>)`. Its `CellColumnOptions`
 contain view sizing, with no legacy row or sorting contract. The base preserves pixel, auto
 and star layout and implements the public `IColumnMeasurementOptions` hint. Independent
 `ICellColumn<TModel>` implementations can also implement that hint; return `false` only
@@ -99,8 +99,8 @@ auto min/max constraints require natural-width measurement.
 `build/FrameworkNeutral.targets` rejects Avalonia references in Core. `build/check-neutral-dependencies.py` checks package graphs and exercises the negative reference guard against a real UI DLL. Tests cover legacy behavior, Core rendering/editing, direct row identity, notifications, templates, selection, expansion, accessibility, multiple views and disposal.
 
 ```sh
-dotnet test tests/TreeDataGrid.Core.Tests -c Release
-dotnet test tests/Avalonia.Controls.TreeDataGrid.Tests -c Release
+dotnet test tests/TreeDataGrid.Abstractions.Tests -c Release
+dotnet test tests/TreeDataGrid.A.Tests -c Release
 python3 build/check-neutral-dependencies.py
 ```
 

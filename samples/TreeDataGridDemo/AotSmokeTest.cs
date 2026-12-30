@@ -1,12 +1,14 @@
 using System;
 using System.IO;
 using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Experimental.Data;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Experimental.Data;
 using Avalonia.Threading;
 using TreeDataGridDemo.Models;
 using TreeDataGridDemo.ViewModels;
+using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 
 namespace TreeDataGridDemo
 {
@@ -59,7 +61,7 @@ namespace TreeDataGridDemo
         {
             var viewModel = mainWindow.DataContext as MainWindowViewModel
                 ?? throw new InvalidOperationException("MainWindow DataContext was not initialized.");
-            var grid = mainWindow.FindControl<TreeDataGrid>("peopleXamlGrid")
+            var grid = mainWindow.FindControl<TreeDataGridControl>("peopleXamlGrid")
                 ?? throw new InvalidOperationException("Could not find the v12 XAML TreeDataGrid.");
 
             if (grid.Source is not HierarchicalTreeDataGridSource<object> source)

@@ -1,8 +1,8 @@
 ---
-title: "Namespace: Avalonia.Controls.Selection"
+title: "Namespace: TreeDataGrid.Controls.A.Selection"
 ---
 
-# Namespace: Avalonia.Controls.Selection
+# Namespace: TreeDataGrid.Controls.A.Selection
 
 This namespace contains row/cell selection models, interaction adapters, and event payloads.
 
@@ -12,63 +12,63 @@ This grouping separates contracts, concrete models, and event payloads.
 
 ### Shared Selection Contracts
 
-- [ITreeDataGridSelection](xref:Avalonia.Controls.Selection.ITreeDataGridSelection)
-- [ITreeSelectionModel](xref:Avalonia.Controls.Selection.ITreeSelectionModel)
-- [ITreeDataGridSelectionInteraction](xref:Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction)
+- [ITreeDataGridSelection](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelection)
+- [ITreeSelectionModel](xref:TreeDataGrid.Controls.A.Selection.ITreeSelectionModel)
+- [ITreeDataGridSelectionInteraction](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction)
 
 ### Row Selection
 
-- [ITreeDataGridRowSelectionModel](xref:Avalonia.Controls.Selection.ITreeDataGridRowSelectionModel)
-- [`ITreeDataGridRowSelectionModel<T>`](xref:Avalonia.Controls.Selection.ITreeDataGridRowSelectionModel`1)
-- [`TreeDataGridRowSelectionModel<TModel>`](xref:Avalonia.Controls.Selection.TreeDataGridRowSelectionModel`1)
+- [ITreeDataGridRowSelectionModel](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridRowSelectionModel)
+- [`ITreeDataGridRowSelectionModel<T>`](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridRowSelectionModel`1)
+- [`TreeDataGridRowSelectionModel<TModel>`](xref:TreeDataGrid.Controls.A.Selection.TreeDataGridRowSelectionModel`1)
 
 ### Cell and Column Selection
 
-- [ITreeDataGridCellSelectionModel](xref:Avalonia.Controls.Selection.ITreeDataGridCellSelectionModel)
-- [`ITreeDataGridCellSelectionModel<T>`](xref:Avalonia.Controls.Selection.ITreeDataGridCellSelectionModel`1)
-- [`TreeDataGridCellSelectionModel<TModel>`](xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionModel`1)
-- [ITreeDataGridColumnSelectionModel](xref:Avalonia.Controls.Selection.ITreeDataGridColumnSelectionModel)
-- [TreeDataGridColumnSelectionModel](xref:Avalonia.Controls.Selection.TreeDataGridColumnSelectionModel)
+- [ITreeDataGridCellSelectionModel](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridCellSelectionModel)
+- [`ITreeDataGridCellSelectionModel<T>`](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridCellSelectionModel`1)
+- [`TreeDataGridCellSelectionModel<TModel>`](xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionModel`1)
+- [ITreeDataGridColumnSelectionModel](xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridColumnSelectionModel)
+- [TreeDataGridColumnSelectionModel](xref:TreeDataGrid.Controls.A.Selection.TreeDataGridColumnSelectionModel)
 
 ### Tree Selection Internals
 
-- [`SelectionNodeBase<T>`](xref:Avalonia.Controls.Selection.SelectionNodeBase`1)
-- [`TreeSelectionModelBase<T>`](xref:Avalonia.Controls.Selection.TreeSelectionModelBase`1)
-- [`TreeSelectionModelBase<T>.BatchUpdateOperation`](xref:Avalonia.Controls.Selection.TreeSelectionModelBase`1.BatchUpdateOperation)
+- [`SelectionNodeBase<T>`](xref:TreeDataGrid.Controls.A.Selection.SelectionNodeBase`1)
+- [`TreeSelectionModelBase<T>`](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1)
+- [`TreeSelectionModelBase<T>.BatchUpdateOperation`](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1.BatchUpdateOperation)
 
 ### Selection Events
 
-- [TreeDataGridCellSelectionChangedEventArgs](xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionChangedEventArgs)
-- [`TreeDataGridCellSelectionChangedEventArgs<T>`](xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionChangedEventArgs`1)
-- [TreeSelectionModelIndexesChangedEventArgs](xref:Avalonia.Controls.Selection.TreeSelectionModelIndexesChangedEventArgs)
-- [TreeSelectionModelSelectionChangedEventArgs](xref:Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs)
-- [`TreeSelectionModelSelectionChangedEventArgs<T>`](xref:Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs`1)
-- [TreeSelectionModelSourceResetEventArgs](xref:Avalonia.Controls.Selection.TreeSelectionModelSourceResetEventArgs)
+- [TreeDataGridCellSelectionChangedEventArgs](xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionChangedEventArgs)
+- [`TreeDataGridCellSelectionChangedEventArgs<T>`](xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionChangedEventArgs`1)
+- [TreeSelectionModelIndexesChangedEventArgs](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelIndexesChangedEventArgs)
+- [TreeSelectionModelSelectionChangedEventArgs](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs)
+- [`TreeSelectionModelSelectionChangedEventArgs<T>`](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs`1)
+- [TreeSelectionModelSourceResetEventArgs](xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSourceResetEventArgs)
 
 ## Complete Type Index
 
 | Type | Kind | Primary Article |
 |---|---|---|
-| <xref:Avalonia.Controls.Selection.ITreeDataGridCellSelectionModel`1> | Interface | [guides/selection-cell.md](../guides/selection-cell.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridCellSelectionModel> | Interface | [guides/selection-cell.md](../guides/selection-cell.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridColumnSelectionModel> | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridRowSelectionModel`1> | Interface | [guides/selection-row.md](../guides/selection-row.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridRowSelectionModel> | Interface | [guides/selection-row.md](../guides/selection-row.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridSelection> | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.ITreeDataGridSelectionInteraction> | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.ITreeSelectionModel> | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.SelectionNodeBase`1> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionChangedEventArgs`1> | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
-| <xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionChangedEventArgs> | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
-| <xref:Avalonia.Controls.Selection.TreeDataGridCellSelectionModel`1> | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
-| <xref:Avalonia.Controls.Selection.TreeDataGridColumnSelectionModel> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeDataGridRowSelectionModel`1> | Class | [guides/selection-row.md](../guides/selection-row.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelBase`1.BatchUpdateOperation> | Struct | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelBase`1> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelIndexesChangedEventArgs> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs`1> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelSelectionChangedEventArgs> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
-| <xref:Avalonia.Controls.Selection.TreeSelectionModelSourceResetEventArgs> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridCellSelectionModel`1> | Interface | [guides/selection-cell.md](../guides/selection-cell.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridCellSelectionModel> | Interface | [guides/selection-cell.md](../guides/selection-cell.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridColumnSelectionModel> | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridRowSelectionModel`1> | Interface | [guides/selection-row.md](../guides/selection-row.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridRowSelectionModel> | Interface | [guides/selection-row.md](../guides/selection-row.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelection> | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeDataGridSelectionInteraction> | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.ITreeSelectionModel> | Interface | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.SelectionNodeBase`1> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionChangedEventArgs`1> | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionChangedEventArgs> | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridCellSelectionModel`1> | Class | [guides/selection-cell.md](../guides/selection-cell.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridColumnSelectionModel> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeDataGridRowSelectionModel`1> | Class | [guides/selection-row.md](../guides/selection-row.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1.BatchUpdateOperation> | Struct | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelBase`1> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelIndexesChangedEventArgs> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs`1> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSelectionChangedEventArgs> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
+| <xref:TreeDataGrid.Controls.A.Selection.TreeSelectionModelSourceResetEventArgs> | Class | [advanced/selection-internals-and-batch-update.md](../advanced/selection-internals-and-batch-update.md) |
 
 ## Related
 

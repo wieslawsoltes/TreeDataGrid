@@ -1,8 +1,8 @@
 ---
-title: "Namespace: Avalonia.Data.Core.Parsers"
+title: "Namespace: TreeDataGrid.Controls.A.Data.Core.Parsers"
 ---
 
-# Namespace: Avalonia.Data.Core.Parsers
+# Namespace: TreeDataGrid.Controls.A.Data.Core.Parsers
 
 This namespace exposes the expression parser used by TreeDataGrid typed-binding helpers.
 
@@ -10,7 +10,7 @@ This namespace exposes the expression parser used by TreeDataGrid typed-binding 
 
 ### Expression Parsing
 
-- [`ExpressionChainVisitor<TIn>`](xref:Avalonia.Data.Core.Parsers.ExpressionChainVisitor`1)
+- [`ExpressionChainVisitor<TIn>`](xref:TreeDataGrid.Controls.A.Data.Core.Parsers.ExpressionChainVisitor`1)
 
 ## Guidance
 
@@ -20,10 +20,10 @@ Most application code does not need this namespace directly. Use it when you are
 
 | Type | Kind | Primary Article |
 |---|---|---|
-| <xref:Avalonia.Data.Core.Parsers.ExpressionChainVisitor`1> | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
+| <xref:TreeDataGrid.Controls.A.Data.Core.Parsers.ExpressionChainVisitor`1> | Class | [advanced/typed-binding.md](../advanced/typed-binding.md) |
 
 ## Related
 
 - [Advanced: Typed Binding](../advanced/typed-binding.md)
-- [Namespace: Avalonia.Experimental.Data](namespace-experimental-data.md)
+- [Namespace: TreeDataGrid.Controls.A.Experimental.Data](namespace-experimental-data.md)
 - [API Coverage Index](api-coverage-index.md)

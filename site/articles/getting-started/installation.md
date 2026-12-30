@@ -4,27 +4,28 @@ title: "Installation"
 
 # Installation
 
-This guide configures TreeDataGrid in an Avalonia project and verifies that it renders correctly.
+This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly.
 
 ## 1. Add NuGet Package
 
 ```bash
-dotnet add package TreeDataGrid.Controls.Avalonia
+dotnet add package TreeDataGrid.A
 ```
 
 If you use `PackageReference` directly:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="TreeDataGrid.Controls.Avalonia" Version="*" />
+  <PackageReference Include="TreeDataGrid.A" Version="*" />
 </ItemGroup>
 ```
 
-The Avalonia UI package uses these distribution identities:
+The UI package uses these distribution identities:
 
-- NuGet package: `TreeDataGrid.Controls.Avalonia`
-- runtime assembly: `TreeDataGrid.Avalonia.dll`
-- theme URI root: `avares://TreeDataGrid.Avalonia/`
+- NuGet package: `TreeDataGrid.A`
+- runtime assembly: `TreeDataGrid.A.dll`
+- root namespace: `TreeDataGrid.Controls.A`
+- theme URI root: `avares://TreeDataGrid.A/`
 
 ## 2. Add TreeDataGrid Theme
 
@@ -36,16 +37,14 @@ Add the style include after your app theme in `App.axaml`. New Avalonia 12.2 pro
              x:Class="AvaloniaApplication.App">
   <Application.Styles>
     <Fluent2Theme/>
-    <StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml"/>
+    <StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml"/>
   </Application.Styles>
 </Application>
 ```
 
 If your project uses `Avalonia.Themes.Fluent`, use `<FluentTheme/>` with the same `StyleInclude`.
 
-Existing applications may keep the compatibility `TreeDataGrid` package and its
-`avares://Avalonia.Controls.TreeDataGrid/...` URI. Do not reference both UI packages
-in one application. See [Package and Assembly](../reference/package-and-assembly/).
+See [Package and Assembly](../reference/package-and-assembly/) for full package and namespace details.
 
 ## 3. Verify Rendering
 
@@ -81,7 +80,7 @@ Cause: missing `StyleInclude` in `App.axaml`.
 Fix: ensure this exists:
 
 ```xml
-<StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml"/>
+<StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml"/>
 ```
 
 ### Build succeeds but control does not appear
@@ -96,7 +95,7 @@ Fix: verify:
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
 
 ## Related
 

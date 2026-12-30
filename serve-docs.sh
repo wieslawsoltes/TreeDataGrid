@@ -6,7 +6,7 @@ HOST="${DOCS_HOST:-127.0.0.1}"
 PORT="${DOCS_PORT:-8080}"
 
 clean_docs_outputs() {
-    find "${SCRIPT_DIR}/src" -path '*/obj/Release/*/Avalonia.Controls.TreeDataGrid.api.json' -delete
+    find "${SCRIPT_DIR}/src" -path '*/obj/Release/*/TreeDataGrid.A.api.json' -delete
     rm -rf "${SCRIPT_DIR}/site/.lunet/build/cache/api/dotnet" \
            "${SCRIPT_DIR}/site/.lunet/build/www"
 }

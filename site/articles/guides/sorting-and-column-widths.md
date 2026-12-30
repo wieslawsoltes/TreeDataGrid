@@ -111,7 +111,7 @@ Review `MinWidth`, `MaxWidth`, and template measure behavior.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Models.TreeDataGrid.ColumnOptions`1>
+- <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ColumnOptions`1>
 
 ## Related
 

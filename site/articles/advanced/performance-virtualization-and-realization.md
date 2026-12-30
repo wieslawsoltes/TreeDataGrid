@@ -10,11 +10,11 @@ TreeDataGrid performance is driven by presenter virtualization and control recyc
 
 The main pipeline is:
 
-- [`TreeDataGridPresenterBase<TItem>`](xref:Avalonia.Controls.Primitives.TreeDataGridPresenterBase`1): virtualized realization base.
-- [`TreeDataGridColumnarPresenterBase<TItem>`](xref:Avalonia.Controls.Primitives.TreeDataGridColumnarPresenterBase`1): column-aware layout and width commit.
-- [TreeDataGridRowsPresenter](xref:Avalonia.Controls.Primitives.TreeDataGridRowsPresenter): virtualized rows.
-- [TreeDataGridCellsPresenter](xref:Avalonia.Controls.Primitives.TreeDataGridCellsPresenter): per-row virtualized cells.
-- [TreeDataGridColumnHeadersPresenter](xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeadersPresenter): virtualized headers.
+- [`TreeDataGridPresenterBase<TItem>`](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridPresenterBase`1): virtualized realization base.
+- [`TreeDataGridColumnarPresenterBase<TItem>`](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnarPresenterBase`1): column-aware layout and width commit.
+- [TreeDataGridRowsPresenter](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter): virtualized rows.
+- [TreeDataGridCellsPresenter](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCellsPresenter): per-row virtualized cells.
+- [TreeDataGridColumnHeadersPresenter](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeadersPresenter): virtualized headers.
 
 ## Realization Lifecycle
 
@@ -70,11 +70,11 @@ Cause: custom column implementation does not correctly implement layout update c
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Primitives.TreeDataGridPresenterBase`1>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridColumnarPresenterBase`1>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridRowsPresenter>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridCellsPresenter>
-- <xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeadersPresenter>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridPresenterBase`1>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnarPresenterBase`1>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCellsPresenter>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeadersPresenter>
 
 ## Troubleshooting
 
@@ -92,4 +92,4 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 - [Custom Element Factory](custom-element-factory.md)
 - [Diagnostics and Testing](diagnostics-and-testing.md)
 - [Troubleshooting Guide](../guides/troubleshooting.md)
-- [Namespace: Avalonia.Controls.Primitives](../reference/namespace-primitives.md)
+- [Namespace: TreeDataGrid.Controls.A.Primitives](../reference/namespace-primitives.md)

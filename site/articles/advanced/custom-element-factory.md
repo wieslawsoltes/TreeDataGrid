@@ -4,7 +4,7 @@ title: "Custom Element Factory"
 
 # Custom Element Factory
 
-Use [TreeDataGridElementFactory](xref:Avalonia.Controls.Primitives.TreeDataGridElementFactory) when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled.
+Use [TreeDataGridElementFactory](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory) when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled.
 
 ## When to Customize
 
@@ -27,20 +27,21 @@ The grid and presenters call the factory through these stages:
 
 Built-in model to control mapping in the default implementation:
 
-- [CheckBoxCell](xref:Avalonia.Controls.Models.TreeDataGrid.CheckBoxCell) -> [TreeDataGridCheckBoxCell](xref:Avalonia.Controls.Primitives.TreeDataGridCheckBoxCell)
-- [TemplateCell](xref:Avalonia.Controls.Models.TreeDataGrid.TemplateCell) -> [TreeDataGridTemplateCell](xref:Avalonia.Controls.Primitives.TreeDataGridTemplateCell)
-- [IExpanderCell](xref:Avalonia.Controls.Models.TreeDataGrid.IExpanderCell) -> [TreeDataGridExpanderCell](xref:Avalonia.Controls.Primitives.TreeDataGridExpanderCell)
-- [ICell](xref:Avalonia.Controls.Models.TreeDataGrid.ICell) -> [TreeDataGridTextCell](xref:Avalonia.Controls.Primitives.TreeDataGridTextCell)
-- [IColumn](xref:Avalonia.Controls.Models.TreeDataGrid.IColumn) -> [TreeDataGridColumnHeader](xref:Avalonia.Controls.Primitives.TreeDataGridColumnHeader)
-- [IRow](xref:Avalonia.Controls.Models.TreeDataGrid.IRow) -> [TreeDataGridRow](xref:Avalonia.Controls.Primitives.TreeDataGridRow)
+- [CheckBoxCell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxCell) -> [TreeDataGridCheckBoxCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridCheckBoxCell)
+- [TemplateCell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateCell) -> [TreeDataGridTemplateCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell)
+- [IExpanderCell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IExpanderCell) -> [TreeDataGridExpanderCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell)
+- [ICell](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.ICell) -> [TreeDataGridTextCell](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTextCell)
+- [IColumn](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumn) -> [TreeDataGridColumnHeader](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader)
+- [IRow](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IRow) -> [TreeDataGridRow](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRow)
 
 ## Minimal Custom Factory
 
 ```csharp
 using System;
 using Avalonia.Controls;
-using Avalonia.Controls.Models.TreeDataGrid;
-using Avalonia.Controls.Primitives;
+using TreeDataGrid.Controls.A;
+using TreeDataGrid.Controls.A.Models.TreeDataGrid;
+using TreeDataGrid.Controls.A.Primitives;
 
 public sealed class MyTreeDataGridElementFactory : TreeDataGridElementFactory
 {
@@ -105,7 +106,7 @@ Cause: recycle key prevents effective pooling.
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.Primitives.TreeDataGridElementFactory>
+- <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory>
 
 ## Troubleshooting
 
@@ -122,4 +123,4 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 - [Primitives Overview](primitives-overview.md)
 - [Performance, Virtualization, and Realization](performance-virtualization-and-realization.md)
 - [Troubleshooting Guide](../guides/troubleshooting.md)
-- [Namespace: Avalonia.Controls.Primitives](../reference/namespace-primitives.md)
+- [Namespace: TreeDataGrid.Controls.A.Primitives](../reference/namespace-primitives.md)

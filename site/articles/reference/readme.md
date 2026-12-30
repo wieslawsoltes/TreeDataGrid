@@ -24,16 +24,16 @@ Reference is the orientation layer over TreeDataGrid's generated API. Use it whe
 
 ### Namespace summaries
 
-- [Namespace Avalonia.Controls.Automation.Peers](namespace-automation-peers/)
-- [Namespace Avalonia.Controls](namespace-avalonia-controls/)
-- [Namespace Avalonia.Controls.Converters](namespace-converters/)
-- [Namespace Avalonia.Controls.Models](namespace-models/)
-- [Namespace Avalonia.Controls.Models.TreeDataGrid](namespace-models-treedatagrid/)
-- [Namespace Avalonia.Controls.Selection](namespace-selection/)
-- [Namespace Avalonia.Controls.Primitives](namespace-primitives/)
-- [Namespace Avalonia.Data.Core.Parsers](namespace-data-core-parsers/)
-- [Namespace Avalonia.Experimental.Data](namespace-experimental-data/)
-- [Namespace Avalonia.Experimental.Data.Core](namespace-experimental-data-core/)
+- [Namespace TreeDataGrid.Controls.A.Automation.Peers](namespace-automation-peers/)
+- [Namespace TreeDataGrid.Controls.A](namespace-controls-a/)
+- [Namespace TreeDataGrid.Controls.A.Converters](namespace-converters/)
+- [Namespace TreeDataGrid.Controls.A.Models](namespace-models/)
+- [Namespace TreeDataGrid.Controls.A.Models.TreeDataGrid](namespace-models-treedatagrid/)
+- [Namespace TreeDataGrid.Controls.A.Selection](namespace-selection/)
+- [Namespace TreeDataGrid.Controls.A.Primitives](namespace-primitives/)
+- [Namespace TreeDataGrid.Controls.A.Data.Core.Parsers](namespace-data-core-parsers/)
+- [Namespace TreeDataGrid.Controls.A.Experimental.Data](namespace-experimental-data/)
+- [Namespace TreeDataGrid.Controls.A.Experimental.Data.Core](namespace-experimental-data-core/)
 
 ## How to navigate the API efficiently
 

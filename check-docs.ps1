@@ -126,7 +126,12 @@ if (-not $missingMitFooter) {
     throw 'Generated site footer is missing the project MIT license text.'
 }
 
-$treeDataGridApiPage = Join-Path $docRoot 'api/Avalonia.Controls.TreeDataGrid/index.html'
+$missingTrademarkLegend = Find-GeneratedHtmlMatches -Pattern 'Avalonia is a registered trademark of AvaloniaUI' -Paths @((Join-Path $docRoot 'index.html')) -Fixed
+if (-not $missingTrademarkLegend) {
+    throw 'Generated site footer is missing the Avalonia trademark legend.'
+}
+
+$treeDataGridApiPage = Join-Path $docRoot 'api/TreeDataGrid.Controls.A.TreeDataGrid/index.html'
 if (-not (Test-Path $treeDataGridApiPage)) {
     throw "Expected TreeDataGrid API page is missing: $treeDataGridApiPage"
 }

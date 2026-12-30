@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>True</IsPackable>
+    <PackageId>TreeDataGrid.A</PackageId>
+    <AssemblyName>TreeDataGrid.A</AssemblyName>
+    <RootNamespace>TreeDataGrid.Controls.A</RootNamespace>
+    <Description>An independent TreeDataGrid control for Avalonia® 12.2+ combining hierarchical tree and tabular data grid views.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    
+    <PackageReference Include="System.Reactive" Version="5.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

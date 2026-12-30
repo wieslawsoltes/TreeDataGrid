@@ -23,7 +23,7 @@ Sources and selection internals need a predictable collection surface:
 Untyped:
 
 ```csharp
-using Avalonia.Controls;
+using TreeDataGrid.Controls.A;
 
 var view = TreeDataGridItemsSourceView.GetOrCreate(items);
 var count = view.Count;
@@ -104,8 +104,8 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGridItemsSourceView`1>
-- <xref:Avalonia.Controls.TreeDataGridItemsSourceView>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView`1>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView>
 
 ## Related
 

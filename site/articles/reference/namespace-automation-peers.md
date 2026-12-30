@@ -1,8 +1,8 @@
 ---
-title: "Namespace: Avalonia.Controls.Automation.Peers"
+title: "Namespace: TreeDataGrid.Controls.A.Automation.Peers"
 ---
 
-# Namespace: Avalonia.Controls.Automation.Peers
+# Namespace: TreeDataGrid.Controls.A.Automation.Peers
 
 This namespace exposes the Avalonia automation peers used by TreeDataGrid for accessibility tools, screen readers, and UI automation.
 
@@ -10,18 +10,18 @@ This namespace exposes the Avalonia automation peers used by TreeDataGrid for ac
 
 ### Grid Root Peer
 
-- [TreeDataGridAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridAutomationPeer)
+- [TreeDataGridAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridAutomationPeer)
 
 ### Row and Cell Peers
 
-- [TreeDataGridRowAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridRowAutomationPeer)
-- [TreeDataGridCellAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridCellAutomationPeer)
-- [TreeDataGridCheckBoxCellAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer)
+- [TreeDataGridRowAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridRowAutomationPeer)
+- [TreeDataGridCellAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCellAutomationPeer)
+- [TreeDataGridCheckBoxCellAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer)
 
 ### Header Peers
 
-- [TreeDataGridColumnHeaderAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer)
-- [TreeDataGridColumnHeadersPresenterAutomationPeer](xref:Avalonia.Controls.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer)
+- [TreeDataGridColumnHeaderAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer)
+- [TreeDataGridColumnHeadersPresenterAutomationPeer](xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer)
 
 ## Guidance
 
@@ -37,15 +37,15 @@ Use them directly only when you are:
 
 | Type | Kind | Primary Article |
 |---|---|---|
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridCellAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
-| <xref:Avalonia.Controls.Automation.Peers.TreeDataGridRowAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCellAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
+| <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridRowAutomationPeer> | Class | [advanced/accessibility-and-ui-automation.md](../advanced/accessibility-and-ui-automation.md) |
 
 ## Related
 
 - [Advanced: Accessibility and UI Automation](../advanced/accessibility-and-ui-automation.md)
-- [Namespace: Avalonia.Controls](namespace-avalonia-controls.md)
+- [Namespace: TreeDataGrid.Controls.A](namespace-controls-a.md)
 - [API Coverage Index](api-coverage-index.md)

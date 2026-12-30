@@ -104,9 +104,9 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
-- <xref:Avalonia.Controls.TreeDataGrid>
-- <xref:Avalonia.Controls.TreeDataGridCellEventArgs>
-- <xref:Avalonia.Controls.TreeDataGridRowEventArgs>
+- <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridCellEventArgs>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridRowEventArgs>
 
 ## Related
 
