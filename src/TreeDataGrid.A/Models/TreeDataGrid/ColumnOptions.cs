@@ -27,10 +27,20 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// <summary>
         /// A cell will enter edit mode when the user double-taps it.
         /// </summary>
-        DoubleTap = 0x4,
+        DoubleTap = 0x04,
 
         /// <summary>
-        /// A cell will enter edit mode in conjuction with a gesture only when the cell or row
+        /// A cell will enter edit mode when the user presses Enter.
+        /// </summary>
+        Enter = 0x08,
+
+        /// <summary>
+        /// A cell will enter edit mode when the user presses Space.
+        /// </summary>
+        Space = 0x10,
+
+        /// <summary>
+        /// A cell will enter edit mode in conjunction with a gesture only when the cell or row
         /// is currently selected.
         /// </summary>
         WhenSelected = 0x1000,
