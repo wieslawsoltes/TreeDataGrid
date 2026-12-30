@@ -30,6 +30,19 @@ The sample also includes commented resource overrides for TreeDataGrid-specific 
 
 This keeps XAML bindings strongly typed and easier to refactor.
 
+## Declarative Showcase Tab
+
+`Views/DeclarativeShowcasePage.axaml` demonstrates the end-to-end declarative XAML workflow with compiled bindings (`x:CompileBindings="True"`):
+
+- Dynamic column metadata bindings (`Header`, `IsVisible`, `HeaderTemplate`, `CellClasses`, and `AutomationProperties.AutomationId`)
+- `TreeDataGridRowNumberColumn` for lightweight 1-based row numbering
+- `SortMemberPath` on template columns (including nested dotted paths like `Category.Name`), shared-path sort indicator sync across multiple columns (`Progress`), declarative multi-column `SortDescriptions`, tri-state sorting, `Ctrl/Cmd+Click` sort reset, `ClearSort()`, and cancelable `ColumnSorting`
+- Two-way `SelectedItem` and `SelectedItems` bindings, `Ctrl/Cmd+A` select-all, and selection preservation across filter resets
+- `ScrollIntoView(item, focusRow: true)` programmatic navigation
+- Null/empty `ItemsSource` header retention and `ColumnFittingMode` (`Standard` vs `FitToViewport`)
+- `RowActivationGestures` + `RowActivationCommand` with interactive button/checkbox and `TreeDataGrid.IgnoreRowActivation="True"` tap isolation
+- Live toggles for `AreAlternatingRowsEnabled`, `GridLinesVisibility`, and `ShowSelectionHighlight`
+
 ## Per-Grid Template Resources
 
 Sample tabs define `TreeDataGrid.Resources` with keyed templates:

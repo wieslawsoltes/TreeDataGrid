@@ -8,16 +8,27 @@ This reference lists TreeDataGrid XAML resource keys defined by shipped themes a
 
 ## Brush Keys
 
+Both `Generic.axaml` and `Fluent.axaml` define Light (`Default`) and `Dark` theme-dictionary brushes for all semantic tokens:
+
 | Key | Used For |
 |---|---|
-| `TreeDataGridGridLinesBrush` | grid lines and header separator visuals |
+| `TreeDataGridGridLinesBrush` | general grid lines fallback brush |
+| `TreeDataGridHorizontalGridLinesBrush` | horizontal row separator lines (`GridLinesVisibility` = `Horizontal` or `All`) |
+| `TreeDataGridVerticalGridLinesBrush` | vertical column separator lines (`GridLinesVisibility` = `Vertical` or `All`) |
+| `TreeDataGridHeaderForegroundBrush` | default column header foreground |
+| `TreeDataGridHeaderSeparatorBrush` | column header bottom border and vertical header separators |
 | `TreeDataGridHeaderBackgroundPointerOverBrush` | header pointer-over background |
 | `TreeDataGridHeaderBackgroundPressedBrush` | header pressed background |
 | `TreeDataGridHeaderBorderBrushPointerOverBrush` | header pointer-over border |
 | `TreeDataGridHeaderBorderBrushPressedBrush` | header pressed border |
 | `TreeDataGridHeaderForegroundPointerOverBrush` | header pointer-over foreground |
 | `TreeDataGridHeaderForegroundPressedBrush` | header pressed foreground |
-| `TreeDataGridSelectedCellBackgroundBrush` | selected-row/cell background |
+| `TreeDataGridRowBackgroundBrush` | default row background |
+| `TreeDataGridRowAlternateBackgroundBrush` | alternating (`:odd`) row background when `AreAlternatingRowsEnabled="True"` |
+| `TreeDataGridRowBackgroundPointerOverBrush` | row pointer-over hover background |
+| `TreeDataGridRowBackgroundSelectedBrush` | selected row background when `ShowSelectionHighlight="True"` |
+| `TreeDataGridRowBackgroundSelectedPointerOverBrush` | selected + pointer-over row background |
+| `TreeDataGridSelectedCellBackgroundBrush` | selected cell background when `ShowSelectionHighlight="True"` |
 
 ## Geometry Keys
 
@@ -65,6 +76,7 @@ Fix: validate geometry syntax and test with a known-good path first.
 ## API Coverage Checklist
 
 - <xref:TreeDataGrid.Controls.A.TreeDataGrid>
+- <xref:TreeDataGrid.Controls.A.TreeDataGridGridLinesVisibility>
 - <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnHeader>
 - <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridExpanderCell>
 - <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridTemplateCell>

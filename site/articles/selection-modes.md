@@ -17,8 +17,19 @@ TreeDataGrid now exposes selection configuration directly on the control through
 
 ```xml
 <TreeDataGrid ItemsSource="{Binding People}"
-              SelectionMode="Row,Multiple"/>
+              SelectionMode="Row,Multiple"
+              SelectedItem="{Binding SelectedPerson, Mode=TwoWay}"
+              SelectedItems="{Binding SelectedPeople}"/>
 ```
+
+## Two-Way `SelectedItem` and `SelectedItems`
+
+`TreeDataGrid` supports first-class two-way binding directly on the control across `ItemsSource`, `Source`, and `Model` modes:
+
+- `SelectedItem`: synchronizes the active selected model item in both directions (including finding collapsed hierarchical descendants via `FindModelIndex`).
+- `SelectedItems`: accepts an `IList` (including `ObservableCollection<T>`), observes `INotifyCollectionChanged`, applies changes atomically inside a batch update, and updates bound collections in place when the user changes selection.
+- **Select All (`Ctrl+A` / `Cmd+A`):** selects all displayed rows when multi-row selection is active; ignored in single-select mode.
+- **Selection reconciliation on reset:** set `PreserveSelectionOnSourceReset = true` on `TreeSelectionModelBase<T>` (enabled automatically on declarative sources and available on both `TreeDataGrid.Abstractions` and `TreeDataGrid.Controls.A` selection models) to retain matching selected items across `CollectionChangedAction.Reset` and filter refreshes.
 
 ## Control-Level Event
 

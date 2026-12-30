@@ -49,9 +49,10 @@ public sealed class RenderingSmokeTests
             var grids = new[]
             {
                 "CountriesGrid", "FindGrid", "VariableGrid", "FilesGrid",
-                "WikipediaGrid", "DragDropGrid", "PeopleGrid", "TemplateGrid"
+                "WikipediaGrid", "DragDropGrid", "PeopleGrid", "TemplateGrid",
+                "ShowcaseCoreGrid"
             }.Select(name => window.FindControl<TreeDataGridControl>(name)!).ToArray();
-            Assert.Equal(8, grids.Length);
+            Assert.Equal(9, grids.Length);
             Assert.All(grids, grid =>
             {
                 Assert.NotNull(grid.Model);
@@ -73,6 +74,21 @@ public sealed class RenderingSmokeTests
             Assert.True(viewModel.PeopleSource.Rows.Count < expandedCount);
             people.Expansion.IsExpanded = true;
             Assert.Equal(expandedCount, viewModel.PeopleSource.Rows.Count);
+
+            // Verify multi-sort, ClearSort, FindModelIndex, and ScrollIntoView on ShowcaseCoreGrid.
+            tabs.SelectedIndex = 8;
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(System.ComponentModel.ListSortDirection.Ascending, viewModel.ShowcaseSource.Columns[1].SortDirection);
+            Assert.Equal(System.ComponentModel.ListSortDirection.Descending, viewModel.ShowcaseSource.Columns[2].SortDirection);
+            var targetCountry = viewModel.CountryItems.Last();
+            Assert.NotEqual(default, viewModel.ShowcaseSource.FindModelIndex(targetCountry));
+            grids[8].ScrollIntoView(targetCountry);
+            Dispatcher.UIThread.RunJobs();
+            viewModel.ClearShowcaseSort();
+            Assert.Null(viewModel.ShowcaseSource.Columns[1].SortDirection);
+            Assert.Null(viewModel.ShowcaseSource.Columns[2].SortDirection);
+            viewModel.ApplyShowcaseMultiSort();
+            Assert.Equal(System.ComponentModel.ListSortDirection.Ascending, viewModel.ShowcaseSource.Columns[1].SortDirection);
 
             tabs.SelectedIndex = 0;
             Dispatcher.UIThread.RunJobs();

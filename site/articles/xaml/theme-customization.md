@@ -6,13 +6,31 @@ title: "Theme Customization"
 
 This guide shows safe customization layers for TreeDataGrid theme behavior in XAML.
 
+## Level 0: Built-In Control Theme Properties
+
+Before writing custom styles, prefer the built-in theme properties supported directly by `Generic.axaml` and `Fluent.axaml`:
+
+```xml
+<TreeDataGrid ItemsSource="{Binding People}"
+              AreAlternatingRowsEnabled="True"
+              GridLinesVisibility="Horizontal"
+              ShowSelectionHighlight="True"/>
+```
+
+- `AreAlternatingRowsEnabled` drives virtualization-safe `:odd` / `:even` pseudo-classes on `TreeDataGridRow` based on logical `RowIndex`.
+- `GridLinesVisibility` switches between `None`, `Horizontal`, `Vertical`, and `All`.
+- `ShowSelectionHighlight` toggles default row/cell selection highlight fills without affecting selection state.
+- Built-in templates clip the root border cleanly (`ClipToBounds="True"`), extend the header bottom separator across the full control width, and hide the trailing header vertical separator on the last column.
+
 ## Level 1: Override Built-In Resource Keys
 
 For most visual tweaks, override TreeDataGrid brush keys instead of replacing control templates.
 
 ```xml
 <Application.Resources>
-  <SolidColorBrush x:Key="TreeDataGridGridLinesBrush" Color="#60FFB000"/>
+  <SolidColorBrush x:Key="TreeDataGridHorizontalGridLinesBrush" Color="#60FFB000"/>
+  <SolidColorBrush x:Key="TreeDataGridRowAlternateBackgroundBrush" Color="#08808080"/>
+  <SolidColorBrush x:Key="TreeDataGridRowBackgroundSelectedBrush" Color="#44984AFB"/>
   <SolidColorBrush x:Key="TreeDataGridSelectedCellBackgroundBrush" Color="#66984AFB"/>
   <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPointerOverBrush" Color="#22007ACC"/>
 </Application.Resources>
@@ -22,12 +40,12 @@ This is low-risk and survives future control-template changes better than full t
 
 ## Level 2: Per-Grid Styling with Selectors
 
-Use `TreeDataGrid.Styles` to apply local, scenario-specific styles:
+Use `TreeDataGrid.Styles` and column `CellClasses` / `CellTheme` to apply local, scenario-specific styles:
 
 ```xml
 <TreeDataGrid>
   <TreeDataGrid.Styles>
-    <Style Selector="TreeDataGrid TreeDataGridRow:nth-child(2n)">
+    <Style Selector="TreeDataGrid TreeDataGridRow:odd">
       <Setter Property="Background" Value="#12808080"/>
     </Style>
     <Style Selector="TreeDataGrid TreeDataGridColumnHeader:nth-last-child(1)">

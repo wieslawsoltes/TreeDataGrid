@@ -11,6 +11,9 @@
         x:DataType="vm:MainWindowViewModel"
         Title="TreeDataGridDemo">
   <TabControl Name="tabs">
+    <TabItem Header="Declarative Showcase">
+      <views:DeclarativeShowcasePage DataContext="{Binding DeclarativeShowcase}"/>
+    </TabItem>
     <TabItem Header="Template Column Reuse">
       <views:TemplateColumnBugPage DataContext="{Binding TemplateColumnBug}"/>
     </TabItem>

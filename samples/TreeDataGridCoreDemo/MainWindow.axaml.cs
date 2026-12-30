@@ -98,4 +98,17 @@ public sealed partial class MainWindow : Window
             e.Inner.DragEffects = DragDropEffects.None;
         }
     }
+
+    private void ApplyShowcaseMultiSort(object? sender, RoutedEventArgs e) =>
+        ViewModel.ApplyShowcaseMultiSort();
+
+    private void ClearShowcaseSort(object? sender, RoutedEventArgs e) =>
+        ViewModel.ClearShowcaseSort();
+
+    private void ScrollShowcaseToLast(object? sender, RoutedEventArgs e)
+    {
+        var last = ViewModel.CountryItems.LastOrDefault();
+        if (last is not null)
+            this.FindControl<TreeDataGridControl>("ShowcaseCoreGrid")?.ScrollIntoView(last, focusRow: true);
+    }
 }

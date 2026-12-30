@@ -15,6 +15,9 @@ These groups mirror how most applications interact with the control surface.
 - [TreeDataGrid](xref:TreeDataGrid.Controls.A.TreeDataGrid)
 - [TreeDataGridDiagnostics](xref:TreeDataGrid.Controls.A.TreeDataGridDiagnostics)
 - [TreeDataGridSelectionMode](xref:TreeDataGrid.Controls.A.TreeDataGridSelectionMode)
+- [TreeDataGridColumnFittingMode](xref:TreeDataGrid.Controls.A.TreeDataGridColumnFittingMode)
+- [TreeDataGridGridLinesVisibility](xref:TreeDataGrid.Controls.A.TreeDataGridGridLinesVisibility)
+- [TreeDataGridSortDescription](xref:TreeDataGrid.Controls.A.TreeDataGridSortDescription)
 
 ### Declarative XAML Columns and Fluent Builders
 
@@ -25,6 +28,7 @@ These groups mirror how most applications interact with the control surface.
 - [TreeDataGridTemplateColumn](xref:TreeDataGrid.Controls.A.TreeDataGridTemplateColumn)
 - [TreeDataGridHierarchicalExpanderColumn](xref:TreeDataGrid.Controls.A.TreeDataGridHierarchicalExpanderColumn)
 - [TreeDataGridRowHeaderColumn](xref:TreeDataGrid.Controls.A.TreeDataGridRowHeaderColumn)
+- [TreeDataGridRowNumberColumn](xref:TreeDataGrid.Controls.A.TreeDataGridRowNumberColumn)
 - [TreeDataGridSourceExtensions](xref:TreeDataGrid.Controls.A.TreeDataGridSourceExtensions)
 - [ColumnCreateOptions](xref:TreeDataGrid.Controls.A.ColumnCreateOptions)
 - [`ColumnCreateOptions<TModel>`](xref:TreeDataGrid.Controls.A.ColumnCreateOptions`1)
@@ -55,6 +59,10 @@ These groups mirror how most applications interact with the control surface.
 ### Interaction and Selection Event Args
 
 - [TreeDataGridCellEventArgs](xref:TreeDataGrid.Controls.A.TreeDataGridCellEventArgs)
+- [TreeDataGridColumnSortingEventArgs](xref:TreeDataGrid.Controls.A.TreeDataGridColumnSortingEventArgs)
+- [TreeDataGridRowActivatedEventArgs](xref:TreeDataGrid.Controls.A.TreeDataGridRowActivatedEventArgs)
+- [TreeDataGridRowActivationGestures](xref:TreeDataGrid.Controls.A.TreeDataGridRowActivationGestures)
+- [TreeDataGridRowActivationTrigger](xref:TreeDataGrid.Controls.A.TreeDataGridRowActivationTrigger)
 - [TreeDataGridRowEventArgs](xref:TreeDataGrid.Controls.A.TreeDataGridRowEventArgs)
 - [TreeDataGridRowModelEventArgs](xref:TreeDataGrid.Controls.A.TreeDataGridRowModelEventArgs)
 - [TreeDataGridSelectionChangedEventArgs](xref:TreeDataGrid.Controls.A.TreeDataGridSelectionChangedEventArgs)
@@ -87,11 +95,17 @@ These groups mirror how most applications interact with the control surface.
 | <xref:TreeDataGrid.Controls.A.TreeDataGridCellEventArgs> | Class | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridCheckBoxColumn> | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridColumn> | Class | [column-types.md](../column-types.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridColumnFittingMode> | Enum | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridColumns> | Class | [column-types.md](../column-types.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridColumnSortingEventArgs> | Class | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridDiagnostics> | Class | [advanced/diagnostics-and-testing.md](../advanced/diagnostics-and-testing.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridGridLinesVisibility> | Enum | [guides/templates-and-styling.md](../guides/templates-and-styling.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridHierarchicalExpanderColumn> | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView> | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridItemsSourceView`1> | Class | [guides/working-with-itemssourceview.md](../guides/working-with-itemssourceview.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowActivatedEventArgs> | Class | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowActivationGestures> | Enum | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowActivationTrigger> | Enum | [guides/events-and-user-interaction.md](../guides/events-and-user-interaction.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowDragEventArgs> | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowDragStartedEventArgs> | Class | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowDropPosition> | Enum | [guides/drag-and-drop-rows.md](../guides/drag-and-drop-rows.md) |
@@ -99,9 +113,11 @@ These groups mirror how most applications interact with the control surface.
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowHeaderColumn> | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowModel> | Class | [expand-and-collapse.md](../expand-and-collapse.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridRowModelEventArgs> | Class | [expand-and-collapse.md](../expand-and-collapse.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridRowNumberColumn> | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridSelectionChangedEventArgs> | Class | [selection-modes.md](../selection-modes.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridSelectionChangedEventArgs`1> | Class | [selection-modes.md](../selection-modes.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridSelectionMode> | Enum | [selection-modes.md](../selection-modes.md) |
+| <xref:TreeDataGrid.Controls.A.TreeDataGridSortDescription> | Class | [guides/sorting-and-column-widths.md](../guides/sorting-and-column-widths.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridSourceExtensions> | Class | [breaking-changes-v12.md](../breaking-changes-v12.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridTemplateColumn> | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.TreeDataGridTextColumn> | Class | [column-types.md](../column-types.md) |

@@ -28,6 +28,7 @@ Use these groups to navigate the model-layer API by responsibility.
 - [`TemplateColumn<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumn`1)
 - [`CheckBoxColumn<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxColumn`1)
 - [`HierarchicalExpanderColumn<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.HierarchicalExpanderColumn`1)
+- [`RowNumberColumn<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowNumberColumn`1)
 - [`TextColumnOptions<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TextColumnOptions`1)
 - [`TemplateColumnOptions<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumnOptions`1)
 - [`CheckBoxColumnOptions<TModel>`](xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.CheckBoxColumnOptions`1)
@@ -119,6 +120,7 @@ Use these groups to navigate the model-layer API by responsibility.
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IUpdateColumnLayout> | Interface | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs`1> | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowEventArgs> | Class | [guides/expansion-and-programmatic-navigation.md](../guides/expansion-and-programmatic-navigation.md) |
+| <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.RowNumberColumn`1> | Class | [column-types.md](../column-types.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.SortableRowsBase`2> | Class | [advanced/custom-rows-columns-pipeline.md](../advanced/custom-rows-columns-pipeline.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateCell> | Class | [concepts/columns-cells-rows.md](../concepts/columns-cells-rows.md) |
 | <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.TemplateColumn`1> | Class | [guides/column-template.md](../guides/column-template.md) |

@@ -112,15 +112,30 @@ public class MainWindowViewModel
 ```
 
 ```xml
-<TreeDataGrid ItemsSource="{Binding People}">
+<TreeDataGrid ItemsSource="{Binding People}"
+              SelectionMode="Row,Multiple"
+              SelectedItem="{Binding SelectedPerson, Mode=TwoWay}"
+              SelectedItems="{Binding SelectedPeople}"
+              AreAlternatingRowsEnabled="True"
+              GridLinesVisibility="Horizontal"
+              AllowTriStateSorting="True"
+              RowActivationCommand="{Binding OpenPersonCommand}">
+  <TreeDataGrid.SortDescriptions>
+    <TreeDataGridSortDescription SortMemberPath="LastName" Direction="Ascending"/>
+    <TreeDataGridSortDescription SortMemberPath="FirstName" Direction="Ascending"/>
+  </TreeDataGrid.SortDescriptions>
+  <TreeDataGridRowNumberColumn Header="#" Width="48"/>
   <TreeDataGridTextColumn Header="First Name"
                           Binding="{Binding FirstName}"/>
   <TreeDataGridTextColumn Header="Last Name"
                           Binding="{Binding LastName}"/>
   <TreeDataGridTextColumn Header="Age"
+                          IsVisible="{Binding ShowAgeColumn}"
                           Binding="{Binding Age}"/>
 </TreeDataGrid>
 ```
+
+Declarative XAML columns support dynamic bindings (`Header`, `Width`, `IsVisible`, `HeaderTemplate`, `CellClasses`, `CellTheme`, `AutomationProperties.AutomationId`), `SortMemberPath` (including dotted paths and shared-path sort indicator sync), `Ctrl/Cmd+Click` sort reset and `ClearSort()`, two-way `SelectedItem`/`SelectedItems`, `ScrollIntoView(item / IndexPath)`, empty-state header retention, `ColumnFittingMode`, row numbering/activation with interactive tap isolation, and high-throughput cell recycling.
 
 ### Hierarchical mode
 
