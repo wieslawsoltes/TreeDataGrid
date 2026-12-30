@@ -179,6 +179,18 @@
         x:DataType=&quot;vm:MainWindowViewModel&quot;&gt;
 </code></pre>
 <p>This keeps XAML bindings strongly typed and easier to refactor.</p>
+<h2 id="declarative-showcase-tab">Declarative Showcase Tab</h2>
+<p><code>Views/DeclarativeShowcasePage.axaml</code> demonstrates the end-to-end declarative XAML workflow with compiled bindings (<code>x:CompileBindings=&quot;True&quot;</code>):</p>
+<ul>
+<li>Dynamic column metadata bindings (<code>Header</code>, <code>IsVisible</code>, <code>HeaderTemplate</code>, <code>CellClasses</code>, and <code>AutomationProperties.AutomationId</code>)</li>
+<li><code>TreeDataGridRowNumberColumn</code> for lightweight 1-based row numbering</li>
+<li><code>SortMemberPath</code> on template columns (including nested dotted paths like <code>Category.Name</code>), shared-path sort indicator sync across multiple columns (<code>Progress</code>), declarative multi-column <code>SortDescriptions</code>, tri-state sorting, <code>Ctrl/Cmd+Click</code> sort reset, <code>ClearSort()</code>, and cancelable <code>ColumnSorting</code></li>
+<li>Two-way <code>SelectedItem</code> and <code>SelectedItems</code> bindings, <code>Ctrl/Cmd+A</code> select-all, and selection preservation across filter resets</li>
+<li><code>ScrollIntoView(item, focusRow: true)</code> programmatic navigation</li>
+<li>Null/empty <code>ItemsSource</code> header retention and <code>ColumnFittingMode</code> (<code>Standard</code> vs <code>FitToViewport</code>)</li>
+<li><code>RowActivationGestures</code> + <code>RowActivationCommand</code> with interactive button/checkbox and <code>TreeDataGrid.IgnoreRowActivation=&quot;True&quot;</code> tap isolation</li>
+<li>Live toggles for <code>AreAlternatingRowsEnabled</code>, <code>GridLinesVisibility</code>, and <code>ShowSelectionHighlight</code></li>
+</ul>
 <h2 id="per-grid-template-resources">Per-Grid Template Resources</h2>
 <p>Sample tabs define <code>TreeDataGrid.Resources</code> with keyed templates:</p>
 <pre><code class="language-xml">&lt;TreeDataGrid.Resources&gt;

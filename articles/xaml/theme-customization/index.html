@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Theme Customization | TreeDataGrid">
-<meta name="twitter:description" content="Theme Customization This guide shows safe customization layers for TreeDataGrid theme behavior in XAML. Level 1: Override Built-In Resource Keys For most visual tweaks, override TreeDataGrid brush keys instead of replacing control templates. &lt;Application.Resources> &lt;SolidColorBrush x:Key=&quot;TreeDataGridGridLinesBrush&quot; Color=&quot;#60FFB000&quot;/> &lt;SolidColorBrush x:Key=&quot;TreeDataGridSelectedCellBackgroundBrush&quot; Color=&quot;#66984AFB&quot;/> &lt;SolidColorBrush x:Key=&quot;TreeDataGridHeaderBackgroundPointerOverBrush&quot; Color=&quot;#22007ACC&quot;/> &lt;/Application.Resources> This is low-risk and survives future control-template changes better than full template replacement....">
+<meta name="twitter:description" content="Theme Customization This guide shows safe customization layers for TreeDataGrid theme behavior in XAML. Level 0: Built-In Control Theme Properties Before writing custom styles, prefer the built-in theme properties supported directly by Generic.axaml and Fluent.axaml: &lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot; AreAlternatingRowsEnabled=&quot;True&quot; GridLinesVisibility=&quot;Horizontal&quot; ShowSelectionHighlight=&quot;True&quot;/> AreAlternatingRowsEnabled drives virtualization-safe :odd / :even pseudo-classes on TreeDataGridRow based on logical RowIndex. GridLinesVisibility switches between None, Horizontal, Vertical...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Theme Customization | TreeDataGrid">
 <meta property="og:title" content="Theme Customization | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Theme Customization This guide shows safe customization layers for TreeDataGrid theme behavior in XAML. Level 1: Override Built-In Resource Keys For most visual tweaks, override TreeDataGrid brush keys instead of replacing control templates. &lt;Application.Resources> &lt;SolidColorBrush x:Key=&quot;TreeDataGridGridLinesBrush&quot; Color=&quot;#60FFB000&quot;/> &lt;SolidColorBrush x:Key=&quot;TreeDataGridSelectedCellBackgroundBrush&quot; Color=&quot;#66984AFB&quot;/> &lt;SolidColorBrush x:Key=&quot;TreeDataGridHeaderBackgroundPointerOverBrush&quot; Color=&quot;#22007ACC&quot;/> &lt;/Application.Resources> This is low-risk and survives future control-template changes better than full template replacement....">
+<meta property="og:description" content="Theme Customization This guide shows safe customization layers for TreeDataGrid theme behavior in XAML. Level 0: Built-In Control Theme Properties Before writing custom styles, prefer the built-in theme properties supported directly by Generic.axaml and Fluent.axaml: &lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot; AreAlternatingRowsEnabled=&quot;True&quot; GridLinesVisibility=&quot;Horizontal&quot; ShowSelectionHighlight=&quot;True&quot;/> AreAlternatingRowsEnabled drives virtualization-safe :odd / :even pseudo-classes on TreeDataGridRow based on logical RowIndex. GridLinesVisibility switches between None, Horizontal, Vertical...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Theme Customization | TreeDataGrid">
   </head>
@@ -165,20 +165,35 @@
 <!-- lunet:summarize -->
 <h1 id="theme-customization">Theme Customization</h1>
 <p>This guide shows safe customization layers for TreeDataGrid theme behavior in XAML.</p>
+<h2 id="level-0-built-in-control-theme-properties">Level 0: Built-In Control Theme Properties</h2>
+<p>Before writing custom styles, prefer the built-in theme properties supported directly by <code>Generic.axaml</code> and <code>Fluent.axaml</code>:</p>
+<pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;
+              AreAlternatingRowsEnabled=&quot;True&quot;
+              GridLinesVisibility=&quot;Horizontal&quot;
+              ShowSelectionHighlight=&quot;True&quot;/&gt;
+</code></pre>
+<ul>
+<li><code>AreAlternatingRowsEnabled</code> drives virtualization-safe <code>:odd</code> / <code>:even</code> pseudo-classes on <code>TreeDataGridRow</code> based on logical <code>RowIndex</code>.</li>
+<li><code>GridLinesVisibility</code> switches between <code>None</code>, <code>Horizontal</code>, <code>Vertical</code>, and <code>All</code>.</li>
+<li><code>ShowSelectionHighlight</code> toggles default row/cell selection highlight fills without affecting selection state.</li>
+<li>Built-in templates clip the root border cleanly (<code>ClipToBounds=&quot;True&quot;</code>), extend the header bottom separator across the full control width, and hide the trailing header vertical separator on the last column.</li>
+</ul>
 <h2 id="level-1-override-built-in-resource-keys">Level 1: Override Built-In Resource Keys</h2>
 <p>For most visual tweaks, override TreeDataGrid brush keys instead of replacing control templates.</p>
 <pre><code class="language-xml">&lt;Application.Resources&gt;
-  &lt;SolidColorBrush x:Key=&quot;TreeDataGridGridLinesBrush&quot; Color=&quot;#60FFB000&quot;/&gt;
+  &lt;SolidColorBrush x:Key=&quot;TreeDataGridHorizontalGridLinesBrush&quot; Color=&quot;#60FFB000&quot;/&gt;
+  &lt;SolidColorBrush x:Key=&quot;TreeDataGridRowAlternateBackgroundBrush&quot; Color=&quot;#08808080&quot;/&gt;
+  &lt;SolidColorBrush x:Key=&quot;TreeDataGridRowBackgroundSelectedBrush&quot; Color=&quot;#44984AFB&quot;/&gt;
   &lt;SolidColorBrush x:Key=&quot;TreeDataGridSelectedCellBackgroundBrush&quot; Color=&quot;#66984AFB&quot;/&gt;
   &lt;SolidColorBrush x:Key=&quot;TreeDataGridHeaderBackgroundPointerOverBrush&quot; Color=&quot;#22007ACC&quot;/&gt;
 &lt;/Application.Resources&gt;
 </code></pre>
 <p>This is low-risk and survives future control-template changes better than full template replacement.</p>
 <h2 id="level-2-per-grid-styling-with-selectors">Level 2: Per-Grid Styling with Selectors</h2>
-<p>Use <code>TreeDataGrid.Styles</code> to apply local, scenario-specific styles:</p>
+<p>Use <code>TreeDataGrid.Styles</code> and column <code>CellClasses</code> / <code>CellTheme</code> to apply local, scenario-specific styles:</p>
 <pre><code class="language-xml">&lt;TreeDataGrid&gt;
   &lt;TreeDataGrid.Styles&gt;
-    &lt;Style Selector=&quot;TreeDataGrid TreeDataGridRow:nth-child(2n)&quot;&gt;
+    &lt;Style Selector=&quot;TreeDataGrid TreeDataGridRow:odd&quot;&gt;
       &lt;Setter Property=&quot;Background&quot; Value=&quot;#12808080&quot;/&gt;
     &lt;/Style&gt;
     &lt;Style Selector=&quot;TreeDataGrid TreeDataGridColumnHeader:nth-last-child(1)&quot;&gt;

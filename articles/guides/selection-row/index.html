@@ -203,8 +203,12 @@ finally
 <h2 id="ui-integration">UI Integration</h2>
 <p>From <code>TreeDataGrid</code> control:</p>
 <ul>
-<li><code>RowSelection</code> property returns active row selection model when in row mode</li>
-<li>keyboard and pointer interactions route through selection interaction contract</li>
+<li><code>SelectedItem</code> and <code>SelectedItems</code> provide direct two-way bindings synchronized with the active row selection model (with re-entrancy guards and <code>INotifyCollectionChanged</code> tracking).</li>
+<li><code>Ctrl+A</code> (<code>Cmd+A</code> on macOS) selects all visible rows when <code>SingleSelect</code> is <code>false</code>.</li>
+<li><code>RowSelection</code> property returns the active row selection model when in row mode.</li>
+<li><code>PreserveSelectionOnSourceReset</code> on <code>TreeSelectionModelBase&lt;T&gt;</code> preserves surviving selected items across <code>SourceReset</code> / filter updates instead of dropping selection.</li>
+<li><code>ITreeDataGridSource.FindModelIndex(object?)</code> locates a model item across flat and hierarchical sources (including collapsed descendants), while <code>ITreeDataGridRows.FindRowIndex(object?)</code> locates an item among currently displayed rows.</li>
+<li>keyboard and pointer interactions route through the selection interaction contract.</li>
 </ul>
 <h2 id="common-pitfalls">Common Pitfalls</h2>
 <ul>

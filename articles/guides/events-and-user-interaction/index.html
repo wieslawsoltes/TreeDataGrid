@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Events and User Interaction | TreeDataGrid">
-<meta name="twitter:description" content="Events and User Interaction TreeDataGrid exposes lifecycle and interaction hooks for advanced behaviors. Cell Lifecycle Events CellPrepared: realized and ready for customization CellClearing: being unrealized/recycled CellValueChanged: value committed from edit interaction Example: grid.CellPrepared += (_, e) => { // e.Cell, e.ColumnIndex, e.RowIndex }; grid.CellValueChanged += (_, e) => { // react to committed edits }; Row Lifecycle Events RowPrepared RowClearing Useful for row-level instrumentation. Selection Intercept Hook SelectionChanging can cancel...">
+<meta name="twitter:description" content="Events and User Interaction TreeDataGrid exposes lifecycle and interaction hooks for advanced behaviors. Cell Lifecycle Events CellPrepared: realized and ready for customization CellClearing: being unrealized/recycled CellValueChanged: value committed from edit interaction Example: grid.CellPrepared += (_, e) => { // e.Cell, e.ColumnIndex, e.RowIndex }; grid.CellValueChanged += (_, e) => { // react to committed edits }; Row Lifecycle, Row Indexing, and Transient Classes RowPrepared RowClearing Each realized TreeDataGridRow exposes: RowIndex: zero-based...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Events and User Interaction | TreeDataGrid">
 <meta property="og:title" content="Events and User Interaction | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Events and User Interaction TreeDataGrid exposes lifecycle and interaction hooks for advanced behaviors. Cell Lifecycle Events CellPrepared: realized and ready for customization CellClearing: being unrealized/recycled CellValueChanged: value committed from edit interaction Example: grid.CellPrepared += (_, e) => { // e.Cell, e.ColumnIndex, e.RowIndex }; grid.CellValueChanged += (_, e) => { // react to committed edits }; Row Lifecycle Events RowPrepared RowClearing Useful for row-level instrumentation. Selection Intercept Hook SelectionChanging can cancel...">
+<meta property="og:description" content="Events and User Interaction TreeDataGrid exposes lifecycle and interaction hooks for advanced behaviors. Cell Lifecycle Events CellPrepared: realized and ready for customization CellClearing: being unrealized/recycled CellValueChanged: value committed from edit interaction Example: grid.CellPrepared += (_, e) => { // e.Cell, e.ColumnIndex, e.RowIndex }; grid.CellValueChanged += (_, e) => { // react to committed edits }; Row Lifecycle, Row Indexing, and Transient Classes RowPrepared RowClearing Each realized TreeDataGridRow exposes: RowIndex: zero-based...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Events and User Interaction | TreeDataGrid">
   </head>
@@ -162,12 +162,35 @@ grid.CellValueChanged += (_, e) =&gt;
     // react to committed edits
 };
 </code></pre>
-<h2 id="row-lifecycle-events">Row Lifecycle Events</h2>
+<h2 id="row-lifecycle-row-indexing-and-transient-classes">Row Lifecycle, Row Indexing, and Transient Classes</h2>
 <ul>
 <li><code>RowPrepared</code></li>
 <li><code>RowClearing</code></li>
 </ul>
-<p>Useful for row-level instrumentation.</p>
+<p>Each realized <code>TreeDataGridRow</code> exposes:</p>
+<ul>
+<li><code>RowIndex</code>: zero-based displayed row index (<code>DirectProperty&lt;TreeDataGridRow, int&gt;</code>)</li>
+<li><code>DisplayIndex</code>: one-based displayed row index (<code>RowIndex + 1</code>, useful for row numbering)</li>
+<li><code>AddTransientClass</code>, <code>SetTransientClass</code>, and <code>ClearTransientClasses</code>: attach per-row styling classes during <code>RowPrepared</code> that are automatically cleared when the row is recycled</li>
+</ul>
+<h2 id="row-activation-and-interactive-cell-tap-isolation">Row Activation and Interactive Cell Tap Isolation</h2>
+<p>React to row double-click, single tap, Enter key, or keyboard navigation without custom pointer handlers:</p>
+<pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding Tasks}&quot;
+              RowActivationGestures=&quot;DoubleTap,Enter&quot;
+              RowActivationCommand=&quot;{Binding OpenTaskCommand}&quot;
+              RowActivated=&quot;OnRowActivated&quot;/&gt;
+</code></pre>
+<ul>
+<li><code>RowActivationGestures</code> (<code>TreeDataGridRowActivationGestures</code>): flags enum combining <code>None</code>, <code>Tap</code>, <code>DoubleTap</code>, <code>Enter</code>, <code>KeyboardNavigation</code>, and <code>Default</code> (<code>DoubleTap | Enter</code>).</li>
+<li><code>RowActivated</code> (<code>TreeDataGridRowActivatedEventArgs</code>): exposes <code>Row</code>, <code>RowIndex</code>, <code>ModelIndexPath</code>, <code>Model</code>, and <code>Trigger</code> (<code>TreeDataGridRowActivationTrigger</code>).</li>
+<li><code>RowActivationCommand</code>: executes with the activated row model when <code>CanExecute</code> returns <code>true</code> and <code>RowActivated</code> was not marked <code>Handled</code>.</li>
+<li><strong>Interactive cell tap isolation:</strong> pointer taps inside interactive descendants (<code>Button</code>, <code>CheckBox</code>, <code>ToggleButton</code>, <code>TextBox</code>, <code>ComboBox</code>, <code>Slider</code>, etc.) or actively editing cells automatically avoid triggering <code>RowActivated</code>. Set the inheritable attached property <code>TreeDataGrid.IgnoreRowActivation=&quot;True&quot;</code> on any custom interactive element inside a template cell to opt out of row activation as well.</li>
+</ul>
+<h2 id="column-sorting-events-and-commands">Column Sorting Events and Commands</h2>
+<ul>
+<li><code>ColumnSorting</code> (<code>TreeDataGridColumnSortingEventArgs</code>): cancelable routed event raised before built-in column sorting or <code>Ctrl/Cmd+Click</code> sort reset.</li>
+<li><code>SortCommand</code> and <code>ResetSortCommand</code>: delegate sorting/resetting to a ViewModel command.</li>
+</ul>
 <h2 id="selection-intercept-hook">Selection Intercept Hook</h2>
 <p><code>SelectionChanging</code> can cancel selection updates:</p>
 <pre><code class="language-csharp">grid.SelectionChanging += (_, e) =&gt;
@@ -206,8 +229,15 @@ grid.CellValueChanged += (_, e) =&gt;
 <p>Common behavior toggles:</p>
 <ul>
 <li><code>CanUserSortColumns</code></li>
+<li><code>CanUserResetSort</code></li>
+<li><code>AllowTriStateSorting</code></li>
 <li><code>CanUserResizeColumns</code></li>
+<li><code>ColumnFittingMode</code></li>
 <li><code>ShowColumnHeaders</code></li>
+<li><code>AreAlternatingRowsEnabled</code></li>
+<li><code>GridLinesVisibility</code></li>
+<li><code>ShowSelectionHighlight</code></li>
+<li><code>RowActivationGestures</code></li>
 <li><code>AutoDragDropRows</code></li>
 </ul>
 <h2 id="routed-events-and-template-parts">Routed Events and Template Parts</h2>
@@ -229,6 +259,10 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridCellEventArgs/" title="TreeDataGridCellEventArgs">TreeDataGridCellEventArgs</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowEventArgs/" title="TreeDataGridRowEventArgs">TreeDataGridRowEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowActivatedEventArgs/" title="TreeDataGridRowActivatedEventArgs">TreeDataGridRowActivatedEventArgs</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowActivationGestures/" title="TreeDataGridRowActivationGestures">TreeDataGridRowActivationGestures</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowActivationTrigger/" title="TreeDataGridRowActivationTrigger">TreeDataGridRowActivationTrigger</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridColumnSortingEventArgs/" title="TreeDataGridColumnSortingEventArgs">TreeDataGridColumnSortingEventArgs</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>

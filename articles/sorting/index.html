@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Sorting | TreeDataGrid">
-<meta name="twitter:description" content="Sorting Users can sort by clicking a column header when both of these allow it: TreeDataGrid.CanUserSortColumns the column's own CanUserSortColumn Disable Sorting in XAML &lt;TreeDataGridTextColumn Header=&quot;Name&quot; Binding=&quot;{Binding Name}&quot; CanUserSortColumn=&quot;False&quot;/> Custom Comparisons The fluent API uses Comparison&lt;object?> delegates for custom sorting: source.WithTextColumn(&quot;Name&quot;, x => x.Name, o => { o.CompareAscending = (a, b) => string.Compare(((Person?)a)?.Name, ((Person?)b)?.Name, StringComparison.CurrentCulture); }); Clear Sorting...">
+<meta name="twitter:description" content="Sorting Users can sort by clicking a column header when both of these allow it: TreeDataGrid.CanUserSortColumns the column's own CanUserSortColumn Clicking a header computes the next sort direction directly from the column's current SortDirection, so programmatic sorting and subsequent user header clicks stay synchronized. SortMemberPath and Shared-Path Sync Set SortMemberPath on any declarative column (including TreeDataGridTemplateColumn) or on ColumnOptions&lt;TModel>.SortMemberPath to sort by a property path—including nested dotted paths such as...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Sorting | TreeDataGrid">
 <meta property="og:title" content="Sorting | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Sorting Users can sort by clicking a column header when both of these allow it: TreeDataGrid.CanUserSortColumns the column's own CanUserSortColumn Disable Sorting in XAML &lt;TreeDataGridTextColumn Header=&quot;Name&quot; Binding=&quot;{Binding Name}&quot; CanUserSortColumn=&quot;False&quot;/> Custom Comparisons The fluent API uses Comparison&lt;object?> delegates for custom sorting: source.WithTextColumn(&quot;Name&quot;, x => x.Name, o => { o.CompareAscending = (a, b) => string.Compare(((Person?)a)?.Name, ((Person?)b)?.Name, StringComparison.CurrentCulture); }); Clear Sorting...">
+<meta property="og:description" content="Sorting Users can sort by clicking a column header when both of these allow it: TreeDataGrid.CanUserSortColumns the column's own CanUserSortColumn Clicking a header computes the next sort direction directly from the column's current SortDirection, so programmatic sorting and subsequent user header clicks stay synchronized. SortMemberPath and Shared-Path Sync Set SortMemberPath on any declarative column (including TreeDataGridTemplateColumn) or on ColumnOptions&lt;TModel>.SortMemberPath to sort by a property path—including nested dotted paths such as...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Sorting | TreeDataGrid">
   </head>
@@ -147,6 +147,43 @@
 <li><code>TreeDataGrid.CanUserSortColumns</code></li>
 <li>the column's own <code>CanUserSortColumn</code></li>
 </ul>
+<p>Clicking a header computes the next sort direction directly from the column's current <code>SortDirection</code>, so programmatic sorting and subsequent user header clicks stay synchronized.</p>
+<h2 id="sortmemberpath-and-shared-path-sync"><code>SortMemberPath</code> and Shared-Path Sync</h2>
+<p>Set <code>SortMemberPath</code> on any declarative column (including <code>TreeDataGridTemplateColumn</code>) or on <code>ColumnOptions&lt;TModel&gt;.SortMemberPath</code> to sort by a property path—including nested dotted paths such as <code>Category.Name</code>—without writing custom comparers:</p>
+<pre><code class="language-xml">&lt;TreeDataGridTemplateColumn Header=&quot;Category&quot;
+                            SortMemberPath=&quot;Category.Name&quot;&gt;
+  &lt;TreeDataGridTemplateColumn.CellTemplate&gt;
+    &lt;DataTemplate x:DataType=&quot;m:TaskItem&quot;&gt;
+      &lt;TextBlock Text=&quot;{Binding Category.Name}&quot;/&gt;
+    &lt;/DataTemplate&gt;
+  &lt;/TreeDataGridTemplateColumn.CellTemplate&gt;
+&lt;/TreeDataGridTemplateColumn&gt;
+</code></pre>
+<p>When multiple sortable columns share the same <code>SortMemberPath</code> (for example, a visual progress bar column and a numeric percentage column both using <code>SortMemberPath=&quot;Progress&quot;</code>), sorting or clearing one synchronizes <code>SortDirection</code> across all matching columns, including sibling columns that become visible later.</p>
+<h2 id="declarative-initial-and-multi-column-sorting">Declarative Initial and Multi-Column Sorting</h2>
+<p>Declare primary and secondary sort criteria directly on <code>TreeDataGrid.SortDescriptions</code>:</p>
+<pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding Tasks}&quot;&gt;
+  &lt;TreeDataGrid.SortDescriptions&gt;
+    &lt;TreeDataGridSortDescription SortMemberPath=&quot;IsPinned&quot; Direction=&quot;Descending&quot;/&gt;
+    &lt;TreeDataGridSortDescription SortMemberPath=&quot;Title&quot; Direction=&quot;Ascending&quot;/&gt;
+  &lt;/TreeDataGrid.SortDescriptions&gt;
+&lt;/TreeDataGrid&gt;
+</code></pre>
+<p>In code, pass multiple descriptors to <code>SortBy</code> using <code>SortDescription</code> (<code>TreeDataGrid.Abstractions</code>) or <code>TreeDataGridSortDescription</code> (<code>TreeDataGrid.Controls.A</code>):</p>
+<pre><code class="language-csharp">// TreeDataGrid.Abstractions
+coreSource.SortBy(new[]
+{
+    new SortDescription(&quot;Region&quot;, ListSortDirection.Ascending),
+    new SortDescription(&quot;Population&quot;, ListSortDirection.Descending),
+});
+
+// TreeDataGrid.Controls.A
+source.SortBy(new[]
+{
+    new TreeDataGridSortDescription(&quot;Region&quot;, ListSortDirection.Ascending),
+    new TreeDataGridSortDescription(&quot;Population&quot;, ListSortDirection.Descending),
+});
+</code></pre>
 <h2 id="disable-sorting-in-xaml">Disable Sorting in XAML</h2>
 <pre><code class="language-xml">&lt;TreeDataGridTextColumn Header=&quot;Name&quot;
                         Binding=&quot;{Binding Name}&quot;
@@ -160,10 +197,21 @@
         string.Compare(((Person?)a)?.Name, ((Person?)b)?.Name, StringComparison.CurrentCulture);
 });
 </code></pre>
-<h2 id="clear-sorting">Clear Sorting</h2>
-<p>Both source types expose <code>ClearSort</code>:</p>
-<pre><code class="language-csharp">Source.ClearSort();
+<h2 id="clearing-resetting-and-tri-state-sorting">Clearing, Resetting, and Tri-State Sorting</h2>
+<ul>
+<li><strong>Programmatic clear:</strong> call <code>TreeDataGrid.ClearSort()</code>, <code>ITreeDataGridSource.ClearSort()</code>, or <code>TreeDataGridPresentation.ClearSort()</code> to restore original source order and clear all header sort indicators.</li>
+<li><strong>Ctrl+Click / Cmd+Click reset:</strong> enabled by default (<code>CanUserResetSort=&quot;True&quot;</code>). Holding <code>Ctrl</code> or <code>Meta</code> (<code>Cmd</code>) while clicking a sortable header clears the active sort.</li>
+<li><strong>Tri-state cycling:</strong> set <code>AllowTriStateSorting=&quot;True&quot;</code> on <code>TreeDataGrid</code> or an individual column to cycle <code>Ascending</code> -&gt; <code>Descending</code> -&gt; <code>Unsorted</code>.</li>
+</ul>
+<h2 id="cancelable-columnsorting-event-and-commands">Cancelable <code>ColumnSorting</code> Event and Commands</h2>
+<p>Intercept header sort gestures or delegate sorting to a ViewModel/server query using <code>ColumnSorting</code>, <code>SortCommand</code>, and <code>ResetSortCommand</code>:</p>
+<pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding Tasks}&quot;
+              ColumnSorting=&quot;OnColumnSorting&quot;
+              SortCommand=&quot;{Binding ApplySortCommand}&quot;
+              ResetSortCommand=&quot;{Binding ResetSortCommand}&quot;/&gt;
 </code></pre>
+<p>Setting <code>e.Cancel = true</code> (or <code>e.Handled = true</code>) in <code>ColumnSorting</code> suppresses built-in in-memory sorting.</p>
+<p>See also <a href="/TreeDataGrid/articles/guides/sorting-and-column-widths">Sorting and Column Widths</a>.</p>
 
       </div>
   </div>

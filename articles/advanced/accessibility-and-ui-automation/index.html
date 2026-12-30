@@ -201,6 +201,13 @@
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer/">TreeDataGridColumnHeaderAutomationPeer</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer/">TreeDataGridColumnHeadersPresenterAutomationPeer</a></li>
 </ul>
+<p>Built-in header accessibility defaults include:</p>
+<ul>
+<li><code>AutomationProperties.AutomationId</code> set on declarative <code>TreeDataGridColumn</code> elements or <code>ColumnOptions&lt;TModel&gt;.AutomationId</code> is propagated automatically to realized <code>TreeDataGridColumnHeader</code> controls.</li>
+<li><code>TreeDataGridColumnHeaderAutomationPeer.GetNameCore()</code> resolves explicit <code>AutomationProperties.Name</code> or falls back to the column header text.</li>
+<li><code>TreeDataGridColumnHeaderAutomationPeer.GetHelpTextCore()</code> reports explicit <code>AutomationProperties.HelpText</code> or announces the active sort state (<code>&quot;Sorted ascending&quot;</code> / <code>&quot;Sorted descending&quot;</code>).</li>
+<li>String headers automatically receive a default <code>ToolTip.Tip</code> showing the full header text when truncated in narrow columns (without overwriting an explicit tooltip).</li>
+</ul>
 <p>This keeps header navigation and sortable-column discovery visible to automation clients without mixing that behavior into row peers.</p>
 <h2 id="guidance">Guidance</h2>
 <ul>

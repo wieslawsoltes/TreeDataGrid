@@ -160,10 +160,27 @@
   &lt;/TreeDataGrid.Resources&gt;
 &lt;/TreeDataGrid&gt;
 </code></pre>
-<h2 id="styling-rows-cells-headers">Styling Rows, Cells, Headers</h2>
+<h2 id="built-in-visual-options-alternating-rows-gridlines-selection">Built-In Visual Options (Alternating Rows, Gridlines, Selection)</h2>
+<p>Both <code>Generic.axaml</code> and <code>Fluent.axaml</code> provide built-in styling hooks controlled directly via <code>TreeDataGrid</code> properties:</p>
+<pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;
+              AreAlternatingRowsEnabled=&quot;True&quot;
+              GridLinesVisibility=&quot;Horizontal&quot;
+              ShowSelectionHighlight=&quot;True&quot;/&gt;
+</code></pre>
+<ul>
+<li><code>AreAlternatingRowsEnabled</code>: toggles virtualization-safe alternating row striping backed by <code>:odd</code> / <code>:even</code> pseudo-classes driven by the logical <code>RowIndex</code> (never breaks under row recycling like <code>:nth-child</code>).</li>
+<li><code>GridLinesVisibility</code> (<code>TreeDataGridGridLinesVisibility</code>): <code>None</code>, <code>Horizontal</code>, <code>Vertical</code>, or <code>All</code>.</li>
+<li><code>ShowSelectionHighlight</code>: enables or suppresses the default selected row/cell highlight fill while keeping selection state active.</li>
+</ul>
+<h2 id="styling-rows-cells-and-headers">Styling Rows, Cells, and Headers</h2>
+<p>Declarative columns also expose <code>HeaderTemplate</code>, <code>CellClasses</code>, and <code>CellTheme</code> for targeted styling without replacing control themes:</p>
 <pre><code class="language-xml">&lt;TreeDataGrid.Styles&gt;
-  &lt;Style Selector=&quot;TreeDataGrid TreeDataGridRow:nth-child(2n)&quot;&gt;
-    &lt;Setter Property=&quot;Background&quot; Value=&quot;#20808080&quot;/&gt;
+  &lt;Style Selector=&quot;:is(TreeDataGridCell).numeric-cell&quot;&gt;
+    &lt;Setter Property=&quot;FontFamily&quot; Value=&quot;Consolas, Menlo, monospace&quot;/&gt;
+  &lt;/Style&gt;
+
+  &lt;Style Selector=&quot;TreeDataGrid TreeDataGridRow:odd&quot;&gt;
+    &lt;Setter Property=&quot;Background&quot; Value=&quot;{DynamicResource TreeDataGridRowAlternateBackgroundBrush}&quot;/&gt;
   &lt;/Style&gt;
 
   &lt;Style Selector=&quot;TreeDataGrid :is(TreeDataGridCell):nth-last-child(1)&quot;&gt;
@@ -209,6 +226,7 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Converters.IndentConverter/" title="IndentConverter">IndentConverter</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridGridLinesVisibility/" title="TreeDataGridGridLinesVisibility">TreeDataGridGridLinesVisibility</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>

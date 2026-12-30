@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Article Moved | TreeDataGrid">
-<meta name="twitter:description" content="Column Types The v12-style API exposes non-generic column types in TreeDataGrid.Controls.A. Available Columns TreeDataGridTextColumn: text display and editing through a binding TreeDataGridCheckBoxColumn: boolean or nullable-boolean values TreeDataGridTemplateColumn: custom cell templates, either inline or by resource key TreeDataGridHierarchicalExpanderColumn: the tree expander wrapper for hierarchical data TreeDataGridRowHeaderColumn: row headers and row numbers XAML Example &lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;> &lt;TreeDataGridRowHeaderColumn Width=&quot;48&quot;/> &lt;TreeDataGridTextColumn Header=&quot;Name&quot; Binding=&quot;{Binding Name}&quot;/> &lt;TreeDataGridCheckBoxColumn Header=&quot;Active&quot; Binding=&quot;{Binding IsActive}&quot;/> &lt;TreeDataGridTemplateColumn Header=&quot;Status&quot; TextSearchBinding=&quot;{Binding Title}&quot;> &lt;TreeDataGridTemplateColumn.CellTemplate>...">
+<meta name="twitter:description" content="Column Types The v12-style API exposes non-generic column types in TreeDataGrid.Controls.A. Available Columns TreeDataGridTextColumn: text display and editing through a binding TreeDataGridCheckBoxColumn: boolean or nullable-boolean values TreeDataGridTemplateColumn: custom cell templates, either inline or by resource key TreeDataGridHierarchicalExpanderColumn: the tree expander wrapper for hierarchical data TreeDataGridRowHeaderColumn: row headers and custom row-header content TreeDataGridRowNumberColumn (model: RowNumberColumn&lt;TModel>): lightweight live-updating 1-based row numbers formatted directly from the realized cell's row index (...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Article Moved | TreeDataGrid">
 <meta property="og:title" content="Article Moved | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Column Types The v12-style API exposes non-generic column types in TreeDataGrid.Controls.A. Available Columns TreeDataGridTextColumn: text display and editing through a binding TreeDataGridCheckBoxColumn: boolean or nullable-boolean values TreeDataGridTemplateColumn: custom cell templates, either inline or by resource key TreeDataGridHierarchicalExpanderColumn: the tree expander wrapper for hierarchical data TreeDataGridRowHeaderColumn: row headers and row numbers XAML Example &lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;> &lt;TreeDataGridRowHeaderColumn Width=&quot;48&quot;/> &lt;TreeDataGridTextColumn Header=&quot;Name&quot; Binding=&quot;{Binding Name}&quot;/> &lt;TreeDataGridCheckBoxColumn Header=&quot;Active&quot; Binding=&quot;{Binding IsActive}&quot;/> &lt;TreeDataGridTemplateColumn Header=&quot;Status&quot; TextSearchBinding=&quot;{Binding Title}&quot;> &lt;TreeDataGridTemplateColumn.CellTemplate>...">
+<meta property="og:description" content="Column Types The v12-style API exposes non-generic column types in TreeDataGrid.Controls.A. Available Columns TreeDataGridTextColumn: text display and editing through a binding TreeDataGridCheckBoxColumn: boolean or nullable-boolean values TreeDataGridTemplateColumn: custom cell templates, either inline or by resource key TreeDataGridHierarchicalExpanderColumn: the tree expander wrapper for hierarchical data TreeDataGridRowHeaderColumn: row headers and custom row-header content TreeDataGridRowNumberColumn (model: RowNumberColumn&lt;TModel>): lightweight live-updating 1-based row numbers formatted directly from the realized cell's row index (...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Article Moved | TreeDataGrid">
   </head>
@@ -149,17 +149,40 @@
 <li><code>TreeDataGridCheckBoxColumn</code>: boolean or nullable-boolean values</li>
 <li><code>TreeDataGridTemplateColumn</code>: custom cell templates, either inline or by resource key</li>
 <li><code>TreeDataGridHierarchicalExpanderColumn</code>: the tree expander wrapper for hierarchical data</li>
-<li><code>TreeDataGridRowHeaderColumn</code>: row headers and row numbers</li>
+<li><code>TreeDataGridRowHeaderColumn</code>: row headers and custom row-header content</li>
+<li><code>TreeDataGridRowNumberColumn</code> (model: <code>RowNumberColumn&lt;TModel&gt;</code>): lightweight live-updating 1-based row numbers formatted directly from the realized cell's row index (<code>RowIndex + StartIndex</code>, default <code>1</code>) without visual-tree traversal</li>
 </ul>
+<h2 id="dynamic-column-metadata-and-bindings">Dynamic Column Metadata and Bindings</h2>
+<p><code>TreeDataGridColumn</code> derives from <code>StyledElement</code> and is parented to the owning <code>TreeDataGrid</code> logical tree, so column properties inherit <code>DataContext</code> and support live bindings and dynamic updates without rebuilding the generated source:</p>
+<ul>
+<li><code>Header</code>, <code>HeaderTemplate</code></li>
+<li><code>Width</code>, <code>MinWidth</code>, <code>MaxWidth</code>, <code>CanUserResize</code></li>
+<li><code>IsVisible</code> (toggles visibility in place without rebuilding the source or dropping selection; hiding the sole actively-sorted column without a visible shared-<code>SortMemberPath</code> peer clears the sort)</li>
+<li><code>CanUserSortColumn</code>, <code>AllowTriStateSorting</code>, <code>SortMemberPath</code></li>
+<li><code>BeginEditGestures</code></li>
+<li><code>CellClasses</code> (whitespace-delimited style classes applied to realized cells) and <code>CellTheme</code></li>
+<li><code>AutomationProperties.AutomationId</code> (propagated to realized <code>TreeDataGridColumnHeader</code> controls)</li>
+</ul>
+<p>User-resized column widths are preserved across <code>ItemsSource</code> refreshes as long as the column definition remains in place.</p>
 <h2 id="xaml-example">XAML Example</h2>
 <pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;&gt;
-  &lt;TreeDataGridRowHeaderColumn Width=&quot;48&quot;/&gt;
-  &lt;TreeDataGridTextColumn Header=&quot;Name&quot;
+  &lt;TreeDataGridRowNumberColumn Header=&quot;#&quot; Width=&quot;48&quot;/&gt;
+  &lt;TreeDataGridTextColumn Header=&quot;{Binding NameHeader}&quot;
+                          Width=&quot;2*&quot;
+                          AutomationProperties.AutomationId=&quot;PeopleNameColumn&quot;
+                          CellClasses=&quot;primary-cell&quot;
                           Binding=&quot;{Binding Name}&quot;/&gt;
   &lt;TreeDataGridCheckBoxColumn Header=&quot;Active&quot;
+                              IsVisible=&quot;{Binding ShowActiveColumn}&quot;
                               Binding=&quot;{Binding IsActive}&quot;/&gt;
   &lt;TreeDataGridTemplateColumn Header=&quot;Status&quot;
+                              SortMemberPath=&quot;Department.Name&quot;
                               TextSearchBinding=&quot;{Binding Title}&quot;&gt;
+    &lt;TreeDataGridTemplateColumn.HeaderTemplate&gt;
+      &lt;DataTemplate x:DataType=&quot;x:String&quot;&gt;
+        &lt;TextBlock Text=&quot;{Binding}&quot; FontWeight=&quot;SemiBold&quot;/&gt;
+      &lt;/DataTemplate&gt;
+    &lt;/TreeDataGridTemplateColumn.HeaderTemplate&gt;
     &lt;TreeDataGridTemplateColumn.CellTemplate&gt;
       &lt;DataTemplate&gt;
         &lt;TextBlock Text=&quot;{Binding Title}&quot;/&gt;
@@ -175,11 +198,26 @@
     .WithCheckBoxColumn(&quot;Active&quot;, x =&gt; x.IsActive)
     .WithTemplateColumnFromResourceKeys(&quot;Status&quot;, &quot;StatusCell&quot;);
 </code></pre>
+<p>Or add a lightweight row-number column directly to a source:</p>
+<pre><code class="language-csharp">Source.Columns.Add(new RowNumberColumn&lt;Person&gt;(&quot;#&quot;, width: new GridLength(48)));
+</code></pre>
 <h2 id="notes">Notes</h2>
 <ul>
-<li>Text columns infer two-way editing automatically when the selected member is writable.</li>
-<li>Template columns use <code>TextSearchBinding</code> instead of the older lambda-based text-search selector.</li>
+<li>Text columns infer two-way editing automatically when the selected member is writable, and automatically infer <code>SortMemberPath</code> from the bound property path unless overridden explicitly.</li>
+<li>Template columns use <code>TextSearchBinding</code> instead of the older lambda-based text-search selector, and can set <code>SortMemberPath</code> (including dotted paths like <code>Department.Name</code>) for built-in sorting without custom comparers.</li>
 <li>Hierarchical grids should contain exactly one expander column.</li>
+</ul>
+<h2 id="api-coverage-checklist">API Coverage Checklist</h2>
+<ul>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridColumn/" title="TreeDataGridColumn">TreeDataGridColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridColumns/" title="TreeDataGridColumns">TreeDataGridColumns</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridTextColumn/" title="TreeDataGridTextColumn">TreeDataGridTextColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridCheckBoxColumn/" title="TreeDataGridCheckBoxColumn">TreeDataGridCheckBoxColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridTemplateColumn/" title="TreeDataGridTemplateColumn">TreeDataGridTemplateColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridHierarchicalExpanderColumn/" title="TreeDataGridHierarchicalExpanderColumn">TreeDataGridHierarchicalExpanderColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowHeaderColumn/" title="TreeDataGridRowHeaderColumn">TreeDataGridRowHeaderColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridRowNumberColumn/" title="TreeDataGridRowNumberColumn">TreeDataGridRowNumberColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.RowNumberColumn-1/" title="RowNumberColumn&lt;TModel&gt;">RowNumberColumn&lt;TModel&gt;</a></li>
 </ul>
 
       </div>

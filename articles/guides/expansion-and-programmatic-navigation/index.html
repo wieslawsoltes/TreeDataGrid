@@ -180,7 +180,24 @@ Source.Collapse(new IndexPath(0, 1));
 }
 </code></pre>
 <p>Use this for actions driven from saved <code>IndexPath</code> values.</p>
-<h2 id="scroll-to-a-hierarchical-row">Scroll to a Hierarchical Row</h2>
+<h2 id="scroll-into-view">Scroll Into View</h2>
+<p><code>TreeDataGrid</code> exposes first-class <code>ScrollIntoView</code> overloads that work across <code>ItemsSource</code>, <code>Source</code>, and <code>Model</code> modes—even before the visual tree has completed its initial layout pass:</p>
+<pre><code class="language-csharp">// Scroll by model instance (automatically expands collapsed ancestors in hierarchical sources)
+grid.ScrollIntoView(targetItem, focusRow: true);
+
+// Scroll by model IndexPath
+grid.ScrollIntoView(new IndexPath(0, 1, 3), focusRow: false);
+
+// Scroll by displayed row index
+grid.ScrollIntoView(displayedRowIndex);
+</code></pre>
+<p>Key guarantees:</p>
+<ul>
+<li><strong>Automatic ancestor expansion:</strong> in hierarchical sources, <code>ScrollIntoView(item)</code> and <code>ScrollIntoView(IndexPath)</code> expand collapsed parent nodes on demand before computing the displayed row index.</li>
+<li><strong>Deferred realization:</strong> if <code>RowsPresenter</code> is not yet realized or <code>ItemsSource</code> is still populating, the latest request supersedes any earlier pending request and retries automatically once layout, rows, or visual-tree attachment completes.</li>
+<li><strong>Safe focus behavior:</strong> when <code>focusRow: true</code>, row focus is applied only if keyboard focus is already within the <code>TreeDataGrid</code> (preventing unwanted focus stealing from filter boxes or toolbars).</li>
+</ul>
+<p>Low-level presenter navigation remains available when you already have a displayed index:</p>
 <pre><code class="language-csharp">var path = new IndexPath(0, 1, 3);
 Source.Expand(path[..^1]);
 

@@ -184,13 +184,23 @@
 <li>run arrange pass and keep scroll anchors stable</li>
 </ol>
 <p><code>BringIntoView(index)</code> can realize a non-visible target temporarily to force accurate scroll positioning.</p>
-<h2 id="two-pass-measurement">Two-Pass Measurement</h2>
-<p>Column presenters can run two measure passes:</p>
+<h2 id="two-pass-measurement-and-steady-state-scroll-fast-paths">Two-Pass Measurement and Steady-State Scroll Fast Paths</h2>
+<p>Column presenters can run two measure passes when column widths change:</p>
 <ul>
 <li>pass 1: natural size discovery</li>
 <li>pass 2: constrained final width after column width commit</li>
 </ul>
-<p>This is important for star/auto sizing and avoids layout drift between headers and cells.</p>
+<p>During steady-state vertical scrolling when committed column widths have not changed, <code>ColumnListBase&lt;TColumn&gt;.CommitActualWidths</code> skips redundant invalidation and layout passes with zero allocations.</p>
+<h2 id="high-density-cell-recycling-optimizations">High-Density Cell Recycling Optimizations</h2>
+<p>For large flat and hierarchical datasets, built-in presenters and cell controls apply several fast paths to eliminate allocation and binding churn while scrolling:</p>
+<ul>
+<li><strong><code>TreeDataGridTemplateCell</code>:</strong> manages <code>PART_ContentPresenter</code> directly when <code>ContentTemplate</code> is unchanged across rebinds—updating <code>Child.DataContext</code> in place instead of tearing down/rebuilding the template child, removing per-cell <code>TemplateBinding</code> overhead, and avoiding intermediate <code>null</code> <code>DataContext</code> cascades during <code>RebindRealizedCells</code>. Full fallback remains active when templates switch, content is a raw <code>Control</code>, or the cell enters <code>:editing</code>.</li>
+<li><strong><code>TreeDataGridTextCell</code>:</strong> updates the managed <code>PART_TextBlock</code> directly for read-only cells without per-property <code>TemplateBinding</code> subscriptions and skips <code>PART_Edit</code> template lookup until editing begins.</li>
+<li><strong><code>TreeDataGridCell</code>:</strong> tracks synchronous same-column rebinds (<code>IsRebinding</code>) so <code>CellClasses</code> and <code>CellTheme</code> stay intact without repeated string splitting or class-list churn.</li>
+<li><strong><code>TreeDataGridCellsPresenter</code>:</strong> caches the owning <code>TreeDataGrid</code> and parent <code>TreeDataGridRowsPresenter</code> references on attachment instead of walking visual ancestors per cell, and hoists selection model lookup outside <code>RebindRealizedCells</code> loops.</li>
+<li><strong><code>TreeDataGridRow</code>:</strong> defers <code>DataContext = null</code> on transient recycle (<code>Unrealize()</code>) until final pool retirement or detachment (<code>FinalizeUnrealize()</code> / <code>UnrealizeOnItemRemoved()</code>), avoiding wasted binding detach/reattach cycles when a row is immediately reused.</li>
+</ul>
+<p>See <code>benchmarks/TreeDataGrid.A.Benchmarks/HighDensityScrollingBenchmarks.cs</code> for steady-state scrolling benchmark coverage across mixed text, checkbox, and template columns.</p>
 <h2 id="practical-optimization-rules">Practical Optimization Rules</h2>
 <ul>
 <li>Prefer built-in source and column types unless profiling shows a bottleneck.</li>

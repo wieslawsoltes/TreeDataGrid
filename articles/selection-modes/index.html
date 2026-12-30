@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Selection Modes | TreeDataGrid">
-<meta name="twitter:description" content="Selection Modes TreeDataGrid now exposes selection configuration directly on the control through SelectionMode. Values Row: single row selection Row,Multiple: multiple row selection Cell: single cell selection Cell,Multiple: multiple cell selection Example &lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot; SelectionMode=&quot;Row,Multiple&quot;/> Control-Level Event You can listen to TreeDataGrid.SelectionChanged without reaching into the source selection model: private void OnSelectionChanged(object? sender, TreeDataGridSelectionChangedEventArgs e) { foreach (var item in e.SelectedItems) { // ... } }...">
+<meta name="twitter:description" content="Selection Modes TreeDataGrid now exposes selection configuration directly on the control through SelectionMode. Values Row: single row selection Row,Multiple: multiple row selection Cell: single cell selection Cell,Multiple: multiple cell selection Example &lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot; SelectionMode=&quot;Row,Multiple&quot; SelectedItem=&quot;{Binding SelectedPerson, Mode=TwoWay}&quot; SelectedItems=&quot;{Binding SelectedPeople}&quot;/> Two-Way SelectedItem and SelectedItems TreeDataGrid supports first-class two-way binding directly on the control across ItemsSource, Source, and Model...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Selection Modes | TreeDataGrid">
 <meta property="og:title" content="Selection Modes | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Selection Modes TreeDataGrid now exposes selection configuration directly on the control through SelectionMode. Values Row: single row selection Row,Multiple: multiple row selection Cell: single cell selection Cell,Multiple: multiple cell selection Example &lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot; SelectionMode=&quot;Row,Multiple&quot;/> Control-Level Event You can listen to TreeDataGrid.SelectionChanged without reaching into the source selection model: private void OnSelectionChanged(object? sender, TreeDataGridSelectionChangedEventArgs e) { foreach (var item in e.SelectedItems) { // ... } }...">
+<meta property="og:description" content="Selection Modes TreeDataGrid now exposes selection configuration directly on the control through SelectionMode. Values Row: single row selection Row,Multiple: multiple row selection Cell: single cell selection Cell,Multiple: multiple cell selection Example &lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot; SelectionMode=&quot;Row,Multiple&quot; SelectedItem=&quot;{Binding SelectedPerson, Mode=TwoWay}&quot; SelectedItems=&quot;{Binding SelectedPeople}&quot;/> Two-Way SelectedItem and SelectedItems TreeDataGrid supports first-class two-way binding directly on the control across ItemsSource, Source, and Model...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Selection Modes | TreeDataGrid">
   </head>
@@ -152,8 +152,18 @@
 </ul>
 <h2 id="example">Example</h2>
 <pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;
-              SelectionMode=&quot;Row,Multiple&quot;/&gt;
+              SelectionMode=&quot;Row,Multiple&quot;
+              SelectedItem=&quot;{Binding SelectedPerson, Mode=TwoWay}&quot;
+              SelectedItems=&quot;{Binding SelectedPeople}&quot;/&gt;
 </code></pre>
+<h2 id="two-way-selecteditem-and-selecteditems">Two-Way <code>SelectedItem</code> and <code>SelectedItems</code></h2>
+<p><code>TreeDataGrid</code> supports first-class two-way binding directly on the control across <code>ItemsSource</code>, <code>Source</code>, and <code>Model</code> modes:</p>
+<ul>
+<li><code>SelectedItem</code>: synchronizes the active selected model item in both directions (including finding collapsed hierarchical descendants via <code>FindModelIndex</code>).</li>
+<li><code>SelectedItems</code>: accepts an <code>IList</code> (including <code>ObservableCollection&lt;T&gt;</code>), observes <code>INotifyCollectionChanged</code>, applies changes atomically inside a batch update, and updates bound collections in place when the user changes selection.</li>
+<li><strong>Select All (<code>Ctrl+A</code> / <code>Cmd+A</code>):</strong> selects all displayed rows when multi-row selection is active; ignored in single-select mode.</li>
+<li><strong>Selection reconciliation on reset:</strong> set <code>PreserveSelectionOnSourceReset = true</code> on <code>TreeSelectionModelBase&lt;T&gt;</code> (enabled automatically on declarative sources and available on both <code>TreeDataGrid.Abstractions</code> and <code>TreeDataGrid.Controls.A</code> selection models) to retain matching selected items across <code>CollectionChangedAction.Reset</code> and filter refreshes.</li>
+</ul>
 <h2 id="control-level-event">Control-Level Event</h2>
 <p>You can listen to <code>TreeDataGrid.SelectionChanged</code> without reaching into the source selection model:</p>
 <pre><code class="language-csharp">private void OnSelectionChanged(object? sender, TreeDataGridSelectionChangedEventArgs e)
