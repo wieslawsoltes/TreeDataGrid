@@ -145,7 +145,12 @@ jobs:
         with:
           dotnet-version: 10.0.201
       - name: Install browser workload
-        run: dotnet workload install wasm-tools
+        run: |
+          if dotnet workload search wasm-tools-net10 | grep -qw wasm-tools-net10; then
+            dotnet workload install wasm-tools-net10
+          else
+            dotnet workload install wasm-tools
+          fi
       - name: Build both browser samples
         run: |
           dotnet build samples/TreeDataGridUnoSample/TreeDataGridUnoSample.csproj -c Release -f net10.0-browserwasm
@@ -337,7 +342,12 @@ jobs:
       - name: Test browser drivers and evidence verdicts
         run: python3 build/run-uno-browser-tests.py
       - name: Install browser workload
-        run: dotnet workload install wasm-tools
+        run: |
+          if dotnet workload search wasm-tools-net10 | grep -qw wasm-tools-net10; then
+            dotnet workload install wasm-tools-net10
+          else
+            dotnet workload install wasm-tools
+          fi
       - name: Pack the actual shared Core and native controls
         run: |
           dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -p:PackageVersion=1.0.0-ci.${{ github.run_id }} -o artifacts/engine-pack

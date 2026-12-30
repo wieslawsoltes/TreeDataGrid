@@ -13,6 +13,7 @@ namespace TreeDataGridUnoSample.Demo.Views
     {
         private DeclarativeShowcasePageViewModel? _subscribedViewModel;
 
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(DeclarativeShowcasePageViewModel))]
         [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(ShowcaseTaskItem))]
         [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(ShowcaseCategoryInfo))]
         public DeclarativeShowcasePage()

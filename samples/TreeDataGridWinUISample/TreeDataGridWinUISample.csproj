@@ -9,6 +9,8 @@
     <IsPackable>false</IsPackable>
     <ApplicationManifest>../TreeDataGridUnoSample/Platforms/Windows/app.manifest</ApplicationManifest>
     <DefineConstants>$(DefineConstants);TREEDATAGRID_UNO_SAMPLE;TREEDATAGRID_WINUI</DefineConstants>
+    <!-- Linked runtime check harnesses pass managed C# collection expressions to Core IEnumerable<T> sources (never crossing WinRT ABI). -->
+    <NoWarn>$(NoWarn);CsWinRT1032</NoWarn>
   </PropertyGroup>
   <Import Project="../../build/WinUI.props" />
   <PropertyGroup>

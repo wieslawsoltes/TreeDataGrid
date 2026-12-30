@@ -8,6 +8,7 @@
     <IsPackable>false</IsPackable>
     <ApplicationManifest>../TreeDataGridUnoActivityMonitor/Platforms/Windows/app.manifest</ApplicationManifest>
     <DefineConstants>$(DefineConstants);TREEDATAGRID_WINUI</DefineConstants>
+    <NoWarn>$(NoWarn);CsWinRT1032</NoWarn>
   </PropertyGroup>
   <Import Project="../../build/WinUI.props" />
   <PropertyGroup>

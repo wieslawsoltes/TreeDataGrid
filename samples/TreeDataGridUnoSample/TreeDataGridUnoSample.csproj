@@ -23,6 +23,8 @@
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <ApplicationManifest>Platforms/Windows/app.manifest</ApplicationManifest>
+    <!-- Runtime check harnesses pass managed C# collection expressions to Core IEnumerable<T> sources (never crossing WinRT ABI). -->
+    <NoWarn>$(NoWarn);CsWinRT1032</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../TreeDataGridUnoShared/SampleRunContext.cs" Link="Infrastructure/SampleRunContext.cs" />

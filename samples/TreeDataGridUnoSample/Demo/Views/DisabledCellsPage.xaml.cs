@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using TreeDataGridDemo.Models;
@@ -8,6 +9,8 @@ namespace TreeDataGridUnoSample.Demo.Views
 {
     public sealed partial class DisabledCellsPage : UserControl
     {
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(DisabledCellsPageViewModel))]
+        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(AssaySample))]
         public DisabledCellsPage()
         {
             InitializeComponent();

@@ -11,6 +11,8 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>false</IsTestProject>
     <DefineConstants>$(DefineConstants);TREEDATAGRID_WINUI</DefineConstants>
+    <!-- Linked unit tests pass managed C# collection expressions to Core IEnumerable<T> sources (never crossing WinRT ABI). -->
+    <NoWarn>$(NoWarn);CsWinRT1032</NoWarn>
   </PropertyGroup>
   <Import Project="../../build/WinUI.props" />
   <PropertyGroup>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -35,6 +36,7 @@ internal static class MasterFeatureRuntimeChecks
         TreeDataGridBindingRegistry.RegisterCollection<ObservableCollection<FeatureItem>, FeatureItem>();
     }
 
+    [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(FeatureItem))]
     internal static async Task RunAsync(MainPage page, DataTemplate textTemplate)
     {
         var grid = page.Grid;
@@ -139,6 +141,9 @@ internal static class MasterFeatureRuntimeChecks
         grid.SelectedItems = selectedBag;
         grid.ItemsSource = items;
         await Settle(grid);
+        await SampleWait.UntilAsync(
+            () => grid.TryGetCell(0, 1) is not null && grid.ColumnHeadersPresenter?.TryGetElement(3) is not null,
+            grid.UpdateLayout);
 
         // Multi-column SortDescriptions applied declaratively.
         Check(grid.Presentation is not null && grid.Presentation.IsSorted, "Declarative SortDescriptions did not sort the grid.");
@@ -248,6 +253,9 @@ internal static class MasterFeatureRuntimeChecks
             $"ScrollIntoView(item) immediate realization failed (rows={grid.Rows!.Count}, realized={realized?.GetType().Name}, rowIndex={immediateRow?.RowIndex}, model={immediateRow?.Model}).");
         var targetRowIndex = immediateRow!.RowIndex;
         await Settle(grid);
+        await SampleWait.UntilAsync(
+            () => ReferenceEquals(grid.TryGetRow(targetRowIndex)?.Model, deepTarget),
+            grid.UpdateLayout);
         var settledRow = grid.TryGetRow(targetRowIndex);
         Check(settledRow is not null && ReferenceEquals(settledRow.Model, deepTarget),
             $"ScrollIntoView(item) did not stay realized after settle (rows={grid.Rows!.Count}, rowIndex={targetRowIndex}, settledModel={settledRow?.Model}, vOffset={grid.Scroll?.VerticalOffset}, extentH={grid.Scroll?.ExtentHeight}).");
@@ -331,6 +339,13 @@ internal static class MasterFeatureRuntimeChecks
         // Replace item in-place to force recycling/rebind on the same expander + template cell.
         roots[0] = longNode;
         await Settle(grid);
+        await SampleWait.UntilAsync(() =>
+        {
+            if (grid.TryGetCell(0, 0) is not TreeDataGridCell currentCell) return false;
+            var currentText = ShowcaseRuntimeChecks.Descendants(currentCell).OfType<TextBlock>()
+                .FirstOrDefault(tb => tb.Name != "PART_Text" && tb.Visibility == Visibility.Visible);
+            return currentText is not null && currentText.Text == longNode.Name && currentText.ActualWidth > widthShort;
+        }, grid.UpdateLayout);
 
         var cellAfter = (TreeDataGridCell)grid.TryGetCell(0, 0)!;
         var textBlock = ShowcaseRuntimeChecks.Descendants(cellAfter).OfType<TextBlock>()
@@ -352,6 +367,15 @@ internal static class MasterFeatureRuntimeChecks
             var showcasePage = new DeclarativeShowcasePage { DataContext = showcaseVm };
             page.Content = showcasePage;
             await Settle(showcasePage.Grid);
+            await SampleWait.UntilAsync(() =>
+            {
+                var grid = showcasePage.Grid;
+                if (grid.TryGetCell(3, 0) is not TreeDataGridTextCell oc || grid.TryGetCell(6, 0) is not TreeDataGridTextCell)
+                    return false;
+                var tb = ShowcaseRuntimeChecks.Descendants(oc).OfType<TextBlock>()
+                    .FirstOrDefault(t => t.Name == "PART_Text");
+                return tb is not null && tb.ActualWidth > 0;
+            }, showcasePage.Grid.UpdateLayout);
 
             var sg = showcasePage.Grid;
             Check(sg.Presentation is not null && sg.Presentation.IsSorted, "DeclarativeShowcasePage initial multi-sort did not apply.");
@@ -402,6 +426,10 @@ internal static class MasterFeatureRuntimeChecks
             page.Content = disabledPage;
             await Settle(disabledPage.CodeBehindTreeDataGrid);
             await Settle(disabledPage.DeclarativeTreeDataGrid);
+            await SampleWait.UntilAsync(
+                () => disabledPage.CodeBehindTreeDataGrid.TryGetCell(5, 4) is not null &&
+                      disabledPage.DeclarativeTreeDataGrid.TryGetCell(4, 4) is not null,
+                () => { disabledPage.CodeBehindTreeDataGrid.UpdateLayout(); disabledPage.DeclarativeTreeDataGrid.UpdateLayout(); });
 
             var cbg = disabledPage.CodeBehindTreeDataGrid;
             var dg = disabledPage.DeclarativeTreeDataGrid;
@@ -424,6 +452,10 @@ internal static class MasterFeatureRuntimeChecks
             disabledVm.LockControlRows = true;
             await Settle(cbg);
             await Settle(dg);
+            await SampleWait.UntilAsync(
+                () => cbg.TryGetCell(4, 2) is TreeDataGridCell c1 && !c1.IsEnabled &&
+                      dg.TryGetCell(4, 2) is TreeDataGridCell c2 && !c2.IsEnabled,
+                () => { cbg.UpdateLayout(); dg.UpdateLayout(); });
             Check(!((TreeDataGridCell)cbg.TryGetCell(4, 2)!).IsEnabled && !((TreeDataGridCell)dg.TryGetCell(4, 2)!).IsEnabled,
                 "DisabledCellsPage LockControlRows=true did not disable Control cells live.");
         }
