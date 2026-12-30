@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Editing and Begin Edit Gestures | TreeDataGrid">
-<meta name="twitter:description" content="Editing and Begin Edit Gestures Editing in TreeDataGrid is controlled by: column/cell edit capability (CanEdit) configured gesture flags (BeginEditGestures) current selection context (WhenSelected flag) Gesture Flags BeginEditGestures values: None F2 Tap DoubleTap WhenSelected Default (F2 | DoubleTap) WhenSelected acts as a modifier: gesture only begins edit when row/cell is selected. Configure Gestures per Column new TextColumn&lt;Person, string>( &quot;Name&quot;, x => x.FirstName, (m, v) => m.FirstName = v, options: new TextColumnOptions&lt;Person>...">
+<meta name="twitter:description" content="Editing and Begin Edit Gestures Editing in TreeDataGrid is controlled by: column/cell edit capability (CanEdit) configured gesture flags (BeginEditGestures) current selection context (WhenSelected flag) Gesture Flags BeginEditGestures values: None F2 Tap DoubleTap Enter Space WhenSelected Default (F2 | DoubleTap) WhenSelected acts as a modifier: gesture only begins edit when row/cell is selected. Configure Gestures per Column new TextColumn&lt;Person, string>( &quot;Name&quot;, x => x.FirstName, (m, v) => m.FirstName = v, options:...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Editing and Begin Edit Gestures | TreeDataGrid">
 <meta property="og:title" content="Editing and Begin Edit Gestures | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Editing and Begin Edit Gestures Editing in TreeDataGrid is controlled by: column/cell edit capability (CanEdit) configured gesture flags (BeginEditGestures) current selection context (WhenSelected flag) Gesture Flags BeginEditGestures values: None F2 Tap DoubleTap WhenSelected Default (F2 | DoubleTap) WhenSelected acts as a modifier: gesture only begins edit when row/cell is selected. Configure Gestures per Column new TextColumn&lt;Person, string>( &quot;Name&quot;, x => x.FirstName, (m, v) => m.FirstName = v, options: new TextColumnOptions&lt;Person>...">
+<meta property="og:description" content="Editing and Begin Edit Gestures Editing in TreeDataGrid is controlled by: column/cell edit capability (CanEdit) configured gesture flags (BeginEditGestures) current selection context (WhenSelected flag) Gesture Flags BeginEditGestures values: None F2 Tap DoubleTap Enter Space WhenSelected Default (F2 | DoubleTap) WhenSelected acts as a modifier: gesture only begins edit when row/cell is selected. Configure Gestures per Column new TextColumn&lt;Person, string>( &quot;Name&quot;, x => x.FirstName, (m, v) => m.FirstName = v, options:...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Editing and Begin Edit Gestures | TreeDataGrid">
   </head>
@@ -157,6 +157,8 @@
 <li><code>F2</code></li>
 <li><code>Tap</code></li>
 <li><code>DoubleTap</code></li>
+<li><code>Enter</code></li>
+<li><code>Space</code></li>
 <li><code>WhenSelected</code></li>
 <li><code>Default</code> (<code>F2 | DoubleTap</code>)</li>
 </ul>
@@ -191,8 +193,9 @@
 </ul>
 <h2 id="keyboard-behavior">Keyboard Behavior</h2>
 <ul>
-<li><code>F2</code>: begin edit when enabled</li>
-<li><code>Enter</code>: commit current edit</li>
+<li><code>F2</code>: begin edit when enabled (included in <code>Default</code>)</li>
+<li><code>Enter</code>: begin edit when <code>BeginEditGestures.Enter</code> is enabled; commit current edit when already editing</li>
+<li><code>Space</code>: begin edit when <code>BeginEditGestures.Space</code> is enabled</li>
 <li><code>Escape</code>: cancel current edit</li>
 </ul>
 <h2 id="common-pitfalls">Common Pitfalls</h2>
