@@ -41,14 +41,19 @@ public partial class TreeDataGridColumnHeader
         if (!ReferenceEquals(sender, _resizer) || !_resizing || _dragRealization != _realizationVersion ||
             !CanUserResize || _columns is not { } columns || _model is not { } column) return;
         var guard = new ResizeGuard(this, _realizationVersion, unchecked(++_resizeVersion));
-        ColumnResizeTransaction.Resize(columns, column, ColumnIndex, ActualWidth, e.HorizontalChange, guard);
+        if (ColumnResizeTransaction.Resize(columns, column, ColumnIndex, ActualWidth, e.HorizontalChange, guard))
+            _owner?.MarkColumnUserResized(column);
     }
 
     private void OnResizeDoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
     {
         if (!ReferenceEquals(sender, _resizer) || !CanUserResize || _columns is not { } columns || _model is not { } column) return;
         var guard = new ResizeGuard(this, _realizationVersion, unchecked(++_resizeVersion));
-        if (ColumnResizeTransaction.SetWidth(columns, column, ColumnIndex, GridLength.Auto, guard)) e.Handled = true;
+        if (ColumnResizeTransaction.SetWidth(columns, column, ColumnIndex, GridLength.Auto, guard))
+        {
+            _owner?.ClearColumnUserResized(column);
+            e.Handled = true;
+        }
     }
 
     private void CancelHeaderResize()

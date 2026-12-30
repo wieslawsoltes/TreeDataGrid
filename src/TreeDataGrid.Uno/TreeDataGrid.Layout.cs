@@ -31,10 +31,14 @@ public partial class TreeDataGrid
     }
     private void OnLayoutUpdated(object? sender, object e)
     {
-        if (_pendingVerticalAnchor is not { } offset || _scroll is null) return;
-        _pendingVerticalAnchor = null;
-        var maximum = Math.Max(0, _scroll.ExtentHeight - _scroll.ViewportHeight);
-        _scroll.ChangeView(null, Math.Min(offset, maximum), null, true);
-        UpdateViewport();
+        if (_pendingVerticalAnchor is { } offset && _scroll is not null)
+        {
+            _pendingVerticalAnchor = null;
+            var maximum = Math.Max(0, _scroll.ExtentHeight - _scroll.ViewportHeight);
+            _scroll.ChangeView(null, Math.Min(offset, maximum), null, true);
+            UpdateViewport();
+        }
+        if (_pendingScrollRequest is not null)
+            TryFlushPendingScrollRequest();
     }
 }

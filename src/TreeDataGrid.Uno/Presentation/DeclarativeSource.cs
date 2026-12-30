@@ -11,10 +11,21 @@ namespace TreeDataGrid.Controls.Uno.Presentation;
 internal sealed class DeclarativeSource : IDisposable
 {
     private readonly DeclarativeSourceContext _context;
+    private readonly Dictionary<TreeDataGridColumn, global::TreeDataGrid.Abstractions.Models.IColumn> _columnMap;
     private bool _disposed;
-    private DeclarativeSource(ITreeDataGridSource source, DeclarativeSourceContext context)
-    { Source = source; _context = context; }
+    private DeclarativeSource(
+        ITreeDataGridSource source,
+        DeclarativeSourceContext context,
+        Dictionary<TreeDataGridColumn, global::TreeDataGrid.Abstractions.Models.IColumn> columnMap)
+    {
+        Source = source;
+        _context = context;
+        _columnMap = columnMap;
+    }
     internal ITreeDataGridSource Source { get; }
+
+    internal bool TryGetCoreColumn(TreeDataGridColumn definition, out global::TreeDataGrid.Abstractions.Models.IColumn column) =>
+        _columnMap.TryGetValue(definition, out column!);
 
     internal static DeclarativeSource Create(IEnumerable items, IReadOnlyList<TreeDataGridColumn> definitions)
     {
@@ -28,7 +39,15 @@ internal sealed class DeclarativeSource : IDisposable
         ITreeDataGridSource? source = null;
         try
         {
-            var columns = definitions.Select(column => column.CreateCoreColumn<object>(context: context)).ToArray();
+            var columnMap = new Dictionary<TreeDataGridColumn, global::TreeDataGrid.Abstractions.Models.IColumn>(
+                definitions.Count, ReferenceEqualityComparer.Instance);
+            var columns = new global::TreeDataGrid.Abstractions.Models.IColumn<object>[definitions.Count];
+            for (var i = 0; i < definitions.Count; ++i)
+            {
+                var created = definitions[i].CreateCoreColumn<object>(context: context);
+                columns[i] = created;
+                columnMap[definitions[i]] = created;
+            }
             if (definitions.Any(column => column.IsHierarchical))
             {
                 var hierarchy = new HierarchicalTreeDataGridSource<object>(projected);
@@ -41,7 +60,7 @@ internal sealed class DeclarativeSource : IDisposable
                 source = flat;
                 foreach (var column in columns) flat.Columns.Add(column);
             }
-            return new(source, context);
+            return new(source, context, columnMap);
         }
         catch (Exception error)
         {

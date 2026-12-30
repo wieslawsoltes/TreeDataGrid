@@ -6,9 +6,6 @@ namespace TreeDataGrid.Controls.Uno.Presentation;
 
 public partial class ValueCellColumn<TModel, TValue>
 {
-    private readonly bool _allowPublicSort;
-    private readonly Comparison<TModel?>? _publicAscending;
-    private readonly Comparison<TModel?>? _publicDescending;
     private Comparison<TModel?>? _defaultAscending;
     private Comparison<TModel?>? _defaultDescending;
 
@@ -16,20 +13,26 @@ public partial class ValueCellColumn<TModel, TValue>
     /// <remarks>Reading the selector does not invoke a model getter, create a row or subscribe to a model.</remarks>
     public Func<TModel, TValue> ValueSelector => _column.Getter;
 
-    /// <summary>Gets this value view's construction-time comparison policy.</summary>
-    /// <remarks>
-    /// Follows the reference value-column contract, including stable delegate
-    /// identity, null-model ordering and rejection of unknown directions. No
-    /// change is made to the Core source's independent sorting policy. Default
-    /// delegates are created only when requested, not on the native layout path.
-    /// </remarks>
+    /// <summary>Gets this value view's live comparison policy.</summary>
     public virtual Comparison<TModel?>? GetComparison(ListSortDirection direction)
     {
-        if (!_allowPublicSort) return null;
+        if (_options.CanUserSortColumn == false) return null;
+        var custom = direction switch
+        {
+            ListSortDirection.Ascending => _options.CompareAscending,
+            ListSortDirection.Descending => _options.CompareDescending,
+            _ => null,
+        };
+        if (custom is not null) return custom;
+        if (!string.IsNullOrWhiteSpace(_options.SortMemberPath) &&
+            (direction == ListSortDirection.Ascending || direction == ListSortDirection.Descending))
+        {
+            return global::TreeDataGrid.Abstractions.Utils.PropertyPathComparer.Create<TModel>(_options.SortMemberPath!, direction);
+        }
         return direction switch
         {
-            ListSortDirection.Ascending => _publicAscending ?? (_defaultAscending ??= CompareAscending),
-            ListSortDirection.Descending => _publicDescending ?? (_defaultDescending ??= CompareDescending),
+            ListSortDirection.Ascending => _defaultAscending ??= CompareAscending,
+            ListSortDirection.Descending => _defaultDescending ??= CompareDescending,
             _ => null,
         };
     }

@@ -51,8 +51,13 @@ public partial class TreeDataGridTemplateCell : TreeDataGridCell
         var model = ViewModel;
         var content = model?.Value;
         if (!Current()) return;
-        if (!ReferenceEquals(Content, content)) Content = content;
+        var changed = !ReferenceEquals(Content, content);
+        if (changed) Content = content;
         if (Current()) base.UpdateValue();
+        // Reuse of a recycled template cell (including inside an expander)
+        // must re-measure its content so longer text after a shorter occupant
+        // does not stay clipped to the previous arrange bounds.
+        if (changed && Current()) InvalidateTemplateContentMeasure();
 
         bool Current() => !IsUnrealizing && realization == RealizationVersion &&
             refresh == _valueRefreshVersion && ReferenceEquals(ViewModel, model);

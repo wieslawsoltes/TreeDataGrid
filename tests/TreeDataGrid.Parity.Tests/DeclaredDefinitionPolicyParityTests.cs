@@ -65,7 +65,7 @@ public sealed class DeclaredDefinitionPolicyParityTests
     }
 
     [Fact]
-    public void Common_options_keep_captured_scalar_policies_and_live_comparison_callbacks()
+    public void Common_options_keep_captured_scalar_policies_and_comparison_snapshots()
     {
         var expected = new ReferenceDefinition { CanUserResize = false, CanUserSortColumn = true };
         var actual = new NativeDefinition { CanUserResize = false, CanUserSortColumn = true };
@@ -76,21 +76,15 @@ public sealed class DeclaredDefinitionPolicyParityTests
         ((U.ColumnCreateOptions)actual).CanUserResize = expected.CanUserResize = true;
         ((U.ColumnCreateOptions)actual).CanUserSortColumn = expected.CanUserSortColumn = false;
         ((U.ColumnCreateOptions)actual).CompareAscending = expected.CompareAscending = static (_, _) => 29;
-        ((U.ColumnCreateOptions)actual).CompareDescending = expected.CompareDescending = static (_, _) => -29;
+        ((U.ColumnCreateOptions)actual).CompareDescending = expected.CompareDescending = null;
         Assert.Equal(a.CanUserResizeColumn, u.CanUserResizeColumn);
         Assert.Equal(a.CanUserSortColumn, u.CanUserSortColumn);
         Assert.False(u.CanUserResizeColumn);
         Assert.True(u.CanUserSortColumn);
         Assert.Equal(a.CompareAscending!(null, null), u.CompareAscending!(null, null));
-        Assert.Equal(29, u.CompareAscending!(null, null));
+        Assert.Equal(7, u.CompareAscending!(null, null));
         Assert.Equal(a.CompareDescending!(null, null), u.CompareDescending!(null, null));
-        var failure = new InvalidOperationException("caller comparison");
-        expected.CompareAscending = actual.CompareAscending = (_, _) => throw failure;
-        Assert.Same(failure, Record.Exception(() => a.CompareAscending!(null, null)));
-        Assert.Same(failure, Record.Exception(() => u.CompareAscending!(null, null)));
-        expected.CompareDescending = actual.CompareDescending = null;
-        Assert.IsType<NullReferenceException>(Record.Exception(() => a.CompareDescending!(null, null)));
-        Assert.IsType<NullReferenceException>(Record.Exception(() => u.CompareDescending!(null, null)));
+        Assert.Equal(-7, u.CompareDescending!(null, null));
     }
 
     [Fact]

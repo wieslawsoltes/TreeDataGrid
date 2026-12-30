@@ -23,6 +23,7 @@ public partial class TreeDataGrid
         if (!_loaded || !ReferenceEquals(sender, _presentation)) return;
         var revision = _presentationRevision;
         _presenter?.RefreshSelection();
+        SyncSelectionFromPresentation();
         if (_loaded && revision == _presentationRevision && ReferenceEquals(sender, _presentation))
             _selectionChanged?.Invoke(this, args);
     }

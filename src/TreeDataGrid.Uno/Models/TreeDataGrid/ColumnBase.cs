@@ -18,13 +18,42 @@ namespace TreeDataGrid.Controls.Uno.Models.TreeDataGrid;
 /// policy object, also visible through a base-class options reference. This is
 /// an ICellColumn view, not a second Core column/source implementation.
 /// </remarks>
-public abstract class ColumnBase<TModel> : CellColumnBase<TModel>, IColumn<TModel>
+public abstract class ColumnBase<TModel> : CellColumnBase<TModel>, IColumn<TModel>, IColumnCellEnabledProvider
 {
     public ColumnBase(object? header, GridLength? width, ColumnOptions<TModel> options)
         : base(header, width, new CellColumnOptions(options ?? throw new ArgumentNullException(nameof(options))))
         => Options = options;
 
     public new ColumnOptions<TModel> Options { get; }
+
+    public virtual bool AllowTriStateSorting => Options.AllowTriStateSorting;
+    public virtual string? SortMemberPath
+    {
+        get => Options.SortMemberPath;
+        set
+        {
+            if (!string.Equals(Options.SortMemberPath, value, StringComparison.Ordinal))
+            {
+                Options.SortMemberPath = value;
+                RaisePropertyChanged();
+            }
+        }
+    }
+    public virtual DataTemplate? HeaderTemplate => Options.HeaderTemplate;
+    public virtual string? AutomationId => Options.AutomationId;
+    public virtual Style? CellStyle => Options.CellStyle;
+
+    bool IColumnCellEnabledProvider.HasCellEnabledState =>
+        Options.IsEnabledSelector is not null || Options.IsEnabledBinding is not null;
+    bool IColumnCellEnabledProvider.HasCellEnabledSelector =>
+        Options.IsEnabledSelector is not null;
+    Microsoft.UI.Xaml.Data.Binding? IColumnCellEnabledProvider.CellEnabledBinding =>
+        Options.IsEnabledBinding;
+    bool IColumnCellEnabledProvider.EvaluateCellEnabled(object? rowModel)
+    {
+        var selector = Options.IsEnabledSelector;
+        return selector is null || rowModel is not TModel model || selector(model);
+    }
 
     /// <summary>Gets or sets the header using the existing notifying layout state.</summary>
     public new object? Header
@@ -64,17 +93,48 @@ public abstract class ColumnBase<TModel> : CellColumnBase<TModel>, IColumn<TMode
 /// </remarks>
 public abstract class ColumnBase<TModel, TValue> : ColumnBase<TModel> where TModel : class
 {
-    private readonly Comparison<TModel?>? _sortAscending;
-    private readonly Comparison<TModel?>? _sortDescending;
+    private readonly Comparison<TModel?> _defaultSortAscending;
+    private readonly Comparison<TModel?> _defaultSortDescending;
+    private readonly string? _inferredSortMemberPath;
 
     public ColumnBase(object? header, Expression<Func<TModel, TValue?>> getter,
         Action<TModel, TValue?>? setter, GridLength? width, ColumnOptions<TModel> options)
-        : this(header, CreateExpressionBinding(getter, setter), width, options) { }
+        : this(header, CreateExpressionBinding(getter, setter), width, options, TryExtractPropertyPath(getter)) { }
 
     private ColumnBase(object? header,
         (Func<TModel, TValue?> Read, TypedBinding<TModel, TValue?> Binding) expression,
-        GridLength? width, ColumnOptions<TModel> options)
-        : this(header, expression.Read, expression.Binding, width, options) { }
+        GridLength? width, ColumnOptions<TModel> options, string? inferredSortMemberPath)
+        : this(header, expression.Read, expression.Binding, width, options, inferredSortMemberPath) { }
+
+    private static string? TryExtractPropertyPath(LambdaExpression expression)
+    {
+        var current = expression.Body;
+        while (current is UnaryExpression unary &&
+            (unary.NodeType == ExpressionType.Convert || unary.NodeType == ExpressionType.ConvertChecked))
+            current = unary.Operand;
+        if (current is not MemberExpression firstMember)
+            return null;
+        var parent = firstMember.Expression;
+        while (parent is UnaryExpression parentUnary &&
+            (parentUnary.NodeType == ExpressionType.Convert || parentUnary.NodeType == ExpressionType.ConvertChecked))
+            parent = parentUnary.Operand;
+        if (parent == expression.Parameters[0])
+            return firstMember.Member.Name;
+        var parts = new List<string> { firstMember.Member.Name };
+        current = parent;
+        while (current is MemberExpression m)
+        {
+            parts.Add(m.Member.Name);
+            current = m.Expression;
+            while (current is UnaryExpression u &&
+                (u.NodeType == ExpressionType.Convert || u.NodeType == ExpressionType.ConvertChecked))
+                current = u.Operand;
+        }
+        if (current != expression.Parameters[0])
+            return null;
+        parts.Reverse();
+        return string.Join(".", parts);
+    }
 
     private static (Func<TModel, TValue?> Read, TypedBinding<TModel, TValue?> Binding) CreateExpressionBinding(
         Expression<Func<TModel, TValue?>> getter, Action<TModel, TValue?>? setter)
@@ -112,26 +172,56 @@ public abstract class ColumnBase<TModel, TValue> : ColumnBase<TModel> where TMod
 
     public ColumnBase(object? header, Func<TModel, TValue?> valueSelector,
         TypedBinding<TModel, TValue?> binding, GridLength? width, ColumnOptions<TModel>? options)
+        : this(header, valueSelector, binding, width, options, null) { }
+
+    internal ColumnBase(object? header, Func<TModel, TValue?> valueSelector,
+        TypedBinding<TModel, TValue?> binding, GridLength? width, ColumnOptions<TModel>? options,
+        string? inferredSortMemberPath)
         : base(header, width, options ?? new())
     {
         ValueSelector = valueSelector ?? throw new ArgumentNullException(nameof(valueSelector));
         Binding = binding ?? throw new ArgumentNullException(nameof(binding));
-        if (options?.CanUserSortColumn != false)
-        {
-            _sortAscending = options?.CompareAscending ?? DefaultSortAscending;
-            _sortDescending = options?.CompareDescending ?? DefaultSortDescending;
-        }
+        _defaultSortAscending = DefaultSortAscending;
+        _defaultSortDescending = DefaultSortDescending;
+        _inferredSortMemberPath = string.IsNullOrWhiteSpace(inferredSortMemberPath) ? null : inferredSortMemberPath;
+    }
+
+    public override string? SortMemberPath
+    {
+        get => Options.SortMemberPath ?? _inferredSortMemberPath;
+        set => base.SortMemberPath = value;
     }
 
     public Func<TModel, TValue?> ValueSelector { get; }
     public TypedBinding<TModel, TValue?> Binding { get; }
 
-    public override Comparison<TModel?>? GetComparison(ListSortDirection direction) => direction switch
+    public override Comparison<TModel?>? GetComparison(ListSortDirection direction)
     {
-        ListSortDirection.Ascending => _sortAscending,
-        ListSortDirection.Descending => _sortDescending,
-        _ => null,
-    };
+        if (Options.CanUserSortColumn == false)
+            return null;
+
+        var custom = direction switch
+        {
+            ListSortDirection.Ascending => Options.CompareAscending,
+            ListSortDirection.Descending => Options.CompareDescending,
+            _ => null,
+        };
+        if (custom is not null)
+            return custom;
+
+        if (!string.IsNullOrWhiteSpace(Options.SortMemberPath) &&
+            (direction == ListSortDirection.Ascending || direction == ListSortDirection.Descending))
+        {
+            return global::TreeDataGrid.Abstractions.Utils.PropertyPathComparer.Create<TModel>(Options.SortMemberPath!, direction);
+        }
+
+        return direction switch
+        {
+            ListSortDirection.Ascending => _defaultSortAscending,
+            ListSortDirection.Descending => _defaultSortDescending,
+            _ => null,
+        };
+    }
 
     protected TypedBindingExpression<TModel, TValue?> CreateBindingExpression(TModel model) =>
         Binding.InstanceForCell(model);

@@ -124,6 +124,7 @@ public partial class App
             case "column-sizing": return ColumnSizingRuntimeChecks.RunAsync(page.Grid);
             case "row-sizing": return RowSizingRuntimeChecks.RunAsync(page.Grid, Template("WrappingTemplate"));
             case "viewport-cache": return ViewportCacheRuntimeChecks.RunAsync(page.Grid);
+            case "master-features": return MasterFeatureRuntimeChecks.RunAsync(page, Template("RuntimeCellTemplate"));
             default: throw new ArgumentException($"Unknown native validation suite '{name}'.", nameof(name));
         }
     }

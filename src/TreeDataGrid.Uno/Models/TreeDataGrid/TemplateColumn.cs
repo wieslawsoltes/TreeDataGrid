@@ -68,15 +68,25 @@ public class TemplateColumn<TModel> : ValueCellColumn<TModel, TModel>, ITextSear
     public new bool TryReuseCell(ICell cell, global::TreeDataGrid.Abstractions.Models.IRow<TModel> row) =>
         base.TryReuseCell(cell, row);
 
-    // Unlike value-column comparers, the reference template contract returns
-    // the current explicit delegate, even when CanUserSortColumn is false.
-    // That flag remains a separate source/UI policy, not an implicit comparator.
-    public override Comparison<TModel?>? GetComparison(ListSortDirection direction) => direction switch
+    public override Comparison<TModel?>? GetComparison(ListSortDirection direction)
     {
-        ListSortDirection.Ascending => Options.CompareAscending,
-        ListSortDirection.Descending => Options.CompareDescending,
-        _ => null,
-    };
+        if (Options.CanUserSortColumn == false)
+            return null;
+        var custom = direction switch
+        {
+            ListSortDirection.Ascending => Options.CompareAscending,
+            ListSortDirection.Descending => Options.CompareDescending,
+            _ => null,
+        };
+        if (custom is not null)
+            return custom;
+        if (!string.IsNullOrWhiteSpace(Options.SortMemberPath) &&
+            (direction == ListSortDirection.Ascending || direction == ListSortDirection.Descending))
+        {
+            return global::TreeDataGrid.Abstractions.Utils.PropertyPathComparer.Create<TModel>(Options.SortMemberPath!, direction);
+        }
+        return null;
+    }
     public override bool IsTextSearchEnabled => Options.IsTextSearchEnabled;
     public override string? GetSearchText(object? model) => model is TModel typed ? Options.TextSearchValueSelector?.Invoke(typed) : null;
     public override DataTemplate GetCellTemplate(Control anchor) => _display ??= FindTemplate(anchor, _displayKey!);

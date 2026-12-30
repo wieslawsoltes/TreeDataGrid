@@ -26,6 +26,7 @@ public partial class TreeDataGrid
         UpdateLayout();
         if (!Current() || TryGetCell(column, row) is not TreeDataGridCell outer) return false;
         var cell = outer.GetEditingTarget();
+        if (!outer.IsEnabled || !cell.IsEnabled) return false;
         var realization = cell.RealizationVersion;
         _beginningCell = cell;
         try
@@ -94,17 +95,19 @@ public partial class TreeDataGrid
     private bool AllowsEditGesture(int row, int column, BeginEditGestures gesture)
     {
         if (_presentation is null || (uint)column >= (uint)_presentation.NativeColumns.Count) return false;
+        if (TryGetCell(column, row) is TreeDataGridCell cell && (!cell.IsEnabled || !cell.GetEditingTarget().IsEnabled))
+            return false;
         var gestures = (TryGetCell(column, row) as TreeDataGridCell)?.Model?.EditGestures ?? _presentation.NativeColumns[column].EditGestures;
         return (gestures & gesture) != 0 && ((gestures & BeginEditGestures.WhenSelected) == 0 ||
             _presentation.Selection.IsSelected(row, column));
     }
-    private bool BeginKeyboardEdit()
+    private bool BeginKeyboardEdit(BeginEditGestures gesture)
     {
         if (_presentation is null) return false;
         var (row, column) = _presentation.Selection.GetAnchor(true);
         if (!_presentation.Selection.IsCellSelection) column = _currentColumn;
         if (FindCell(FocusedElement) is { } focused) { row = focused.RowIndex; column = focused.ColumnIndex; }
-        return AllowsEditGesture(row, column, BeginEditGestures.F2) && BeginEdit(row, column);
+        return AllowsEditGesture(row, column, gesture) && BeginEdit(row, column);
     }
     protected override void OnTapped(TappedRoutedEventArgs e)
     {
@@ -115,11 +118,15 @@ public partial class TreeDataGrid
             FindCell(e.OriginalSource as DependencyObject) is { } cell &&
             cell.RowIndex == _tapRow && cell.ColumnIndex == _tapColumn)
             e.Handled = BeginEdit(cell.RowIndex, cell.ColumnIndex);
+        if (!e.Handled && RowActivationGestures.HasFlag(TreeDataGridRowActivationGestures.Tap))
+            e.Handled = TryActivateRowFromPointer(e.OriginalSource as DependencyObject, TreeDataGridRowActivationTrigger.Tap);
     }
     protected override void OnDoubleTapped(DoubleTappedRoutedEventArgs e)
     {
         base.OnDoubleTapped(e);
         if (!e.Handled && !IsEditor(e.OriginalSource as DependencyObject) && FindCell(e.OriginalSource as DependencyObject) is { } cell)
             e.Handled = AllowsEditGesture(cell.RowIndex, cell.ColumnIndex, BeginEditGestures.DoubleTap) && BeginEdit(cell.RowIndex, cell.ColumnIndex);
+        if (!e.Handled && RowActivationGestures.HasFlag(TreeDataGridRowActivationGestures.DoubleTap))
+            e.Handled = TryActivateRowFromPointer(e.OriginalSource as DependencyObject, TreeDataGridRowActivationTrigger.DoubleTap);
     }
 }

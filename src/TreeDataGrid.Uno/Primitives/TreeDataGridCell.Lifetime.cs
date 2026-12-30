@@ -70,6 +70,13 @@ public partial class TreeDataGridCell
             catch (Exception error) { (errors ??= new()).Add(error); }
             if (!preserveContent)
             {
+                try { DetachCellEnabledState(); }
+                catch (Exception error) { (errors ??= new()).Add(error); }
+                if (_appliedCellStyle is not null)
+                {
+                    try { ApplyColumnStyle(null); }
+                    catch (Exception error) { (errors ??= new()).Add(error); }
+                }
                 try { ClearContent(); }
                 catch (Exception error)
                 {

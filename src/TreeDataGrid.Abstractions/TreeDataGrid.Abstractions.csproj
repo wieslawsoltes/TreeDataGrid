@@ -9,6 +9,8 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="TreeDataGrid.A" />
+    <InternalsVisibleTo Include="TreeDataGrid.Uno" />
+    <InternalsVisibleTo Include="TreeDataGrid.WinUI" />
     <InternalsVisibleTo Include="TreeDataGrid.Abstractions.Tests" />
   </ItemGroup>
   <Import Project="../../build/FrameworkNeutral.targets" />

@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using TreeDataGrid.Abstractions.Models;
 using TreeDataGrid.Controls.Uno.Presentation;
+using IRowNumberCell = TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IRowNumberCell;
 using ITextCell = TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ITextCell;
 
 namespace TreeDataGrid.Controls.Uno.Primitives;
@@ -62,13 +63,26 @@ public partial class TreeDataGridTextCell : TreeDataGridCell
         finally { --_synchronizing; }
         base.Realize(column, value, row, columnIndex, rowIndex, template, editingTemplate);
     }
+    internal override void UpdateIndexes(int row, int column)
+    {
+        var previousRow = RowIndex;
+        base.UpdateIndexes(row, column);
+        if (previousRow != row && (ViewModel is IRowNumberCell || Model is IRowNumberCell))
+            UpdateValue();
+    }
     protected override void UpdateValue()
     {
         var realization = RealizationVersion;
         var refresh = unchecked(++_valueRefreshVersion);
         if (IsEditing || IsUnrealizing) return;
         var model = ViewModel;
-        var value = model is ITextCell text ? text.Text : model?.DisplayText ?? Column?.FormatValue(model?.Value);
+        string? value;
+        if (model is IRowNumberCell rowNumberCell)
+            value = rowNumberCell.FormatRowIndex(RowIndex);
+        else if (Model is IRowNumberCell presentationRowNumber)
+            value = presentationRowNumber.FormatRowIndex(RowIndex);
+        else
+            value = model is ITextCell text ? text.Text : model?.DisplayText ?? Column?.FormatValue(model?.Value);
         if (!Current()) return;
         ++_synchronizing;
         try { if (Value != value) Value = value; }

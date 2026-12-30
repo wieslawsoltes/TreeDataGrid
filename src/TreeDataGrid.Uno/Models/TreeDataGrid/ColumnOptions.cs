@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Data;
 using TreeDataGrid.Controls.Uno.Presentation;
 
 namespace TreeDataGrid.Controls.Uno.Models.TreeDataGrid;
@@ -54,6 +55,33 @@ public class ColumnOptions<TModel> : global::TreeDataGrid.Abstractions.Models.Co
         get => base.AllowTriStateSorting;
         set => base.AllowTriStateSorting = value;
     }
+
+    /// <summary>Gets or sets the optional property path used for sorting.</summary>
+    public new string? SortMemberPath
+    {
+        get => base.SortMemberPath;
+        set => base.SortMemberPath = value;
+    }
+
+    /// <summary>Gets or sets an optional predicate determining whether individual cells are enabled.</summary>
+    public new Func<TModel, bool>? IsEnabledSelector
+    {
+        get => base.IsEnabledSelector;
+        set => base.IsEnabledSelector = value;
+    }
+
+    /// <summary>Gets or sets an optional binding determining whether individual cells are enabled.</summary>
+    public Binding? IsEnabledBinding { get; set; }
+
+    /// <summary>Gets or sets an optional header template for this column.</summary>
+    public DataTemplate? HeaderTemplate { get; set; }
+
+    /// <summary>Gets or sets an optional automation identifier forwarded to the column header.</summary>
+    public string? AutomationId { get; set; }
+
+    /// <summary>Gets or sets an optional style applied to cells in this column.</summary>
+    public Style? CellStyle { get; set; }
+
     public BeginEditGestures BeginEditGestures { get; set; } = BeginEditGestures.Default;
     internal static global::TreeDataGrid.Abstractions.GridLength? ToCore(GridLength? width) =>
         width is { } value ? new(value.Value, (global::TreeDataGrid.Abstractions.GridUnitType)value.GridUnitType) : null;
@@ -70,6 +98,14 @@ public class ColumnOptions<TModel> : global::TreeDataGrid.Abstractions.Models.Co
         core.AllowTriStateSorting = source.AllowTriStateSorting;
         core.SortMemberPath = source.SortMemberPath;
         core.IsEnabledSelector = source.IsEnabledSelector;
+        if (source is ColumnOptions<TModel> native)
+        {
+            target.IsEnabledBinding = native.IsEnabledBinding;
+            target.HeaderTemplate = native.HeaderTemplate;
+            target.AutomationId = native.AutomationId;
+            target.CellStyle = native.CellStyle;
+            target.BeginEditGestures = native.BeginEditGestures;
+        }
         return target;
     }
 }

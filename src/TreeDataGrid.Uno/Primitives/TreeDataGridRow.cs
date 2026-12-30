@@ -38,6 +38,11 @@ public class TreeDataGridRow : Control
     internal ITreeDataGridSelectionInteraction? StandaloneSelection { get; private set; }
     private bool _realizingStandalone;
     private Microsoft.UI.Xaml.Media.Brush? _alternationBackground;
+    private bool _appliedAlternatingState;
+    private bool _showHorizontalGridLine;
+    private bool _appliedHorizontalGridLineState;
+    private bool _showVerticalGridLine;
+    private bool _hideSelectionHighlight;
     private bool _unrealizing;
     public TreeDataGridRow() => DefaultStyleKey = typeof(TreeDataGridRow);
     private TreeDataGridRowAutomationPeer? _automationPeer;
@@ -54,6 +59,8 @@ public class TreeDataGridRow : Control
     }
     public TreeDataGridCellsPresenter? CellsPresenter { get; private set; }
     public int RowIndex { get; private set; } = -1;
+    /// <summary>Gets the 1-based displayed row index, or 0 when unrealized.</summary>
+    public int DisplayIndex => RowIndex >= 0 ? RowIndex + 1 : 0;
     public TreeDataGridCell? TryGetCell(int columnIndex) => CellsPresenter?.TryGetElement(columnIndex);
 
     public void Realize(TreeDataGridElementFactory? elementFactory, ITreeDataGridSelectionInteraction? selection,
@@ -114,6 +121,7 @@ public class TreeDataGridRow : Control
             DataContext = model;
             if (!Current()) return;
             UpdateAlternation();
+            UpdateVisualOptions();
             Visibility = Visibility.Visible;
             if (!Current()) return;
             CellsPresenter?.Attach(this);
@@ -157,20 +165,51 @@ public class TreeDataGridRow : Control
     /// <summary>Applies the owning grid's alternating background for the current row index.</summary>
     internal void UpdateAlternation()
     {
-        var brush = Presenter?.Owner?.AlternatingRowBackground;
-        if (brush is not null && RowIndex >= 0 && (RowIndex & 1) == 1)
+        var owner = Presenter?.Owner;
+        var brush = owner?.AlternatingRowBackground;
+        var isOdd = RowIndex >= 0 && (RowIndex & 1) == 1;
+        if (brush is not null && isOdd)
         {
             if (!ReferenceEquals(_alternationBackground, brush))
             {
                 _alternationBackground = brush;
                 Background = brush;
             }
+            if (_appliedAlternatingState)
+            {
+                _appliedAlternatingState = false;
+                VisualStateManager.GoToState(this, "NotAlternating", false);
+            }
+            return;
         }
-        else if (_alternationBackground is not null)
+        if (_alternationBackground is not null)
         {
             _alternationBackground = null;
             ClearValue(BackgroundProperty);
         }
+        var alternating = owner?.AreAlternatingRowsEnabled == true && isOdd;
+        if (alternating || _appliedAlternatingState)
+        {
+            _appliedAlternatingState = alternating;
+            VisualStateManager.GoToState(this, alternating ? "Alternating" : "NotAlternating", false);
+        }
+    }
+
+    internal void UpdateVisualOptions()
+    {
+        var owner = Presenter?.Owner;
+        var gridLines = owner?.GridLinesVisibility ?? TreeDataGridGridLinesVisibility.None;
+        var horizontal = gridLines is TreeDataGridGridLinesVisibility.Horizontal or TreeDataGridGridLinesVisibility.All;
+        var vertical = gridLines is TreeDataGridGridLinesVisibility.Vertical or TreeDataGridGridLinesVisibility.All;
+        var hideSelection = owner is not null && !owner.ShowSelectionHighlight;
+
+        var stateChanged = _showHorizontalGridLine != horizontal || _hideSelectionHighlight != hideSelection;
+        _showHorizontalGridLine = horizontal;
+        _showVerticalGridLine = vertical;
+        _hideSelectionHighlight = hideSelection;
+
+        if (stateChanged) UpdateState();
+        CellsPresenter?.UpdateVisualOptions(vertical, hideSelection);
     }
     internal void Unrealize(TreeDataGridRowUnrealizeReason reason)
     {
@@ -264,7 +303,14 @@ public class TreeDataGridRow : Control
         CellsPresenter?.Reset();
         base.OnApplyTemplate();
         CellsPresenter = GetTemplateChild("PART_CellsPresenter") as TreeDataGridCellsPresenter;
-        if (!_unrealizing) CellsPresenter?.Attach(this);
+        _appliedAlternatingState = false;
+        _appliedHorizontalGridLineState = false;
+        if (!_unrealizing)
+        {
+            CellsPresenter?.Attach(this);
+            UpdateAlternation();
+            UpdateVisualOptions();
+        }
         UpdateState();
     }
     private static void OnSelectionChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
@@ -282,5 +328,13 @@ public class TreeDataGridRow : Control
             else row.CellsPresenter?.Attach(row);
         }
     }
-    private void UpdateState() => VisualStateManager.GoToState(this, IsSelected ? "Selected" : "Unselected", false);
+    private void UpdateState()
+    {
+        VisualStateManager.GoToState(this, IsSelected && !_hideSelectionHighlight ? "Selected" : "Unselected", false);
+        if (_showHorizontalGridLine || _appliedHorizontalGridLineState)
+        {
+            _appliedHorizontalGridLineState = _showHorizontalGridLine;
+            VisualStateManager.GoToState(this, _showHorizontalGridLine ? "HorizontalGridLine" : "NoHorizontalGridLine", false);
+        }
+    }
 }

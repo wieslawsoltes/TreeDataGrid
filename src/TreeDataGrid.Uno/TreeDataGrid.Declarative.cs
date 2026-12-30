@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using Microsoft.UI.Xaml;
@@ -12,6 +13,7 @@ public partial class TreeDataGrid
     public static readonly DependencyProperty ItemsSourceProperty = DependencyProperty.Register(
         nameof(ItemsSource), typeof(IEnumerable), typeof(TreeDataGrid), new PropertyMetadata(null, ItemsSourceChanged));
     private DeclarativeSource? _generatedSource;
+    private List<TreeDataGridColumn>? _trackedColumnDefinitions;
     private bool _rebuildingDeclarative;
     private bool _rebuildDeclarativeAgain;
 
@@ -20,7 +22,75 @@ public partial class TreeDataGrid
     internal ITreeDataGridSource? ActiveSource => Model ?? _explicitSource ?? _generatedSource?.Source;
 
     private void InitializeDeclarative() => ColumnDefinitions.CollectionChanged += OnDeclarativeColumnsChanged;
-    private void OnDeclarativeColumnsChanged(object? sender, NotifyCollectionChangedEventArgs e) => RebuildDeclarativeSource();
+    private void OnDeclarativeColumnsChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        SyncColumnDefinitionTracking();
+        RebuildDeclarativeSource();
+    }
+
+    private void SyncColumnDefinitionTracking()
+    {
+        if (_trackedColumnDefinitions is not null)
+        {
+            for (var i = _trackedColumnDefinitions.Count - 1; i >= 0; --i)
+            {
+                var existing = _trackedColumnDefinitions[i];
+                if (!ColumnDefinitions.Contains(existing))
+                {
+                    existing.MetadataChanged -= OnDeclarativeColumnMetadataChanged;
+                    _trackedColumnDefinitions.RemoveAt(i);
+                }
+            }
+        }
+
+        foreach (var definition in ColumnDefinitions)
+        {
+            if (definition is null) continue;
+            _trackedColumnDefinitions ??= new List<TreeDataGridColumn>();
+            if (!_trackedColumnDefinitions.Contains(definition))
+            {
+                _trackedColumnDefinitions.Add(definition);
+                definition.MetadataChanged += OnDeclarativeColumnMetadataChanged;
+            }
+        }
+    }
+
+    private void OnDeclarativeColumnMetadataChanged(object? sender, string propertyName)
+    {
+        if (sender is not TreeDataGridColumn definition ||
+            _generatedSource is not { } generated ||
+            !generated.TryGetCoreColumn(definition, out var coreColumn))
+        {
+            return;
+        }
+
+        definition.ApplyLiveMetadata(coreColumn, propertyName);
+
+        if (_presentation is { } presentation && ReferenceEquals(presentation.Model, generated.Source))
+        {
+            var viewColumn = presentation.NativeColumns.FirstOrDefault(c => ReferenceEquals(c.Model, coreColumn));
+            if (viewColumn is not null)
+            {
+                if (propertyName == nameof(TreeDataGridColumn.Width))
+                    ClearColumnUserResized(viewColumn);
+                else if (propertyName == nameof(TreeDataGridColumn.HeaderTemplate))
+                    viewColumn.HeaderTemplate = definition.HeaderTemplate;
+                else if (propertyName == nameof(TreeDataGridColumn.AutomationId))
+                    viewColumn.AutomationId = definition.AutomationId;
+                else if (propertyName == nameof(TreeDataGridColumn.CellStyle))
+                {
+                    viewColumn.CellStyle = definition.CellStyle;
+                    _presenter?.RefreshColumnStyles(viewColumn);
+                }
+            }
+
+            if (propertyName is nameof(TreeDataGridColumn.Width) or nameof(TreeDataGridColumn.MinWidth) or
+                nameof(TreeDataGridColumn.MaxWidth) or nameof(TreeDataGridColumn.CanUserResize))
+            {
+                UpdateColumns();
+            }
+        }
+    }
     private static void ItemsSourceChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         var grid = (TreeDataGrid)sender;

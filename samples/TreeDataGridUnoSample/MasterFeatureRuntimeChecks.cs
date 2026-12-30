@@ -1,0 +1,382 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Input;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Data;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Controls.Uno;
+using TreeDataGrid.Controls.Uno.Models.TreeDataGrid;
+using TreeDataGrid.Controls.Uno.Primitives;
+using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;
+using GridUnitType = Microsoft.UI.Xaml.GridUnitType;
+
+namespace TreeDataGridUnoSample;
+
+/// <summary>Live Skia runtime gate covering all features ported from master (#34, #27, #23, #15, #33).</summary>
+internal static class MasterFeatureRuntimeChecks
+{
+    static MasterFeatureRuntimeChecks()
+    {
+        TreeDataGridBindingRegistry.RegisterProperty<FeatureItem, string>(nameof(FeatureItem.Title), static x => x.Title, static (x, v) => x.Title = v);
+        TreeDataGridBindingRegistry.RegisterProperty<FeatureItem, string>(nameof(FeatureItem.Owner), static x => x.Owner, static (x, v) => x.Owner = v);
+        TreeDataGridBindingRegistry.RegisterProperty<FeatureItem, bool>(nameof(FeatureItem.IsPinned), static x => x.IsPinned, static (x, v) => x.IsPinned = v);
+        TreeDataGridBindingRegistry.RegisterProperty<FeatureItem, bool>(nameof(FeatureItem.CanEdit), static x => x.CanEdit, static (x, v) => x.CanEdit = v);
+        TreeDataGridBindingRegistry.RegisterProperty<FeatureItem, bool>(nameof(FeatureItem.IsLocked), static x => x.IsLocked, static (x, v) => x.IsLocked = v);
+        TreeDataGridBindingRegistry.RegisterCollection<ObservableCollection<FeatureItem>, FeatureItem>();
+    }
+
+    internal static async Task RunAsync(MainPage page, DataTemplate textTemplate)
+    {
+        var grid = page.Grid;
+        var savedModel = grid.Model;
+        var savedItems = grid.ItemsSource;
+        var savedDefs = grid.ColumnDefinitions.ToArray();
+        var savedOptions = grid.PresentationOptions;
+        var savedMode = grid.SelectionMode;
+        var savedFit = grid.ColumnFittingMode;
+        var savedLines = grid.GridLinesVisibility;
+        var savedAlt = grid.AreAlternatingRowsEnabled;
+        var savedHighlight = grid.ShowSelectionHighlight;
+        var savedGestures = grid.RowActivationGestures;
+        var savedActCmd = grid.RowActivationCommand;
+        var savedPreserve = grid.PreserveSelectionOnSourceReset;
+
+        try
+        {
+            await VerifyDeclarativeSortMetadataSelectionAndActivationAsync(grid);
+            await VerifyHierarchicalScrollIntoViewAsync(grid);
+            await VerifyDisabledCellsAndLiveToggleAsync(grid);
+            await VerifyRecycledExpanderTemplateMeasureAsync(grid, textTemplate);
+            Console.WriteLine("UNO_RUNTIME_MASTER_FEATURES_PASSED: declarative-sort, live-metadata, row-numbers, fit-to-viewport, two-way-selection, scroll-into-view, row-activation, visuals, disabled-cells, recycled-expander-measure");
+        }
+        finally
+        {
+            grid.SortDescriptions.Clear();
+            grid.SelectedItem = null;
+            grid.SelectedItems = null;
+            grid.Model = null;
+            grid.ItemsSource = null;
+            grid.ColumnDefinitions.Clear();
+            foreach (var d in savedDefs) grid.ColumnDefinitions.Add(d);
+            grid.PresentationOptions = savedOptions;
+            grid.SelectionMode = savedMode;
+            grid.ColumnFittingMode = savedFit;
+            grid.GridLinesVisibility = savedLines;
+            grid.AreAlternatingRowsEnabled = savedAlt;
+            grid.ShowSelectionHighlight = savedHighlight;
+            grid.RowActivationGestures = savedGestures;
+            grid.RowActivationCommand = savedActCmd;
+            grid.PreserveSelectionOnSourceReset = savedPreserve;
+            grid.ItemsSource = savedItems;
+            grid.Model = savedModel;
+        }
+    }
+
+    private static async Task VerifyDeclarativeSortMetadataSelectionAndActivationAsync(TreeDataGridControl grid)
+    {
+        grid.Model = null;
+        grid.ItemsSource = null;
+        grid.PresentationOptions = null;
+        grid.SortDescriptions.Clear();
+        grid.ColumnDefinitions.Clear();
+
+        var ownerCol = new TreeDataGridTextColumn
+        {
+            Header = "Owner",
+            Width = new(160),
+            MinWidth = new(80),
+            AutomationId = "MasterOwnerHeader",
+            Binding = new Binding { Path = new PropertyPath(nameof(FeatureItem.Owner)), Mode = BindingMode.TwoWay },
+        };
+        var titleCol = new TreeDataGridTextColumn
+        {
+            Header = "Title",
+            Width = new(1, GridUnitType.Star),
+            MinWidth = new(160),
+            BeginEditGestures = BeginEditGestures.F2 | BeginEditGestures.Enter | BeginEditGestures.Space,
+            Binding = new Binding { Path = new PropertyPath(nameof(FeatureItem.Title)), Mode = BindingMode.TwoWay },
+        };
+        var pinCol = new TreeDataGridCheckBoxColumn
+        {
+            Header = "Pin",
+            Width = new(70),
+            Binding = new Binding { Path = new PropertyPath(nameof(FeatureItem.IsPinned)), Mode = BindingMode.TwoWay },
+        };
+
+        grid.ColumnDefinitions.Add(new TreeDataGridRowNumberColumn { Header = "#", Width = new(50) });
+        grid.ColumnDefinitions.Add(pinCol);
+        grid.ColumnDefinitions.Add(titleCol);
+        grid.ColumnDefinitions.Add(ownerCol);
+
+        grid.SortDescriptions.Add(new TreeDataGridSortDescription("IsPinned", ListSortDirection.Descending));
+        grid.SortDescriptions.Add(new TreeDataGridSortDescription("Title", ListSortDirection.Ascending));
+
+        var items = new ObservableCollection<FeatureItem>
+        {
+            new("Charlie", "Ops", pinned: false),
+            new("Beta", "QA", pinned: true),
+            new("Alpha", "Dev", pinned: true),
+            new("Delta", "PM", pinned: false),
+        };
+        var selectedBag = new ObservableCollection<object?>();
+        grid.SelectionMode = TreeDataGridSelectionMode.Row | TreeDataGridSelectionMode.Multiple;
+        grid.PreserveSelectionOnSourceReset = true;
+        grid.ColumnFittingMode = TreeDataGridColumnFittingMode.FitToViewport;
+        grid.GridLinesVisibility = TreeDataGridGridLinesVisibility.All;
+        grid.AreAlternatingRowsEnabled = true;
+        grid.ShowSelectionHighlight = true;
+        grid.SelectedItems = selectedBag;
+        grid.ItemsSource = items;
+        await Settle(grid);
+
+        // Multi-column SortDescriptions applied declaratively.
+        Check(grid.Presentation is not null && grid.Presentation.IsSorted, "Declarative SortDescriptions did not sort the grid.");
+        var ordered = Enumerable.Range(0, grid.Rows!.Count).Select(i => ((FeatureItem)grid.Rows[i].Model!).Title).ToArray();
+        Check(ordered.SequenceEqual(["Alpha", "Beta", "Charlie", "Delta"]),
+            $"Unexpected multi-column sort order: {string.Join(", ", ordered)}");
+
+        // RowNumberColumn & DisplayIndex.
+        var row0 = grid.TryGetRow(0)!;
+        var row1 = grid.TryGetRow(1)!;
+        Check(row0.DisplayIndex == 1 && row1.DisplayIndex == 2, $"Unexpected DisplayIndex values: {row0.DisplayIndex}, {row1.DisplayIndex}.");
+        var numCell0 = (TreeDataGridTextCell)grid.TryGetCell(0, 0)!;
+        var numCell1 = (TreeDataGridTextCell)grid.TryGetCell(0, 1)!;
+        Check(numCell0.Value == "1" && numCell1.Value == "2", $"RowNumberColumn values incorrect: '{numCell0.Value}', '{numCell1.Value}'.");
+
+        // AutomationId forwarded to column header.
+        var ownerHeader = grid.ColumnHeadersPresenter?.TryGetElement(3);
+        Check(ownerHeader is not null && AutomationProperties.GetAutomationId(ownerHeader) == "MasterOwnerHeader",
+            "Column AutomationId was not applied to the realized header.");
+
+        // Live metadata mutation without replacing presentation.
+        var presentationBefore = grid.Presentation;
+        ownerCol.Header = "Assigned To";
+        await Settle(grid);
+        Check(ReferenceEquals(grid.Presentation, presentationBefore), "Live Header change unexpectedly recreated presentation.");
+        Check(Equals(grid.Columns![3].Header, "Assigned To"), "Live Header change did not update the live column.");
+
+        ownerCol.IsVisible = false;
+        await Settle(grid);
+        Check(ReferenceEquals(grid.Presentation, presentationBefore) && grid.Columns!.Count == 3,
+            $"Live IsVisible=false failed: count={grid.Columns?.Count}.");
+        ownerCol.IsVisible = true;
+        await Settle(grid);
+        Check(grid.Columns!.Count == 4, "Live IsVisible=true did not restore column.");
+
+        // Two-way SelectedItem & SelectedItems sync.
+        grid.SelectedItem = items[1]; // Beta
+        await Settle(grid);
+        Check(ReferenceEquals(grid.SelectedItem, items[1]) && selectedBag.Count == 1 && ReferenceEquals(selectedBag[0], items[1]),
+            $"Two-way SelectedItem did not sync SelectedItems: count={selectedBag.Count}.");
+
+        // Clearing sort preserves row order reset and updates RowNumberColumn.
+        grid.ClearSort();
+        await Settle(grid);
+        var restored = Enumerable.Range(0, grid.Rows!.Count).Select(i => ((FeatureItem)grid.Rows[i].Model!).Title).ToArray();
+        Check(restored.SequenceEqual(["Charlie", "Beta", "Alpha", "Delta"]),
+            $"ClearSort did not restore original order: {string.Join(", ", restored)}");
+
+        // RowActivated event + RowActivationCommand + IgnoreRowActivation.
+        object? activatedModel = null;
+        TreeDataGridRowActivationTrigger? activatedTrigger = null;
+        EventHandler<TreeDataGridRowActivatedEventArgs> onActivated = (_, e) =>
+        {
+            activatedModel = e.Model;
+            activatedTrigger = e.Trigger;
+        };
+        object? commandPayload = null;
+        grid.RowActivated += onActivated;
+        grid.RowActivationCommand = new SimpleCommand(p => commandPayload = p);
+        try
+        {
+            Check(grid.ActivateRow(1, TreeDataGridRowActivationTrigger.DoubleTap), "ActivateRow returned false.");
+            Check(ReferenceEquals(activatedModel, items[1]) && activatedTrigger == TreeDataGridRowActivationTrigger.DoubleTap,
+                "RowActivated event did not deliver expected model/trigger.");
+            Check(ReferenceEquals(commandPayload, items[1]), "RowActivationCommand did not execute with row model.");
+            TreeDataGridControl.SetIgnoreRowActivation(row0, true);
+            Check(TreeDataGridControl.GetIgnoreRowActivation(row0), "IgnoreRowActivation attached property roundtrip failed.");
+            TreeDataGridControl.SetIgnoreRowActivation(row0, false);
+        }
+        finally
+        {
+            grid.RowActivated -= onActivated;
+            grid.RowActivationCommand = null;
+        }
+    }
+
+    private static async Task VerifyHierarchicalScrollIntoViewAsync(TreeDataGridControl grid)
+    {
+        grid.SortDescriptions.Clear();
+        grid.ItemsSource = null;
+        grid.ColumnDefinitions.Clear();
+
+        var roots = new ObservableCollection<MasterFeatureTreeNode>();
+        MasterFeatureTreeNode? deepTarget = null;
+        for (var i = 0; i < 40; ++i)
+        {
+            var root = new MasterFeatureTreeNode($"Root {i}");
+            if (i == 35)
+            {
+                var child = new MasterFeatureTreeNode("Mid 35");
+                deepTarget = new MasterFeatureTreeNode("Leaf 35-Deep");
+                child.Children.Add(deepTarget);
+                root.Children.Add(child);
+            }
+            roots.Add(root);
+        }
+
+        using var source = new HierarchicalTreeDataGridSource<MasterFeatureTreeNode>(roots)
+            .WithHierarchicalExpanderTextColumn("Node", x => x.Name, x => x.Children, o => o.Width = new(240));
+        grid.Model = source;
+        await Settle(grid);
+
+        Check(grid.Rows!.Count == 40, $"Initial collapsed hierarchy count mismatch: {grid.Rows!.Count}.");
+        var realized = grid.ScrollIntoView(deepTarget!);
+        var immediateRow = realized as TreeDataGridRow;
+        Check(immediateRow is not null && ReferenceEquals(immediateRow.Model, deepTarget) && grid.Rows!.Count == 42,
+            $"ScrollIntoView(item) immediate realization failed (rows={grid.Rows!.Count}, realized={realized?.GetType().Name}, rowIndex={immediateRow?.RowIndex}, model={immediateRow?.Model}).");
+        var targetRowIndex = immediateRow!.RowIndex;
+        await Settle(grid);
+        var settledRow = grid.TryGetRow(targetRowIndex);
+        Check(settledRow is not null && ReferenceEquals(settledRow.Model, deepTarget),
+            $"ScrollIntoView(item) did not stay realized after settle (rows={grid.Rows!.Count}, rowIndex={targetRowIndex}, settledModel={settledRow?.Model}, vOffset={grid.Scroll?.VerticalOffset}, extentH={grid.Scroll?.ExtentHeight}).");
+        grid.Model = null;
+    }
+
+    private static async Task VerifyDisabledCellsAndLiveToggleAsync(TreeDataGridControl grid)
+    {
+        grid.ItemsSource = null;
+        grid.ColumnDefinitions.Clear();
+
+        var editable = new FeatureItem("EditableRow", "Alice", pinned: false) { CanEdit = true, IsLocked = false };
+        var disabled = new FeatureItem("DisabledRow", "Bob", pinned: false) { CanEdit = false, IsLocked = true };
+        var items = new ObservableCollection<FeatureItem> { editable, disabled };
+
+        using var source = new FlatTreeDataGridSource<FeatureItem>(items)
+            .WithTextColumn("Title", x => x.Title, o =>
+            {
+                o.Width = new(180);
+                o.IsEnabledSelector = item => !item.IsLocked;
+                o.IsEnabledBinding = new Binding { Path = new PropertyPath(nameof(FeatureItem.CanEdit)) };
+            })
+            .WithCheckBoxColumn("Pin", x => x.IsPinned, o =>
+            {
+                o.Width = new(90);
+                o.IsEnabledSelector = item => !item.IsLocked;
+            });
+
+        grid.Model = source;
+        await Settle(grid);
+
+        var enabledTextCell = (TreeDataGridCell)grid.TryGetCell(0, 0)!;
+        var disabledTextCell = (TreeDataGridCell)grid.TryGetCell(0, 1)!;
+        var disabledCheckCell = (TreeDataGridCell)grid.TryGetCell(1, 1)!;
+
+        Check(enabledTextCell.IsEnabled, "Row 0 text cell should be enabled.");
+        Check(!disabledTextCell.IsEnabled, "Row 1 text cell should be disabled.");
+        Check(!disabledCheckCell.IsEnabled, "Row 1 checkbox cell should be disabled.");
+        Check(!grid.BeginEdit(1, 0), "BeginEdit succeeded on a disabled cell.");
+        Check(grid.BeginEdit(0, 0), "BeginEdit failed on an enabled cell.");
+
+        // Live INPC disabling cancels an active edit immediately!
+        editable.IsLocked = true;
+        await Settle(grid);
+        Check(!enabledTextCell.IsEnabled && !enabledTextCell.IsEditing,
+            "Disabling a cell live via INPC did not cancel active editing or disable the cell.");
+
+        // Live INPC re-enabling restores IsEnabled!
+        editable.IsLocked = false;
+        disabled.IsLocked = false;
+        disabled.CanEdit = true;
+        await Settle(grid);
+        Check(enabledTextCell.IsEnabled && disabledTextCell.IsEnabled && disabledCheckCell.IsEnabled,
+            "Re-enabling cells live via INPC did not restore IsEnabled.");
+        grid.Model = null;
+    }
+
+    private static async Task VerifyRecycledExpanderTemplateMeasureAsync(TreeDataGridControl grid, DataTemplate textTemplate)
+    {
+        grid.ItemsSource = null;
+        grid.ColumnDefinitions.Clear();
+
+        var shortNode = new MasterFeatureTreeNode("Hi");
+        var longNode = new MasterFeatureTreeNode("A much longer recycled hierarchical template label that must not be clipped");
+        var roots = new ObservableCollection<MasterFeatureTreeNode> { shortNode };
+        using var source = new HierarchicalTreeDataGridSource<MasterFeatureTreeNode>(roots)
+            .WithHierarchicalExpanderColumn("Item",
+                new TreeDataGridTemplateColumn { Header = "Item", Width = new(320), CellTemplate = textTemplate },
+                x => x.Children);
+
+        grid.Model = source;
+        await Settle(grid);
+
+        var cellBefore = (TreeDataGridCell)grid.TryGetCell(0, 0)!;
+        var textBefore = ShowcaseRuntimeChecks.Descendants(cellBefore).OfType<TextBlock>()
+            .FirstOrDefault(tb => tb.Name != "PART_Text" && tb.Visibility == Visibility.Visible);
+        Check(textBefore is not null && textBefore.Text == shortNode.Name,
+            $"Initial expander template cell text mismatch: '{textBefore?.Text}'.");
+        var widthShort = textBefore!.DesiredSize.Width;
+
+        // Replace item in-place to force recycling/rebind on the same expander + template cell.
+        roots[0] = longNode;
+        await Settle(grid);
+
+        var cellAfter = (TreeDataGridCell)grid.TryGetCell(0, 0)!;
+        var textBlock = ShowcaseRuntimeChecks.Descendants(cellAfter).OfType<TextBlock>()
+            .FirstOrDefault(tb => tb.Name != "PART_Text" && tb.Visibility == Visibility.Visible);
+        Check(textBlock is not null && textBlock.Text == longNode.Name,
+            $"Recycled expander template cell did not update text: '{textBlock?.Text}'.");
+        Check(textBlock!.DesiredSize.Width > widthShort && textBlock.ActualWidth > widthShort,
+            $"Recycled expander template text remained clipped (short={widthShort}, desired={textBlock.DesiredSize.Width}, actual={textBlock.ActualWidth}).");
+        grid.Model = null;
+    }
+
+    private static async Task Settle(TreeDataGridControl grid)
+    {
+        grid.UpdateLayout();
+        await Task.Delay(80);
+        grid.UpdateLayout();
+    }
+
+    private static void Check(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+
+    private sealed class SimpleCommand(Action<object?> execute) : ICommand
+    {
+        public event EventHandler? CanExecuteChanged { add { } remove { } }
+        public bool CanExecute(object? parameter) => true;
+        public void Execute(object? parameter) => execute(parameter);
+    }
+
+    private sealed class FeatureItem(string title, string owner, bool pinned) : INotifyPropertyChanged
+    {
+        private string _title = title;
+        private string _owner = owner;
+        private bool _isPinned = pinned;
+        private bool _canEdit = true;
+        private bool _isLocked;
+        public string Title { get => _title; set { _title = value; Notify(nameof(Title)); } }
+        public string Owner { get => _owner; set { _owner = value; Notify(nameof(Owner)); } }
+        public bool IsPinned { get => _isPinned; set { _isPinned = value; Notify(nameof(IsPinned)); } }
+        public bool CanEdit { get => _canEdit; set { _canEdit = value; Notify(nameof(CanEdit)); } }
+        public bool IsLocked { get => _isLocked; set { _isLocked = value; Notify(nameof(IsLocked)); } }
+        public event PropertyChangedEventHandler? PropertyChanged;
+        private void Notify(string name) => PropertyChanged?.Invoke(this, new(name));
+    }
+}
+
+[Microsoft.UI.Xaml.Data.Bindable]
+public sealed class MasterFeatureTreeNode(string name)
+{
+    public string Name { get; } = name;
+    public ObservableCollection<MasterFeatureTreeNode> Children { get; } = new();
+    public override string ToString() => Name;
+}

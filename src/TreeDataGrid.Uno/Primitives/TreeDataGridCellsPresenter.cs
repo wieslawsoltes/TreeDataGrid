@@ -32,6 +32,8 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
     private bool _deferRowRebind;
     private bool _resettingCells;
     private bool _prunePool;
+    private bool _showVerticalGridLines;
+    private bool _hideSelectionHighlight;
     private readonly record struct PoolEntry(IColumn Column, TreeDataGridRowsPresenter? BudgetOwner);
     private readonly record struct CellLease(ITreeDataGridRows Rows, IColumn Column, ICell Model,
         TreeDataGridPresentation? Presentation, CellValue? Value, TreeDataGridRowsPresenter? Presenter,
@@ -148,6 +150,14 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
             }
             if (generation != PresenterGeneration) return;
         }
+    }
+
+    internal void UpdateVisualOptions(bool showVerticalGridLines, bool hideSelectionHighlight)
+    {
+        _showVerticalGridLines = showVerticalGridLines;
+        _hideSelectionHighlight = hideSelectionHighlight;
+        foreach (var cell in _realized.Values)
+            cell.UpdateVisualOptions(showVerticalGridLines, hideSelectionHighlight);
     }
 
     protected override Control GetElementFromFactory(IColumn column, int index)
@@ -307,6 +317,10 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
         EnsureGeneration(generation);
         if (lease.Presenter is { } presenter) presenter.UpdateSelection(cell);
         EnsureGeneration(generation);
+        if (_showVerticalGridLines || _hideSelectionHighlight)
+            cell.UpdateVisualOptions(_showVerticalGridLines, _hideSelectionHighlight);
+        else
+            cell.UpdateVisualOptions(false, false);
         _realized.Add(index, cell);
         lease.BudgetOwner?.RegisterCell(cell);
         if (_deferred.Remove(cell)) cell.EndRebind(true);

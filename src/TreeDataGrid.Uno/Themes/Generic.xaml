@@ -6,6 +6,8 @@
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Default">
       <SolidColorBrush x:Key="TreeDataGridGridLinesBrush" Color="White" Opacity="0.1" />
+      <SolidColorBrush x:Key="TreeDataGridAlternatingRowBackgroundBrush" Color="White" Opacity="0.04" />
+      <x:Double x:Key="TreeDataGridCellDisabledOpacity">0.45</x:Double>
       <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPointerOverBrush" Color="White" Opacity="0.1" />
       <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPressedBrush" Color="White" Opacity="0.4" />
       <SolidColorBrush x:Key="TreeDataGridHeaderBorderBrushPointerOverBrush" Color="Transparent" />
@@ -19,6 +21,8 @@
     </ResourceDictionary>
     <ResourceDictionary x:Key="Light">
       <SolidColorBrush x:Key="TreeDataGridGridLinesBrush" Color="Black" Opacity="0.1" />
+      <SolidColorBrush x:Key="TreeDataGridAlternatingRowBackgroundBrush" Color="Black" Opacity="0.03" />
+      <x:Double x:Key="TreeDataGridCellDisabledOpacity">0.45</x:Double>
       <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPointerOverBrush" Color="Black" Opacity="0.1" />
       <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPressedBrush" Color="Black" Opacity="0.4" />
       <SolidColorBrush x:Key="TreeDataGridHeaderBorderBrushPointerOverBrush" Color="Transparent" />
@@ -32,6 +36,8 @@
     </ResourceDictionary>
     <ResourceDictionary x:Key="HighContrast">
       <SolidColorBrush x:Key="TreeDataGridGridLinesBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="TreeDataGridAlternatingRowBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <x:Double x:Key="TreeDataGridCellDisabledOpacity">0.5</x:Double>
       <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPointerOverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="TreeDataGridHeaderBackgroundPressedBrush" Color="{ThemeResource SystemColorHighlightColor}" />
       <SolidColorBrush x:Key="TreeDataGridHeaderBorderBrushPointerOverBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
@@ -248,11 +254,28 @@
                   CornerRadius="{TemplateBinding CornerRadius}">
             <!-- Visual state groups must be declared on the template root. -->
             <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="AlternatingStates">
+                <VisualState x:Name="NotAlternating" />
+                <VisualState x:Name="Alternating">
+                  <VisualState.Setters>
+                    <Setter Target="RowBorder.Background" Value="{ThemeResource TreeDataGridAlternatingRowBackgroundBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
               <VisualStateGroup x:Name="SelectionStates">
                 <VisualState x:Name="Unselected" />
                 <VisualState x:Name="Selected">
                   <VisualState.Setters>
                     <Setter Target="RowSelectionBackground.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="GridLinesStates">
+                <VisualState x:Name="NoHorizontalGridLine" />
+                <VisualState x:Name="HorizontalGridLine">
+                  <VisualState.Setters>
+                    <Setter Target="RowBorder.BorderBrush" Value="{ThemeResource TreeDataGridGridLinesBrush}" />
+                    <Setter Target="RowBorder.BorderThickness" Value="0,0,0,1" />
                   </VisualState.Setters>
                 </VisualState>
               </VisualStateGroup>
@@ -357,6 +380,23 @@
                   </VisualState.Setters>
                 </VisualState>
               </VisualStateGroup>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="CellBorder.Opacity" Value="{ThemeResource TreeDataGridCellDisabledOpacity}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="GridLinesStates">
+                <VisualState x:Name="NoVerticalGridLine" />
+                <VisualState x:Name="VerticalGridLine">
+                  <VisualState.Setters>
+                    <Setter Target="CellBorder.BorderBrush" Value="{ThemeResource TreeDataGridGridLinesBrush}" />
+                    <Setter Target="CellBorder.BorderThickness" Value="0,0,1,0" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
           <Grid>
             <Border x:Name="SelectionBackground" Background="{ThemeResource TreeDataGridSelectedCellBackgroundBrush}" Opacity="0" />
@@ -429,6 +469,21 @@
                     <VisualState.Setters><Setter Target="ValidationBorder.Opacity" Value="1" /></VisualState.Setters>
                   </VisualState>
                 </VisualStateGroup>
+                <VisualStateGroup x:Name="CommonStates">
+                  <VisualState x:Name="Normal" />
+                  <VisualState x:Name="Disabled">
+                    <VisualState.Setters><Setter Target="CellBorder.Opacity" Value="{ThemeResource TreeDataGridCellDisabledOpacity}" /></VisualState.Setters>
+                  </VisualState>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="GridLinesStates">
+                  <VisualState x:Name="NoVerticalGridLine" />
+                  <VisualState x:Name="VerticalGridLine">
+                    <VisualState.Setters>
+                      <Setter Target="CellBorder.BorderBrush" Value="{ThemeResource TreeDataGridGridLinesBrush}" />
+                      <Setter Target="CellBorder.BorderThickness" Value="0,0,1,0" />
+                    </VisualState.Setters>
+                  </VisualState>
+                </VisualStateGroup>
               </VisualStateManager.VisualStateGroups>
             <TreeDataGridCellContentPanel>
               <Border x:Name="SelectionBackground" Background="{ThemeResource TreeDataGridSelectedCellBackgroundBrush}" Opacity="0" />
@@ -480,6 +535,21 @@
                 <VisualState x:Name="Valid" />
                 <VisualState x:Name="Invalid">
                   <VisualState.Setters><Setter Target="ValidationBorder.Opacity" Value="1" /></VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters><Setter Target="CellBorder.Opacity" Value="{ThemeResource TreeDataGridCellDisabledOpacity}" /></VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="GridLinesStates">
+                <VisualState x:Name="NoVerticalGridLine" />
+                <VisualState x:Name="VerticalGridLine">
+                  <VisualState.Setters>
+                    <Setter Target="CellBorder.BorderBrush" Value="{ThemeResource TreeDataGridGridLinesBrush}" />
+                    <Setter Target="CellBorder.BorderThickness" Value="0,0,1,0" />
+                  </VisualState.Setters>
                 </VisualState>
               </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>

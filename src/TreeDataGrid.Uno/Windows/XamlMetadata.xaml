@@ -11,6 +11,9 @@
   <TreeDataGridCheckBoxColumn x:Key="TreeDataGridCheckBoxColumn" />
   <TreeDataGridHierarchicalExpanderColumn x:Key="TreeDataGridHierarchicalExpanderColumn" />
   <TreeDataGridRowHeaderColumn x:Key="TreeDataGridRowHeaderColumn" />
+  <TreeDataGridRowNumberColumn x:Key="TreeDataGridRowNumberColumn" />
+  <TreeDataGridSortDescription x:Key="TreeDataGridSortDescription" />
+  <TreeDataGridSortDescriptions x:Key="TreeDataGridSortDescriptions" />
   <TreeDataGridTemplateColumn x:Key="TreeDataGridTemplateColumn" />
   <TreeDataGridTextColumn x:Key="TreeDataGridTextColumn" />
   <TreeDataGridCell x:Key="TreeDataGridCell" />

@@ -35,7 +35,7 @@ public sealed class DeclaredSpecializedCellParityTests
         Assert.Equal(expected.GetParameters().Select(p => p.Name), actual.GetParameters().Select(p => p.Name));
     }
 
-    private static string Map(string name) => name.StartsWith("Avalonia.Controls.", StringComparison.Ordinal)
-        ? "UI.Controls." + name["Avalonia.Controls.".Length..]
+    private static string Map(string name) => name.StartsWith("TreeDataGrid.Controls.A.", StringComparison.Ordinal)
+        ? "UI.Controls." + name["TreeDataGrid.Controls.A.".Length..]
         : name.StartsWith("TreeDataGrid.Controls.Uno.", StringComparison.Ordinal) ? "UI.Controls." + name["TreeDataGrid.Controls.Uno.".Length..] : name;
 }

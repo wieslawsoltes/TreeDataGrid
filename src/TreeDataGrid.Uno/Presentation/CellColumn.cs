@@ -65,9 +65,16 @@ public abstract partial class CellColumn : NotifyingBase, IDisposable
     public virtual bool? CanUserResize => null;
     public virtual bool? CanUserSort => null;
     /// <summary>Whether descending header activation restores the shared source's original order.</summary>
-    public virtual bool AllowTriStateSorting => false;
+    public virtual bool AllowTriStateSorting => Model.AllowTriStateSorting;
+    public virtual string? SortMemberPath { get => Model.SortMemberPath; set => Model.SortMemberPath = value; }
+    public virtual bool IsVisible { get => Model.IsVisible; set => Model.IsVisible = value; }
+    private DataTemplate? _headerTemplate;
+    private string? _automationId;
+    private Style? _cellStyle;
     public Microsoft.UI.Xaml.Controls.DataTemplateSelector? HeaderTemplateSelector { get; init; }
-    public DataTemplate? HeaderTemplate { get; init; }
+    public virtual DataTemplate? HeaderTemplate { get => _headerTemplate; set => RaiseAndSetIfChanged(ref _headerTemplate, value); }
+    public virtual string? AutomationId { get => _automationId; set => RaiseAndSetIfChanged(ref _automationId, value); }
+    public virtual Style? CellStyle { get => _cellStyle; set => RaiseAndSetIfChanged(ref _cellStyle, value); }
     public BeginEditGestures BeginEditGestures { get; init; } = BeginEditGestures.Default;
     public BeginEditGestures EditGestures { get => BeginEditGestures; init => BeginEditGestures = value; }
     /// <summary>Optional model-to-text selector for template-column incremental search.</summary>
@@ -116,7 +123,8 @@ public abstract class CellValue : NotifyingBase, ICell, IDisposable
     internal virtual bool TrySuspend() => false;
 }
 
-public partial class ValueCellColumn<TModel, TValue> : CellColumn, ICellColumn<TModel> where TModel : class
+public partial class ValueCellColumn<TModel, TValue> : CellColumn, ICellColumn<TModel>,
+    global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnCellEnabledProvider where TModel : class
 {
     private readonly ValueColumn<TModel, TValue> _column;
     private readonly ColumnOptions<TModel> _options;
@@ -134,18 +142,74 @@ public partial class ValueCellColumn<TModel, TValue> : CellColumn, ICellColumn<T
         // the first realization of the column (for example while scrolling horizontally)
         // does not compile an expression tree.
         GC.KeepAlive(column.Getter);
-        // Public view comparison follows the reference's construction-time
-        // policy. Actual source sorting remains owned by the Core definition.
-        _allowPublicSort = _options.CanUserSortColumn != false;
-        _publicAscending = _options.CompareAscending;
-        _publicDescending = _options.CompareDescending;
     }
     public override TextCellOptions? TextOptions { get; }
     public override CellKind Kind => _kind;
     public override bool? CanUserResize => _options.CanUserResizeColumn;
     public override bool? CanUserSort => _options.CanUserSortColumn;
-    public override bool AllowTriStateSorting =>
-        _options is global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ColumnOptions<TModel> native && native.AllowTriStateSorting;
+    public override bool AllowTriStateSorting => _options.AllowTriStateSorting || _column.AllowTriStateSorting;
+    public override string? SortMemberPath
+    {
+        get => _options.SortMemberPath ?? _column.SortMemberPath;
+        set
+        {
+            _options.SortMemberPath = value;
+            _column.SortMemberPath = value;
+            RaisePropertyChanged();
+        }
+    }
+    public override DataTemplate? HeaderTemplate
+    {
+        get => (_options as global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ColumnOptions<TModel>)?.HeaderTemplate ?? base.HeaderTemplate;
+        set
+        {
+            if (_options is global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ColumnOptions<TModel> uiOptions)
+            {
+                uiOptions.HeaderTemplate = value;
+                RaisePropertyChanged();
+            }
+            else base.HeaderTemplate = value;
+        }
+    }
+    public override string? AutomationId
+    {
+        get => (_options as global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ColumnOptions<TModel>)?.AutomationId ?? base.AutomationId;
+        set
+        {
+            if (_options is global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ColumnOptions<TModel> uiOptions)
+            {
+                uiOptions.AutomationId = value;
+                RaisePropertyChanged();
+            }
+            else base.AutomationId = value;
+        }
+    }
+    public override Style? CellStyle
+    {
+        get => (_options as global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ColumnOptions<TModel>)?.CellStyle ?? base.CellStyle;
+        set
+        {
+            if (_options is global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ColumnOptions<TModel> uiOptions)
+            {
+                uiOptions.CellStyle = value;
+                RaisePropertyChanged();
+            }
+            else base.CellStyle = value;
+        }
+    }
+    bool global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnCellEnabledProvider.HasCellEnabledState =>
+        _options.IsEnabledSelector is not null ||
+        _column.Options.IsEnabledSelector is not null ||
+        (_options as global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ColumnOptions<TModel>)?.IsEnabledBinding is not null;
+    bool global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnCellEnabledProvider.HasCellEnabledSelector =>
+        _options.IsEnabledSelector is not null || _column.Options.IsEnabledSelector is not null;
+    Microsoft.UI.Xaml.Data.Binding? global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnCellEnabledProvider.CellEnabledBinding =>
+        (_options as global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ColumnOptions<TModel>)?.IsEnabledBinding;
+    bool global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnCellEnabledProvider.EvaluateCellEnabled(object? rowModel)
+    {
+        var selector = _options.IsEnabledSelector ?? _column.Options.IsEnabledSelector;
+        return selector is null || rowModel is not TModel model || selector(model);
+    }
     public override bool IsThreeState => _column is CheckBoxColumn<TModel> check && check.IsThreeState;
     public override double MinimumWidth => _options.MinWidth.IsAuto ? MeasuredWidth : _options.MinWidth.Value;
     public override double MaximumWidth => _options.MaxWidth is { } maximum ? maximum.IsAuto ? MeasuredWidth : maximum.Value : double.PositiveInfinity;
@@ -216,6 +280,10 @@ internal sealed class ExpanderCellColumn<TModel> : CellColumn where TModel : cla
     public override bool? CanUserResize => _inner.CanUserResize;
     public override bool? CanUserSort => _inner.CanUserSort;
     public override bool AllowTriStateSorting => _inner.AllowTriStateSorting;
+    public override string? SortMemberPath { get => _inner.SortMemberPath; set => _inner.SortMemberPath = value; }
+    public override DataTemplate? HeaderTemplate { get => _inner.HeaderTemplate ?? base.HeaderTemplate; set => _inner.HeaderTemplate = value; }
+    public override string? AutomationId { get => _inner.AutomationId ?? base.AutomationId; set => _inner.AutomationId = value; }
+    public override Style? CellStyle { get => _inner.CellStyle ?? base.CellStyle; set => _inner.CellStyle = value; }
     public override TextCellOptions? TextOptions => _inner.TextOptions;
     public override bool IsTextSearchEnabled => _inner.IsTextSearchEnabled;
     public override string? GetSearchText(object? model) => _inner.GetSearchText(model);

@@ -35,11 +35,24 @@ public partial class TreeDataGrid : Control
         nameof(CanUserSortColumns), typeof(bool), typeof(TreeDataGrid), new PropertyMetadata(true, HeaderOptionsChanged));
     public static readonly DependencyProperty ColumnHeaderStyleProperty = DependencyProperty.Register(
         nameof(ColumnHeaderStyle), typeof(Style), typeof(TreeDataGrid), new PropertyMetadata(null, HeaderOptionsChanged));
+    public static readonly DependencyProperty ColumnFittingModeProperty = DependencyProperty.Register(
+        nameof(ColumnFittingMode), typeof(TreeDataGridColumnFittingMode), typeof(TreeDataGrid),
+        new PropertyMetadata(TreeDataGridColumnFittingMode.Standard, ColumnFittingModeChanged));
+    public static readonly DependencyProperty GridLinesVisibilityProperty = DependencyProperty.Register(
+        nameof(GridLinesVisibility), typeof(TreeDataGridGridLinesVisibility), typeof(TreeDataGrid),
+        new PropertyMetadata(TreeDataGridGridLinesVisibility.None, VisualOptionsChanged));
+    public static readonly DependencyProperty AreAlternatingRowsEnabledProperty = DependencyProperty.Register(
+        nameof(AreAlternatingRowsEnabled), typeof(bool), typeof(TreeDataGrid),
+        new PropertyMetadata(false, AlternatingRowsChanged));
+    public static readonly DependencyProperty ShowSelectionHighlightProperty = DependencyProperty.Register(
+        nameof(ShowSelectionHighlight), typeof(bool), typeof(TreeDataGrid),
+        new PropertyMetadata(true, VisualOptionsChanged));
     private TreeDataGridColumnHeadersPresenter? _headers;
     private ScrollViewer? _headerScroll;
     private ScrollViewer? _scroll;
     private TreeDataGridRowsPresenter? _presenter;
     private readonly ColumnGeometry _geometry = new();
+    private HashSet<Models.TreeDataGrid.IColumn>? _userResizedColumns;
     private TreeDataGridPresentation? _presentation;
     private bool _loaded;
     private bool _selectionModeConfigured;
@@ -106,6 +119,26 @@ public partial class TreeDataGrid : Control
     public bool CanUserResizeColumns { get => (bool)GetValue(CanUserResizeColumnsProperty); set => SetValue(CanUserResizeColumnsProperty, value); }
     public bool CanUserSortColumns { get => (bool)GetValue(CanUserSortColumnsProperty); set => SetValue(CanUserSortColumnsProperty, value); }
     public Style? ColumnHeaderStyle { get => (Style?)GetValue(ColumnHeaderStyleProperty); set => SetValue(ColumnHeaderStyleProperty, value); }
+    public TreeDataGridColumnFittingMode ColumnFittingMode
+    {
+        get => (TreeDataGridColumnFittingMode)GetValue(ColumnFittingModeProperty);
+        set => SetValue(ColumnFittingModeProperty, value);
+    }
+    public TreeDataGridGridLinesVisibility GridLinesVisibility
+    {
+        get => (TreeDataGridGridLinesVisibility)GetValue(GridLinesVisibilityProperty);
+        set => SetValue(GridLinesVisibilityProperty, value);
+    }
+    public bool AreAlternatingRowsEnabled
+    {
+        get => (bool)GetValue(AreAlternatingRowsEnabledProperty);
+        set => SetValue(AreAlternatingRowsEnabledProperty, value);
+    }
+    public bool ShowSelectionHighlight
+    {
+        get => (bool)GetValue(ShowSelectionHighlightProperty);
+        set => SetValue(ShowSelectionHighlightProperty, value);
+    }
     public ITreeDataGridPresentationOptions? PresentationOptions
     {
         get => (ITreeDataGridPresentationOptions?)GetValue(PresentationOptionsProperty);
@@ -134,12 +167,30 @@ public partial class TreeDataGrid : Control
             grid._headerScroll.Visibility = grid.ShowColumnHeaders ? Visibility.Visible : Visibility.Collapsed;
         grid.UpdateViewport();
     }
+    private static void ColumnFittingModeChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
+        ((TreeDataGrid)sender).UpdateColumns();
+    private static void VisualOptionsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
+        ((TreeDataGrid)sender)._presenter?.RefreshVisualOptions();
+    private static void AlternatingRowsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
+        ((TreeDataGrid)sender)._presenter?.RefreshAlternation();
+    internal void MarkColumnUserResized(Models.TreeDataGrid.IColumn column)
+    {
+        _userResizedColumns ??= new HashSet<Models.TreeDataGrid.IColumn>(ReferenceEqualityComparer.Instance);
+        if (_userResizedColumns.Add(column) && ColumnFittingMode == TreeDataGridColumnFittingMode.FitToViewport)
+            UpdateColumns();
+    }
+    internal void ClearColumnUserResized(Models.TreeDataGrid.IColumn column)
+    {
+        if (_userResizedColumns is not null && _userResizedColumns.Remove(column) && ColumnFittingMode == TreeDataGridColumnFittingMode.FitToViewport)
+            UpdateColumns();
+    }
     private void ReplacePresentation()
     {
         ResetTextSearch();
         CancelRowDrag();
         _tapAllowed = false;
         _pendingVerticalAnchor = null;
+        _userResizedColumns?.Clear();
         var revision = ++_presentationRevision;
         var model = ActiveSource;
         var next = model is not null ? TreeDataGridPresentation.Create(model, PresentationOptions) : null;
@@ -183,8 +234,13 @@ public partial class TreeDataGrid : Control
                 if (!PublishPresentationProperties(revision)) return;
                 UpdateSelectionInteraction();
                 if (revision != _presentationRevision) return;
+                ApplyDeclarativeSortDescriptions(clearWhenEmpty: false);
+                if (revision != _presentationRevision) return;
+                ReconcileSelectionOnPresentationChanged();
+                if (revision != _presentationRevision) return;
                 _presenter?.SetPresentation(_loaded ? _presentation : null, _geometry);
                 UpdateColumns();
+                TryFlushPendingScrollRequest();
                 NotifyAutomationSelectionChanged();
             }
             // Publish the replacement before disposing the old view, as in the
@@ -200,8 +256,12 @@ public partial class TreeDataGrid : Control
         _loaded = true;
         _presentation?.Resume();
         UpdateSelectionInteraction();
+        SubscribeSelectedItemsCollection();
+        ObserveSelectionSourceReset(_presentation is not null);
+        ReconcileSelectionOnPresentationChanged();
         _presenter?.SetPresentation(_presentation, _geometry);
         UpdateColumns();
+        TryFlushPendingScrollRequest();
         NotifyAutomationSelectionChanged();
     }
     private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -213,6 +273,9 @@ public partial class TreeDataGrid : Control
         _tapAllowed = false;
         CancelEdit();
         _loaded = false;
+        UnsubscribeSelectedItemsCollection();
+        ObserveSelectionSourceReset(false);
+        UnsubscribeSortDescriptionTracking();
         UpdateSelectionInteraction();
         _presenter?.Reset();
         _headers?.Update(null, _geometry, 0, 0);
@@ -232,6 +295,9 @@ public partial class TreeDataGrid : Control
         _tapAllowed = false;
         // The presenter subscribes directly to Items, as in Avalonia. Forwarding
         // this event as well would shift/recycle each row twice.
+        // Defer pending scroll execution until layout after the presenter has
+        // applied this collection change to its geometry and realized elements.
+        if (_pendingScrollRequest is not null) _presenter?.InvalidateMeasure();
     }
     private void OnColumnLayoutInvalidated(object? sender, EventArgs args)
     {
@@ -251,7 +317,7 @@ public partial class TreeDataGrid : Control
             // Every nested update owns its own rental. No cached mutable buffer
             // can be overwritten by user code reentering layout or another grid.
             var widths = buffer.AsSpan(0, count);
-            ColumnWidths.Calculate(columns, available, widths);
+            ColumnWidths.Calculate(columns, available, widths, ColumnFittingMode, _userResizedColumns);
             if (!IsCurrent()) return false;
             var changed = _geometry.CommitSpan(widths);
             for (var i = 0; i < count; ++i)

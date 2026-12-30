@@ -19,6 +19,7 @@ public partial class TreeDataGridCell
         // During visual cleanup IsEditing can still be true although its session
         // is already retired. Do not report that transition as an active edit.
         if (IsEditing) return realization == RealizationVersion && _edit?.IsActive == true;
+        if (!IsEnabled) return false;
         if (_startingEdit && _startingEditRealization == realization) return false;
         if (_value is not { } value) return false;
         var model = RowModel;

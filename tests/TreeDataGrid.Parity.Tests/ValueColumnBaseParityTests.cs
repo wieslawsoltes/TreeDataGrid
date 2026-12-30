@@ -51,7 +51,7 @@ public sealed class ValueColumnBaseParityTests
         Assert.Equal(a.GetComparison(ListSortDirection.Ascending), u.GetComparison(ListSortDirection.Ascending));
         ao.CanUserSortColumn = uo.CanUserSortColumn = !allowSort;
         ao.CompareAscending = uo.CompareAscending = static (_, _) => 99;
-        Assert.Equal(allowSort, u.GetComparison(ListSortDirection.Ascending) is not null);
+        Assert.Equal(!allowSort, u.GetComparison(ListSortDirection.Ascending) is not null);
         Assert.Equal(a.GetComparison(ListSortDirection.Ascending), u.GetComparison(ListSortDirection.Ascending));
         ao.MinWidth = new Avalonia.Controls.GridLength(81);
         uo.MinWidth = new Microsoft.UI.Xaml.GridLength(81);

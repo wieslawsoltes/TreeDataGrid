@@ -27,10 +27,15 @@ public sealed class DeclaredPresenterApiParityTests
     public void Generic_presenter_declares_the_reference_portable_member_owner(string name)
     {
         const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly;
-        var expected = Assert.Single(typeof(A.TreeDataGridPresentation<Item>).GetMember(name, flags));
-        var actual = Assert.Single(typeof(U.TreeDataGridPresentation<Item>).GetMember(name, flags));
-        Assert.Equal(expected.MemberType, actual.MemberType);
-        Assert.Equal(typeof(U.TreeDataGridPresentation<Item>), actual.DeclaringType);
+        var expected = typeof(A.TreeDataGridPresentation<Item>).GetMember(name, flags);
+        var actual = typeof(U.TreeDataGridPresentation<Item>).GetMember(name, flags);
+        Assert.NotEmpty(expected);
+        Assert.Equal(expected.Length, actual.Length);
+        Assert.All(actual, m =>
+        {
+            Assert.Equal(expected[0].MemberType, m.MemberType);
+            Assert.Equal(typeof(U.TreeDataGridPresentation<Item>), m.DeclaringType);
+        });
         Assert.DoesNotContain(typeof(U.TreeDataGridPresentation<Item>).GetFields(flags | BindingFlags.NonPublic),
             x => x.Name == name || x.Name == $"<{name}>k__BackingField");
     }

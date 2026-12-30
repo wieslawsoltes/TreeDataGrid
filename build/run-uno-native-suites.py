@@ -7,8 +7,10 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import subprocess
+import sys
 import time
 
 
@@ -18,6 +20,7 @@ def main() -> int:
     parser.add_argument('--jobs', type=int, default=3)
     parser.add_argument('--timeout', type=float, default=90)
     parser.add_argument('--suite', action='append')
+    parser.add_argument('--local', action='store_true', help='Run directly without xvfb-run (default on macOS/Windows).')
     args = parser.parse_args()
     if args.jobs < 1 or args.timeout <= 0:
         parser.error('jobs and timeout must be positive')
@@ -37,11 +40,14 @@ def main() -> int:
     if not assembly.is_file():
         raise FileNotFoundError(f'Build the Release desktop sample first: {assembly}')
 
+    use_xvfb = not args.local and sys.platform.startswith('linux') and shutil.which('xvfb-run') is not None
+
     def run(name: str) -> dict:
         destination = output / name
         destination.mkdir(exist_ok=True)
         log_path = destination / 'runtime.log'
-        command = ['xvfb-run', '-a', '-s', '-screen 0 1280x800x24', 'dotnet', str(assembly),
+        command = (['xvfb-run', '-a', '-s', '-screen 0 1280x800x24'] if use_xvfb else []) + [
+                   'dotnet', str(assembly),
                    '--smoke', '--suite', name, '--screenshot-dir', str(destination)]
         started = time.monotonic()
         with log_path.open('w') as log:

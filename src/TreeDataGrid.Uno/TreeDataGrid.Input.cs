@@ -68,6 +68,7 @@ public partial class TreeDataGrid
         }
         if (!Current()) return false;
         _presenter?.RefreshSelection();
+        SyncSelectionFromPresentation();
         return true;
         bool Current() => operation == _selectionOperation && structure == _textSearchStructureRevision && ReferenceEquals(_presentation, presentation);
     }
@@ -81,6 +82,7 @@ public partial class TreeDataGrid
     {
         if (!_loaded || !ReferenceEquals(sender, _selectionInteraction)) return;
         _presenter?.RefreshSelection();
+        SyncSelectionFromPresentation();
         NotifyAutomationSelectionChanged();
     }
     private void OnDetailedSelectionChanged(object? sender, TreeDataGridSelectionChangedEventArgs e)
@@ -88,6 +90,7 @@ public partial class TreeDataGrid
         if (!_loaded || !ReferenceEquals(sender, _presentation?.Selection)) return;
         var revision = _presentationRevision;
         _presenter?.RefreshSelection();
+        SyncSelectionFromPresentation();
         if (_loaded && revision == _presentationRevision && ReferenceEquals(sender, _presentation?.Selection))
             _selectionChanged?.Invoke(this, e);
     }
@@ -183,7 +186,9 @@ public partial class TreeDataGrid
         }
         nextRow = Math.Clamp(nextRow, 0, _presentation.Rows.Count - 1);
         nextColumn = Math.Clamp(nextColumn, 0, _presentation.Columns.Count - 1);
-        return SelectAndFocusCell(nextRow, nextColumn, extend);
+        if (!SelectAndFocusCell(nextRow, nextColumn, extend)) return false;
+        if (!extend && nextRow != row) OnKeyboardNavigationRowChanged(nextRow);
+        return true;
     }
     protected override void OnKeyDown(KeyRoutedEventArgs e)
     {
@@ -203,9 +208,37 @@ public partial class TreeDataGrid
             e.Handled = true;
         }
         // Editing is a cell gesture even when row/cell selection is disabled.
-        if (!e.Handled && !IsEditor(e.OriginalSource as DependencyObject) && e.Key == VirtualKey.F2)
-            e.Handled = BeginKeyboardEdit();
+        if (!e.Handled && !IsEditor(e.OriginalSource as DependencyObject) &&
+            !IsKeyDown(VirtualKey.Shift) && !IsKeyDown(VirtualKey.Control) && !IsKeyDown(VirtualKey.Menu) &&
+            !IsKeyDown(VirtualKey.LeftWindows) && !IsKeyDown(VirtualKey.RightWindows) &&
+            TryGetKeyEditGesture(e.Key, out var editGesture))
+        {
+            e.Handled = BeginKeyboardEdit(editGesture);
+        }
         if (revision == _presentationRevision) _selectionInteraction?.OnKeyDown(this, e);
+        if (!e.Handled && revision == _presentationRevision && e.Key == VirtualKey.Enter &&
+            RowActivationGestures.HasFlag(TreeDataGridRowActivationGestures.Enter))
+        {
+            e.Handled = TryActivateRowOnEnter(e.OriginalSource as DependencyObject);
+        }
+    }
+    private static bool TryGetKeyEditGesture(VirtualKey key, out global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.BeginEditGestures gesture)
+    {
+        switch (key)
+        {
+            case VirtualKey.F2:
+                gesture = global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.BeginEditGestures.F2;
+                return true;
+            case VirtualKey.Enter:
+                gesture = global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.BeginEditGestures.Enter;
+                return true;
+            case VirtualKey.Space:
+                gesture = global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.BeginEditGestures.Space;
+                return true;
+            default:
+                gesture = global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.BeginEditGestures.None;
+                return false;
+        }
     }
     internal void ProcessSelectionKeyDown(KeyRoutedEventArgs e)
     {

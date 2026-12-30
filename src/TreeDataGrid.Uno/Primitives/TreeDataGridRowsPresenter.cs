@@ -157,6 +157,22 @@ public partial class TreeDataGridRowsPresenter : TreeDataGridPresenterBase<IRow>
                 row.UpdateAlternation();
         }
     }
+    internal void RefreshVisualOptions()
+    {
+        foreach (var row in _realized.Values.ToArray())
+        {
+            if (ReferenceEquals(row.HostParent(), this))
+                row.UpdateVisualOptions();
+        }
+    }
+    internal void RefreshColumnStyles(CellColumn column)
+    {
+        foreach (var cell in _cells.ToArray())
+        {
+            if (ReferenceEquals(cell.Column, column))
+                cell.ApplyColumnStyle(column.CellStyle);
+        }
+    }
     internal void RefreshStyles()
     {
         var request = unchecked(++_styleRefreshVersion);

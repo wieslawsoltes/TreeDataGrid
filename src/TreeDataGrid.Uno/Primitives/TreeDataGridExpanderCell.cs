@@ -108,6 +108,13 @@ public class TreeDataGridExpanderCell : TreeDataGridCell
         base.UpdateIndexes(row, column);
         if (_innerCell is { RowIndex: >= 0 } inner) inner.UpdateIndexes(row, column);
     }
+    internal override void UpdateVisualOptions(bool showVerticalGridLine, bool hideSelectionHighlight)
+    {
+        base.UpdateVisualOptions(showVerticalGridLine, hideSelectionHighlight);
+        // The outer expander cell draws the column's vertical gridline; the inner
+        // cell only needs the selection highlight preference.
+        _innerCell?.UpdateVisualOptions(false, hideSelectionHighlight);
+    }
     protected override void UpdateState()
     {
         base.UpdateState();
@@ -200,6 +207,13 @@ public class TreeDataGridExpanderCell : TreeDataGridCell
             inner.Realize(column, content, row, ColumnIndex, RowIndex, template, editing);
             innerVersion = inner.RealizationVersion;
             if (!Current()) return;
+            if (!ReferenceEquals(outerColumn, column) &&
+                outerColumn is Models.TreeDataGrid.IColumnCellEnabledProvider { HasCellEnabledState: true } outerEnabled &&
+                column is not Models.TreeDataGrid.IColumnCellEnabledProvider { HasCellEnabledState: true })
+            {
+                inner.AttachCellEnabledState(outerEnabled, RowModel);
+                if (!Current()) return;
+            }
             UpdateState();
         }
         catch

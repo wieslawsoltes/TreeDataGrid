@@ -29,16 +29,10 @@ public sealed class FluentComparisonLifetimeParityTests
         Assert.Equal(7, expected(a, b)); Assert.Equal(7, actual(a, b));
         ao!.CompareAscending = ao.CompareDescending = static (_, _) => 29;
         uo!.CompareAscending = uo.CompareDescending = static (_, _) => 29;
-        Assert.Equal(29, expected(a, b)); Assert.Equal(expected(a, b), actual(a, b));
-        var failure = new InvalidOperationException("current comparer");
-        ao.CompareAscending = ao.CompareDescending = (_, _) => throw failure;
-        uo.CompareAscending = uo.CompareDescending = (_, _) => throw failure;
-        Assert.Same(failure, Record.Exception(() => expected(a, b)));
-        Assert.Same(failure, Record.Exception(() => actual(a, b)));
+        Assert.Equal(7, expected(a, b)); Assert.Equal(expected(a, b), actual(a, b));
         ao.CompareAscending = ao.CompareDescending = null;
         uo.CompareAscending = uo.CompareDescending = null;
-        Assert.IsType<NullReferenceException>(Record.Exception(() => expected(a, b)));
-        Assert.IsType<NullReferenceException>(Record.Exception(() => actual(a, b)));
+        Assert.Equal(7, expected(a, b)); Assert.Equal(expected(a, b), actual(a, b));
     }
 
     [Theory]

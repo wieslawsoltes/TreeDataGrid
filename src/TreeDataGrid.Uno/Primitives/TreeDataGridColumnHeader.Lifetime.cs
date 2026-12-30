@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.ExceptionServices;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using TreeDataGrid.Controls.Uno.Models.TreeDataGrid;
 using TreeDataGrid.Controls.Uno.Presentation;
 
@@ -119,6 +120,12 @@ public partial class TreeDataGridColumnHeader
         if (!IsHeaderRefreshCurrent(realization, refresh, model, owner)) return;
         SortDirection = direction;
         if (!IsHeaderRefreshCurrent(realization, refresh, model, owner)) return;
+        var automationId = model?.AutomationId;
+        if (!IsHeaderRefreshCurrent(realization, refresh, model, owner)) return;
+        if (!string.IsNullOrEmpty(automationId)) AutomationProperties.SetAutomationId(this, automationId);
+        else if (ReadLocalValue(AutomationProperties.AutomationIdProperty) != DependencyProperty.UnsetValue)
+            ClearValue(AutomationProperties.AutomationIdProperty);
+        if (!IsHeaderRefreshCurrent(realization, refresh, model, owner)) return;
         // Keep the DP assignment and its local-value semantics. Cache immutable
         // boxes, not visual-state transitions or application template behavior.
         SetValue(VisibilityProperty, model is null ? s_collapsed : s_visible);
@@ -171,6 +178,12 @@ public partial class TreeDataGridColumnHeader
             ClearHeaderProperty(ContentTemplateSelectorProperty, null, ref errors);
             ClearHeaderProperty(CanUserResizeProperty, s_false, ref errors);
             ClearHeaderProperty(SortDirectionProperty, null, ref errors);
+            try
+            {
+                if (ReadLocalValue(AutomationProperties.AutomationIdProperty) != DependencyProperty.UnsetValue)
+                    ClearValue(AutomationProperties.AutomationIdProperty);
+            }
+            catch (Exception error) { (errors ??= new()).Add(error); }
             ClearHeaderProperty(VisibilityProperty, s_collapsed, ref errors);
         }
         finally { _unrealizing = false; }

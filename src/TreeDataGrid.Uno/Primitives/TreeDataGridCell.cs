@@ -38,6 +38,11 @@ public partial class TreeDataGridCell : Control
     private bool _updating;
     private bool _rebinding;
     private bool _prepared;
+    private Style? _appliedCellStyle;
+    private bool _showVerticalGridLine;
+    private bool _appliedVerticalGridLineState;
+    private bool _hideSelectionHighlight;
+    private bool _appliedDisabledState;
     internal int RealizationVersion { get; private set; }
     private bool _isRowSelected;
     internal bool IsRowSelected
@@ -62,10 +67,62 @@ public partial class TreeDataGridCell : Control
     private static void OnStateChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) => ((TreeDataGridCell)sender).UpdateState();
     protected virtual void UpdateState()
     {
-        VisualStateManager.GoToState(this, IsSelected ? IsRowSelected ? "RowSelected" : "Selected" : "Unselected", false);
-        VisualStateManager.GoToState(this, IsCurrent ? "Current" : "NotCurrent", false);
+        var showSelected = IsSelected && !_hideSelectionHighlight;
+        var showCurrent = IsCurrent && !_hideSelectionHighlight;
+        VisualStateManager.GoToState(this, showSelected ? IsRowSelected ? "RowSelected" : "Selected" : "Unselected", false);
+        VisualStateManager.GoToState(this, showCurrent ? "Current" : "NotCurrent", false);
         VisualStateManager.GoToState(this, HasValidationError ? "Invalid" : "Valid", false);
         VisualStateManager.GoToState(this, IsEditing ? "Editing" : "NotEditing", false);
+        var disabled = !IsEnabled;
+        if (disabled || _appliedDisabledState)
+        {
+            _appliedDisabledState = disabled;
+            VisualStateManager.GoToState(this, disabled ? "Disabled" : "Normal", false);
+        }
+        if (_showVerticalGridLine || _appliedVerticalGridLineState)
+        {
+            _appliedVerticalGridLineState = _showVerticalGridLine;
+            VisualStateManager.GoToState(this, _showVerticalGridLine ? "VerticalGridLine" : "NoVerticalGridLine", false);
+        }
+    }
+    internal virtual void UpdateVisualOptions(bool showVerticalGridLine, bool hideSelectionHighlight)
+    {
+        if (_showVerticalGridLine == showVerticalGridLine && _hideSelectionHighlight == hideSelectionHighlight)
+            return;
+        _showVerticalGridLine = showVerticalGridLine;
+        _hideSelectionHighlight = hideSelectionHighlight;
+        UpdateState();
+    }
+    internal void ApplyColumnStyle(Style? style)
+    {
+        if (style is not null && style.TargetType is not null && !style.TargetType.IsAssignableFrom(GetType()))
+            style = null;
+        if (ReferenceEquals(_appliedCellStyle, style)) return;
+        if (style is not null)
+        {
+            Style = style;
+            _appliedCellStyle = style;
+        }
+        else if (_appliedCellStyle is not null)
+        {
+            if (ReferenceEquals(Style, _appliedCellStyle)) ClearValue(StyleProperty);
+            _appliedCellStyle = null;
+        }
+    }
+    internal void UpdateCheckBoxEnabled()
+    {
+        if (!UsesInnerCellControl && _check is { } check && _kind == Presentation.CellKind.CheckBox)
+            check.IsEnabled = IsEnabled && !DisplayCheckBoxIsReadOnly;
+    }
+    protected void InvalidateTemplateContentMeasure()
+    {
+        if (_content is { } content)
+        {
+            content.InvalidateMeasure();
+            if (VisualTreeHelper.GetChildrenCount(content) > 0 && VisualTreeHelper.GetChild(content, 0) is UIElement child)
+                child.InvalidateMeasure();
+        }
+        InvalidateMeasure();
     }
     protected override void OnApplyTemplate()
     {
@@ -100,6 +157,8 @@ public partial class TreeDataGridCell : Control
             _check.Indeterminate += OnCheckChanged;
         }
         if (_expander is not null) _expander.Click += OnExpand;
+        _appliedDisabledState = false;
+        _appliedVerticalGridLineState = false;
         var realization = RealizationVersion;
         UpdateContentKind();
         if (_unrealizing || realization != RealizationVersion) return;
@@ -128,7 +187,12 @@ public partial class TreeDataGridCell : Control
     {
         _rebinding = false;
         if (realized) UpdateValue();
-        else ClearContent();
+        else
+        {
+            DetachCellEnabledState();
+            if (_appliedCellStyle is not null) ApplyColumnStyle(null);
+            ClearContent();
+        }
     }
 
     internal virtual void UpdateIndexes(int row, int column) { RowIndex = row; ColumnIndex = column; }
@@ -181,6 +245,13 @@ public partial class TreeDataGridCell : Control
         _indent = indent;
         _template = template;
         _editingTemplate = editingTemplate;
+        if (column.CellStyle is not null || _appliedCellStyle is not null)
+        {
+            ApplyColumnStyle(column.CellStyle);
+            if (!ReferenceEquals(_value, value) || RealizationVersion != realization) return;
+        }
+        AttachCellEnabledState(column, rowModel);
+        if (!ReferenceEquals(_value, value) || RealizationVersion != realization) return;
         // A nested style refresh may supersede layout without retiring this
         // realization. Finish its subscription/visibility, but never continue
         // applying the older layout's style values.
@@ -283,7 +354,7 @@ public partial class TreeDataGridCell : Control
     private void RenderValue() => RenderCurrentValue();
     private void OnCheckChanged(object sender, RoutedEventArgs e)
     {
-        if (_updating || _unrealizing || _check is not { } check) return;
+        if (_updating || _unrealizing || !IsEnabled || _check is not { } check) return;
         var realization = RealizationVersion;
         var readOnly = DisplayCheckBoxIsReadOnly;
         if (!readOnly && !_updating && !_unrealizing && realization == RealizationVersion && ReferenceEquals(_check, check))

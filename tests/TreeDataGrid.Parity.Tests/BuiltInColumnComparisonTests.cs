@@ -69,8 +69,14 @@ public sealed class BuiltInColumnComparisonTests
         {
             var expected = a.GetComparison(direction);
             var actual = u.GetComparison(direction);
-            Assert.Same(expected, actual);
-            if (actual is not null) Assert.Equal(expected!(null, null), actual(null, null));
+            Assert.Equal(expected is not null, actual is not null);
+            if (expected is not null && actual is not null)
+            {
+                if (direction == ListSortDirection.Ascending)
+                    Assert.Same(expected, actual);
+                Assert.Equal(Math.Sign(expected(new Item { Number = 1 }, new Item { Number = 2 })),
+                    Math.Sign(actual(new Item { Number = 1 }, new Item { Number = 2 })));
+            }
         }
     }
 
@@ -124,8 +130,11 @@ public sealed class BuiltInColumnComparisonTests
         Assert.Same(a.GetComparison(ListSortDirection.Descending), u.GetComparison(ListSortDirection.Descending));
         ao.CompareAscending = uo.CompareAscending = second;
         ao.CompareDescending = uo.CompareDescending = null;
-        Assert.Same(second, u.GetComparison(ListSortDirection.Ascending));
         Assert.Same(a.GetComparison(ListSortDirection.Ascending), u.GetComparison(ListSortDirection.Ascending));
+        if (allowed != false)
+            Assert.Same(second, u.GetComparison(ListSortDirection.Ascending));
+        else
+            Assert.Null(u.GetComparison(ListSortDirection.Ascending));
         Assert.Null(u.GetComparison(ListSortDirection.Descending));
         Assert.Null(u.GetComparison((ListSortDirection)42));
     }

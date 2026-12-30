@@ -20,13 +20,22 @@ internal static class ColumnWidths
     /// Snapshots application-owned inputs once, then fills exact-length caller
     /// storage only after successful calculation. No input or output is retained.
     /// </summary>
-    public static void Calculate(IReadOnlyList<CellColumn> columns, double available, Span<double> result)
+    public static void Calculate(IReadOnlyList<CellColumn> columns, double available, Span<double> result) =>
+        Calculate(columns, available, result, TreeDataGridColumnFittingMode.Standard, null);
+
+    public static void Calculate(
+        IReadOnlyList<CellColumn> columns,
+        double available,
+        Span<double> result,
+        TreeDataGridColumnFittingMode fittingMode,
+        IReadOnlySet<Models.TreeDataGrid.IColumn>? userResizedColumns)
     {
         ArgumentNullException.ThrowIfNull(columns);
         var length = columns.Count;
         if (result.Length != length) throw new ArgumentException("The result must match the column count.", nameof(result));
         if (!double.IsFinite(available)) available = 0;
-        available = Math.Max(0, available);
+        var viewportWidth = Math.Max(0, available);
+        available = viewportWidth;
         WidthState[]? rented = null;
         // Primitive-only storage: no model/control references survive in the pool.
         // Each nested call has its own snapshot. Stack usage is bounded at 4 KiB.
@@ -36,6 +45,7 @@ internal static class ColumnWidths
         {
             var count = 0;
             var maxWeight = 0d;
+            var starMinTotal = 0d;
             for (var i = 0; i < length; ++i)
             {
                 var column = columns[i];
@@ -51,19 +61,43 @@ internal static class ColumnWidths
                 minimum = Math.Max(floor, Math.Min(maximum, minimum));
                 maximum = Math.Max(floor, maximum);
                 var star = width.IsStar && width.Value > 0;
+                var canFitShrink = !star &&
+                    fittingMode == TreeDataGridColumnFittingMode.FitToViewport &&
+                    column.CanUserResize != false &&
+                    (userResizedColumns is null || !userResizedColumns.Contains(column));
                 states[i] = new WidthState
                 {
                     Weight = star ? width.Value : 0,
                     Minimum = minimum,
                     Maximum = maximum,
                     Width = star ? 0 : Math.Min(maximum, Math.Max(minimum, width.IsStar ? 0 : natural)),
+                    CanFitShrink = canFitShrink,
                 };
                 if (star)
                 {
                     ++count;
                     maxWeight = Math.Max(maxWeight, width.Value);
+                    starMinTotal += minimum;
                 }
                 else available -= states[i].Width;
+            }
+            if (fittingMode == TreeDataGridColumnFittingMode.FitToViewport &&
+                count > 0 &&
+                viewportWidth > 0 &&
+                starMinTotal > available)
+            {
+                var deficit = starMinTotal - available;
+                for (var i = length - 1; i >= 0 && deficit > 0; --i)
+                {
+                    ref var state = ref states[i];
+                    if (!state.CanFitShrink) continue;
+                    var reducible = state.Width - state.Minimum;
+                    if (reducible <= 0) continue;
+                    var reduction = Math.Min(reducible, deficit);
+                    state.Width -= reduction;
+                    available += reduction;
+                    deficit -= reduction;
+                }
             }
             available = Math.Max(0, available);
             // No application getters, indexers or model access after capture.
@@ -116,5 +150,6 @@ internal static class ColumnWidths
         public double Minimum;
         public double Maximum;
         public double Width;
+        public bool CanFitShrink;
     }
 }

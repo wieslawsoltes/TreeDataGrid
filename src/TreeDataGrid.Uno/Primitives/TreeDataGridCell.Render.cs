@@ -32,7 +32,7 @@ public partial class TreeDataGridCell
                 if (!Current()) return;
                 var readOnly = DisplayCheckBoxIsReadOnly;
                 if (!Current() || !ReferenceEquals(_check, check)) return;
-                check.IsEnabled = !readOnly;
+                check.IsEnabled = IsEnabled && !readOnly;
                 if (!Current()) return;
             }
             if (!usesInner && _content is { } content && _kind == Presentation.CellKind.Template)

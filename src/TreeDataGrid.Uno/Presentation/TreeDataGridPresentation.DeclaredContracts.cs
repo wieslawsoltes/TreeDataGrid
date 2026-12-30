@@ -30,4 +30,5 @@ public sealed partial class TreeDataGridPresentation<TModel> where TModel : clas
     }
 
     public override bool SortBy(IColumn column, ListSortDirection direction) => base.SortBy(column, direction);
+    public override bool SortBy(IReadOnlyList<TreeDataGridSortDescription> descriptions) => base.SortBy(descriptions);
 }

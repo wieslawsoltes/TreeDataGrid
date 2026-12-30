@@ -51,7 +51,7 @@ public sealed class ColumnDefinitionOptionsTests
     }
 
     [Fact]
-    public void Configured_comparisons_follow_the_reference_live_definition_policy()
+    public void Configured_comparisons_snapshot_caller_delegates_at_capture()
     {
         var left = new object();
         var right = new object();
@@ -67,9 +67,9 @@ public sealed class ColumnDefinitionOptionsTests
         Assert.Same(right, observedRight);
         Assert.Equal(-17, options.CompareDescending!(left, right));
         definition.CompareAscending = (_, _) => 23;
-        definition.CompareDescending = (_, _) => -23;
-        Assert.Equal(23, options.CompareAscending(left, right));
-        Assert.Equal(-23, options.CompareDescending(left, right));
+        definition.CompareDescending = null;
+        Assert.Equal(17, options.CompareAscending(left, right));
+        Assert.Equal(-17, options.CompareDescending(left, right));
     }
 
     [Fact]

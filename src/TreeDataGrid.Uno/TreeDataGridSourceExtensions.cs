@@ -18,16 +18,28 @@ namespace TreeDataGrid.Controls.Uno
         public bool? CanUserResize { get; set; }
         public bool? CanUserSortColumn { get; set; }
         public bool AllowTriStateSorting { get; set; }
+        public bool IsVisible { get; set; } = true;
         public GridLength MinWidth { get; set; } = new(30, GridUnitType.Pixel);
         public GridLength? MaxWidth { get; set; }
         public Comparison<object?>? CompareAscending { get; set; }
         public Comparison<object?>? CompareDescending { get; set; }
         public BeginEditGestures BeginEditGestures { get; set; } = BeginEditGestures.Default;
+        public string? SortMemberPath { get; set; }
+        public DataTemplate? HeaderTemplate { get; set; }
+        public string? AutomationId { get; set; }
+        public Style? CellStyle { get; set; }
+        public Binding? IsEnabledBinding { get; set; }
+    }
+
+    internal interface IModelColumnCreateOptions<TModel>
+    {
+        Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public class ColumnCreateOptions<TModel>
-        : ColumnCreateOptions
+        : ColumnCreateOptions, IModelColumnCreateOptions<TModel>
     {
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public class TextColumnCreateOptions : ColumnCreateOptions
@@ -41,8 +53,9 @@ namespace TreeDataGrid.Controls.Uno
         public Microsoft.UI.Xaml.TextWrapping TextWrapping { get; set; } = Microsoft.UI.Xaml.TextWrapping.NoWrap;
     }
 
-    public class TextColumnCreateOptions<TModel> : TextColumnCreateOptions
+    public class TextColumnCreateOptions<TModel> : TextColumnCreateOptions, IModelColumnCreateOptions<TModel>
     {
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public class CheckBoxColumnCreateOptions : ColumnCreateOptions
@@ -50,8 +63,9 @@ namespace TreeDataGrid.Controls.Uno
         public bool IsReadOnly { get; set; }
     }
 
-    public class CheckBoxColumnCreateOptions<TModel> : CheckBoxColumnCreateOptions
+    public class CheckBoxColumnCreateOptions<TModel> : CheckBoxColumnCreateOptions, IModelColumnCreateOptions<TModel>
     {
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public class TemplateColumnCreateOptions : ColumnCreateOptions
@@ -59,22 +73,46 @@ namespace TreeDataGrid.Controls.Uno
         public Binding? TextSearchBinding { get; set; }
     }
 
-    public class TemplateColumnCreateOptions<TModel> : TemplateColumnCreateOptions
+    public class TemplateColumnCreateOptions<TModel> : TemplateColumnCreateOptions, IModelColumnCreateOptions<TModel>
     {
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public class HierarchicalExpanderColumnCreateOptions : ColumnCreateOptions
     {
     }
 
-    public class HierarchicalExpanderColumnCreateOptions<TModel> : HierarchicalExpanderColumnCreateOptions
+    public class HierarchicalExpanderColumnCreateOptions<TModel> : HierarchicalExpanderColumnCreateOptions, IModelColumnCreateOptions<TModel>
     {
         public Expression<Func<TModel, bool>>? HasChildren { get; set; }
         public Expression<Func<TModel, bool>>? IsExpanded { get; set; }
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public static class TreeDataGridSourceExtensions
     {
+        public static FlatTreeDataGridSource<TModel> WithRowNumberColumn<TModel>(
+            this FlatTreeDataGridSource<TModel> source,
+            object? header = null,
+            int startIndex = 1,
+            Action<TextColumnCreateOptions<TModel>>? configure = null)
+            where TModel : class
+        {
+            AddRowNumberColumn(source.Columns, header, startIndex, configure);
+            return source;
+        }
+
+        public static HierarchicalTreeDataGridSource<TModel> WithRowNumberColumn<TModel>(
+            this HierarchicalTreeDataGridSource<TModel> source,
+            object? header = null,
+            int startIndex = 1,
+            Action<TextColumnCreateOptions<TModel>>? configure = null)
+            where TModel : class
+        {
+            AddRowNumberColumn(source.Columns, header, startIndex, configure);
+            return source;
+        }
+
         public static FlatTreeDataGridSource<TModel> WithRowHeaderColumn<TModel>(
             this FlatTreeDataGridSource<TModel> source,
             object? header = null,
@@ -308,6 +346,42 @@ namespace TreeDataGrid.Controls.Uno
             return source;
         }
 
+        private static void AddRowNumberColumn<TModel>(
+            Core.ColumnList<TModel> columns, object? header, int startIndex, Action<TextColumnCreateOptions<TModel>>? configure)
+            where TModel : class
+        {
+            var options = new TextColumnCreateOptions<TModel>
+            {
+                TextAlignment = Microsoft.UI.Xaml.TextAlignment.Right,
+                TextTrimming = Microsoft.UI.Xaml.TextTrimming.None,
+                IsTextSearchEnabled = false,
+            };
+            configure?.Invoke(options);
+            columns.Add(CreateRowNumberColumn<TModel>(header, startIndex, options));
+        }
+
+        internal static Core.IColumn<TModel> CreateRowNumberColumn<TModel>(object? header, int startIndex, TextColumnCreateOptions options)
+            where TModel : class
+        {
+            var uiOptions = new TextColumnOptions<TModel>
+            {
+                StringFormat = options.StringFormat,
+                TextAlignment = options.TextAlignment,
+                TextTrimming = options.TextTrimming,
+                TextWrapping = options.TextWrapping,
+                IsTextSearchEnabled = false,
+            };
+            if (options.Culture is System.Globalization.CultureInfo culture) uiOptions.Culture = culture;
+            ApplyCommonOptions(uiOptions, options);
+            uiOptions.CanUserSortColumn ??= false;
+            var coreOptions = ToCoreOptions(uiOptions);
+            var column = Core.ValueColumn<TModel, string>.FromDelegate(header ?? "#", static _ => string.Empty,
+                width: ColumnOptions<TModel>.ToCore(options.Width), options: coreOptions);
+            column.IsVisible = options.IsVisible;
+            column.PresentationKey = "Uno.RowNumber";
+            return ColumnPresentationRegistry.Register(column, () => new RowNumberCellColumn<TModel>(column, uiOptions, startIndex));
+        }
+
         private static void AddRowHeaderColumn<TModel>(
             Core.ColumnList<TModel> columns, object? header, Action<ColumnCreateOptions<TModel>>? configure)
             where TModel : class
@@ -440,11 +514,25 @@ namespace TreeDataGrid.Controls.Uno
             target.MinWidth = source.MinWidth;
             target.MaxWidth = source.MaxWidth;
             target.BeginEditGestures = source.BeginEditGestures;
-            // Match the reference factory, not just CreateCommonOptions:
-            // initially absent callbacks remain absent, while an installed
-            // comparison reads the caller's current callback on invocation.
-            target.CompareAscending = source.CompareAscending is null ? null : (a, b) => source.CompareAscending!(a, b);
-            target.CompareDescending = source.CompareDescending is null ? null : (a, b) => source.CompareDescending!(a, b);
+            target.SortMemberPath = source.SortMemberPath;
+            target.HeaderTemplate = source.HeaderTemplate;
+            target.AutomationId = source.AutomationId;
+            target.CellStyle = source.CellStyle;
+            target.IsEnabledBinding = source.IsEnabledBinding;
+            if (source is IModelColumnCreateOptions<TModel> typedSource)
+                target.IsEnabledSelector = typedSource.IsEnabledSelector;
+            var compareAsc = source.CompareAscending;
+            var compareDesc = source.CompareDescending;
+            if (target is ColumnOptions<object> objectTarget)
+            {
+                objectTarget.CompareAscending = compareAsc;
+                objectTarget.CompareDescending = compareDesc;
+            }
+            else
+            {
+                target.CompareAscending = compareAsc is null ? null : (a, b) => compareAsc(a, b);
+                target.CompareDescending = compareDesc is null ? null : (a, b) => compareDesc(a, b);
+            }
         }
 
         // UI options derive from Core options for source compatibility, but the
@@ -455,8 +543,11 @@ namespace TreeDataGrid.Controls.Uno
             return new()
             {
                 CanUserResizeColumn = core.CanUserResizeColumn, CanUserSortColumn = core.CanUserSortColumn,
+                AllowTriStateSorting = core.AllowTriStateSorting,
                 MinWidth = core.MinWidth, MaxWidth = core.MaxWidth,
                 CompareAscending = core.CompareAscending, CompareDescending = core.CompareDescending,
+                SortMemberPath = core.SortMemberPath,
+                IsEnabledSelector = core.IsEnabledSelector,
             };
         }
     }

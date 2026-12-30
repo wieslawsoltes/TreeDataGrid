@@ -68,7 +68,7 @@ public partial class TreeDataGridColumnHeader : Button
     {
         if (!ReferenceEquals(sender, _model)) return;
         if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName is nameof(IColumn.Header) or nameof(IColumn.SortDirection) or
-            nameof(IColumn.CanUserResize) or nameof(CellColumn.HeaderTemplate) or nameof(CellColumn.HeaderTemplateSelector))
+            nameof(IColumn.CanUserResize) or nameof(IColumn.AutomationId) or nameof(CellColumn.HeaderTemplate) or nameof(CellColumn.HeaderTemplateSelector))
             RefreshProperties();
     }
 

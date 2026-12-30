@@ -47,10 +47,15 @@ internal static class BuiltInColumnComparisonRuntimeChecks
                 "The configured public comparison delegate lost identity.");
             Check(view.GetComparison(ListSortDirection.Ascending)!(items[0], items[1]) < 0,
                 "The view fixture must deliberately disagree with ascending Core sorting.");
-            options.CompareAscending = static (_, _) => 0;
+            Comparison<Item?> liveAscending = static (_, _) => 0;
+            options.CompareAscending = liveAscending;
+            Check(ReferenceEquals(view.GetComparison(ListSortDirection.Ascending), liveAscending),
+                "A mutable view comparison delegate did not reflect live option updates.");
             options.CanUserSortColumn = false;
-            Check(ReferenceEquals(view.GetComparison(ListSortDirection.Ascending), viewAscending),
-                "A mutable view option replaced the captured value-comparison policy.");
+            Check(view.GetComparison(ListSortDirection.Ascending) is null,
+                "Disabling CanUserSortColumn did not disable live comparison.");
+            options.CanUserSortColumn = null;
+            options.CompareAscending = viewAscending;
             Check(view.GetComparison((ListSortDirection)42) is null, "An invalid direction selected a comparator.");
 
             // The view's public comparator is an explicit utility/extension API.
@@ -81,8 +86,11 @@ internal static class BuiltInColumnComparisonRuntimeChecks
             using var template = new UI.TemplateColumn<Item>("Template", (object)"Unused.Template.Key", options: templateOptions);
             Check(template.GetComparison(ListSortDirection.Ascending) is null, "A template without an explicit comparison supplied a fallback.");
             templateOptions.CompareAscending = viewAscending;
+            Check(template.GetComparison(ListSortDirection.Ascending) is null,
+                "Template comparison ignored CanUserSortColumn = false.");
+            templateOptions.CanUserSortColumn = true;
             Check(ReferenceEquals(template.GetComparison(ListSortDirection.Ascending), viewAscending),
-                "Template comparison did not read its live delegate independently of UI sorting policy.");
+                "Template comparison did not read its live delegate when sorting is enabled.");
             templateOptions.CompareAscending = null;
             Check(template.GetComparison(ListSortDirection.Ascending) is null, "A removed template comparer stayed cached.");
         }
