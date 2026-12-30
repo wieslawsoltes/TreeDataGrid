@@ -41,6 +41,11 @@ namespace TreeDataGrid.Controls.A.Adapters
                 selection.Clear();
                 return;
             }
+            if (!CanSelectMultiple)
+            {
+                selection.SelectedIndex = indexes[indexes.Count - 1];
+                return;
+            }
             selection.BeginBatchUpdate();
             try
             {

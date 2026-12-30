@@ -21,7 +21,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         IUpdateColumnLayout,
         IColumnMeasurementOptions,
         IExpanderColumnInnerProvider,
-        IColumnCellClassesProvider
+        IColumnCellClassesProvider,
+        IAutoWidthProvider
             where TModel : class
     {
         private readonly IColumn<TModel> _inner;
@@ -100,6 +101,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         public IColumn<TModel> Inner => _inner;
         IColumn IExpanderColumnInnerProvider.InnerColumn => _inner;
         string[]? IColumnCellClassesProvider.ParsedCellClasses => (_inner as IColumnCellClassesProvider)?.ParsedCellClasses;
+        double IAutoWidthProvider.MeasuredAutoWidth => (_inner as IAutoWidthProvider)?.MeasuredAutoWidth ?? double.NaN;
         double IUpdateColumnLayout.MinActualWidth => ((IUpdateColumnLayout)_inner).MinActualWidth;
         double IUpdateColumnLayout.MaxActualWidth => ((IUpdateColumnLayout)_inner).MaxActualWidth;
         bool IUpdateColumnLayout.StarWidthWasConstrained => ((IUpdateColumnLayout)_inner).StarWidthWasConstrained;

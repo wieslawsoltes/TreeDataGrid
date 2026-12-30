@@ -21,9 +21,6 @@ namespace TreeDataGrid.Controls.A.Selection
         {
             _source = source;
             _interaction = new(source, this);
-            SelectionChanged += (s, e) => NotifyViewSelectionChanged(e);
-            IndexesChanged += (s, e) => NotifyViewSelectionChanged(e);
-            SourceReset += (s, e) => NotifyViewSelectionChanged(e);
         }
 
         private void NotifyViewSelectionChanged(EventArgs e)
@@ -34,6 +31,13 @@ namespace TreeDataGrid.Controls.A.Selection
                 _raiseViewSelectionChanged = true;
         }
 
+        internal override void OnSelectionChangedCore() => NotifyViewSelectionChanged(EventArgs.Empty);
+        internal override void OnIndexesChangedCore()
+        {
+            if (Count > 0)
+                NotifyViewSelectionChanged(EventArgs.Empty);
+        }
+        internal override void OnSourceResetCore() => NotifyViewSelectionChanged(EventArgs.Empty);
         internal override void OnSelectionReconciled() => NotifyViewSelectionChanged(EventArgs.Empty);
 
         event EventHandler? ITreeDataGridSelectionInteraction.SelectionChanged

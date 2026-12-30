@@ -91,6 +91,9 @@ namespace TreeDataGrid.Controls.A.Selection
                     !e.KeyModifiers.HasFlag(KeyModifiers.Alt) &&
                     !e.KeyModifiers.HasFlag(KeyModifiers.Shift))
                 {
+                    if (IsTextInputOrEditingCell(e.Source))
+                        return;
+
                     if (!SingleSelect && !sender.QueryCancelSelection())
                     {
                         using (BatchUpdate())
@@ -572,6 +575,26 @@ namespace TreeDataGrid.Controls.A.Selection
             {
                 return false;
             }
+        }
+
+        private static bool IsTextInputOrEditingCell(object? source)
+        {
+            if (source is not Visual visual)
+                return false;
+
+            for (Visual? current = visual; current is not null; current = current.GetVisualParent())
+            {
+                if (current is TreeDataGrid)
+                    return false;
+
+                if (current is TextBox or AutoCompleteBox or NumericUpDown)
+                    return true;
+
+                if (current is TreeDataGridCell { IsEditing: true })
+                    return true;
+            }
+
+            return false;
         }
 
         private static void FocusRow(TreeDataGrid owner, Control? control)

@@ -149,9 +149,10 @@ namespace TreeDataGrid.Controls.A.Primitives
             {
                 _pendingColumnLayoutInvalidation = false;
 
-                foreach (var element in RealizedElements)
+                var elements = RealizedElements;
+                for (var i = 0; i < elements.Count; ++i)
                 {
-                    if (element is TreeDataGridRow row)
+                    if (elements[i] is TreeDataGridRow row)
                         row.CellsPresenter?.InvalidateMeasure();
                 }
 
@@ -169,9 +170,10 @@ namespace TreeDataGrid.Controls.A.Primitives
                     _pendingColumnLayoutInvalidation = false;
                     InvalidateMeasure();
 
-                    foreach (var element in RealizedElements)
+                    var postElements = RealizedElements;
+                    for (var i = 0; i < postElements.Count; ++i)
                     {
-                        if (element is TreeDataGridRow row)
+                        if (postElements[i] is TreeDataGridRow row)
                             row.CellsPresenter?.InvalidateMeasure();
                     }
                 }
@@ -189,7 +191,8 @@ namespace TreeDataGrid.Controls.A.Primitives
         protected override void OnEffectiveViewportChanged(object? sender, EffectiveViewportChangedEventArgs e)
         {
             base.OnEffectiveViewportChanged(sender, e);
-            Columns?.ViewportChanged(Viewport);
+            if (double.IsFinite(Viewport.X) && Viewport.Width > 0)
+                Columns?.ViewportChanged(Viewport);
         }
 
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -206,7 +209,7 @@ namespace TreeDataGrid.Controls.A.Primitives
 
                 // When for existing Presenter Columns would be recreated they won't get Viewport set so we need to track that
                 // and pass Viewport for a newly created object.
-                if (oldValue != null && newValue != null)
+                if (oldValue != null && newValue != null && double.IsFinite(Viewport.X) && Viewport.Width > 0)
                 {
                     newValue.ViewportChanged(Viewport);
                 }
@@ -239,9 +242,10 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         internal void UpdateSelection(ITreeDataGridSelectionInteraction? selection)
         {
-            foreach (var element in RealizedElements)
+            var elements = RealizedElements;
+            for (var i = 0; i < elements.Count; ++i)
             {
-                if (element is TreeDataGridRow { RowIndex: >= 0 } row)
+                if (elements[i] is TreeDataGridRow { RowIndex: >= 0 } row)
                     row.UpdateSelection(selection);
             }
         }
@@ -277,9 +281,10 @@ namespace TreeDataGrid.Controls.A.Primitives
 
             InvalidateMeasure();
 
-            foreach (var element in RealizedElements)
+            var elements = RealizedElements;
+            for (var i = 0; i < elements.Count; ++i)
             {
-                if (element is TreeDataGridRow row)
+                if (elements[i] is TreeDataGridRow row)
                     row.CellsPresenter?.InvalidateMeasure();
             }
         }

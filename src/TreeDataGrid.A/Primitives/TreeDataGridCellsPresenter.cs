@@ -80,9 +80,10 @@ namespace TreeDataGrid.Controls.A.Primitives
 
             RowIndex = index;
 
-            foreach (var element in RealizedElements)
+            var elements = RealizedElements;
+            for (var i = 0; i < elements.Count; ++i)
             {
-                if (element is TreeDataGridCell { RowIndex: >= 0, ColumnIndex: >= 0 } cell)
+                if (elements[i] is TreeDataGridCell { RowIndex: >= 0, ColumnIndex: >= 0 } cell)
                     cell.UpdateRowIndex(index);
             }
         }
@@ -180,9 +181,10 @@ namespace TreeDataGrid.Controls.A.Primitives
 
         internal void UpdateSelection(ITreeDataGridSelectionInteraction? selection)
         {
-            foreach (var element in RealizedElements)
+            var elements = RealizedElements;
+            for (var i = 0; i < elements.Count; ++i)
             {
-                if (element is TreeDataGridCell { RowIndex: >= 0, ColumnIndex: >= 0 } cell)
+                if (elements[i] is TreeDataGridCell { RowIndex: >= 0, ColumnIndex: >= 0 } cell)
                     cell.UpdateSelection(selection);
             }
         }

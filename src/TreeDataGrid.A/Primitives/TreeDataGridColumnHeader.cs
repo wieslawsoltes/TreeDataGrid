@@ -247,7 +247,9 @@ namespace TreeDataGrid.Controls.A.Primitives
             if (_columns is not { } columns || _model is not { } model || DoubleUtils.IsZero(e.Vector.X))
                 return;
 
-            var pixelWidth = model.Width.IsAbsolute ? model.Width.Value : Bounds.Width;
+            var pixelWidth = double.IsFinite(model.ActualWidth) && model.ActualWidth > 0
+                ? model.ActualWidth
+                : (model.Width.IsAbsolute ? model.Width.Value : Bounds.Width);
 
             if (double.IsNaN(pixelWidth) || double.IsInfinity(pixelWidth) || pixelWidth + e.Vector.X < 0)
                 return;
