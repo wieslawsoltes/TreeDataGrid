@@ -28,6 +28,7 @@ namespace TreeDataGrid.Controls.A.Presentation
         public double ActualWidth => _inner.ActualWidth;
         public bool? CanUserResize => _inner.CanUserResize;
         public object? Tag { get => _model.Tag; set => _model.Tag = value; }
+        public string? SortMemberPath => _model.SortMemberPath;
         public ListSortDirection? SortDirection { get => _inner.SortDirection; set => _inner.SortDirection = value; }
         public event PropertyChangedEventHandler? PropertyChanged { add => _inner.PropertyChanged += value; remove => _inner.PropertyChanged -= value; }
         public ICell CreateCell(Core.Models.IRow<T> row) => new CoreExpanderCell<T>(_inner.CreateCell(row), (Core.Models.IExpanderRow<T>)row,

@@ -18,6 +18,29 @@ namespace TreeDataGrid.Abstractions
         IEnumerable<object> Items { get; }
         IEnumerable<object>? GetModelChildren(object model);
         bool SortBy(IColumn? column, ListSortDirection direction);
+        bool SortBy(IReadOnlyList<SortDescription> descriptions)
+        {
+            if (descriptions is null || descriptions.Count == 0)
+            {
+                ClearSort();
+                return true;
+            }
+
+            var first = descriptions[0];
+            if (first.Column is not null)
+                return SortBy(first.Column, first.Direction);
+
+            if (!string.IsNullOrWhiteSpace(first.SortMemberPath))
+            {
+                for (var i = 0; i < Columns.Count; ++i)
+                {
+                    if (string.Equals(Columns[i].SortMemberPath, first.SortMemberPath, StringComparison.Ordinal))
+                        return SortBy(Columns[i], first.Direction);
+                }
+            }
+
+            return false;
+        }
         void ClearSort();
         event Action? Sorted;
         void MoveRows(ITreeDataGridSource source, IEnumerable<IndexPath> indexes, IndexPath targetIndex, RowDropPosition position, RowMoveEffects effects = RowMoveEffects.Move);

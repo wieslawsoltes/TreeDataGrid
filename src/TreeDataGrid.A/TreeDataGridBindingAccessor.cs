@@ -20,6 +20,7 @@ namespace TreeDataGrid.Controls.A
         private readonly Func<object, object>[] _links;
         private readonly BindingMode _mode;
         private readonly Type? _declaredType;
+        private readonly string? _propertyPath;
         private Type? _inferredType;
         private bool _sampleValueWasNull;
 
@@ -30,6 +31,7 @@ namespace TreeDataGrid.Controls.A
             _mode = GetMode(binding);
             _links = TryCreateLinks(binding, modelType) ?? s_selfLinks;
             _declaredType = TryGetValueType(binding, modelType);
+            _propertyPath = TryGetPropertyPath(binding);
 
             if (sampleModel is not null)
             {
@@ -42,6 +44,62 @@ namespace TreeDataGrid.Controls.A
         public Func<object, object>[] Links => _links;
         public bool SampleValueWasNull => _sampleValueWasNull;
         public Type? ValueType => _declaredType ?? _inferredType;
+        public string? PropertyPath => _propertyPath;
+
+        public static string? TryGetPropertyPath(BindingBase? binding)
+        {
+            if (binding is CompiledBinding compiled)
+            {
+                if (compiled.Converter is not null ||
+                    !ReferenceEquals(compiled.Source, AvaloniaProperty.UnsetValue))
+                {
+                    return null;
+                }
+
+                var props = TryGetCompiledBindingProperties(compiled);
+                if (props is null || props.Count == 0)
+                    return null;
+
+                var names = new string[props.Count];
+                for (var i = 0; i < props.Count; ++i)
+                    names[i] = props[i].Name;
+                return string.Join(".", names);
+            }
+
+            if (binding is ReflectionBinding reflection)
+            {
+                if (reflection.Converter is not null ||
+                    GetReflectionBindingSource(reflection) is not null ||
+                    reflection.RelativeSource is not null ||
+                    !string.IsNullOrEmpty(reflection.ElementName) ||
+                    string.IsNullOrWhiteSpace(reflection.Path) ||
+                    reflection.Path == ".")
+                {
+                    return null;
+                }
+
+                var parts = reflection.Path.Split('.');
+                for (var i = 0; i < parts.Length; ++i)
+                {
+                    var part = parts[i].Trim();
+                    if (part.Length == 0 ||
+                        part.Contains('[') ||
+                        part.Contains('(') ||
+                        part.Contains('!') ||
+                        part.Contains('#') ||
+                        part.Contains('$') ||
+                        part.Contains('/'))
+                    {
+                        return null;
+                    }
+                    parts[i] = part;
+                }
+
+                return string.Join(".", parts);
+            }
+
+            return null;
+        }
 
         public static Func<TModel, string?>? TryCreateTextSelector<TModel>(BindingBase? binding)
             where TModel : class

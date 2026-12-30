@@ -18,6 +18,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
     {
         private readonly Comparison<TModel?>? _defaultSortAscending;
         private readonly Comparison<TModel?>? _defaultSortDescending;
+        private readonly string? _inferredSortMemberPath;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ColumnBase{TModel, TValue}"/> class.
@@ -48,6 +49,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
                 TypedBinding<TModel>.TwoWay(getter, setter);
             _defaultSortAscending = DefaultSortAscending;
             _defaultSortDescending = DefaultSortDescending;
+            _inferredSortMemberPath = TryExtractPropertyPath(getter);
         }
 
 
@@ -71,12 +73,61 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             TypedBinding<TModel, TValue?> binding,
             GridLength? width,
             ColumnOptions<TModel>? options)
+            : this(header, valueSelector, binding, width, options, null)
+        {
+        }
+
+        internal ColumnBase(
+            object? header,
+            Func<TModel, TValue?> valueSelector,
+            TypedBinding<TModel, TValue?> binding,
+            GridLength? width,
+            ColumnOptions<TModel>? options,
+            string? inferredSortMemberPath)
             : base(header, width, options ?? new())
         {
             ValueSelector = valueSelector;
             Binding = binding;
             _defaultSortAscending = DefaultSortAscending;
             _defaultSortDescending = DefaultSortDescending;
+            _inferredSortMemberPath = string.IsNullOrWhiteSpace(inferredSortMemberPath) ? null : inferredSortMemberPath;
+        }
+
+        public override string? SortMemberPath
+        {
+            get => Options.SortMemberPath ?? _inferredSortMemberPath;
+            set => base.SortMemberPath = value;
+        }
+
+        internal static string? TryExtractPropertyPath(LambdaExpression expression)
+        {
+            var current = expression.Body;
+            while (current is UnaryExpression unary &&
+                (unary.NodeType == ExpressionType.Convert || unary.NodeType == ExpressionType.ConvertChecked))
+            {
+                current = unary.Operand;
+            }
+
+            if (current is not MemberExpression)
+                return null;
+
+            var parts = new List<string>();
+            while (current is MemberExpression m)
+            {
+                parts.Add(m.Member.Name);
+                current = m.Expression;
+                while (current is UnaryExpression u &&
+                    (u.NodeType == ExpressionType.Convert || u.NodeType == ExpressionType.ConvertChecked))
+                {
+                    current = u.Operand;
+                }
+            }
+
+            if (current != expression.Parameters[0] || parts.Count == 0)
+                return null;
+
+            parts.Reverse();
+            return string.Join(".", parts);
         }
 
         /// <summary>
@@ -94,10 +145,19 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             if (Options.CanUserSortColumn == false)
                 return null;
 
+            var custom = direction == ListSortDirection.Ascending
+                ? Options.CompareAscending
+                : Options.CompareDescending;
+            if (custom is not null)
+                return custom;
+
+            if (!string.IsNullOrWhiteSpace(Options.SortMemberPath))
+                return global::TreeDataGrid.Abstractions.Utils.PropertyPathComparer.Create<TModel>(Options.SortMemberPath!, direction);
+
             return direction switch
             {
-                ListSortDirection.Ascending => Options.CompareAscending ?? _defaultSortAscending,
-                ListSortDirection.Descending => Options.CompareDescending ?? _defaultSortDescending,
+                ListSortDirection.Ascending => _defaultSortAscending,
+                ListSortDirection.Descending => _defaultSortDescending,
                 _ => null,
             };
         }

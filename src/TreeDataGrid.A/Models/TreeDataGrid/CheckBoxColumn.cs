@@ -34,7 +34,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             Action<TModel, bool>? setter = null,
             GridLength? width = null,
             CheckBoxColumnOptions<TModel>? options = null)
-            : base(header, ToNullable(getter), ToNullable(getter, setter), width, options)
+            : base(header, ToNullable(getter), ToNullable(getter, setter), width, options, TryExtractPropertyPath(getter))
         {
         }
 

@@ -81,6 +81,45 @@ namespace TreeDataGrid.Controls.A.Presentation
         public override event PropertyChangedEventHandler? PropertyChanged;
         public override event Action? Sorted;
         public override bool SortBy(IColumn column, ListSortDirection direction) => Model.SortBy(GetModel(column), direction);
+        public override bool SortBy(IReadOnlyList<TreeDataGridSortDescription> descriptions)
+        {
+            if (descriptions is null || descriptions.Count == 0)
+                return Model.SortBy(Array.Empty<Core.SortDescription>());
+
+            var mapped = new List<Core.SortDescription>(descriptions.Count);
+            for (var i = 0; i < descriptions.Count; ++i)
+            {
+                var desc = descriptions[i];
+                Core.Models.IColumn? target = null;
+
+                if (desc.Column is not null)
+                    target = GetModel(desc.Column);
+                else if (desc.ColumnIndex is { } idx && idx >= 0 && idx < _columns.Count)
+                    target = GetModel(_columns[idx]);
+
+                if (target is not null)
+                {
+                    mapped.Add(new Core.SortDescription(target, desc.Direction));
+                }
+                else if (!string.IsNullOrWhiteSpace(desc.SortMemberPath))
+                {
+                    mapped.Add(new Core.SortDescription(desc.SortMemberPath!, desc.Direction));
+                }
+                else if (desc.ColumnHeader is not null)
+                {
+                    foreach (var modelCol in Model.Columns)
+                    {
+                        if (Equals(modelCol.Header, desc.ColumnHeader))
+                        {
+                            mapped.Add(new Core.SortDescription(modelCol, desc.Direction));
+                            break;
+                        }
+                    }
+                }
+            }
+
+            return mapped.Count > 0 && Model.SortBy(mapped);
+        }
         private Core.Models.IColumn<TModel>? GetModel(IColumn column)
         {
             foreach (var pair in _cells) if (ReferenceEquals(pair.Value.Cell, column)) return pair.Key;
@@ -304,6 +343,7 @@ namespace TreeDataGrid.Controls.A.Presentation
             else if (e.PropertyName == nameof(Core.Models.IColumn.IsVisible)) SynchronizeColumns();
             else if (e.PropertyName == nameof(Core.Models.IColumn.Width) ||
                 e.PropertyName == nameof(Core.Models.IColumn.SortDirection) ||
+                e.PropertyName == nameof(Core.Models.IColumn.SortMemberPath) ||
                 e.PropertyName == nameof(Core.Models.IColumn.Header))
             {
                 // Expander models forward notifications with their inner model as sender.
@@ -318,6 +358,11 @@ namespace TreeDataGrid.Controls.A.Presentation
                     else if (e.PropertyName == nameof(Core.Models.IColumn.SortDirection))
                     {
                         pair.Value.Cell.SortDirection = pair.Key.SortDirection;
+                    }
+                    else if (e.PropertyName == nameof(Core.Models.IColumn.SortMemberPath))
+                    {
+                        if (pair.Value.Cell is ColumnBase<TModel> columnBase)
+                            columnBase.SortMemberPath = pair.Key.SortMemberPath;
                     }
                     else if (e.PropertyName == nameof(Core.Models.IColumn.Header))
                     {

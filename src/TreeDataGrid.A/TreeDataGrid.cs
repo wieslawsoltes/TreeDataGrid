@@ -89,8 +89,6 @@ namespace TreeDataGrid.Controls.A
         private IScrollable? _scroll;
         private IScrollable? _headerScroll;
         private ITreeDataGridSelectionInteraction? _selection;
-        private Control? _userSortColumn;
-        private ListSortDirection _userSortDirection;
         private TreeDataGridCellEventArgs? _cellArgs;
         private TreeDataGridRowEventArgs? _rowArgs;
         private Canvas? _dragAdorner;
@@ -589,19 +587,11 @@ namespace TreeDataGrid.Controls.A
                 columnHeader.ColumnIndex < _presentation.Columns.Count &&
                 CanUserSortColumns)
             {
-                if (_userSortColumn != columnHeader)
-                {
-                    _userSortColumn = columnHeader;
-                    _userSortDirection = ListSortDirection.Ascending;
-                }
-                else
-                {
-                    _userSortDirection = _userSortDirection == ListSortDirection.Ascending ?
-                        ListSortDirection.Descending : ListSortDirection.Ascending;
-                }
-
                 var column = _presentation.Columns[columnHeader.ColumnIndex];
-                _presentation.SortBy(column, _userSortDirection);
+                var nextDirection = column.SortDirection == ListSortDirection.Ascending
+                    ? ListSortDirection.Descending
+                    : ListSortDirection.Ascending;
+                _presentation.SortBy(column, nextDirection);
             }
         }
 

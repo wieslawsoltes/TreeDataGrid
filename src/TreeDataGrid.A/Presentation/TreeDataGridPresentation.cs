@@ -27,6 +27,7 @@ namespace TreeDataGrid.Controls.A.Presentation
         public abstract event PropertyChangedEventHandler? PropertyChanged;
         public abstract event Action? Sorted;
         public abstract bool SortBy(IColumn column, ListSortDirection direction);
+        public virtual bool SortBy(IReadOnlyList<TreeDataGridSortDescription> descriptions) => false;
         public abstract void MoveRows(IEnumerable<IndexPath> indexes, IndexPath target, TreeDataGridRowDropPosition position, DragDropEffects effects);
         public abstract void Dispose();
         internal virtual void Suspend() { }

@@ -76,6 +76,13 @@ namespace TreeDataGrid.Controls.A
         /// <param name="direction">The sort direction.</param>
         /// <returns>True if the sort could be performed; otherwise false.</returns>
         bool SortBy(IColumn column, ListSortDirection direction);
+
+        /// <summary>
+        /// Requests to sort the source by the specified ordered sort descriptions.
+        /// </summary>
+        /// <param name="descriptions">The ordered sort criteria (primary first, followed by secondary tie-breakers).</param>
+        /// <returns>True if the sort could be performed; otherwise false.</returns>
+        bool SortBy(IReadOnlyList<TreeDataGridSortDescription> descriptions) => false;
     }
 
     /// <summary>

@@ -5,10 +5,12 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using Avalonia;
+using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Metadata;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Selection;
+using TreeDataGrid.Controls.A.Utils;
 
 namespace TreeDataGrid.Controls.A
 {
@@ -33,10 +35,14 @@ namespace TreeDataGrid.Controls.A
         private readonly Dictionary<IColumn<object>, TreeDataGridColumn> _reverseGeneratedColumnMap = new();
         private readonly Dictionary<TreeDataGridColumn, GridLength> _userResizedWidths = new();
         private readonly Dictionary<TreeDataGridColumn, GridLength> _lastConfiguredWidths = new();
+        private readonly List<TreeDataGridSortDescription> _trackedSortDescriptions = new();
         private bool _applyingDefinitionWidth;
+        private bool _hasAppliedSortDescriptions;
 
         [Content]
         public TreeDataGridColumns ColumnDefinitions { get; } = new();
+
+        public AvaloniaList<TreeDataGridSortDescription> SortDescriptions { get; } = new();
 
         public IEnumerable? ItemsSource
         {
@@ -55,6 +61,59 @@ namespace TreeDataGrid.Controls.A
         private void InitializeV12Support()
         {
             ColumnDefinitions.CollectionChanged += OnDeclarativeColumnsChanged;
+            SortDescriptions.CollectionChanged += OnSortDescriptionsChanged;
+        }
+
+        private void OnSortDescriptionsChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            SyncSortDescriptionTracking();
+            ApplyDeclarativeSortDescriptions(clearWhenEmpty: _hasAppliedSortDescriptions);
+        }
+
+        private void SyncSortDescriptionTracking()
+        {
+            for (var i = _trackedSortDescriptions.Count - 1; i >= 0; --i)
+            {
+                var existing = _trackedSortDescriptions[i];
+                if (!SortDescriptions.Contains(existing))
+                {
+                    existing.PropertyChanged -= OnSortDescriptionPropertyChanged;
+                    _trackedSortDescriptions.RemoveAt(i);
+                }
+            }
+
+            foreach (var desc in SortDescriptions)
+            {
+                if (!_trackedSortDescriptions.Contains(desc))
+                {
+                    _trackedSortDescriptions.Add(desc);
+                    desc.PropertyChanged += OnSortDescriptionPropertyChanged;
+                }
+            }
+        }
+
+        private void OnSortDescriptionPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+        {
+            ApplyDeclarativeSortDescriptions(clearWhenEmpty: _hasAppliedSortDescriptions);
+        }
+
+        private void ApplyDeclarativeSortDescriptions(bool clearWhenEmpty)
+        {
+            if (_presentation is null)
+                return;
+
+            if (SortDescriptions.Count == 0)
+            {
+                if (clearWhenEmpty)
+                {
+                    _hasAppliedSortDescriptions = false;
+                    _presentation.SortBy(Array.Empty<TreeDataGridSortDescription>());
+                }
+                return;
+            }
+
+            if (_presentation.SortBy(SortDescriptions))
+                _hasAppliedSortDescriptions = true;
         }
 
         private void OnDeclarativeColumnsChanged(object? sender, NotifyCollectionChangedEventArgs e)
@@ -133,6 +192,7 @@ namespace TreeDataGrid.Controls.A
 
             var isVisible = GetEffectiveDefinitionIsVisible(definition);
             var wasSorted = liveColumn.SortDirection is not null;
+            var canSyncHidden = LegacyMultiColumnSortHelper.CanSyncSharedPath(liveColumn);
             liveColumn.IsVisible = isVisible;
 
             if (!isVisible)
@@ -148,16 +208,36 @@ namespace TreeDataGrid.Controls.A
 
                 if (wasSorted)
                 {
-                    if (_generatedSource is FlatTreeDataGridSource<object> flat)
-                        flat.ClearSort();
-                    else if (_generatedSource is HierarchicalTreeDataGridSource<object> hierarchical)
-                        hierarchical.ClearSort();
+                    var hasRemainingSharedPeer = false;
+                    if (canSyncHidden && !string.IsNullOrWhiteSpace(liveColumn.SortMemberPath))
+                    {
+                        foreach (var c in columns)
+                        {
+                            if (!ReferenceEquals(c, liveColumn) &&
+                                c.SortDirection is not null &&
+                                LegacyMultiColumnSortHelper.CanSyncSharedPath(c) &&
+                                string.Equals(c.SortMemberPath, liveColumn.SortMemberPath, StringComparison.Ordinal))
+                            {
+                                hasRemainingSharedPeer = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (!hasRemainingSharedPeer)
+                    {
+                        if (_generatedSource is FlatTreeDataGridSource<object> flat)
+                            flat.ClearSort();
+                        else if (_generatedSource is HierarchicalTreeDataGridSource<object> hierarchical)
+                            hierarchical.ClearSort();
+                    }
                 }
             }
             else if (!columns.Contains(liveColumn))
             {
                 var insertIndex = CalculateVisibleInsertIndex(definition, columns);
                 columns.Insert(insertIndex, liveColumn);
+                LegacyMultiColumnSortHelper.SyncSharedPathForColumn(columns, liveColumn);
             }
         }
 
