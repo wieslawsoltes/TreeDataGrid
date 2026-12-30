@@ -37,6 +37,11 @@ public class TreeDataGridRow : Control
     internal bool IsRecyclingVisibilityDeferred { get; set; }
     internal ITreeDataGridSelectionInteraction? StandaloneSelection { get; private set; }
     private bool _realizingStandalone;
+    private bool _cachedIsSelected;
+    private bool? _appliedSelectedState;
+    private IColumns? _cachedColumns;
+    private ITreeDataGridRows? _cachedRows;
+    private TreeDataGridElementFactory? _cachedElementFactory;
     private Microsoft.UI.Xaml.Media.Brush? _alternationBackground;
     private bool _appliedAlternatingState;
     private bool _showHorizontalGridLine;
@@ -111,22 +116,22 @@ public class TreeDataGridRow : Control
             // before setting properties or invoking application callbacks.
             var model = rows?[rowIndex].Model;
             if (!Current()) return;
-            ElementFactory = elementFactory;
+            if (!ReferenceEquals(_cachedElementFactory, elementFactory)) ElementFactory = elementFactory;
             if (!Current()) return;
-            Columns = columns;
+            if (!ReferenceEquals(_cachedColumns, columns)) { _cachedColumns = columns; Columns = columns; }
             if (!Current()) return;
-            Rows = rows;
+            if (!ReferenceEquals(_cachedRows, rows)) { _cachedRows = rows; Rows = rows; }
             if (!Current()) return;
             StandaloneSelection = selection;
             DataContext = model;
             if (!Current()) return;
             UpdateAlternation();
             UpdateVisualOptions();
-            Visibility = Visibility.Visible;
+            if (Visibility != Visibility.Visible) Visibility = Visibility.Visible;
             if (!Current()) return;
-            CellsPresenter?.Attach(this);
+            var attachedWithRealizedCells = CellsPresenter?.Attach(this) == true;
             if (!Current()) return;
-            UpdateSelection();
+            UpdateRowSelectionOnly(updateCells: !attachedWithRealizedCells);
             if (!Current()) return;
             NotifyAutomationStateChanged();
             if (!Current()) return;
@@ -166,7 +171,9 @@ public class TreeDataGridRow : Control
     internal void UpdateAlternation()
     {
         var owner = Presenter?.Owner;
-        var brush = owner?.AlternatingRowBackground;
+        var brush = owner?.CachedAlternatingRowBackground;
+        if (brush is null && _alternationBackground is null && owner?.CachedAreAlternatingRowsEnabled != true && !_appliedAlternatingState)
+            return;
         var isOdd = RowIndex >= 0 && (RowIndex & 1) == 1;
         if (brush is not null && isOdd)
         {
@@ -187,7 +194,7 @@ public class TreeDataGridRow : Control
             _alternationBackground = null;
             ClearValue(BackgroundProperty);
         }
-        var alternating = owner?.AreAlternatingRowsEnabled == true && isOdd;
+        var alternating = owner?.CachedAreAlternatingRowsEnabled == true && isOdd;
         if (alternating || _appliedAlternatingState)
         {
             _appliedAlternatingState = alternating;
@@ -198,18 +205,19 @@ public class TreeDataGridRow : Control
     internal void UpdateVisualOptions()
     {
         var owner = Presenter?.Owner;
-        var gridLines = owner?.GridLinesVisibility ?? TreeDataGridGridLinesVisibility.None;
+        var gridLines = owner?.CachedGridLinesVisibility ?? TreeDataGridGridLinesVisibility.None;
         var horizontal = gridLines is TreeDataGridGridLinesVisibility.Horizontal or TreeDataGridGridLinesVisibility.All;
         var vertical = gridLines is TreeDataGridGridLinesVisibility.Vertical or TreeDataGridGridLinesVisibility.All;
-        var hideSelection = owner is not null && !owner.ShowSelectionHighlight;
+        var hideSelection = owner is not null && !owner.CachedShowSelectionHighlight;
 
         var stateChanged = _showHorizontalGridLine != horizontal || _hideSelectionHighlight != hideSelection;
+        var cellOptionsChanged = _showVerticalGridLine != vertical || _hideSelectionHighlight != hideSelection;
         _showHorizontalGridLine = horizontal;
         _showVerticalGridLine = vertical;
         _hideSelectionHighlight = hideSelection;
 
         if (stateChanged) UpdateState();
-        CellsPresenter?.UpdateVisualOptions(vertical, hideSelection);
+        if (cellOptionsChanged) CellsPresenter?.UpdateVisualOptions(vertical, hideSelection);
     }
     internal void Unrealize(TreeDataGridRowUnrealizeReason reason)
     {
@@ -238,8 +246,11 @@ public class TreeDataGridRow : Control
             StandaloneSelection = null;
             try { DataContext = null; }
             catch (Exception error) { (errors ??= new()).Add(error); }
-            try { IsSelected = false; }
-            catch (Exception error) { (errors ??= new()).Add(error); }
+            if (_cachedIsSelected)
+            {
+                try { IsSelected = false; }
+                catch (Exception error) { (errors ??= new()).Add(error); }
+            }
             if (!IsRecyclingVisibilityDeferred)
             {
                 try { Visibility = Visibility.Collapsed; }
@@ -266,6 +277,8 @@ public class TreeDataGridRow : Control
         StandaloneSelection = null;
         // Native property callbacks are application code. A failure clearing one
         // property must not leave the source or factory rooted by another.
+        _cachedColumns = null;
+        _cachedRows = null;
         Clear(ColumnsProperty);
         Clear(RowsProperty);
         Clear(ElementFactoryProperty);
@@ -277,16 +290,18 @@ public class TreeDataGridRow : Control
             catch (Exception e) { error ??= System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(e); }
         }
     }
-    internal void UpdateSelection()
+    internal void UpdateSelection() => UpdateRowSelectionOnly(updateCells: true);
+
+    private void UpdateRowSelectionOnly(bool updateCells)
     {
         if (_unrealizing) return;
         var realization = RealizationVersion;
         var selection = Presentation is { } presentation ? presentation.SelectionInteraction : StandaloneSelection;
         var selected = RowIndex >= 0 && selection?.IsRowSelected(RowIndex) == true;
         if (realization != RealizationVersion) return;
-        IsSelected = selected;
+        if (_cachedIsSelected != selected) IsSelected = selected;
         if (realization != RealizationVersion) return;
-        CellsPresenter?.UpdateSelection();
+        if (updateCells) CellsPresenter?.UpdateSelection();
     }
     public void Unrealize() => Unrealize(TreeDataGridRowUnrealizeReason.Recycle);
     public void UnrealizeOnItemRemoved() => Unrealize(TreeDataGridRowUnrealizeReason.ItemRemoved);
@@ -303,6 +318,7 @@ public class TreeDataGridRow : Control
         CellsPresenter?.Reset();
         base.OnApplyTemplate();
         CellsPresenter = GetTemplateChild("PART_CellsPresenter") as TreeDataGridCellsPresenter;
+        _appliedSelectedState = null;
         _appliedAlternatingState = false;
         _appliedHorizontalGridLineState = false;
         if (!_unrealizing)
@@ -310,18 +326,21 @@ public class TreeDataGridRow : Control
             CellsPresenter?.Attach(this);
             UpdateAlternation();
             UpdateVisualOptions();
+            CellsPresenter?.UpdateVisualOptions(_showVerticalGridLine, _hideSelectionHighlight);
         }
         UpdateState();
     }
     private static void OnSelectionChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         var row = (TreeDataGridRow)sender;
+        row._cachedIsSelected = e.NewValue is true;
         row.UpdateState();
         row.NotifyAutomationStateChanged();
     }
     private static void OnElementFactoryChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         var row = (TreeDataGridRow)sender;
+        row._cachedElementFactory = e.NewValue as TreeDataGridElementFactory;
         if (row.RowIndex >= 0 && !row._realizingStandalone && !row._unrealizing)
         {
             if (row.Presenter is { } presenter) presenter.ResetRowCells(row);
@@ -330,7 +349,12 @@ public class TreeDataGridRow : Control
     }
     private void UpdateState()
     {
-        VisualStateManager.GoToState(this, IsSelected && !_hideSelectionHighlight ? "Selected" : "Unselected", false);
+        var selected = _cachedIsSelected && !_hideSelectionHighlight;
+        if (_appliedSelectedState != selected)
+        {
+            _appliedSelectedState = selected;
+            VisualStateManager.GoToState(this, selected ? "Selected" : "Unselected", false);
+        }
         if (_showHorizontalGridLine || _appliedHorizontalGridLineState)
         {
             _appliedHorizontalGridLineState = _showHorizontalGridLine;

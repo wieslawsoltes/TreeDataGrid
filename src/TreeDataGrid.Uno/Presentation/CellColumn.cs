@@ -75,6 +75,7 @@ public abstract partial class CellColumn : NotifyingBase, IDisposable
     public virtual DataTemplate? HeaderTemplate { get => _headerTemplate; set => RaiseAndSetIfChanged(ref _headerTemplate, value); }
     public virtual string? AutomationId { get => _automationId; set => RaiseAndSetIfChanged(ref _automationId, value); }
     public virtual Style? CellStyle { get => _cellStyle; set => RaiseAndSetIfChanged(ref _cellStyle, value); }
+    internal virtual bool HasCellEnabledState => (this as global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnCellEnabledProvider)?.HasCellEnabledState == true;
     public BeginEditGestures BeginEditGestures { get; init; } = BeginEditGestures.Default;
     public BeginEditGestures EditGestures { get => BeginEditGestures; init => BeginEditGestures = value; }
     /// <summary>Optional model-to-text selector for template-column incremental search.</summary>
@@ -197,10 +198,11 @@ public partial class ValueCellColumn<TModel, TValue> : CellColumn, ICellColumn<T
             else base.CellStyle = value;
         }
     }
-    bool global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnCellEnabledProvider.HasCellEnabledState =>
+    internal override bool HasCellEnabledState =>
         _options.IsEnabledSelector is not null ||
         _column.Options.IsEnabledSelector is not null ||
         (_options as global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.ColumnOptions<TModel>)?.IsEnabledBinding is not null;
+    bool global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnCellEnabledProvider.HasCellEnabledState => HasCellEnabledState;
     bool global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnCellEnabledProvider.HasCellEnabledSelector =>
         _options.IsEnabledSelector is not null || _column.Options.IsEnabledSelector is not null;
     Microsoft.UI.Xaml.Data.Binding? global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnCellEnabledProvider.CellEnabledBinding =>

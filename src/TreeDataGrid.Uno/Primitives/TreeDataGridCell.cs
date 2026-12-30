@@ -43,6 +43,14 @@ public partial class TreeDataGridCell : Control
     private bool _appliedVerticalGridLineState;
     private bool _hideSelectionHighlight;
     private bool _appliedDisabledState;
+    private bool _cachedIsSelected;
+    private bool _cachedIsCurrent;
+    private string? _vsmSelectionState;
+    private bool? _vsmCurrentState;
+    private bool? _vsmValidationState;
+    private bool? _vsmEditingState;
+    internal bool CachedIsSelected => _cachedIsSelected;
+    internal bool CachedIsCurrent => _cachedIsCurrent;
     internal int RealizationVersion { get; private set; }
     private bool _isRowSelected;
     internal bool IsRowSelected
@@ -64,15 +72,40 @@ public partial class TreeDataGridCell : Control
     }
     public bool IsSelected { get => (bool)GetValue(IsSelectedProperty); set => SetValue(IsSelectedProperty, BooleanBoxes.Box(value)); }
     public bool IsCurrent { get => (bool)GetValue(IsCurrentProperty); set => SetValue(IsCurrentProperty, BooleanBoxes.Box(value)); }
-    private static void OnStateChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) => ((TreeDataGridCell)sender).UpdateState();
+    private static void OnStateChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+    {
+        var cell = (TreeDataGridCell)sender;
+        if (e.Property == IsSelectedProperty) cell._cachedIsSelected = e.NewValue is true;
+        else if (e.Property == IsCurrentProperty) cell._cachedIsCurrent = e.NewValue is true;
+        cell.UpdateState();
+    }
     protected virtual void UpdateState()
     {
-        var showSelected = IsSelected && !_hideSelectionHighlight;
-        var showCurrent = IsCurrent && !_hideSelectionHighlight;
-        VisualStateManager.GoToState(this, showSelected ? IsRowSelected ? "RowSelected" : "Selected" : "Unselected", false);
-        VisualStateManager.GoToState(this, showCurrent ? "Current" : "NotCurrent", false);
-        VisualStateManager.GoToState(this, HasValidationError ? "Invalid" : "Valid", false);
-        VisualStateManager.GoToState(this, IsEditing ? "Editing" : "NotEditing", false);
+        var showSelected = _cachedIsSelected && !_hideSelectionHighlight;
+        var showCurrent = _cachedIsCurrent && !_hideSelectionHighlight;
+        var selectionState = showSelected ? (IsRowSelected ? "RowSelected" : "Selected") : "Unselected";
+        if (!ReferenceEquals(_vsmSelectionState, selectionState))
+        {
+            _vsmSelectionState = selectionState;
+            VisualStateManager.GoToState(this, selectionState, false);
+        }
+        if (_vsmCurrentState != showCurrent)
+        {
+            _vsmCurrentState = showCurrent;
+            VisualStateManager.GoToState(this, showCurrent ? "Current" : "NotCurrent", false);
+        }
+        var invalid = HasValidationError;
+        if (_vsmValidationState != invalid)
+        {
+            _vsmValidationState = invalid;
+            VisualStateManager.GoToState(this, invalid ? "Invalid" : "Valid", false);
+        }
+        var editing = IsEditing;
+        if (_vsmEditingState != editing)
+        {
+            _vsmEditingState = editing;
+            VisualStateManager.GoToState(this, editing ? "Editing" : "NotEditing", false);
+        }
         var disabled = !IsEnabled;
         if (disabled || _appliedDisabledState)
         {
@@ -157,6 +190,10 @@ public partial class TreeDataGridCell : Control
             _check.Indeterminate += OnCheckChanged;
         }
         if (_expander is not null) _expander.Click += OnExpand;
+        _vsmSelectionState = null;
+        _vsmCurrentState = null;
+        _vsmValidationState = null;
+        _vsmEditingState = null;
         _appliedDisabledState = false;
         _appliedVerticalGridLineState = false;
         var realization = RealizationVersion;
@@ -257,8 +294,11 @@ public partial class TreeDataGridCell : Control
             ApplyColumnStyle(column.CellStyle);
             if (!ReferenceEquals(_value, value) || RealizationVersion != realization) return;
         }
-        AttachCellEnabledState(column, rowModel);
-        if (!ReferenceEquals(_value, value) || RealizationVersion != realization) return;
+        if (_enabledState is not null || column.HasCellEnabledState)
+        {
+            AttachCellEnabledState(column, rowModel);
+            if (!ReferenceEquals(_value, value) || RealizationVersion != realization) return;
+        }
         // A nested style refresh may supersede layout without retiring this
         // realization. Finish its subscription/visibility, but never continue
         // applying the older layout's style values.

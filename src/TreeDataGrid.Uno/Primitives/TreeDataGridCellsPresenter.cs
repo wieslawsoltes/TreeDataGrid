@@ -27,6 +27,7 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
     private readonly HashSet<TreeDataGridCell> _deferred = new();
     private readonly Dictionary<TreeDataGridCell, CellLease> _retainedModels = new();
     private TreeDataGridRow? _row;
+    private ITreeDataGridRows? _cachedRows;
     private ITreeDataGridRows? _observedRows;
     private bool _detached;
     private bool _deferRowRebind;
@@ -56,24 +57,30 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
     protected override Control? GetRealizedElement(int index) => TryGetElement(index);
     public override IEnumerable<Control> GetRealizedElements() => _realized.OrderBy(pair => pair.Key).Select(pair => (Control)pair.Value);
 
-    internal void Attach(TreeDataGridRow row)
+    internal bool Attach(TreeDataGridRow row)
     {
         _row = row;
-        ElementFactory = row.ElementFactory ?? row.Presenter?.Owner?.ElementFactory ?? ElementFactory ?? new();
-        Items = row.Columns;
-        Rows = row.Rows;
+        var factory = row.ElementFactory ?? row.Presenter?.Owner?.ElementFactory ?? ElementFactory ?? new();
+        if (!ReferenceEquals(ElementFactory, factory)) ElementFactory = factory;
+        var columns = row.Columns;
+        if (!ReferenceEquals(Items, columns)) Items = columns;
+        var rows = row.Rows;
+        if (!ReferenceEquals(_cachedRows, rows)) Rows = rows;
         if (row.RowIndex >= 0 && RowIndex < 0) Realize(row.RowIndex);
         else if (row.RowIndex >= 0) UpdateRowIndex(row.RowIndex);
         ObserveRows();
         // Preserve synchronous row rebind before RowPrepared. The shared engine
         // tracks these pre-realized controls in its in-flight ownership map.
+        var preRealized = false;
         if (RowIndex >= 0 && _deferred.Count > 0 && Presenter is { } presenter)
         {
+            preRealized = true;
             var (first, end) = presenter.VisibleColumns;
             for (var index = first; index < end; ++index)
                 if (TryRealizeElementAt(index) is null) break;
         }
         InvalidateMeasure();
+        return preRealized;
     }
 
     public void Realize(int index)
@@ -154,6 +161,8 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
 
     internal void UpdateVisualOptions(bool showVerticalGridLines, bool hideSelectionHighlight)
     {
+        if (_showVerticalGridLines == showVerticalGridLines && _hideSelectionHighlight == hideSelectionHighlight)
+            return;
         _showVerticalGridLines = showVerticalGridLines;
         _hideSelectionHighlight = hideSelectionHighlight;
         foreach (var cell in _realized.Values)
@@ -164,7 +173,7 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
     {
         var generation = PresenterGeneration;
         var rowIndex = RowIndex;
-        var rows = Rows ?? throw new InvalidOperationException("Cells require an ITreeDataGridRows collection.");
+        var rows = _cachedRows ?? throw new InvalidOperationException("Cells require an ITreeDataGridRows collection.");
         // A null row-level factory means inherit the owning grid factory.
         // A TemplateBinding may deliver null after Attach has run, so resolve
         // the effective value at the ownership boundary, not only on attachment.
@@ -300,8 +309,12 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
         cell.ContainerFactory = lease.Factory;
         if (lease.Value is { } value && lease.Column is CellColumn nativeColumn && lease.Presenter?.Owner is { } owner)
         {
-            owner.CellTemplates.TryGetValue(nativeColumn.Model.PresentationKey ?? "", out var template);
-            owner.CellEditingTemplates.TryGetValue(nativeColumn.Model.PresentationKey ?? "", out var editing);
+            DataTemplate? template = null;
+            if (owner.CellTemplates.Count > 0)
+                owner.CellTemplates.TryGetValue(nativeColumn.Model.PresentationKey ?? "", out template);
+            DataTemplate? editing = null;
+            if (owner.CellEditingTemplates.Count > 0)
+                owner.CellEditingTemplates.TryGetValue(nativeColumn.Model.PresentationKey ?? "", out editing);
             var modelTemplate = value is ExpanderCellValue ? null : value.GetCellTemplate(cell);
             EnsureGeneration(generation);
             template = modelTemplate ?? nativeColumn.GetCellTemplate(cell) ?? template;
@@ -310,7 +323,7 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
             EnsureGeneration(generation);
             editing = modelEditing ?? nativeColumn.GetCellEditingTemplate(cell) ?? editing;
             EnsureGeneration(generation);
-            cell.RealizeNativeInRow(nativeColumn, value, lease.Row, lease.RowModel, index, RowIndex, template, editing);
+            cell.RealizeNativeInRow(nativeColumn, value, lease.Row, lease.RowModel, index, RowIndex, template, editing, applySelection: false);
         }
         else
             cell.RealizeInRow(lease.Factory, _row?.StandaloneSelection, lease.Model, index, RowIndex, lease.Row, lease.RowModel, column as CellColumn);
@@ -483,6 +496,7 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
     private static void OnRowsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         var presenter = (TreeDataGridCellsPresenter)sender;
+        presenter._cachedRows = e.NewValue as ITreeDataGridRows;
         presenter.RetireLayout();
         presenter.ObserveRows();
     }
@@ -490,7 +504,7 @@ public partial class TreeDataGridCellsPresenter : TreeDataGridColumnarPresenterB
     private void ObserveRows()
     {
         if (_observedRows is { } previous) previous.CollectionChanged -= OnStandaloneRowsChanged;
-        _observedRows = !_detached && Presenter is null && RowIndex >= 0 ? Rows : null;
+        _observedRows = !_detached && Presenter is null && RowIndex >= 0 ? _cachedRows : null;
         if (_observedRows is { } rows) rows.CollectionChanged += OnStandaloneRowsChanged;
     }
 

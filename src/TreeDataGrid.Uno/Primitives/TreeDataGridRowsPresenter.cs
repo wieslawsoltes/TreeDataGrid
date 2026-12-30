@@ -20,16 +20,20 @@ public partial class TreeDataGridRowsPresenter : TreeDataGridPresenterBase<IRow>
         nameof(CacheLength), typeof(double), typeof(TreeDataGridRowsPresenter), new PropertyMetadata(0d, CacheLengthChanged));
     private Rect? _measureViewport;
     private double _measureViewportHeight;
+    private double _cacheLength;
+    private IColumns? _cachedColumns;
     /// <summary>Additional realization before and after the viewport, in viewport heights (0–2).</summary>
     public double CacheLength { get => (double)GetValue(CacheLengthProperty); set => SetValue(CacheLengthProperty, value); }
     private static void CacheLengthChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         var presenter = (TreeDataGridRowsPresenter)sender;
-        if ((double)e.NewValue is not (>= 0 and <= 2))
+        var next = (double)e.NewValue;
+        if (next is not (>= 0 and <= 2))
         {
             presenter.SetValue(CacheLengthProperty, e.OldValue);
             throw new ArgumentOutOfRangeException(nameof(CacheLength), "Cache length must be between zero and two viewport heights.");
         }
+        presenter._cacheLength = next;
         presenter.InvalidateMeasureViewport();
         presenter.InvalidateMeasure();
     }
@@ -143,11 +147,13 @@ public partial class TreeDataGridRowsPresenter : TreeDataGridPresenterBase<IRow>
         if (generation != PresenterGeneration || realization != cell.RealizationVersion) return;
         var cellSelected = interaction?.IsCellSelected(cell.ColumnIndex, cell.RowIndex) == true;
         if (generation != PresenterGeneration || realization != cell.RealizationVersion) return;
-        cell.IsSelected = rowSelected || cellSelected;
+        var selected = rowSelected || cellSelected;
+        if (cell.CachedIsSelected != selected) cell.IsSelected = selected;
         if (generation != PresenterGeneration || realization != cell.RealizationVersion) return;
         cell.IsRowSelected = rowSelected;
         if (generation != PresenterGeneration || realization != cell.RealizationVersion) return;
-        cell.IsCurrent = Owner?.IsCurrentCell(cell.RowIndex, cell.ColumnIndex) == true;
+        var isCurrent = Owner?.IsCurrentCell(cell.RowIndex, cell.ColumnIndex) == true;
+        if (cell.CachedIsCurrent != isCurrent) cell.IsCurrent = isCurrent;
     }
     internal void RefreshAlternation()
     {
@@ -292,9 +298,9 @@ public partial class TreeDataGridRowsPresenter : TreeDataGridPresenterBase<IRow>
             _viewportWidth = viewport.Width;
             _viewportHeight = viewport.Height;
         }
-        if (CacheLength > 0 && _measureViewport is { } cached && _measureViewportHeight == viewport.Height &&
+        if (_cacheLength > 0 && _measureViewport is { } cached && _measureViewportHeight == viewport.Height &&
             !NeedsMeasureForViewportChange(cached, viewport)) return cached;
-        var range = RowViewport.Calculate(viewport.Top, viewport.Height, _rows.TotalHeight, CacheLength);
+        var range = RowViewport.Calculate(viewport.Top, viewport.Height, _rows.TotalHeight, _cacheLength);
         _measureViewport = new(viewport.X, range.Start, viewport.Width, range.End - range.Start);
         _measureViewportHeight = viewport.Height;
         return _measureViewport.Value;
@@ -302,7 +308,7 @@ public partial class TreeDataGridRowsPresenter : TreeDataGridPresenterBase<IRow>
     protected override bool NeedsMeasureForViewportChange(Rect measureViewport, Rect viewport)
     {
         if (measureViewport.Width != viewport.Width) return true;
-        if (CacheLength > 0) return viewport.Top < measureViewport.Top ||
+        if (_cacheLength > 0) return viewport.Top < measureViewport.Top ||
             Math.Min(_rows.TotalHeight, viewport.Bottom) > measureViewport.Bottom;
         var (first, end) = new RowViewport(Math.Max(0, viewport.Top), Math.Min(_rows.TotalHeight, viewport.Bottom)).GetRows(_rows);
         return end > first && (!_realized.ContainsKey(first) || !_realized.ContainsKey(end - 1));
@@ -585,10 +591,10 @@ public partial class TreeDataGridRowsPresenter : TreeDataGridPresenterBase<IRow>
                 var passAnchor = CaptureAnchor();
                 _heightsChanged = WidthsChanged = false;
                 _pendingColumnLayoutInvalidation = false;
-                Columns?.ViewportChanged(GetViewportForMeasure(availableSize));
-                Columns?.CommitActualWidths();
+                _cachedColumns?.ViewportChanged(GetViewportForMeasure(availableSize));
+                _cachedColumns?.CommitActualWidths();
                 CommitStandaloneGeometry();
-                var batch = gatherNaturalWidths ? Columns as IColumnLayoutBatch : null;
+                var batch = gatherNaturalWidths ? _cachedColumns as IColumnLayoutBatch : null;
                 var needsFinalMeasure = false;
                 batch?.BeginActualWidthBatch();
                 try { measuredWidth = base.MeasureOverride(availableSize).Width; }
@@ -687,7 +693,7 @@ public partial class TreeDataGridRowsPresenter : TreeDataGridPresenterBase<IRow>
         base.ArrangeElement(index, element, new(0, _rows.Start(index), Math.Max(rect.Width, Geometry.TotalWidth), _rows.Height(index)));
     protected override Size ArrangeOverride(Size finalSize)
     {
-        Columns?.CommitActualWidths();
+        _cachedColumns?.CommitActualWidths();
         CommitStandaloneGeometry();
         return base.ArrangeOverride(finalSize);
     }
@@ -695,17 +701,19 @@ public partial class TreeDataGridRowsPresenter : TreeDataGridPresenterBase<IRow>
     private bool CommitStandaloneGeometry()
     {
         if (_geometry is not null) return false;
-        var count = Columns?.Count ?? 0;
+        var columns = _cachedColumns;
+        var count = columns?.Count ?? 0;
         if (_standaloneWidths.Length != count) _standaloneWidths = new double[count];
         for (var i = 0; i < count; ++i)
-            _standaloneWidths[i] = double.IsFinite(Columns![i].ActualWidth) ? Math.Max(0, Columns[i].ActualWidth) : 0;
+            _standaloneWidths[i] = double.IsFinite(columns![i].ActualWidth) ? Math.Max(0, columns[i].ActualWidth) : 0;
         return _standaloneGeometry.Commit(_standaloneWidths);
     }
 
     private static void ColumnsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         var presenter = (TreeDataGridRowsPresenter)sender;
-        var configuring = presenter._settingPresentation && ReferenceEquals(presenter.Columns, presenter._presentation?.Columns);
+        presenter._cachedColumns = e.NewValue as IColumns;
+        var configuring = presenter._settingPresentation && ReferenceEquals(presenter._cachedColumns, presenter._presentation?.Columns);
         if (!configuring) ++presenter._revision;
         presenter.ObserveColumns();
         if (configuring) return;

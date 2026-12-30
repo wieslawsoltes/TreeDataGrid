@@ -18,6 +18,7 @@ public class TreeDataGridElementFactory
     private readonly ConditionalWeakTable<Control, Entry> _entries = new();
     private readonly Pool _unparented = new();
     private readonly LinkedList<WeakReference<Control>> _fallback = new();
+    private readonly Stack<LinkedList<Control>> _emptyLists = new(8);
 
     /// <remarks>Uno panels are FrameworkElements, not Controls.</remarks>
     public Control GetOrCreateElement(object? data, FrameworkElement parent)
@@ -64,7 +65,11 @@ public class TreeDataGridElementFactory
         // Presenters have their own bounded pools. This pool serves direct
         // factory consumers only; no element belongs to both pools.
         if (pool.Count >= 64) return;
-        if (!pool.Elements.TryGetValue(key, out var elements)) pool.Elements.Add(key, elements = new());
+        if (!pool.Elements.TryGetValue(key, out var elements))
+        {
+            elements = _emptyLists.Count > 0 ? _emptyLists.Pop() : new();
+            pool.Elements.Add(key, elements);
+        }
         elements.AddLast(entry.Node);
         ++pool.Count;
         entry.Pool = pool;
@@ -128,7 +133,11 @@ public class TreeDataGridElementFactory
         if (entry.Pool is { } pool && entry.Node.List is { } elements)
         {
             elements.Remove(entry.Node);
-            if (elements.Count == 0) pool.Elements.Remove(entry.Key!);
+            if (elements.Count == 0)
+            {
+                pool.Elements.Remove(entry.Key!);
+                if (_emptyLists.Count < 16) _emptyLists.Push(elements);
+            }
             --pool.Count;
         }
         if (entry.Fallback.List is not null) _fallback.Remove(entry.Fallback);

@@ -17,6 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="../TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj" />
     <InternalsVisibleTo Include="TreeDataGrid.Uno.Tests" />
+    <InternalsVisibleTo Include="TreeDataGrid.Uno.Benchmarks" />
   </ItemGroup>
   <ItemGroup>
     <!-- Unprefixed TreeDataGrid XAML on Windows App SDK heads (see the file for details). -->

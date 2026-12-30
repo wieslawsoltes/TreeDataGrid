@@ -34,8 +34,12 @@ public partial class TreeDataGrid
         grid.InvalidateAppearanceMeasurements();
     }
 
-    private static void AlternatingRowBackgroundChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
-        ((TreeDataGrid)sender)._presenter?.RefreshAlternation();
+    private static void AlternatingRowBackgroundChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+    {
+        var grid = (TreeDataGrid)sender;
+        grid.CachedAlternatingRowBackground = e.NewValue as Brush;
+        grid._presenter?.RefreshAlternation();
+    }
 
     public TreeDataGridRow? TryGetRow(int rowIndex) => _presenter?.TryGetElement(rowIndex);
     public Control? TryGetCell(int columnIndex, int rowIndex) => TryGetRow(rowIndex)?.TryGetCell(columnIndex);

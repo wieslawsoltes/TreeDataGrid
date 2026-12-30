@@ -89,7 +89,8 @@ public partial class TreeDataGrid : Control
         if (_headerScroll is not null)
         {
             _headerScroll.ViewChanged += OnHeaderViewChanged;
-            _headerScroll.Visibility = ShowColumnHeaders ? Visibility.Visible : Visibility.Collapsed;
+            _headerScroll.Visibility = _cachedShowColumnHeaders ? Visibility.Visible : Visibility.Collapsed;
+            _cachedHeaderMaxWidth = double.NaN;
         }
         if (_scroll is not null)
         {
@@ -159,20 +160,45 @@ public partial class TreeDataGrid : Control
         grid._selectionModeConfigured = true;
         grid._presentation?.Selection.Configure((TreeDataGridSelectionMode)e.NewValue);
     }
+    private bool _cachedShowColumnHeaders = true;
+    internal bool CachedAreAlternatingRowsEnabled;
+    internal TreeDataGridGridLinesVisibility CachedGridLinesVisibility;
+    internal bool CachedShowSelectionHighlight = true;
+    internal Microsoft.UI.Xaml.Media.Brush? CachedAlternatingRowBackground;
+    private double _cachedHeaderMaxWidth = double.NaN;
+
     private static void HeaderOptionsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         var grid = (TreeDataGrid)sender;
+        if (e.Property == ShowColumnHeadersProperty)
+            grid._cachedShowColumnHeaders = e.NewValue is true;
         if (e.Property == ColumnHeaderStyleProperty) grid.InvalidateAppearanceMeasurements();
         if (grid._headerScroll is not null)
-            grid._headerScroll.Visibility = grid.ShowColumnHeaders ? Visibility.Visible : Visibility.Collapsed;
+        {
+            grid._headerScroll.Visibility = grid._cachedShowColumnHeaders ? Visibility.Visible : Visibility.Collapsed;
+            if (grid._cachedShowColumnHeaders && grid._scroll is not null &&
+                Math.Abs(grid._headerScroll.HorizontalOffset - grid._scroll.HorizontalOffset) > 0.01)
+                grid._headerScroll.ChangeView(grid._scroll.HorizontalOffset, null, null, true);
+        }
         grid.UpdateViewport();
     }
     private static void ColumnFittingModeChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
         ((TreeDataGrid)sender).UpdateColumns();
-    private static void VisualOptionsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
-        ((TreeDataGrid)sender)._presenter?.RefreshVisualOptions();
-    private static void AlternatingRowsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e) =>
-        ((TreeDataGrid)sender)._presenter?.RefreshAlternation();
+    private static void VisualOptionsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+    {
+        var grid = (TreeDataGrid)sender;
+        if (e.Property == GridLinesVisibilityProperty)
+            grid.CachedGridLinesVisibility = (TreeDataGridGridLinesVisibility)e.NewValue;
+        else if (e.Property == ShowSelectionHighlightProperty)
+            grid.CachedShowSelectionHighlight = e.NewValue is true;
+        grid._presenter?.RefreshVisualOptions();
+    }
+    private static void AlternatingRowsChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+    {
+        var grid = (TreeDataGrid)sender;
+        grid.CachedAreAlternatingRowsEnabled = e.NewValue is true;
+        grid._presenter?.RefreshAlternation();
+    }
     internal void MarkColumnUserResized(Models.TreeDataGrid.IColumn column)
     {
         _userResizedColumns ??= new HashSet<Models.TreeDataGrid.IColumn>(ReferenceEqualityComparer.Instance);
@@ -342,7 +368,9 @@ public partial class TreeDataGrid : Control
     {
         _pendingVerticalAnchor = null;
         _presenter?.CancelPendingAnchor();
-        if (_scroll is not null) _headerScroll?.ChangeView(_scroll.HorizontalOffset, null, null, true);
+        if (_scroll is not null && _headerScroll is not null && _cachedShowColumnHeaders &&
+            Math.Abs(_headerScroll.HorizontalOffset - _scroll.HorizontalOffset) > 0.01)
+            _headerScroll.ChangeView(_scroll.HorizontalOffset, null, null, true);
         UpdateViewport();
     }
     private void OnHeaderViewChanged(object? sender, ScrollViewerViewChangedEventArgs e)
@@ -362,9 +390,15 @@ public partial class TreeDataGrid : Control
         // The body can reserve space for a vertical scrollbar. Give the header
         // the same horizontal viewport or its smaller maximum scroll offset
         // would feed back into the body at the right edge.
-        if (_headerScroll is not null && Math.Abs(_headerScroll.MaxWidth - width) > 0.01)
+        if (_cachedShowColumnHeaders && _headerScroll is not null &&
+            (double.IsNaN(_cachedHeaderMaxWidth) || Math.Abs(_cachedHeaderMaxWidth - width) > 0.01))
+        {
+            _cachedHeaderMaxWidth = width;
             _headerScroll.MaxWidth = width;
-        _presenter?.UpdateViewport(_scroll.HorizontalOffset, _pendingVerticalAnchor ?? _scroll.VerticalOffset, width, height);
-        _headers?.Update(_loaded && ShowColumnHeaders ? _presentation : null, _geometry, _scroll.HorizontalOffset, width);
+        }
+        var horizontal = _scroll.HorizontalOffset;
+        _presenter?.UpdateViewport(horizontal, _pendingVerticalAnchor ?? _scroll.VerticalOffset, width, height);
+        if (_headers is not null && (_cachedShowColumnHeaders || _headers.HasPresentation))
+            _headers.Update(_loaded && _cachedShowColumnHeaders ? _presentation : null, _geometry, horizontal, width);
     }
 }

@@ -17,16 +17,18 @@ public partial class TreeDataGridCell
     private TreeDataGridElementFactory? _fallbackFactory;
     private (IRow Row, object? Model, CellColumn? Column)? _standaloneRow;
     private (IRow Row, object? Model)? _nativeRow;
+    private bool _deferNativeSelection;
     internal TreeDataGridRow? OwningRow { get; set; }
 
     internal void RealizeNativeInRow(CellColumn column, CellValue value, IRow row, object? rowModel,
-        int columnIndex, int rowIndex, DataTemplate? template, DataTemplate? editingTemplate)
+        int columnIndex, int rowIndex, DataTemplate? template, DataTemplate? editingTemplate, bool applySelection = true)
     {
         if (_unrealizing) throw new InvalidOperationException("Cell unrealization is in progress.");
         if (_nativeRow is not null) throw new InvalidOperationException("Cell realization is already in progress.");
         _nativeRow = (row, rowModel);
+        _deferNativeSelection = !applySelection;
         try { Realize(column, value, row, columnIndex, rowIndex, template, editingTemplate); }
-        finally { _nativeRow = null; }
+        finally { _nativeRow = null; _deferNativeSelection = false; }
     }
 
     internal void RealizeInRow(TreeDataGridElementFactory factory, ITreeDataGridSelectionInteraction? selection,
@@ -60,7 +62,7 @@ public partial class TreeDataGridCell
             if (!ReferenceEquals(context.Value.PresentationModel, model))
                 throw new InvalidOperationException("A realization override cannot replace the supplied cell model.");
             RealizeCore(context.Column, context.Value, context.Row, context.RowModel, columnIndex, rowIndex, context.Template, context.EditingTemplate);
-            ApplyRealizedSelection(selection, model, columnIndex, rowIndex);
+            if (!_deferNativeSelection) ApplyRealizedSelection(selection, model, columnIndex, rowIndex);
         }
         else
         {

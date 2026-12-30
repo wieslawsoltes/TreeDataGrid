@@ -62,10 +62,16 @@ public partial class TreeDataGridCell
             ContainerFactory = null;
             // Preserve the previous chained setter's right-to-left ordering,
             // but do not let one failed native callback skip the next property.
-            try { IsCurrent = false; }
-            catch (Exception error) { (errors ??= new()).Add(error); }
-            try { IsSelected = false; }
-            catch (Exception error) { (errors ??= new()).Add(error); }
+            if (_cachedIsCurrent)
+            {
+                try { IsCurrent = false; }
+                catch (Exception error) { (errors ??= new()).Add(error); }
+            }
+            if (_cachedIsSelected)
+            {
+                try { IsSelected = false; }
+                catch (Exception error) { (errors ??= new()).Add(error); }
+            }
             try { IsRowSelected = false; }
             catch (Exception error) { (errors ??= new()).Add(error); }
             if (!preserveContent)

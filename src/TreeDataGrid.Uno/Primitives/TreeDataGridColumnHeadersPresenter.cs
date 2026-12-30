@@ -23,6 +23,7 @@ public partial class TreeDataGridColumnHeadersPresenter : TreeDataGridColumnarPr
     private bool _configuredResize;
     private readonly HashSet<TreeDataGridColumnHeader> _headers = new();
     internal TreeDataGrid? Owner { get; set; }
+    internal bool HasPresentation => _presentation is not null;
 
     protected override Orientation Orientation => Orientation.Horizontal;
     protected override Microsoft.UI.Xaml.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
@@ -39,6 +40,8 @@ public partial class TreeDataGridColumnHeadersPresenter : TreeDataGridColumnarPr
 
     internal void Update(TreeDataGridPresentation? presentation, ColumnGeometry geometry, double offset, double viewport)
     {
+        if (presentation is null && _presentation is null && _headers.Count == 0 && Items is null)
+            return;
         var owner = Owner;
         var factory = owner?.ElementFactory;
         var style = owner?.ColumnHeaderStyle;

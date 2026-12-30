@@ -20,15 +20,19 @@ public partial class TreeDataGridTextCell : TreeDataGridCell
     private int _synchronizing;
     private int _valueRefreshVersion;
     private int _valueWriteVersion;
+    private string? _cachedValue;
+    private TextAlignment _cachedTextAlignment = TextAlignment.Left;
+    private TextWrapping _cachedTextWrapping = TextWrapping.NoWrap;
+    private TextTrimming _cachedTextTrimming = TextTrimming.CharacterEllipsis;
     public TreeDataGridTextCell() => DefaultStyleKey = typeof(TreeDataGridTextCell);
     public new string? Value { get => (string?)GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
     public TextAlignment TextAlignment { get => (TextAlignment)GetValue(TextAlignmentProperty); set => SetValue(TextAlignmentProperty, value); }
     public TextWrapping TextWrapping { get => (TextWrapping)GetValue(TextWrappingProperty); set => SetValue(TextWrappingProperty, value); }
     public TextTrimming TextTrimming { get => (TextTrimming)GetValue(TextTrimmingProperty); set => SetValue(TextTrimmingProperty, value); }
-    protected override string? DisplayText => Value;
-    protected override TextAlignment DisplayTextAlignment => TextAlignment;
-    protected override TextWrapping DisplayTextWrapping => TextWrapping;
-    protected override TextTrimming DisplayTextTrimming => TextTrimming;
+    protected override string? DisplayText => _cachedValue;
+    protected override TextAlignment DisplayTextAlignment => _cachedTextAlignment;
+    protected override TextWrapping DisplayTextWrapping => _cachedTextWrapping;
+    protected override TextTrimming DisplayTextTrimming => _cachedTextTrimming;
     public override bool BeginEdit()
     {
         // A compatible PART_Edit may bind Text back to Value. Initializing its
@@ -56,9 +60,9 @@ public partial class TreeDataGridTextCell : TreeDataGridCell
             var alignment = text?.TextAlignment ?? options?.TextAlignment ?? TextAlignment.Left;
             var wrapping = text?.TextWrapping ?? options?.TextWrapping ?? TextWrapping.NoWrap;
             var trimming = text?.TextTrimming ?? options?.TextTrimming ?? TextTrimming.CharacterEllipsis;
-            if (TextAlignment != alignment) TextAlignment = alignment;
-            if (TextWrapping != wrapping) TextWrapping = wrapping;
-            if (TextTrimming != trimming) TextTrimming = trimming;
+            if (_cachedTextAlignment != alignment) TextAlignment = alignment;
+            if (_cachedTextWrapping != wrapping) TextWrapping = wrapping;
+            if (_cachedTextTrimming != trimming) TextTrimming = trimming;
         }
         finally { --_synchronizing; }
         base.Realize(column, value, row, columnIndex, rowIndex, template, editingTemplate);
@@ -84,7 +88,7 @@ public partial class TreeDataGridTextCell : TreeDataGridCell
             value = model is ITextCell text ? text.Text : model?.DisplayText ?? Column?.FormatValue(model?.Value);
         if (!Current()) return;
         ++_synchronizing;
-        try { if (Value != value) Value = value; }
+        try { if (!string.Equals(_cachedValue, value, System.StringComparison.Ordinal)) Value = value; }
         finally { --_synchronizing; }
         if (Current()) base.UpdateValue();
 
@@ -94,13 +98,14 @@ public partial class TreeDataGridTextCell : TreeDataGridCell
     protected override void ClearContent()
     {
         ++_synchronizing;
-        try { Value = null; }
+        try { if (_cachedValue is not null) Value = null; }
         finally { --_synchronizing; }
         base.ClearContent();
     }
     private static void ValueChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         var cell = (TreeDataGridTextCell)sender;
+        cell._cachedValue = (string?)e.NewValue;
         if (cell._synchronizing != 0 || cell.IsUnrealizing) return;
         var realization = cell.RealizationVersion;
         var write = unchecked(++cell._valueWriteVersion);
@@ -142,6 +147,9 @@ public partial class TreeDataGridTextCell : TreeDataGridCell
     private static void AppearanceChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         var cell = (TreeDataGridTextCell)sender;
+        if (e.Property == TextAlignmentProperty) cell._cachedTextAlignment = (TextAlignment)e.NewValue;
+        else if (e.Property == TextWrappingProperty) cell._cachedTextWrapping = (TextWrapping)e.NewValue;
+        else if (e.Property == TextTrimmingProperty) cell._cachedTextTrimming = (TextTrimming)e.NewValue;
         if (cell._synchronizing == 0) cell.RefreshCellPresentation();
     }
 }
