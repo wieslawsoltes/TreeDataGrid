@@ -22,6 +22,7 @@ namespace TreeDataGrid.Controls.A.Presentation
         {
             options.CanUserResizeColumn = column.Options.CanUserResizeColumn;
             options.CanUserSortColumn = false;
+            options.SortMemberPath = column.SortMemberPath;
             options.MinWidth = column.Options.MinWidth.ToAvalonia();
             options.MaxWidth = column.Options.MaxWidth?.ToAvalonia();
             // Sorting belongs to Core; these columns contain only view binding and layout state.

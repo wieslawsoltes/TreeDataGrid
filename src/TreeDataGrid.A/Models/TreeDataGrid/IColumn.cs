@@ -76,5 +76,10 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// Gets the optional control theme applied to cells in this column.
         /// </summary>
         ControlTheme? CellTheme => null;
+
+        /// <summary>
+        /// Gets the optional property path used for sorting when no explicit comparison delegate is supplied.
+        /// </summary>
+        string? SortMemberPath => null;
     }
 }

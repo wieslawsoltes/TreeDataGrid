@@ -7,6 +7,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using TreeDataGrid.Abstractions.Models;
 using TreeDataGrid.Abstractions.Selection;
+using TreeDataGrid.Abstractions.Utils;
 
 namespace TreeDataGrid.Abstractions
 {
@@ -28,6 +29,7 @@ namespace TreeDataGrid.Abstractions
         private HierarchicalRows<TModel>? _rows;
         private Comparison<TModel>? _comparison;
         private ITreeDataGridSelection? _selection;
+        private readonly HashSet<IColumn<TModel>> _trackedColumns = new(ReferenceEqualityComparer.Instance);
         private bool _isSelectionSet;
 
         public HierarchicalTreeDataGridSource(TModel item)
@@ -102,6 +104,10 @@ namespace TreeDataGrid.Abstractions
 
         public void Dispose()
         {
+            Columns.CollectionChanged -= OnColumnsCollectionChanged;
+            foreach (var column in _trackedColumns)
+                column.PropertyChanged -= OnColumnPropertyChanged;
+            _trackedColumns.Clear();
             _rows?.Dispose();
             GC.SuppressFinalize(this);
         }
@@ -206,12 +212,40 @@ namespace TreeDataGrid.Abstractions
         {
             if (column is IColumn<TModel> columnBase &&
                 Columns.Contains(columnBase) &&
-                columnBase.GetComparison(direction) is Comparison<TModel> comparison)
+                MultiColumnSortHelper.TryBuildCompositeComparison(
+                    Columns,
+                    new[] { new SortDescription(columnBase, direction) },
+                    out var comparison,
+                    out var directions) &&
+                comparison is not null)
             {
-                Sort(comparison);
+                Sort((x, y) => comparison(x, y));
+                MultiColumnSortHelper.ApplyDirections(Columns, directions);
                 Sorted?.Invoke();
-                foreach (var c in Columns)
-                    c.SortDirection = c == column ? (ListSortDirection?)direction : null;
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool SortBy(IReadOnlyList<SortDescription> descriptions)
+        {
+            if (descriptions is null || descriptions.Count == 0)
+            {
+                ClearSort();
+                return true;
+            }
+
+            if (MultiColumnSortHelper.TryBuildCompositeComparison(
+                Columns,
+                descriptions,
+                out var comparison,
+                out var directions) &&
+                comparison is not null)
+            {
+                Sort((x, y) => comparison(x, y));
+                MultiColumnSortHelper.ApplyDirections(Columns, directions);
+                Sorted?.Invoke();
                 return true;
             }
 
@@ -621,14 +655,32 @@ namespace TreeDataGrid.Abstractions
             {
                 case NotifyCollectionChangedAction.Add:
                     HandleAdd(e.NewItems);
+                    if (e.NewItems is not null)
+                    {
+                        foreach (var item in e.NewItems)
+                        {
+                            if (item is IColumn<TModel> col)
+                                TrackColumn(col);
+                        }
+                    }
                     break;
 
                 case NotifyCollectionChangedAction.Remove:
                     HandleRemoveReplaceOrMove(e.OldItems, "removed");
+                    UntrackColumns(e.OldItems);
                     break;
 
                 case NotifyCollectionChangedAction.Replace:
                     HandleRemoveReplaceOrMove(e.OldItems, "replaced");
+                    UntrackColumns(e.OldItems);
+                    if (e.NewItems is not null)
+                    {
+                        foreach (var item in e.NewItems)
+                        {
+                            if (item is IColumn<TModel> col)
+                                TrackColumn(col);
+                        }
+                    }
                     break;
 
                 case NotifyCollectionChangedAction.Move:
@@ -637,10 +689,45 @@ namespace TreeDataGrid.Abstractions
 
                 case NotifyCollectionChangedAction.Reset:
                     _expanderColumn = Columns.OfType<IExpanderColumn<TModel>>().SingleOrDefault();
+                    foreach (var column in _trackedColumns)
+                        column.PropertyChanged -= OnColumnPropertyChanged;
+                    _trackedColumns.Clear();
+                    foreach (var column in Columns)
+                        TrackColumn(column);
                     break;
 
                 default:
                     throw new ArgumentOutOfRangeException();
+            }
+        }
+
+        private void TrackColumn(IColumn<TModel> column)
+        {
+            if (_trackedColumns.Add(column))
+                column.PropertyChanged += OnColumnPropertyChanged;
+            if (IsSorted && column.IsVisible)
+                MultiColumnSortHelper.SyncSharedPathForColumn(Columns, column);
+        }
+
+        private void UntrackColumns(IList? items)
+        {
+            if (items is null)
+                return;
+            foreach (var item in items)
+            {
+                if (item is IColumn<TModel> col && _trackedColumns.Remove(col))
+                    col.PropertyChanged -= OnColumnPropertyChanged;
+            }
+        }
+
+        private void OnColumnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(IColumn.IsVisible) &&
+                IsSorted &&
+                sender is IColumn<TModel> col &&
+                col.IsVisible)
+            {
+                MultiColumnSortHelper.SyncSharedPathForColumn(Columns, col);
             }
         }
 

@@ -16,8 +16,9 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             Action<object, object?>? setter,
             Func<object, object>[] links,
             GridLength width,
-            TextColumnOptions<object> options)
-            : base(header, getter, CreateBinding(getter, setter, links), width, options)
+            TextColumnOptions<object> options,
+            string? inferredSortMemberPath = null)
+            : base(header, getter, CreateBinding(getter, setter, links), width, options, inferredSortMemberPath)
         {
             _getter = getter;
             _isTextSearchEnabled = options.IsTextSearchEnabled;

@@ -53,6 +53,8 @@ namespace TreeDataGrid.Controls.A
             if (presentation is not null) presentation.NativeSelectionChanged += OnNativeSelectionChanged;
             Columns = presentation?.Columns;
             Rows = presentation?.Rows;
+            if (presentation is not null && SortDescriptions.Count > 0)
+                ApplyDeclarativeSortDescriptions(clearWhenEmpty: false);
             if (!_isAttachedToVisualTree)
                 presentation?.Suspend();
             SelectionInteraction = presentation?.SelectionInteraction;

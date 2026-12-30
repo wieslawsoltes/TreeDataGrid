@@ -172,6 +172,25 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             }
         }
 
+        /// <summary>
+        /// Gets or sets the optional property path used for sorting.
+        /// </summary>
+        public virtual string? SortMemberPath
+        {
+            get => Options.SortMemberPath;
+            set
+            {
+                if (!string.Equals(Options.SortMemberPath, value, StringComparison.Ordinal))
+                {
+                    Options.SortMemberPath = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        internal bool HasCustomComparison => Options.CompareAscending is not null || Options.CompareDescending is not null;
+        internal bool CanUserSort => Options.CanUserSortColumn != false;
+
         internal void SetCanUserResize(bool? value)
         {
             if (Options.CanUserResizeColumn != value)

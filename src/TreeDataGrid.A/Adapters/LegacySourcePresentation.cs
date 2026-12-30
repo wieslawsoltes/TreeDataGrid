@@ -29,6 +29,7 @@ namespace TreeDataGrid.Controls.A.Adapters
         public override event PropertyChangedEventHandler? PropertyChanged { add => Source.PropertyChanged += value; remove => Source.PropertyChanged -= value; }
         public override event Action? Sorted { add => Source.Sorted += value; remove => Source.Sorted -= value; }
         public override bool SortBy(IColumn column, ListSortDirection direction) => Source.SortBy(column, direction);
+        public override bool SortBy(IReadOnlyList<TreeDataGridSortDescription> descriptions) => Source.SortBy(descriptions);
         public override void MoveRows(IEnumerable<IndexPath> indexes, IndexPath target, TreeDataGridRowDropPosition position, DragDropEffects effects) => Source.DragDropRows(Source, indexes, target, position, effects);
         public override void Dispose() { }
     }

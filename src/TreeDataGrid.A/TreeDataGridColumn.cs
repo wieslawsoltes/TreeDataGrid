@@ -52,6 +52,9 @@ namespace TreeDataGrid.Controls.A
         public static readonly StyledProperty<ControlTheme?> CellThemeProperty =
             AvaloniaProperty.Register<TreeDataGridColumn, ControlTheme?>(nameof(CellTheme));
 
+        public static readonly StyledProperty<string?> SortMemberPathProperty =
+            AvaloniaProperty.Register<TreeDataGridColumn, string?>(nameof(SortMemberPath));
+
         internal event EventHandler<AvaloniaPropertyChangedEventArgs>? MetadataChanged;
 
         public object? Header
@@ -129,6 +132,12 @@ namespace TreeDataGrid.Controls.A
             set => SetValue(CellThemeProperty, value);
         }
 
+        public string? SortMemberPath
+        {
+            get => GetValue(SortMemberPathProperty);
+            set => SetValue(SortMemberPathProperty, value);
+        }
+
         internal abstract IColumn<object> CreateUntypedColumn();
 
         internal virtual void InitializeFromSample(object? sampleModel, Type? modelType)
@@ -161,6 +170,8 @@ namespace TreeDataGrid.Controls.A
                 columnBase.CellClasses = CellClasses;
             if (changedProperty is null || changedProperty == CellThemeProperty)
                 columnBase.CellTheme = CellTheme;
+            if (changedProperty is null || changedProperty == SortMemberPathProperty)
+                columnBase.SortMemberPath = SortMemberPath;
             if (changedProperty is null || changedProperty == IsVisibleProperty)
                 columnBase.IsVisible = IsVisible;
         }
@@ -181,6 +192,7 @@ namespace TreeDataGrid.Controls.A
                 change.Property == HeaderTemplateProperty ||
                 change.Property == CellClassesProperty ||
                 change.Property == CellThemeProperty ||
+                change.Property == SortMemberPathProperty ||
                 change.Property == AutomationProperties.AutomationIdProperty)
             {
                 RaiseMetadataChanged(change);
@@ -205,6 +217,7 @@ namespace TreeDataGrid.Controls.A
             options.AutomationId = AutomationProperties.GetAutomationId(this);
             options.CellClasses = CellClasses;
             options.CellTheme = CellTheme;
+            options.SortMemberPath = SortMemberPath;
         }
 
         protected ColumnOptions<object> CreateCommonOptions()
@@ -252,7 +265,7 @@ namespace TreeDataGrid.Controls.A
             };
             PopulateCommonOptions(options);
 
-            var column = new ReflectionTextColumn(Header, getter, setter, accessor.Links, Width, options)
+            var column = new ReflectionTextColumn(Header, getter, setter, accessor.Links, Width, options, accessor.PropertyPath)
             {
                 IsVisible = IsVisible,
             };
@@ -293,7 +306,7 @@ namespace TreeDataGrid.Controls.A
             var options = new CheckBoxColumnOptions<object>();
             PopulateCommonOptions(options);
 
-            var column = new ReflectionCheckBoxColumn(Header, getter, setter, accessor.Links, Width, options, _isThreeState)
+            var column = new ReflectionCheckBoxColumn(Header, getter, setter, accessor.Links, Width, options, _isThreeState, accessor.PropertyPath)
             {
                 IsVisible = IsVisible,
             };
@@ -497,6 +510,8 @@ namespace TreeDataGrid.Controls.A
                 innerBase.CellClasses = CellClasses;
             if ((changedProperty is null || changedProperty == CellThemeProperty) && IsSet(CellThemeProperty))
                 innerBase.CellTheme = CellTheme;
+            if ((changedProperty is null || changedProperty == SortMemberPathProperty) && IsSet(SortMemberPathProperty))
+                innerBase.SortMemberPath = SortMemberPath;
             if ((changedProperty is null || changedProperty == IsVisibleProperty) && IsSet(IsVisibleProperty))
                 innerBase.IsVisible = IsVisible;
         }

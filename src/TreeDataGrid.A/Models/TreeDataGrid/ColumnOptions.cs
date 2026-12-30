@@ -109,5 +109,11 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// Gets or sets an optional control theme applied to cells in this column.
         /// </summary>
         public ControlTheme? CellTheme { get; set; }
+
+        /// <summary>
+        /// Gets or sets an optional property path (supporting dotted nested paths) used for sorting
+        /// when no explicit <see cref="CompareAscending"/> or <see cref="CompareDescending"/> delegate is configured.
+        /// </summary>
+        public string? SortMemberPath { get; set; }
     }
 }

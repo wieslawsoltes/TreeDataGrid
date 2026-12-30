@@ -54,6 +54,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         public string? AutomationId => _inner.AutomationId;
         public string? CellClasses => _inner.CellClasses;
         public ControlTheme? CellTheme => _inner.CellTheme;
+        public string? SortMemberPath => _inner.SortMemberPath;
 
         public ListSortDirection? SortDirection
         {
@@ -161,7 +162,8 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
                 e.PropertyName == nameof(HeaderTemplate) ||
                 e.PropertyName == nameof(AutomationId) ||
                 e.PropertyName == nameof(CellClasses) ||
-                e.PropertyName == nameof(CellTheme))
+                e.PropertyName == nameof(CellTheme) ||
+                e.PropertyName == nameof(SortMemberPath))
             {
                 RaisePropertyChanged(e);
             }

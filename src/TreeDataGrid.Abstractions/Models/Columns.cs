@@ -11,6 +11,7 @@ namespace TreeDataGrid.Abstractions.Models
         GridLength Width { get; set; }
         bool IsVisible { get; set; }
         string? PresentationKey { get; set; }
+        string? SortMemberPath { get => null; set { } }
         ListSortDirection? SortDirection { get; set; }
         object? Tag { get; set; }
     }
@@ -32,6 +33,7 @@ namespace TreeDataGrid.Abstractions.Models
         public GridLength? MaxWidth { get; set; }
         public Comparison<TModel?>? CompareAscending { get; set; }
         public Comparison<TModel?>? CompareDescending { get; set; }
+        public string? SortMemberPath { get; set; }
     }
     public class ColumnList<TModel> : NotifyingListBase<IColumn<TModel>>
     {
@@ -129,6 +131,20 @@ namespace TreeDataGrid.Abstractions.Models
             }
         }
         public string? PresentationKey { get => _presentationKey; set => RaiseAndSetIfChanged(ref _presentationKey, value); }
+        public virtual string? SortMemberPath
+        {
+            get => Options.SortMemberPath;
+            set
+            {
+                if (!string.Equals(Options.SortMemberPath, value, StringComparison.Ordinal))
+                {
+                    Options.SortMemberPath = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+        internal bool HasCustomComparison => Options.CompareAscending is not null || Options.CompareDescending is not null;
+        internal bool CanUserSort => Options.CanUserSortColumn != false;
         public ListSortDirection? SortDirection { get => _sortDirection; set => RaiseAndSetIfChanged(ref _sortDirection, value); }
         public object? Tag { get; set; }
         public abstract Comparison<TModel?>? GetComparison(ListSortDirection direction);
@@ -136,15 +152,62 @@ namespace TreeDataGrid.Abstractions.Models
     }
     public class ValueColumn<TModel, TValue> : ColumnBase<TModel>
     {
+        private readonly string? _inferredSortMemberPath;
         private Func<TModel, TValue>? _getter;
         public ValueColumn(object? header, Expression<Func<TModel, TValue>> getter,
             Action<TModel, TValue>? setter = null, GridLength? width = null,
             ColumnOptions<TModel>? options = null, string? id = null) : base(header, width, options, id)
-        { GetterExpression = getter ?? throw new ArgumentNullException(nameof(getter)); Setter = setter; }
+        {
+            GetterExpression = getter ?? throw new ArgumentNullException(nameof(getter));
+            Setter = setter;
+            _inferredSortMemberPath = TryExtractPropertyPath(getter);
+        }
         private ValueColumn(object? header, Func<TModel, TValue> getter, string? propertyName,
             Action<TModel, TValue>? setter, GridLength? width, ColumnOptions<TModel>? options, string? id)
             : base(header, width, options, id)
-        { _getter = getter ?? throw new ArgumentNullException(nameof(getter)); PropertyName = propertyName; Setter = setter; }
+        {
+            _getter = getter ?? throw new ArgumentNullException(nameof(getter));
+            PropertyName = propertyName;
+            Setter = setter;
+            _inferredSortMemberPath = string.IsNullOrWhiteSpace(propertyName) ? null : propertyName;
+        }
+
+        public override string? SortMemberPath
+        {
+            get => Options.SortMemberPath ?? _inferredSortMemberPath;
+            set => base.SortMemberPath = value;
+        }
+
+        private static string? TryExtractPropertyPath(LambdaExpression expression)
+        {
+            var current = expression.Body;
+            while (current is UnaryExpression unary &&
+                (unary.NodeType == ExpressionType.Convert || unary.NodeType == ExpressionType.ConvertChecked))
+            {
+                current = unary.Operand;
+            }
+
+            if (current is not MemberExpression)
+                return null;
+
+            var parts = new List<string>();
+            while (current is MemberExpression m)
+            {
+                parts.Add(m.Member.Name);
+                current = m.Expression;
+                while (current is UnaryExpression u &&
+                    (u.NodeType == ExpressionType.Convert || u.NodeType == ExpressionType.ConvertChecked))
+                {
+                    current = u.Operand;
+                }
+            }
+
+            if (current != expression.Parameters[0] || parts.Count == 0)
+                return null;
+
+            parts.Reverse();
+            return string.Join(".", parts);
+        }
 
         /// <summary>Uses an existing accessor without building or compiling an expression.
         /// Default view bindings observe changes on the row model; custom views may use PropertyName.</summary>
@@ -171,6 +234,8 @@ namespace TreeDataGrid.Abstractions.Models
             var custom = direction == ListSortDirection.Ascending ? Options.CompareAscending : Options.CompareDescending;
             if (custom is not null)
                 return custom;
+            if (!string.IsNullOrWhiteSpace(Options.SortMemberPath))
+                return Utils.PropertyPathComparer.Create<TModel>(Options.SortMemberPath!, direction);
             return (x, y) => direction == ListSortDirection.Ascending ? Compare(x, y) : Compare(y, x);
         }
         private int Compare(TModel? x, TModel? y)
@@ -210,9 +275,17 @@ namespace TreeDataGrid.Abstractions.Models
         public TemplateColumn(object? header, string presentationKey, GridLength? width = null,
             ColumnOptions<TModel>? options = null, string? id = null) : base(header, x => x, null, width, options, id)
         { PresentationKey = presentationKey ?? throw new ArgumentNullException(nameof(presentationKey)); }
-        public override Comparison<TModel?>? GetComparison(ListSortDirection direction) =>
-            Options.CanUserSortColumn == false ? null :
-            direction == ListSortDirection.Ascending ? Options.CompareAscending : Options.CompareDescending;
+        public override Comparison<TModel?>? GetComparison(ListSortDirection direction)
+        {
+            if (Options.CanUserSortColumn == false)
+                return null;
+            var custom = direction == ListSortDirection.Ascending ? Options.CompareAscending : Options.CompareDescending;
+            if (custom is not null)
+                return custom;
+            if (!string.IsNullOrWhiteSpace(Options.SortMemberPath))
+                return Utils.PropertyPathComparer.Create<TModel>(Options.SortMemberPath!, direction);
+            return null;
+        }
     }
     public class HierarchicalExpanderColumn<TModel> : IExpanderColumn<TModel>, IModelExpansionObserver<TModel>
     {
@@ -250,6 +323,7 @@ namespace TreeDataGrid.Abstractions.Models
         public GridLength Width { get => Inner.Width; set => Inner.Width = value; }
         public bool IsVisible { get => Inner.IsVisible; set => Inner.IsVisible = value; }
         public string? PresentationKey { get => Inner.PresentationKey; set => Inner.PresentationKey = value; }
+        public string? SortMemberPath { get => Inner.SortMemberPath; set => Inner.SortMemberPath = value; }
         public ListSortDirection? SortDirection { get => Inner.SortDirection; set => Inner.SortDirection = value; }
         public object? Tag { get => Inner.Tag; set => Inner.Tag = value; }
         public event PropertyChangedEventHandler? PropertyChanged { add => Inner.PropertyChanged += value; remove => Inner.PropertyChanged -= value; }

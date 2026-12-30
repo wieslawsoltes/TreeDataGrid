@@ -9,6 +9,7 @@ using Avalonia.Input;
 using TreeDataGrid.Controls.A.Models;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Selection;
+using TreeDataGrid.Controls.A.Utils;
 
 namespace TreeDataGrid.Controls.A
 {
@@ -33,6 +34,7 @@ namespace TreeDataGrid.Controls.A
         private bool _isSelectionSet;
         private Func<TModel, bool>? _filter;
         private FilteredExpanderColumn<TModel>? _filteredExpanderColumn;
+        private readonly HashSet<IColumn<TModel>> _trackedColumns = new(ReferenceEqualityComparer.Instance);
 
         public HierarchicalTreeDataGridSource(TModel item)
             : this(new[] { item })
@@ -101,6 +103,10 @@ namespace TreeDataGrid.Controls.A
 
         public void Dispose()
         {
+            Columns.CollectionChanged -= OnColumnsCollectionChanged;
+            foreach (var column in _trackedColumns)
+                column.PropertyChanged -= OnColumnPropertyChanged;
+            _trackedColumns.Clear();
             _rows?.Dispose();
             GC.SuppressFinalize(this);
         }
@@ -240,12 +246,40 @@ namespace TreeDataGrid.Controls.A
         {
             if (column is IColumn<TModel> columnBase &&
                 Columns.Contains(columnBase) &&
-                columnBase.GetComparison(direction) is Comparison<TModel> comparison)
+                LegacyMultiColumnSortHelper.TryBuildCompositeComparison(
+                    Columns,
+                    new[] { new TreeDataGridSortDescription(columnBase, direction) },
+                    out var comparison,
+                    out var directions) &&
+                comparison is not null)
             {
-                Sort(comparison);
+                Sort((x, y) => comparison(x, y));
+                LegacyMultiColumnSortHelper.ApplyDirections(Columns, directions);
                 Sorted?.Invoke();
-                foreach (var c in Columns)
-                    c.SortDirection = c == column ? (ListSortDirection?)direction : null;
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool SortBy(IReadOnlyList<TreeDataGridSortDescription> descriptions)
+        {
+            if (descriptions is null || descriptions.Count == 0)
+            {
+                ClearSort();
+                return true;
+            }
+
+            if (LegacyMultiColumnSortHelper.TryBuildCompositeComparison(
+                Columns,
+                descriptions,
+                out var comparison,
+                out var directions) &&
+                comparison is not null)
+            {
+                Sort((x, y) => comparison(x, y));
+                LegacyMultiColumnSortHelper.ApplyDirections(Columns, directions);
+                Sorted?.Invoke();
                 return true;
             }
 
@@ -384,14 +418,18 @@ namespace TreeDataGrid.Controls.A
             {
                 case NotifyCollectionChangedAction.Add:
                     HandleAdd(e.NewItems);
+                    TrackColumns(e.NewItems);
                     break;
 
                 case NotifyCollectionChangedAction.Remove:
                     HandleRemoveReplaceOrMove(e.OldItems, "removed");
+                    UntrackColumns(e.OldItems);
                     break;
 
                 case NotifyCollectionChangedAction.Replace:
                     HandleRemoveReplaceOrMove(e.NewItems, "replaced");
+                    UntrackColumns(e.OldItems);
+                    TrackColumns(e.NewItems);
                     break;
 
                 case NotifyCollectionChangedAction.Move:
@@ -403,10 +441,56 @@ namespace TreeDataGrid.Controls.A
                     {
                         throw new InvalidOperationException("The expander column cannot be removed by a reset.");
                     }
+                    foreach (var column in _trackedColumns)
+                        column.PropertyChanged -= OnColumnPropertyChanged;
+                    _trackedColumns.Clear();
+                    foreach (var column in Columns)
+                        TrackColumn(column);
                     break;
 
                 default:
                     throw new ArgumentOutOfRangeException();
+            }
+        }
+
+        private void TrackColumns(IList? items)
+        {
+            if (items is null)
+                return;
+            foreach (var item in items)
+            {
+                if (item is IColumn<TModel> col)
+                    TrackColumn(col);
+            }
+        }
+
+        private void TrackColumn(IColumn<TModel> column)
+        {
+            if (_trackedColumns.Add(column))
+                column.PropertyChanged += OnColumnPropertyChanged;
+            if (IsSorted && column.IsVisible)
+                LegacyMultiColumnSortHelper.SyncSharedPathForColumn(Columns, column);
+        }
+
+        private void UntrackColumns(IList? items)
+        {
+            if (items is null)
+                return;
+            foreach (var item in items)
+            {
+                if (item is IColumn<TModel> col && _trackedColumns.Remove(col))
+                    col.PropertyChanged -= OnColumnPropertyChanged;
+            }
+        }
+
+        private void OnColumnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(IColumn.IsVisible) &&
+                IsSorted &&
+                sender is IColumn<TModel> col &&
+                col.IsVisible)
+            {
+                LegacyMultiColumnSortHelper.SyncSharedPathForColumn(Columns, col);
             }
         }
 

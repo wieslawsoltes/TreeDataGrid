@@ -15,8 +15,9 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             Func<object, object>[] links,
             GridLength width,
             CheckBoxColumnOptions<object> options,
-            bool isThreeState)
-            : base(header, getter, CreateBinding(getter, setter, links), width, options)
+            bool isThreeState,
+            string? inferredSortMemberPath = null)
+            : base(header, getter, CreateBinding(getter, setter, links), width, options, inferredSortMemberPath)
         {
             _isThreeState = isThreeState;
         }

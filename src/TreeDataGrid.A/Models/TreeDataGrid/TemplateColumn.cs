@@ -114,12 +114,22 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
 
         public override Comparison<TModel?>? GetComparison(ListSortDirection direction)
         {
-            return direction switch
+            if (Options.CanUserSortColumn == false)
+                return null;
+
+            var custom = direction switch
             {
                 ListSortDirection.Ascending => Options.CompareAscending,
                 ListSortDirection.Descending => Options.CompareDescending,
                 _ => null,
             };
+            if (custom is not null)
+                return custom;
+
+            if (!string.IsNullOrWhiteSpace(Options.SortMemberPath))
+                return global::TreeDataGrid.Abstractions.Utils.PropertyPathComparer.Create<TModel>(Options.SortMemberPath!, direction);
+
+            return null;
         }
 
         string? ITextSearchableColumn<TModel>.SelectValue(TModel model) => Options.TextSearchValueSelector?.Invoke(model);
