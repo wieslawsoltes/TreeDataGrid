@@ -7,7 +7,9 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Metadata;
+using Avalonia.Threading;
 using TreeDataGrid.Controls.A.Models.TreeDataGrid;
 using TreeDataGrid.Controls.A.Selection;
 using TreeDataGrid.Controls.A.Utils;
@@ -24,12 +26,25 @@ namespace TreeDataGrid.Controls.A
                 nameof(SelectionMode),
                 TreeDataGridSelectionMode.Row);
 
+        public static readonly StyledProperty<object?> SelectedItemProperty =
+            AvaloniaProperty.Register<TreeDataGrid, object?>(
+                nameof(SelectedItem),
+                defaultBindingMode: BindingMode.TwoWay);
+
+        public static readonly StyledProperty<IList?> SelectedItemsProperty =
+            AvaloniaProperty.Register<TreeDataGrid, IList?>(
+                nameof(SelectedItems),
+                defaultBindingMode: BindingMode.TwoWay);
+
         private ITreeDataGridSource? _explicitSource;
         private ITreeDataGridSource? _generatedSource;
         private ITreeSelectionModel? _rowSelectionModel;
         private ITreeDataGridCellSelectionModel? _cellSelectionModel;
+        private INotifyCollectionChanged? _subscribedSelectedItems;
         private bool _updatingSelectionMode;
         private bool _selectionModelEventsSubscribed;
+        private bool _syncingSelection;
+        private bool _deferredSelectedItemsSyncPending;
         private readonly List<TreeDataGridColumn> _trackedColumnDefinitions = new();
         private readonly Dictionary<TreeDataGridColumn, IColumn<object>> _generatedColumnMap = new();
         private readonly Dictionary<IColumn<object>, TreeDataGridColumn> _reverseGeneratedColumnMap = new();
@@ -54,6 +69,18 @@ namespace TreeDataGrid.Controls.A
         {
             get => GetValue(SelectionModeProperty);
             set => SetValue(SelectionModeProperty, value);
+        }
+
+        public object? SelectedItem
+        {
+            get => GetValue(SelectedItemProperty);
+            set => SetValue(SelectedItemProperty, value);
+        }
+
+        public IList? SelectedItems
+        {
+            get => GetValue(SelectedItemsProperty);
+            set => SetValue(SelectedItemsProperty, value);
         }
 
         public event EventHandler<TreeDataGridSelectionChangedEventArgs>? SelectionChanged;
@@ -469,7 +496,265 @@ namespace TreeDataGrid.Controls.A
 
         private void OnNativeSelectionChanged(object? sender, TreeDataGridSelectionChangedEventArgs e)
         {
+            SyncSelectionFromPresentation();
             if (_isAttachedToVisualTree) SelectionChanged?.Invoke(this, e);
+        }
+
+        private void OnSelectionSourceReset(object? sender, EventArgs e)
+        {
+            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection)
+                return;
+
+            if (_presentation.PreservesSelectionOnSourceReset)
+            {
+                SyncSelectionFromPresentation();
+                return;
+            }
+
+            if (IsSet(SelectedItemsProperty) && SelectedItems is { Count: > 0 })
+            {
+                ApplySelectedItemsToPresentation();
+            }
+            else if (IsSet(SelectedItemProperty) && SelectedItem is not null)
+            {
+                ApplySelectedItemToPresentation();
+            }
+            else
+            {
+                SyncSelectionFromPresentation();
+            }
+        }
+
+        private void OnSelectedItemPropertyChanged()
+        {
+            if (_syncingSelection)
+                return;
+
+            ApplySelectedItemToPresentation();
+        }
+
+        private void OnSelectedItemsPropertyChanged(IList? oldValue, IList? newValue)
+        {
+            UnsubscribeSelectedItemsCollection();
+            SubscribeSelectedItemsCollection();
+
+            if (_syncingSelection)
+                return;
+
+            if (oldValue is null &&
+                newValue is { Count: 0 } &&
+                (_presentation?.SelectedItems is { Count: > 0 } ||
+                 (IsSet(SelectedItemProperty) && SelectedItem is not null)))
+            {
+                SyncSelectionFromPresentation();
+                return;
+            }
+
+            ApplySelectedItemsToPresentation();
+        }
+
+        private void SubscribeSelectedItemsCollection()
+        {
+            if (!_isAttachedToVisualTree || _subscribedSelectedItems is not null)
+                return;
+
+            if (SelectedItems is INotifyCollectionChanged incc)
+            {
+                incc.CollectionChanged += OnSelectedItemsCollectionChanged;
+                _subscribedSelectedItems = incc;
+            }
+        }
+
+        private void UnsubscribeSelectedItemsCollection()
+        {
+            if (_subscribedSelectedItems is null)
+                return;
+
+            _subscribedSelectedItems.CollectionChanged -= OnSelectedItemsCollectionChanged;
+            _subscribedSelectedItems = null;
+        }
+
+        private void OnSelectedItemsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (_syncingSelection)
+                return;
+
+            ApplySelectedItemsToPresentation(deferListWriteback: true);
+        }
+
+        private void ReconcileSelectionOnPresentationChanged()
+        {
+            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection)
+                return;
+
+            if (IsSet(SelectedItemsProperty) && SelectedItems is { Count: > 0 })
+            {
+                ApplySelectedItemsToPresentation();
+            }
+            else if (IsSet(SelectedItemProperty) && SelectedItem is not null)
+            {
+                ApplySelectedItemToPresentation();
+            }
+            else if (_presentation.SelectedItems is { Count: > 0 } ||
+                IsSet(SelectedItemProperty) ||
+                IsSet(SelectedItemsProperty))
+            {
+                SyncSelectionFromPresentation();
+            }
+        }
+
+        private void ApplySelectedItemToPresentation()
+        {
+            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection)
+                return;
+
+            _syncingSelection = true;
+            try
+            {
+                var target = SelectedItem;
+                if (target is null)
+                {
+                    _presentation.ClearSelection();
+                    SyncSelectedItemsListFromPresentationCore();
+                    return;
+                }
+
+                var index = _presentation.FindModelIndex(target);
+                if (index != default)
+                {
+                    _presentation.Select(index, replace: true);
+                    SyncSelectedItemsListFromPresentationCore();
+                }
+                else
+                {
+                    _presentation.ClearSelection();
+                    SetCurrentValue(SelectedItemProperty, null);
+                    SyncSelectedItemsListFromPresentationCore();
+                }
+            }
+            finally
+            {
+                _syncingSelection = false;
+            }
+        }
+
+        private void ApplySelectedItemsToPresentation(bool deferListWriteback = false)
+        {
+            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection)
+                return;
+
+            _syncingSelection = true;
+            try
+            {
+                var requested = SelectedItems;
+                if (requested is null || requested.Count == 0)
+                {
+                    _presentation.ClearSelection();
+                    SetCurrentValue(SelectedItemProperty, null);
+                    return;
+                }
+
+                var indexes = new List<IndexPath>(requested.Count);
+                var seen = new HashSet<IndexPath>();
+                for (var i = 0; i < requested.Count; ++i)
+                {
+                    var item = requested[i];
+                    if (item is null)
+                        continue;
+
+                    var index = _presentation.FindModelIndex(item);
+                    if (index != default && seen.Add(index))
+                        indexes.Add(index);
+                }
+
+                _presentation.SelectBatch(indexes);
+                SyncSelectedItemFromPresentationCore();
+                if (deferListWriteback)
+                    ScheduleDeferredSelectedItemsSync();
+                else
+                    SyncSelectedItemsListFromPresentationCore();
+            }
+            finally
+            {
+                _syncingSelection = false;
+            }
+        }
+
+        private void ScheduleDeferredSelectedItemsSync()
+        {
+            if (_deferredSelectedItemsSyncPending)
+                return;
+
+            _deferredSelectedItemsSyncPending = true;
+            Dispatcher.UIThread.Post(() =>
+            {
+                _deferredSelectedItemsSyncPending = false;
+                SyncSelectionFromPresentation();
+            }, DispatcherPriority.Send);
+        }
+
+        private void SyncSelectionFromPresentation()
+        {
+            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection)
+                return;
+
+            _syncingSelection = true;
+            try
+            {
+                SyncSelectedItemFromPresentationCore();
+                SyncSelectedItemsListFromPresentationCore();
+            }
+            finally
+            {
+                _syncingSelection = false;
+            }
+        }
+
+        private void SyncSelectedItemFromPresentationCore()
+        {
+            var actual = _presentation?.SelectedItem;
+            if (!Equals(SelectedItem, actual))
+                SetCurrentValue(SelectedItemProperty, actual);
+        }
+
+        private void SyncSelectedItemsListFromPresentationCore()
+        {
+            var target = SelectedItems;
+            if (target is null || _presentation is null)
+                return;
+
+            var actual = _presentation.SelectedItems;
+            var actualCount = actual?.Count ?? 0;
+
+            if (target.Count == actualCount)
+            {
+                var equal = true;
+                for (var i = 0; i < actualCount; ++i)
+                {
+                    if (!Equals(target[i], actual![i]))
+                    {
+                        equal = false;
+                        break;
+                    }
+                }
+
+                if (equal)
+                    return;
+            }
+
+            if (!target.IsReadOnly && !target.IsFixedSize)
+            {
+                target.Clear();
+                for (var i = 0; i < actualCount; ++i)
+                    target.Add(actual![i]);
+            }
+            else
+            {
+                var replacement = new List<object?>(actualCount);
+                for (var i = 0; i < actualCount; ++i)
+                    replacement.Add(actual![i]);
+                SetCurrentValue(SelectedItemsProperty, replacement);
+            }
         }
 
         private void ApplySelectionMode(ITreeDataGridSource? source)
@@ -490,6 +775,8 @@ namespace TreeDataGrid.Controls.A
                         source.Selection = CreateCellSelectionModel(source);
 
                     SetSingleSelect(source.Selection, singleSelect);
+                    if (ReferenceEquals(source, _generatedSource) && source.Selection is ITreeSelectionModel generatedSelection)
+                        generatedSelection.PreserveSelectionOnSourceReset = true;
                 }
                 else
                 {
@@ -497,6 +784,8 @@ namespace TreeDataGrid.Controls.A
                         source.Selection = CreateRowSelectionModel(source);
 
                     SetSingleSelect(source.Selection, singleSelect);
+                    if (ReferenceEquals(source, _generatedSource) && source.Selection is ITreeSelectionModel generatedSelection)
+                        generatedSelection.PreserveSelectionOnSourceReset = true;
                 }
             }
             finally
@@ -536,7 +825,10 @@ namespace TreeDataGrid.Controls.A
                 return;
 
             if (_rowSelectionModel is not null)
+            {
                 _rowSelectionModel.SelectionChanged += OnRowSelectionChanged;
+                _rowSelectionModel.SourceReset += OnSelectionSourceReset;
+            }
 
             if (_cellSelectionModel is not null)
                 _cellSelectionModel.SelectionChanged += OnCellSelectionChanged;
@@ -550,7 +842,10 @@ namespace TreeDataGrid.Controls.A
                 return;
 
             if (_rowSelectionModel is not null)
+            {
                 _rowSelectionModel.SelectionChanged -= OnRowSelectionChanged;
+                _rowSelectionModel.SourceReset -= OnSelectionSourceReset;
+            }
 
             if (_cellSelectionModel is not null)
                 _cellSelectionModel.SelectionChanged -= OnCellSelectionChanged;
@@ -560,6 +855,7 @@ namespace TreeDataGrid.Controls.A
 
         private void OnRowSelectionChanged(object? sender, TreeDataGridSelectionChangedEventArgs e)
         {
+            SyncSelectionFromPresentation();
             SelectionChanged?.Invoke(this, e);
         }
 

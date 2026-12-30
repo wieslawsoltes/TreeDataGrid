@@ -21,14 +21,20 @@ namespace TreeDataGrid.Controls.A.Selection
         {
             _source = source;
             _interaction = new(source, this);
-            SelectionChanged += (s, e) =>
-            {
-                if (!IsSourceCollectionChanging)
-                    _viewSelectionChanged?.Invoke(this, e);
-                else
-                    _raiseViewSelectionChanged = true;
-            };
+            SelectionChanged += (s, e) => NotifyViewSelectionChanged(e);
+            IndexesChanged += (s, e) => NotifyViewSelectionChanged(e);
+            SourceReset += (s, e) => NotifyViewSelectionChanged(e);
         }
+
+        private void NotifyViewSelectionChanged(EventArgs e)
+        {
+            if (!IsSourceCollectionChanging)
+                _viewSelectionChanged?.Invoke(this, e);
+            else
+                _raiseViewSelectionChanged = true;
+        }
+
+        internal override void OnSelectionReconciled() => NotifyViewSelectionChanged(EventArgs.Empty);
 
         event EventHandler? ITreeDataGridSelectionInteraction.SelectionChanged
         {

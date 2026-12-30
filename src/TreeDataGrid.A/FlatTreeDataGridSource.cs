@@ -272,6 +272,27 @@ namespace TreeDataGrid.Controls.A
             return Enumerable.Empty<object>();
         }
 
+        public IndexPath FindModelIndex(object? model)
+        {
+            if (model is null)
+                return default;
+
+            var count = _itemsView.Count;
+            for (var i = 0; i < count; ++i)
+            {
+                if (ReferenceEquals(_itemsView[i], model))
+                    return new IndexPath(i);
+            }
+
+            for (var i = 0; i < count; ++i)
+            {
+                if (Equals(_itemsView[i], model))
+                    return new IndexPath(i);
+            }
+
+            return default;
+        }
+
         private AnonymousSortableRows<TModel> CreateRows()
         {
             return new AnonymousSortableRows<TModel>(_itemsView, _comparer);

@@ -244,6 +244,67 @@ namespace TreeDataGrid.Controls.A
             return GetModelChildren((TModel)model);
         }
 
+        public IndexPath FindModelIndex(object? model)
+        {
+            if (model is null)
+                return default;
+
+            if (_rows is not null)
+            {
+                var visibleRowIndex = ((ITreeDataGridRows)_rows).FindRowIndex(model);
+                if (visibleRowIndex >= 0)
+                    return _rows.RowIndexToModelIndex(visibleRowIndex);
+            }
+
+            if (TryFindModelPath(_itemsView, model, useReferenceEquality: true, out var refPath))
+                return refPath;
+
+            if (TryFindModelPath(_itemsView, model, useReferenceEquality: false, out var eqPath))
+                return eqPath;
+
+            return default;
+        }
+
+        private bool TryFindModelPath(
+            IEnumerable<TModel> roots,
+            object target,
+            bool useReferenceEquality,
+            out IndexPath result)
+        {
+            var visited = new HashSet<TModel>(ReferenceEqualityComparer.Instance);
+            return Search(roots, default, target, useReferenceEquality, visited, out result);
+
+            bool Search(
+                IEnumerable<TModel> level,
+                IndexPath parentPath,
+                object item,
+                bool byRef,
+                HashSet<TModel> seen,
+                out IndexPath found)
+            {
+                var index = 0;
+                foreach (var current in level)
+                {
+                    var path = parentPath.Append(index++);
+                    if (byRef ? ReferenceEquals(current, item) : Equals(current, item))
+                    {
+                        found = path;
+                        return true;
+                    }
+
+                    if (current is not null && _expanderColumn is not null && seen.Add(current))
+                    {
+                        var children = GetModelChildren(current);
+                        if (children is not null && Search(children, path, item, byRef, seen, out found))
+                            return true;
+                    }
+                }
+
+                found = default;
+                return false;
+            }
+        }
+
         public bool SortBy(IColumn? column, ListSortDirection direction)
         {
             if (column is IColumn<TModel> columnBase &&

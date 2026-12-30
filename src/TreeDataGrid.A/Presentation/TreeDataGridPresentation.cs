@@ -23,7 +23,24 @@ namespace TreeDataGrid.Controls.A.Presentation
         public abstract bool IsSorted { get; }
         public abstract ITreeDataGridSelectionInteraction? SelectionInteraction { get; }
         public abstract IReadOnlyList<object?>? SelectedItems { get; }
+        public virtual object? SelectedItem => SelectedItems is { Count: > 0 } items ? items[0] : null;
         public abstract IReadOnlyList<IndexPath>? SelectedIndexes { get; }
+        internal virtual bool HasRowSelection => false;
+        internal virtual bool PreservesSelectionOnSourceReset => false;
+        public virtual IndexPath FindModelIndex(object? model)
+        {
+            if (model is null)
+                return default;
+            var rowIndex = Rows.FindRowIndex(model);
+            return rowIndex >= 0 ? Rows.RowIndexToModelIndex(rowIndex) : default;
+        }
+        public virtual void ClearSelection() { }
+        public virtual void SelectBatch(IReadOnlyList<IndexPath> indexes)
+        {
+            ClearSelection();
+            for (var i = 0; i < indexes.Count; ++i)
+                Select(indexes[i], replace: i == 0);
+        }
         public abstract event PropertyChangedEventHandler? PropertyChanged;
         public abstract event Action? Sorted;
         public abstract bool SortBy(IColumn column, ListSortDirection direction);
@@ -37,7 +54,9 @@ namespace TreeDataGrid.Controls.A.Presentation
         internal virtual void Suspend() { }
         internal virtual void Resume() { }
         internal event EventHandler<TreeDataGridSelectionChangedEventArgs>? NativeSelectionChanged;
+        internal event EventHandler? NativeSourceReset;
         internal virtual void ApplySelectionMode(TreeDataGridSelectionMode mode) { }
+        protected void RaiseNativeSourceReset() => NativeSourceReset?.Invoke(this, EventArgs.Empty);
         protected void RaiseNativeSelectionChanged(Core.Selection.TreeSelectionModelSelectionChangedEventArgs e) =>
             NativeSelectionChanged?.Invoke(this, new TreeDataGridSelectionChangedEventArgs(
                 Adapters.CoreConversions.ToAvalonia(e.DeselectedIndexes),

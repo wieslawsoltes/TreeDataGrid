@@ -25,7 +25,34 @@ namespace TreeDataGrid.Controls.A.Adapters
         public override bool IsSorted => Source.IsSorted;
         public override ITreeDataGridSelectionInteraction? SelectionInteraction => Source.Selection as ITreeDataGridSelectionInteraction;
         public override IReadOnlyList<object?>? SelectedItems => (Source.Selection as ITreeDataGridRowSelectionModel)?.SelectedItems;
+        public override object? SelectedItem => RowSelection?.SelectedItem;
         public override IReadOnlyList<IndexPath>? SelectedIndexes => (Source.Selection as ITreeDataGridRowSelectionModel)?.SelectedIndexes;
+        internal override bool HasRowSelection => RowSelection is not null;
+        internal override bool PreservesSelectionOnSourceReset =>
+            RowSelection is IPreserveSelectionOnSourceReset { PreserveSelectionOnSourceReset: true };
+        public override IndexPath FindModelIndex(object? model) => Source.FindModelIndex(model);
+        public override void ClearSelection() => RowSelection?.Clear();
+        public override void SelectBatch(IReadOnlyList<IndexPath> indexes)
+        {
+            if (RowSelection is not { } selection)
+                return;
+            if (indexes is null || indexes.Count == 0)
+            {
+                selection.Clear();
+                return;
+            }
+            selection.BeginBatchUpdate();
+            try
+            {
+                selection.Clear();
+                for (var i = 0; i < indexes.Count; ++i)
+                    selection.Select(indexes[i]);
+            }
+            finally
+            {
+                selection.EndBatchUpdate();
+            }
+        }
         public override event PropertyChangedEventHandler? PropertyChanged { add => Source.PropertyChanged += value; remove => Source.PropertyChanged -= value; }
         public override event Action? Sorted { add => Source.Sorted += value; remove => Source.Sorted -= value; }
         public override bool SortBy(IColumn column, ListSortDirection direction) => Source.SortBy(column, direction);
