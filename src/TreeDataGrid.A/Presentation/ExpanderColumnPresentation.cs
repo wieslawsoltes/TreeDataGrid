@@ -42,6 +42,7 @@ namespace TreeDataGrid.Controls.A.Presentation
         public bool RequiresUnconstrainedWidthMeasurement => _inner is not IColumnMeasurementOptions options || options.RequiresUnconstrainedWidthMeasurement;
         public double CellMeasured(double width, int rowIndex) => Layout.CellMeasured(width, rowIndex);
         public bool CommitActualWidth() => Layout.CommitActualWidth();
+        public bool CommitActualWidth(double widthOverride) => Layout.CommitActualWidth(widthOverride);
         public void CalculateStarWidth(double availableWidth, double totalStars) => Layout.CalculateStarWidth(availableWidth, totalStars);
         public void SetWidth(GridLength width) => Layout.SetWidth(width);
         public void Dispose()

@@ -36,6 +36,7 @@ namespace TreeDataGrid.Controls.A
                 nameof(SelectedItems),
                 defaultBindingMode: BindingMode.TwoWay);
 
+        private static readonly IReadOnlyList<object> s_emptyPlaceholderItems = Array.Empty<object>();
         private ITreeDataGridSource? _explicitSource;
         private ITreeDataGridSource? _generatedSource;
         private ITreeSelectionModel? _rowSelectionModel;
@@ -45,6 +46,7 @@ namespace TreeDataGrid.Controls.A
         private bool _selectionModelEventsSubscribed;
         private bool _syncingSelection;
         private bool _deferredSelectedItemsSyncPending;
+        private bool _isUsingPlaceholderItems;
         private readonly List<TreeDataGridColumn> _trackedColumnDefinitions = new();
         private readonly Dictionary<TreeDataGridColumn, IColumn<object>> _generatedColumnMap = new();
         private readonly Dictionary<IColumn<object>, TreeDataGridColumn> _reverseGeneratedColumnMap = new();
@@ -195,6 +197,12 @@ namespace TreeDataGrid.Controls.A
                 var newWidth = GetEffectiveDefinitionWidth(definition);
                 _lastConfiguredWidths[definition] = newWidth;
                 _userResizedWidths.Remove(definition);
+                if (GetGeneratedColumnList(_generatedSource) is { } cols && cols is IColumnFittingPolicy fittingPolicy)
+                {
+                    var idx = cols.IndexOf(liveColumn);
+                    if (idx >= 0)
+                        fittingPolicy.ClearUserResized(idx);
+                }
                 ApplyLiveColumnWidth(liveColumn, newWidth);
                 return;
             }
@@ -396,8 +404,10 @@ namespace TreeDataGrid.Controls.A
             var previousGenerated = _generatedSource;
             UnsubscribeGeneratedColumns();
 
-            if (ItemsSource is null || ColumnDefinitions.Count == 0)
+            if (ColumnDefinitions.Count == 0 ||
+                (ItemsSource is null && (_explicitSource is not null || Model is not null)))
             {
+                _isUsingPlaceholderItems = false;
                 _generatedSource = null;
                 UpdateActiveSource();
                 if (!ReferenceEquals(previousGenerated, _generatedSource))
@@ -405,13 +415,14 @@ namespace TreeDataGrid.Controls.A
                 return;
             }
 
-            var sample = TryGetSampleItem(ItemsSource);
-            var modelType = sample?.GetType() ?? TryGetItemType(ItemsSource);
+            _isUsingPlaceholderItems = ItemsSource is null;
+            var sample = ItemsSource is null ? null : TryGetSampleItem(ItemsSource);
+            var modelType = sample?.GetType() ?? (ItemsSource is null ? null : TryGetItemType(ItemsSource));
 
             foreach (var column in ColumnDefinitions)
                 column.InitializeFromSample(sample, modelType);
 
-            var items = GetSourceItems(ItemsSource);
+            var items = ItemsSource is null ? s_emptyPlaceholderItems : GetSourceItems(ItemsSource);
             var isHierarchical = ColumnDefinitions.Any(x => x is TreeDataGridHierarchicalExpanderColumn);
 
             ITreeDataGridSource nextSource;
@@ -441,10 +452,12 @@ namespace TreeDataGrid.Controls.A
 
                 var created = definition.CreateUntypedColumn();
 
+                var hasPreservedUserWidth = false;
                 if (_userResizedWidths.TryGetValue(definition, out var preservedWidth) &&
                     created is IUpdateColumnLayout layout)
                 {
                     layout.SetWidth(preservedWidth);
+                    hasPreservedUserWidth = true;
                 }
 
                 _generatedColumnMap[definition] = created;
@@ -452,7 +465,11 @@ namespace TreeDataGrid.Controls.A
                 created.PropertyChanged += OnGeneratedColumnPropertyChanged;
 
                 if (GetEffectiveDefinitionIsVisible(definition) || created is IExpanderColumn<object>)
+                {
                     targetColumns.Add(created);
+                    if (hasPreservedUserWidth && targetColumns is IColumnFittingPolicy fittingPolicy)
+                        fittingPolicy.MarkUserResized(targetColumns.Count - 1);
+                }
             }
 
             _generatedSource = nextSource;
@@ -582,9 +599,12 @@ namespace TreeDataGrid.Controls.A
             ApplySelectedItemsToPresentation(deferListWriteback: true);
         }
 
+        private bool IsUsingPlaceholderItems =>
+            _isUsingPlaceholderItems && Model is null && ReferenceEquals(_source, _generatedSource);
+
         private void ReconcileSelectionOnPresentationChanged()
         {
-            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection)
+            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection || IsUsingPlaceholderItems)
                 return;
 
             if (IsSet(SelectedItemsProperty) && SelectedItems is { Count: > 0 })
@@ -605,7 +625,7 @@ namespace TreeDataGrid.Controls.A
 
         private void ApplySelectedItemToPresentation()
         {
-            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection)
+            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection || IsUsingPlaceholderItems)
                 return;
 
             _syncingSelection = true;
@@ -640,7 +660,7 @@ namespace TreeDataGrid.Controls.A
 
         private void ApplySelectedItemsToPresentation(bool deferListWriteback = false)
         {
-            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection)
+            if (_syncingSelection || _presentation is null || !_presentation.HasRowSelection || IsUsingPlaceholderItems)
                 return;
 
             _syncingSelection = true;

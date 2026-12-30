@@ -52,7 +52,7 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// <remarks>
         /// This method may be called multiple times during a layout pass; the width calculated by
         /// this method should not be comitted to <see cref="IColumn.ActualWidth"/> until
-        /// <see cref="CommitActualWidth"/> is called. This method should update the value of the
+        /// <see cref="CommitActualWidth()"/> is called. This method should update the value of the
         /// <see cref="StarWidthWasConstrained"/> property.
         /// </remarks>
         void CalculateStarWidth(double availableWidth, double totalStars);
@@ -66,6 +66,14 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
         /// True if the column's actual width has changed; otherwise false.
         /// </returns>
         bool CommitActualWidth();
+
+        /// <summary>
+        /// Requests a column to commit an overridden actual width (coerced by its min/max constraints)
+        /// without mutating its configured <see cref="IColumn.Width"/>.
+        /// </summary>
+        /// <param name="widthOverride">The desired actual width in pixels.</param>
+        /// <returns>True if the column's actual width has changed; otherwise false.</returns>
+        bool CommitActualWidth(double widthOverride) => CommitActualWidth();
 
         /// <summary>
         /// Notifies the column of a change to its preferred width.

@@ -76,6 +76,11 @@ namespace TreeDataGrid.Controls.A
         public static readonly StyledProperty<bool> ShowColumnHeadersProperty =
             AvaloniaProperty.Register<TreeDataGrid, bool>(nameof(ShowColumnHeaders), true);
 
+        public static readonly StyledProperty<TreeDataGridColumnFittingMode> ColumnFittingModeProperty =
+            AvaloniaProperty.Register<TreeDataGrid, TreeDataGridColumnFittingMode>(
+                nameof(ColumnFittingMode),
+                TreeDataGridColumnFittingMode.Standard);
+
         public static readonly DirectProperty<TreeDataGrid, ITreeDataGridSource?> SourceProperty =
             AvaloniaProperty.RegisterDirect<TreeDataGrid, ITreeDataGridSource?>(
                 nameof(Source),
@@ -116,6 +121,8 @@ namespace TreeDataGrid.Controls.A
         private bool _isAttachedToVisualTree;
         private bool _sourceEventsSubscribed;
         private bool _selectionInteractionSubscribed;
+        private double _lastEmptyHeaderViewportWidth = double.NaN;
+        private bool _lastEmptyHeaderState;
 
         public TreeDataGrid()
         {
@@ -208,6 +215,12 @@ namespace TreeDataGrid.Controls.A
         {
             get => GetValue(ShowColumnHeadersProperty);
             set => SetValue(ShowColumnHeadersProperty, value);
+        }
+
+        public TreeDataGridColumnFittingMode ColumnFittingMode
+        {
+            get => GetValue(ColumnFittingModeProperty);
+            set => SetValue(ColumnFittingModeProperty, value);
         }
 
         public ITreeDataGridCellSelectionModel? ColumnSelection => Source?.Selection as ITreeDataGridCellSelectionModel;
@@ -500,6 +513,41 @@ namespace TreeDataGrid.Controls.A
                     change.GetOldValue<System.Collections.IList?>(),
                     change.GetNewValue<System.Collections.IList?>());
             }
+            else if (change.Property == ColumnFittingModeProperty)
+            {
+                ApplyColumnFittingMode();
+            }
+        }
+
+        private void ApplyColumnFittingMode()
+        {
+            if (Columns is IColumnFittingPolicy policy)
+                policy.FittingMode = ColumnFittingMode;
+        }
+
+        private void SyncEmptyStateHeaderViewport()
+        {
+            var isEmpty = Rows is null || Rows.Count == 0;
+            if (!isEmpty)
+            {
+                _lastEmptyHeaderState = false;
+                return;
+            }
+
+            if (Columns is null || _headerScroll is not ScrollViewer headerScroll)
+                return;
+
+            var margin = ColumnHeadersPresenter?.Margin ?? default;
+            var width = Math.Max(0, headerScroll.Viewport.Width - margin.Left - margin.Right);
+            if (width <= 0)
+                return;
+
+            if (_lastEmptyHeaderState && DoubleUtils.AreClose(_lastEmptyHeaderViewportWidth, width))
+                return;
+
+            _lastEmptyHeaderState = true;
+            _lastEmptyHeaderViewportWidth = width;
+            Columns.ViewportChanged(new Rect(0, 0, width, headerScroll.Viewport.Height));
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -982,6 +1030,9 @@ namespace TreeDataGrid.Controls.A
         {
             if (Scroll is { } scroll && _headerScroll is { } headerScroll && !DoubleUtils.IsZero(e.OffsetDelta.X))
                 scroll.Offset = scroll.Offset.WithX(headerScroll.Offset.X);
+
+            if (!DoubleUtils.IsZero(e.ViewportDelta.X) || (Rows is null || Rows.Count == 0))
+                SyncEmptyStateHeaderViewport();
         }
 
         private void OnAutoScrollTick(object? sender, EventArgs e)
@@ -1012,6 +1063,8 @@ namespace TreeDataGrid.Controls.A
             else if (e.PropertyName == nameof(ITreeDataGridSource.Rows))
             {
                 Rows = _presentation?.Rows;
+                _lastEmptyHeaderState = false;
+                SyncEmptyStateHeaderViewport();
                 RowsPresenter?.RecycleAllElements();
                 RowsPresenter?.InvalidateMeasure();
                 OnPendingScrollContextChanged();
@@ -1019,6 +1072,7 @@ namespace TreeDataGrid.Controls.A
             else if (e.PropertyName == nameof(ITreeDataGridSource.Columns))
             {
                 Columns = _presentation?.Columns;
+                ApplyColumnFittingMode();
                 RowsPresenter?.RecycleAllElements();
                 RowsPresenter?.InvalidateMeasure();
             }

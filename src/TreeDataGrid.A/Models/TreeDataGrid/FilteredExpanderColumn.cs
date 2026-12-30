@@ -79,6 +79,11 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             return ((IUpdateColumnLayout)_inner).CommitActualWidth();
         }
 
+        bool IUpdateColumnLayout.CommitActualWidth(double widthOverride)
+        {
+            return ((IUpdateColumnLayout)_inner).CommitActualWidth(widthOverride);
+        }
+
         void IUpdateColumnLayout.CalculateStarWidth(double availableWidth, double totalStars)
         {
             ((IUpdateColumnLayout)_inner).CalculateStarWidth(availableWidth, totalStars);
