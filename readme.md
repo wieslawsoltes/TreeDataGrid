@@ -71,7 +71,7 @@ Or add a package reference:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="TreeDataGrid.Uno" Version="1.0.0" />
+  <PackageReference Include="TreeDataGrid.Uno" Version="1.0.1" />
 </ItemGroup>
 ```
 
@@ -115,7 +115,7 @@ Or add a package reference:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="TreeDataGrid.A" Version="1.0.0" />
+  <PackageReference Include="TreeDataGrid.A" Version="1.0.1" />
 </ItemGroup>
 ```
 
