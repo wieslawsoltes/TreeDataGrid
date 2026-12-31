@@ -1,13 +1,13 @@
 # Package and Assembly Identity
 
-Starting with `1.0.0`, TreeDataGrid ships independent UI packages for **Uno Platform**, **WinUI 3**, and **Avalonia®** alongside a shared framework-neutral abstractions package:
+Starting with `1.0.0`, TreeDataGrid uses its own independent semantic versioning (`1.0.x`), separate from Uno Platform, Windows App SDK, and Avalonia® release numbers. Each package ships its own tailored `README.md` inside its `.nupkg`:
 
-| Package | Assembly | Root Namespace | Purpose |
-|---|---|---|---|
-| `TreeDataGrid.Uno` | `TreeDataGrid.Uno.dll` | `TreeDataGrid.Controls.Uno` | Independent UI controls, presentation, input, and themes for **Uno Platform** 7.0+ (Skia Desktop, WebAssembly, Windows App SDK) |
-| `TreeDataGrid.WinUI` | `TreeDataGrid.WinUI.dll` | `TreeDataGrid.Controls.Uno` | Independent UI controls, presentation, input, and themes for **WinUI 3** (Windows App SDK), built from the same sources as `TreeDataGrid.Uno` |
-| `TreeDataGrid.A` | `TreeDataGrid.A.dll` | `TreeDataGrid.Controls.A` | Independent UI controls, presentation, input, and themes for **Avalonia®** 12.2+ |
-| `TreeDataGrid.Abstractions` | `TreeDataGrid.Abstractions.dll` | `TreeDataGrid.Abstractions` | Shared framework-neutral models, columns, sorting, filtering, selection, and expansion (zero UI framework dependencies) |
+| Package | TreeDataGrid Version | Targeted Framework Version | .NET Target(s) | Assembly | Root Namespace |
+|---|---|---|---|---|---|
+| `TreeDataGrid.Uno` | `1.0.x` | **Uno Platform 7.0+** (`Uno.Sdk` `7.0.22` / `Uno.WinUI` `7.0.65`, Windows App SDK `1.7+`) | `net10.0`, `net10.0-desktop`, `net10.0-windows10.0.26100` | `TreeDataGrid.Uno.dll` | `TreeDataGrid.Controls.Uno` |
+| `TreeDataGrid.WinUI` | `1.0.x` | **WinUI 3 / Windows App SDK 1.7+** (`1.7.250909003`, SDK `10.0.26100`) | `net10.0-windows10.0.26100.0` | `TreeDataGrid.WinUI.dll` | `TreeDataGrid.Controls.Uno` |
+| `TreeDataGrid.A` | `1.0.x` | **Avalonia® 12.2+** (`Avalonia` `12.2.0`) | `net8.0` | `TreeDataGrid.A.dll` | `TreeDataGrid.Controls.A` |
+| `TreeDataGrid.Abstractions` | `1.0.x` | Shared framework-neutral core (zero UI dependencies) | `net8.0` | `TreeDataGrid.Abstractions.dll` | `TreeDataGrid.Abstractions` |
 
 Each UI package brings in the exact matching `TreeDataGrid.Abstractions` version transitively.
 

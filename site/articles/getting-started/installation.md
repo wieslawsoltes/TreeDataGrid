@@ -6,6 +6,8 @@ title: "Installation"
 
 This guide configures TreeDataGrid in **Uno Platform**, **WinUI 3**, and **Avalonia®** projects and verifies that the control renders correctly.
 
+> **Independent versioning:** TreeDataGrid `1.0.x` uses its own semantic version numbers separate from upstream UI frameworks: `TreeDataGrid.Uno` `1.0.x` targets **Uno Platform 7.0+** (`.NET 10`), `TreeDataGrid.WinUI` `1.0.x` targets **WinUI 3 / Windows App SDK 1.7+** (`.NET 10`), `TreeDataGrid.A` `1.0.x` targets **Avalonia® 12.2+** (`.NET 8+`), and `TreeDataGrid.Abstractions` `1.0.x` targets **`.NET 8+`**.
+
 ## 1. Uno Platform (`TreeDataGrid.Uno`)
 
 Install the Uno Platform UI package (targets `net10.0`, `net10.0-desktop`, and `net10.0-windows10.0.26100`):

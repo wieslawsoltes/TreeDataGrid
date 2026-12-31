@@ -18,14 +18,16 @@ og_type: website
   </div>
 </div>
 
-## NuGet Packages
+## NuGet Packages & Version Pairing
 
-| Package | Platform / Target | Root Namespace | Version | Downloads |
-|---|---|---|---|---|
-| [`TreeDataGrid.Uno`](https://www.nuget.org/packages/TreeDataGrid.Uno/) | **Uno Platform** 7.0+ (Skia Desktop, WebAssembly, Windows App SDK) | `TreeDataGrid.Controls.Uno` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.Uno.svg)](https://www.nuget.org/packages/TreeDataGrid.Uno/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.Uno.svg)](https://www.nuget.org/packages/TreeDataGrid.Uno/) |
-| [`TreeDataGrid.WinUI`](https://www.nuget.org/packages/TreeDataGrid.WinUI/) | **WinUI 3** (Windows App SDK) | `TreeDataGrid.Controls.Uno` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.WinUI.svg)](https://www.nuget.org/packages/TreeDataGrid.WinUI/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.WinUI.svg)](https://www.nuget.org/packages/TreeDataGrid.WinUI/) |
-| [`TreeDataGrid.A`](https://www.nuget.org/packages/TreeDataGrid.A/) | **Avalonia®** 12.2+ | `TreeDataGrid.Controls.A` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.A.svg)](https://www.nuget.org/packages/TreeDataGrid.A/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.A.svg)](https://www.nuget.org/packages/TreeDataGrid.A/) |
-| [`TreeDataGrid.Abstractions`](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) | **Shared Core** (Framework-neutral ViewModels) | `TreeDataGrid.Abstractions` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.Abstractions.svg)](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.Abstractions.svg)](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) |
+TreeDataGrid uses independent semantic versioning (`1.0.x`), separate from Uno Platform, Windows App SDK, and Avalonia® release numbers:
+
+| Package | TreeDataGrid Version | Targeted Framework Version | .NET Target(s) | Version | Downloads |
+|---|---|---|---|---|---|
+| [`TreeDataGrid.Uno`](https://www.nuget.org/packages/TreeDataGrid.Uno/) | `1.0.x` | **Uno Platform 7.0+** (`Uno.Sdk` `7.0.22` / `Uno.WinUI` `7.0.65`) | `net10.0`, `net10.0-desktop`, `net10.0-windows10.0.26100` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.Uno.svg)](https://www.nuget.org/packages/TreeDataGrid.Uno/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.Uno.svg)](https://www.nuget.org/packages/TreeDataGrid.Uno/) |
+| [`TreeDataGrid.WinUI`](https://www.nuget.org/packages/TreeDataGrid.WinUI/) | `1.0.x` | **WinUI 3 / Windows App SDK 1.7+** (`1.7.250909003`, SDK `10.0.26100`) | `net10.0-windows10.0.26100.0` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.WinUI.svg)](https://www.nuget.org/packages/TreeDataGrid.WinUI/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.WinUI.svg)](https://www.nuget.org/packages/TreeDataGrid.WinUI/) |
+| [`TreeDataGrid.A`](https://www.nuget.org/packages/TreeDataGrid.A/) | `1.0.x` | **Avalonia® 12.2+** (`Avalonia` `12.2.0`) | `net8.0` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.A.svg)](https://www.nuget.org/packages/TreeDataGrid.A/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.A.svg)](https://www.nuget.org/packages/TreeDataGrid.A/) |
+| [`TreeDataGrid.Abstractions`](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) | `1.0.x` | **Shared Core** (zero UI framework dependencies) | `net8.0` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.Abstractions.svg)](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.Abstractions.svg)](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) |
 
 ## Start Here
 

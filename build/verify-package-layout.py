@@ -14,7 +14,7 @@ EXPECTED_ASSEMBLIES = {
     "TreeDataGrid.A": "TreeDataGrid.A.dll",
 }
 
-REQUIRED_ASSETS = {"NOTICE.md", "licence.md", "LICENSE-AVALONIA"}
+REQUIRED_ASSETS = {"README.md", "NOTICE.md", "licence.md", "LICENSE-AVALONIA"}
 
 
 def fail(message: str) -> None:
@@ -40,7 +40,7 @@ def read_package(path: Path) -> tuple[str, str, dict[str, str], dict[str, str], 
     values = {
         local_name(item.tag): (item.text or "").strip()
         for item in metadata
-        if local_name(item.tag) in {"id", "version", "authors", "projectUrl"}
+        if local_name(item.tag) in {"id", "version", "authors", "projectUrl", "readme", "description"}
     }
     repo = next((item for item in metadata if local_name(item.tag) == "repository"), None)
     if repo is not None:
@@ -93,7 +93,15 @@ def main() -> None:
         fail(f"expected version {requested_version}, found {version}")
 
     for package_id, assembly in EXPECTED_ASSEMBLIES.items():
-        path, _, _, dependencies, payload = packages[package_id]
+        path, _, values, dependencies, payload = packages[package_id]
+        if values.get("readme") != "README.md":
+            fail(f"{path.name} nuspec readme is '{values.get('readme')}', expected 'README.md'")
+        if "readme.md" in payload:
+            fail(f"{path.name} packed root lowercase readme.md instead of package README.md")
+        with zipfile.ZipFile(path) as archive:
+            readme_text = archive.read("README.md").decode("utf-8")
+        if not readme_text.startswith(f"# `{package_id}`"):
+            fail(f"{path.name} README.md does not start with '# `{package_id}`'")
         matching_assemblies = {
             name for name in payload if name.startswith("lib/") and name.endswith(".dll")
         }

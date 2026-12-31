@@ -36,14 +36,22 @@ An example of `TreeDataGrid` displaying flat data:
 
 ## NuGet Packages
 
-| Package | Platform / Target | Root Namespace | Version | Downloads |
-|---|---|---|---|---|
-| [`TreeDataGrid.Uno`](https://www.nuget.org/packages/TreeDataGrid.Uno/) | **Uno Platform** 7.0+ (`net10.0` Skia WebAssembly, `net10.0-desktop` Skia Desktop macOS/Linux/Win32, `net10.0-windows10.0.26100` Windows App SDK) | `TreeDataGrid.Controls.Uno` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.Uno.svg)](https://www.nuget.org/packages/TreeDataGrid.Uno/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.Uno.svg)](https://www.nuget.org/packages/TreeDataGrid.Uno/) |
-| [`TreeDataGrid.WinUI`](https://www.nuget.org/packages/TreeDataGrid.WinUI/) | **WinUI 3** (Windows App SDK, linked from `TreeDataGrid.Uno`) | `TreeDataGrid.Controls.Uno` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.WinUI.svg)](https://www.nuget.org/packages/TreeDataGrid.WinUI/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.WinUI.svg)](https://www.nuget.org/packages/TreeDataGrid.WinUI/) |
-| [`TreeDataGrid.A`](https://www.nuget.org/packages/TreeDataGrid.A/) | **Avalonia®** 12.2+ (`net8.0`) | `TreeDataGrid.Controls.A` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.A.svg)](https://www.nuget.org/packages/TreeDataGrid.A/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.A.svg)](https://www.nuget.org/packages/TreeDataGrid.A/) |
-| [`TreeDataGrid.Abstractions`](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) | **Shared Framework-Neutral Core** (`net8.0`, zero UI framework dependencies) | `TreeDataGrid.Abstractions` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.Abstractions.svg)](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.Abstractions.svg)](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) |
+TreeDataGrid uses its own independent semantic versioning (`1.0.x`) rather than mirroring upstream UI framework release numbers. Always keep your UI package and `TreeDataGrid.Abstractions` on the same version (pulled transitively).
 
-Each UI package brings in the exact matching `TreeDataGrid.Abstractions` version transitively. Legacy `11.x` and `12.x` `TreeDataGrid`, `TreeDataGrid.Controls.Avalonia`, and `TreeDataGrid.Core` packages are deprecated in favor of `TreeDataGrid.Uno`, `TreeDataGrid.WinUI`, `TreeDataGrid.A`, and `TreeDataGrid.Abstractions`. See [Package and assembly identity](docs/package-identity.md).
+| Package | Targeted Framework Version | .NET Target(s) | Root Namespace | Version | Downloads |
+|---|---|---|---|---|---|
+| [`TreeDataGrid.Uno`](https://www.nuget.org/packages/TreeDataGrid.Uno/) | **Uno Platform 7.0+** (`Uno.Sdk` `7.0.22` / `Uno.WinUI` `7.0.65`, Windows App SDK `1.7+` on Windows head) | `net10.0`, `net10.0-desktop`, `net10.0-windows10.0.26100` | `TreeDataGrid.Controls.Uno` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.Uno.svg)](https://www.nuget.org/packages/TreeDataGrid.Uno/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.Uno.svg)](https://www.nuget.org/packages/TreeDataGrid.Uno/) |
+| [`TreeDataGrid.WinUI`](https://www.nuget.org/packages/TreeDataGrid.WinUI/) | **WinUI 3 / Windows App SDK 1.7+** (`1.7.250909003`, Windows SDK `10.0.26100`) | `net10.0-windows10.0.26100.0` | `TreeDataGrid.Controls.Uno` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.WinUI.svg)](https://www.nuget.org/packages/TreeDataGrid.WinUI/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.WinUI.svg)](https://www.nuget.org/packages/TreeDataGrid.WinUI/) |
+| [`TreeDataGrid.A`](https://www.nuget.org/packages/TreeDataGrid.A/) | **Avalonia® 12.2+** (`Avalonia` `12.2.0`) | `net8.0` | `TreeDataGrid.Controls.A` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.A.svg)](https://www.nuget.org/packages/TreeDataGrid.A/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.A.svg)](https://www.nuget.org/packages/TreeDataGrid.A/) |
+| [`TreeDataGrid.Abstractions`](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) | **Framework-Neutral Core** (zero UI framework dependencies) | `net8.0` | `TreeDataGrid.Abstractions` | [![NuGet](https://img.shields.io/nuget/v/TreeDataGrid.Abstractions.svg)](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) | [![Downloads](https://img.shields.io/nuget/dt/TreeDataGrid.Abstractions.svg)](https://www.nuget.org/packages/TreeDataGrid.Abstractions/) |
+
+### Release Version Pairing
+
+| TreeDataGrid Release | `TreeDataGrid.Uno` (Uno Platform) | `TreeDataGrid.WinUI` (WinUI 3) | `TreeDataGrid.A` (Avalonia®) | `TreeDataGrid.Abstractions` |
+|---|---|---|---|---|
+| `1.0.x` | Uno Platform `7.0+` (`Uno.Sdk` `7.0.22` / `Uno.WinUI` `7.0.65`, `.NET 10`) | Windows App SDK `1.7+` (`1.7.250909003`, SDK `10.0.26100`, `.NET 10`) | Avalonia® `12.2+` (`12.2.0`, `.NET 8+`) | `.NET 8+` (pairs with matching `1.0.x` UI packages) |
+
+Each package ships its own tailored NuGet README (`src/TreeDataGrid.Uno/README.md`, `src/TreeDataGrid.WinUI/README.md`, `src/TreeDataGrid.A/README.md`, `src/TreeDataGrid.Abstractions/README.md`). Legacy `11.x` and `12.x` `TreeDataGrid`, `TreeDataGrid.Controls.Avalonia`, and `TreeDataGrid.Core` packages are deprecated in favor of `TreeDataGrid.Uno`, `TreeDataGrid.WinUI`, `TreeDataGrid.A`, and `TreeDataGrid.Abstractions`. See [Package and assembly identity](docs/package-identity.md).
 
 ## Current Status
 
