@@ -18,7 +18,7 @@ Each UI package brings in the exact matching `TreeDataGrid.Abstractions` version
 Reference `TreeDataGrid.Uno` in your Uno Platform project:
 
 ```xml
-<PackageReference Include="TreeDataGrid.Uno" Version="1.0.0" />
+<PackageReference Include="TreeDataGrid.Uno" Version="1.0.1" />
 ```
 
 `TreeDataGrid.Uno` bundles three targets: `net10.0` (Uno Skia WebAssembly / reference builds), `net10.0-desktop` (Uno Skia Desktop on macOS, Linux, and Win32), and `net10.0-windows10.0.26100` (Windows App SDK).
@@ -32,7 +32,7 @@ Reference `TreeDataGrid.Uno` in your Uno Platform project:
 For standalone WinUI 3 (Windows App SDK) projects without Uno.Sdk, reference `TreeDataGrid.WinUI`:
 
 ```xml
-<PackageReference Include="TreeDataGrid.WinUI" Version="1.0.0" />
+<PackageReference Include="TreeDataGrid.WinUI" Version="1.0.1" />
 ```
 
 `TreeDataGrid.WinUI` links the same sources, `Themes/Generic.xaml`, `TreeDataGrid.Controls.Uno` namespaces, and `buildTransitive` unprefixed-XAML support as `TreeDataGrid.Uno`. See [WinUI 3 port status](winui-port-status.md).
@@ -42,7 +42,7 @@ For standalone WinUI 3 (Windows App SDK) projects without Uno.Sdk, reference `Tr
 Reference `TreeDataGrid.A` in your Avalonia® UI project:
 
 ```xml
-<PackageReference Include="TreeDataGrid.A" Version="1.0.0" />
+<PackageReference Include="TreeDataGrid.A" Version="1.0.1" />
 ```
 
 Use its assembly name in theme resource URIs:

@@ -18,7 +18,7 @@ dotnet add package TreeDataGrid.Uno
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="TreeDataGrid.Uno" Version="1.0.0" />
+  <PackageReference Include="TreeDataGrid.Uno" Version="1.0.1" />
 </ItemGroup>
 ```
 
@@ -62,7 +62,7 @@ dotnet add package TreeDataGrid.A
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="TreeDataGrid.A" Version="1.0.0" />
+  <PackageReference Include="TreeDataGrid.A" Version="1.0.1" />
 </ItemGroup>
 ```
 
