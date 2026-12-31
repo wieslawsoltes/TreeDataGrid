@@ -1,7 +1,8 @@
 articles:
   - {path: readme.md, title: "Articles"}
+  - {path: uno/readme.md, title: "Uno Platform & WinUI 3", folder: true}
   - {path: getting-started/readme.md, title: "Getting Started", folder: true}
-  - {path: breaking-changes-v12.md, title: "Breaking Changes v12"}
+  - {path: breaking-changes-v12.md, title: "Breaking Changes & v1.0 Migration"}
   - {path: column-types.md, title: "Column Types"}
   - {path: selection-modes.md, title: "Selection Modes"}
   - {path: sorting.md, title: "Sorting"}

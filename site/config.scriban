@@ -6,10 +6,10 @@ template_theme_default_mode = "system"
 site_project_baseurl = "https://wieslawsoltes.github.io"
 site_project_basepath = environment == "dev" ? "" : "/TreeDataGrid"
 site_project_name = "TreeDataGrid"
-site_project_description = "An independent TreeDataGrid control for the Avalonia® UI framework displaying hierarchical and tabular data together in a single view."
+site_project_description = "An independent TreeDataGrid control for Uno Platform, WinUI 3, and Avalonia® displaying hierarchical and tabular data together in a single view."
 site_project_logo_path = "/images/logo.svg"
 site_project_social_banner_path = "/images/logo.svg"
-site_project_package_id = "TreeDataGrid.A"
+site_project_package_id = "TreeDataGrid.Uno"
 site_project_github_user = "wieslawsoltes"
 site_project_github_repo = "TreeDataGrid"
 site_project_owner_name = "Wieslaw Soltes"
@@ -72,17 +72,27 @@ with api.dotnet
     menu_name = "api"
     menu_title = "API Reference"
     config = "Release"
-    properties = {
-        TargetFramework: "net8.0"
-    }
     projects = [
         {
-            name: "TreeDataGrid.A",
-            path: "../src/TreeDataGrid.A/TreeDataGrid.A.csproj"
+            name: "TreeDataGrid.Uno",
+            path: "../src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj",
+            properties: {
+                TreeDataGridUnoTargetFrameworks: "net10.0"
+            }
         },
         {
             name: "TreeDataGrid.Abstractions",
-            path: "../src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj"
+            path: "../src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj",
+            properties: {
+                TargetFramework: "net8.0"
+            }
+        },
+        {
+            name: "TreeDataGrid.A",
+            path: "../src/TreeDataGrid.A/TreeDataGrid.A.csproj",
+            properties: {
+                TargetFramework: "net8.0"
+            }
         }
     ]
     external_apis = [

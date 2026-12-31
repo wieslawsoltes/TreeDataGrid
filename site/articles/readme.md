@@ -4,27 +4,33 @@ title: "Documentation"
 
 # Documentation
 
-TreeDataGrid now supports two first-class setup styles:
+TreeDataGrid targets **Uno Platform** (`TreeDataGrid.Uno`), **WinUI 3** (`TreeDataGrid.WinUI`), and **Avalonia®** (`TreeDataGrid.A`) on top of the shared framework-neutral **`TreeDataGrid.Abstractions`** core.
+
+All UI packages support three complementary setup styles:
 
 - `ItemsSource` plus declarative columns in XAML
 - `Source` plus fluent column builders in code
+- `Model` bound directly to a framework-neutral `TreeDataGrid.Abstractions` source (also accepted by `Source` on Uno Platform and WinUI 3)
 
-Use the XAML path when you want the control definition to live in markup. Use the `Source` path when you need features such as filtering or programmatic expand/collapse.
+Use the declarative XAML path when you want column definitions to live in markup. Use the `Source` or `Model` path when you need filtering, programmatic expand/collapse, or shared cross-framework ViewModels.
 
 ## Start Here
 
-1. [Getting Started](getting-started/)
-2. [Breaking Changes v12](breaking-changes-v12.md)
-3. [Column Types](column-types.md)
-4. [Selection Modes](selection-modes.md)
-5. [Sorting](sorting.md)
-6. [Filtering](filtering.md)
-7. [Expand and Collapse](expand-and-collapse.md)
+1. [Uno Platform & WinUI 3](uno/)
+2. [Getting Started](getting-started/)
+3. [Breaking Changes & v1.0 Migration](breaking-changes-v12.md)
+4. [Column Types](column-types.md)
+5. [Selection Modes](selection-modes.md)
+6. [Sorting](sorting.md)
+7. [Filtering](filtering.md)
+8. [Expand and Collapse](expand-and-collapse.md)
 
 ## Common Tasks
 
+- Set up Uno Platform or WinUI 3: [Uno Installation & Setup](uno/installation-and-setup.md)
+- Install for Uno Platform, WinUI 3, or Avalonia®: [Installation](getting-started/installation/)
 - Build a flat grid: [Quickstart: Flat](getting-started/quickstart-flat/)
 - Build a hierarchical grid: [Quickstart: Hierarchical](getting-started/quickstart-hierarchical/)
 - Learn declarative XAML usage: [XAML Overview](xaml/overview.md)
-- Learn the older internal model: [Concepts](concepts/)
+- Learn the shared architecture: [Concepts](concepts/)
 - Troubleshoot runtime behavior: [Guides](guides/)

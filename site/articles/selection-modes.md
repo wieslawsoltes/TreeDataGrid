@@ -29,7 +29,7 @@ TreeDataGrid now exposes selection configuration directly on the control through
 - `SelectedItem`: synchronizes the active selected model item in both directions (including finding collapsed hierarchical descendants via `FindModelIndex`).
 - `SelectedItems`: accepts an `IList` (including `ObservableCollection<T>`), observes `INotifyCollectionChanged`, applies changes atomically inside a batch update, and updates bound collections in place when the user changes selection.
 - **Select All (`Ctrl+A` / `Cmd+A`):** selects all displayed rows when multi-row selection is active; ignored in single-select mode.
-- **Selection reconciliation on reset:** set `PreserveSelectionOnSourceReset = true` on `TreeSelectionModelBase<T>` (enabled automatically on declarative sources and available on both `TreeDataGrid.Abstractions` and `TreeDataGrid.Controls.A` selection models) to retain matching selected items across `CollectionChangedAction.Reset` and filter refreshes.
+- **Selection reconciliation on reset:** set `PreserveSelectionOnSourceReset = true` on `TreeSelectionModelBase<T>` (enabled automatically on declarative sources and available on `TreeDataGrid.Abstractions`, `TreeDataGrid.Controls.Uno`, and `TreeDataGrid.Controls.A` selection models) to retain matching selected items across `CollectionChangedAction.Reset` and filter refreshes.
 
 ## Control-Level Event
 

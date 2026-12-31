@@ -44,10 +44,10 @@ Works similarly for `TemplateColumnOptions<TModel>` and `CheckBoxColumnOptions<T
 
 ## Disabling Individual Cells
 
-Individual cells can be conditionally disabled per row without custom templates or ViewModel setter interception:
+Individual cells can be conditionally disabled per row without custom templates or ViewModel setter interception across **Uno Platform** (`TreeDataGrid.Uno`), **WinUI 3** (`TreeDataGrid.WinUI`), and **Avalonia®** (`TreeDataGrid.A`):
 
-- `ColumnOptions<TModel>.IsEnabledSelector` (`Func<TModel, bool>`, available in both `TreeDataGrid.Abstractions` and `TreeDataGrid.A`): evaluated on realize/recycle and reactively re-evaluated when the row model raises `INotifyPropertyChanged`.
-- `ColumnOptions<TModel>.IsEnabledBinding` (`BindingBase`, `TreeDataGrid.A`): standard Avalonia `Binding` / `CompiledBinding` evaluated against the row model.
+- `ColumnOptions<TModel>.IsEnabledSelector` (`Func<TModel, bool>`, available in `TreeDataGrid.Abstractions`, `TreeDataGrid.Uno`, `TreeDataGrid.WinUI`, and `TreeDataGrid.A`): evaluated on realize/recycle and reactively re-evaluated when the row model raises `INotifyPropertyChanged`.
+- `ColumnOptions<TModel>.IsEnabledBinding`: `Microsoft.UI.Xaml.Data.Binding` (`TreeDataGrid.Uno` / `TreeDataGrid.WinUI`) or `BindingBase` (`TreeDataGrid.A`) evaluated against the row model.
 - Declarative XAML `TreeDataGridColumn.IsEnabledBinding`: works on `TreeDataGridTextColumn`, `TreeDataGridCheckBoxColumn`, `TreeDataGridTemplateColumn`, and `TreeDataGridHierarchicalExpanderColumn` (disabling the inner cell while keeping the expand/collapse chevron interactive).
 
 ```csharp
@@ -58,17 +58,19 @@ new TextColumn<AssaySample, string>(
     options: new TextColumnOptions<AssaySample>
     {
         IsEnabledSelector = x => x.CanEditMarker,
-        // or: IsEnabledBinding = new Binding(nameof(AssaySample.CanEditMarker)),
+        // Uno Platform / WinUI 3: IsEnabledBinding = new Binding { Path = new PropertyPath(nameof(AssaySample.CanEditMarker)) },
+        // Avalonia:               IsEnabledBinding = new Binding(nameof(AssaySample.CanEditMarker)),
     })
 ```
 
 ```xml
+<!-- Uno Platform / WinUI 3 (and Avalonia) -->
 <TreeDataGridTextColumn Header="Marker"
-                        Binding="{CompiledBinding Marker, Mode=TwoWay, DataType={x:Type m:AssaySample}}"
-                        IsEnabledBinding="{CompiledBinding CanEditMarker, DataType={x:Type m:AssaySample}}" />
+                        Binding="{Binding Marker, Mode=TwoWay}"
+                        IsEnabledBinding="{Binding CanEditMarker}" />
 ```
 
-When disabled, `TreeDataGridCell.IsEnabled` is set to `false` (applying the `:disabled` pseudo-class and `TreeDataGridCellDisabledOpacity`), blocking hit-testing, checkbox toggles, and edit gestures, and canceling any active edit if the cell becomes disabled live. Recycled cells automatically restore `IsEnabled` and release previous row listeners.
+When disabled, `TreeDataGridCell.IsEnabled` is set to `false` (entering the `Disabled` visual state on Uno Platform / WinUI 3 or applying `:disabled` and `TreeDataGridCellDisabledOpacity` on Avalonia®), blocking hit-testing, checkbox toggles, and edit gestures, and canceling any active edit if the cell becomes disabled live. Recycled cells automatically restore `IsEnabled` and release previous row listeners.
 
 ## Editing Lifecycle
 

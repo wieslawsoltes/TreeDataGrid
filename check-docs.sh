@@ -32,6 +32,11 @@ DOC_ROOT="${SCRIPT_DIR}/site/.lunet/build/www"
 test -f "${DOC_ROOT}/index.html"
 test -f "${DOC_ROOT}/api/index.html"
 test -f "${DOC_ROOT}/articles/index.html"
+test -f "${DOC_ROOT}/articles/uno/index.html"
+test -f "${DOC_ROOT}/articles/uno/installation-and-setup/index.html"
+test -f "${DOC_ROOT}/articles/uno/xaml-and-styling/index.html"
+test -f "${DOC_ROOT}/articles/uno/typed-and-custom-columns/index.html"
+test -f "${DOC_ROOT}/articles/uno/winui-and-platforms/index.html"
 test -f "${DOC_ROOT}/articles/getting-started/index.html"
 test -f "${DOC_ROOT}/articles/concepts/index.html"
 test -f "${DOC_ROOT}/articles/guides/index.html"
@@ -47,6 +52,7 @@ test -f "${DOC_ROOT}/articles/xaml/samples-walkthrough/index.html"
 test -f "${DOC_ROOT}/articles/advanced/diagnostics-and-testing/index.html"
 test -f "${DOC_ROOT}/articles/reference/package-and-assembly/index.html"
 test -f "${DOC_ROOT}/articles/reference/api-coverage-index/index.html"
+test -f "${DOC_ROOT}/articles/reference/namespace-controls-uno/index.html"
 test -f "${DOC_ROOT}/articles/reference/namespace-controls-a/index.html"
 test -f "${DOC_ROOT}/articles/reference/namespace-presentation/index.html"
 test -f "${DOC_ROOT}/articles/reference/namespace-abstractions/index.html"
@@ -94,8 +100,20 @@ if ! search_generated_fixed 'Avalonia is a registered trademark of AvaloniaUI' "
     exit 1
 fi
 
-if search_generated_regex 'TreeDataGrid\.Controls\.Avalonia|avares://Avalonia\.Controls\.TreeDataGrid|TreeDataGridCore' "${DOC_ROOT}" >/dev/null; then
+if search_generated_regex 'TreeDataGrid\.Controls\.Avalonia|avares://Avalonia\.Controls\.TreeDataGrid|TreeDataGridCore([^A-Za-z0-9_]|$)' "${DOC_ROOT}" >/dev/null; then
     echo "Generated docs contain stale pre-migration package, namespace, or theme URI references."
+    exit 1
+fi
+
+UNO_TREE_DATAGRID_API_PAGE="${DOC_ROOT}/api/TreeDataGrid.Controls.Uno.TreeDataGrid/index.html"
+if ! test -f "${UNO_TREE_DATAGRID_API_PAGE}"; then
+    echo "Expected Uno TreeDataGrid API page is missing: ${UNO_TREE_DATAGRID_API_PAGE}"
+    exit 1
+fi
+
+UNO_PRESENTATION_API_PAGE="${DOC_ROOT}/api/TreeDataGrid.Controls.Uno.Presentation/index.html"
+if ! test -f "${UNO_PRESENTATION_API_PAGE}"; then
+    echo "Expected TreeDataGrid.Controls.Uno.Presentation API page is missing: ${UNO_PRESENTATION_API_PAGE}"
     exit 1
 fi
 

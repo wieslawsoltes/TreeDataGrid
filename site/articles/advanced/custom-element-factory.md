@@ -4,7 +4,9 @@ title: "Custom Element Factory"
 
 # Custom Element Factory
 
-Use [TreeDataGridElementFactory](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory) when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled.
+Use [TreeDataGridElementFactory](xref:TreeDataGrid.Controls.Uno.Primitives.TreeDataGridElementFactory) (**Uno Platform / WinUI 3**) or [TreeDataGridElementFactory](xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory) (**Avalonia®**) when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled.
+
+> **Uno Platform Skia example:** See `samples/TreeDataGridUnoShared/SkiaTextCells.cs` and the **Custom Cell Rendering** tab in `samples/TreeDataGridUnoSample` for a real-world custom `TreeDataGridElementFactory` drawing cells with `SKCanvasElement`.
 
 ## When to Customize
 
@@ -106,6 +108,7 @@ Cause: recycle key prevents effective pooling.
 
 ## API Coverage Checklist
 
+- <xref:TreeDataGrid.Controls.Uno.Primitives.TreeDataGridElementFactory>
 - <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory>
 
 ## Troubleshooting

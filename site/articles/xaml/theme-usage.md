@@ -4,14 +4,14 @@ title: "Theme Usage"
 
 # Theme Usage
 
-TreeDataGrid ships with two theme entry files:
+TreeDataGrid ships ready-to-use themes for both **Uno Platform / WinUI 3** and **Avalonia®**:
 
-- `Themes/Generic.axaml`
-- `Themes/Fluent.axaml`
+- **Uno Platform & WinUI 3** (`TreeDataGrid.Uno`, `TreeDataGrid.WinUI`): `Themes/Generic.xaml` is loaded automatically with `Light` and `Dark` theme dictionaries, control templates, visual states, and `TreeDataGrid*Brush` resources (no manual include required). See [Uno XAML, Themes & Custom Rendering](../uno/xaml-and-styling.md).
+- **Avalonia® 12.2+** (`TreeDataGrid.A`): ships `Themes/Generic.axaml` and `Themes/Fluent.axaml`.
 
-## Include Pattern
+## Avalonia® Include Pattern
 
-Include the TreeDataGrid Fluent styles after your app theme. This example uses Fluent2, the default for new Avalonia 12.2 projects.
+Include the TreeDataGrid Fluent styles after your app theme in `App.axaml`. This example uses Fluent2, the default for new Avalonia 12.2 projects.
 
 ```xml
 <Application.Styles>

@@ -47,7 +47,7 @@ For large flat and hierarchical datasets, built-in presenters and cell controls 
 - **`TreeDataGridCellsPresenter`:** caches the owning `TreeDataGrid` and parent `TreeDataGridRowsPresenter` references on attachment instead of walking visual ancestors per cell, and hoists selection model lookup outside `RebindRealizedCells` loops.
 - **`TreeDataGridRow`:** defers `DataContext = null` on transient recycle (`Unrealize()`) until final pool retirement or detachment (`FinalizeUnrealize()` / `UnrealizeOnItemRemoved()`), avoiding wasted binding detach/reattach cycles when a row is immediately reused.
 
-See `benchmarks/TreeDataGrid.A.Benchmarks/HighDensityScrollingBenchmarks.cs` for steady-state scrolling benchmark coverage across mixed text, checkbox, and template columns.
+See `benchmarks/TreeDataGrid.Uno.Benchmarks/HighDensityScrollingBenchmarks.cs` (Uno Platform) and `benchmarks/TreeDataGrid.A.Benchmarks/HighDensityScrollingBenchmarks.cs` (Avalonia®) for steady-state scrolling benchmark coverage across mixed text, checkbox, and template columns.
 
 ## Practical Optimization Rules
 
@@ -82,6 +82,11 @@ Cause: custom column implementation does not correctly implement layout update c
 
 ## API Coverage Checklist
 
+- <xref:TreeDataGrid.Controls.Uno.Primitives.TreeDataGridPresenterBase`1>
+- <xref:TreeDataGrid.Controls.Uno.Primitives.TreeDataGridColumnarPresenterBase`1>
+- <xref:TreeDataGrid.Controls.Uno.Primitives.TreeDataGridRowsPresenter>
+- <xref:TreeDataGrid.Controls.Uno.Primitives.TreeDataGridCellsPresenter>
+- <xref:TreeDataGrid.Controls.Uno.Primitives.TreeDataGridColumnHeadersPresenter>
 - <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridPresenterBase`1>
 - <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnarPresenterBase`1>
 - <xref:TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter>

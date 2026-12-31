@@ -4,11 +4,11 @@ title: "Reference"
 
 # Reference
 
-Reference is the orientation layer over TreeDataGrid's generated API. Use it when you already know the package name, assembly name, namespace, or feature family and want the shortest path to the right narrative page and API subtree.
+Reference is the orientation layer over TreeDataGrid's generated API across **Uno Platform** (`TreeDataGrid.Uno`), **WinUI 3** (`TreeDataGrid.WinUI`), **Shared Core** (`TreeDataGrid.Abstractions`), and **Avalonia®** (`TreeDataGrid.A`). Use it when you already know the package name, assembly name, namespace, or feature family and want the shortest path to the right narrative page and API subtree.
 
 ## Start here when
 
-- you need the install identity, assembly name, and theme resource URI in one place
+- you need the install identity, assembly name, and theme configuration in one place
 - you know the namespace but not the best entry article
 - you want the generated API surface grouped by feature area rather than by raw type name
 - you are maintaining the docs site or API generation pipeline itself
@@ -24,8 +24,12 @@ Reference is the orientation layer over TreeDataGrid's generated API. Use it whe
 
 ### Namespace summaries
 
-- [Namespace TreeDataGrid.Controls.A.Automation.Peers](namespace-automation-peers/)
+- [Namespace TreeDataGrid.Controls.Uno](namespace-controls-uno/) *(Uno Platform & WinUI 3 — 11 namespaces)*
+- [Namespace TreeDataGrid.Abstractions](namespace-abstractions/)
+- [Namespace TreeDataGrid.Abstractions.Models](namespace-abstractions-models/)
+- [Namespace TreeDataGrid.Abstractions.Selection](namespace-abstractions-selection/)
 - [Namespace TreeDataGrid.Controls.A](namespace-controls-a/)
+- [Namespace TreeDataGrid.Controls.A.Automation.Peers](namespace-automation-peers/)
 - [Namespace TreeDataGrid.Controls.A.Converters](namespace-converters/)
 - [Namespace TreeDataGrid.Controls.A.Models](namespace-models/)
 - [Namespace TreeDataGrid.Controls.A.Models.TreeDataGrid](namespace-models-treedatagrid/)
@@ -35,9 +39,6 @@ Reference is the orientation layer over TreeDataGrid's generated API. Use it whe
 - [Namespace TreeDataGrid.Controls.A.Data.Core.Parsers](namespace-data-core-parsers/)
 - [Namespace TreeDataGrid.Controls.A.Experimental.Data](namespace-experimental-data/)
 - [Namespace TreeDataGrid.Controls.A.Experimental.Data.Core](namespace-experimental-data-core/)
-- [Namespace TreeDataGrid.Abstractions](namespace-abstractions/)
-- [Namespace TreeDataGrid.Abstractions.Models](namespace-abstractions-models/)
-- [Namespace TreeDataGrid.Abstractions.Selection](namespace-abstractions-selection/)
 
 ## How to navigate the API efficiently
 
@@ -47,6 +48,7 @@ Reference is the orientation layer over TreeDataGrid's generated API. Use it whe
 
 ## Related sections
 
+- [Uno Platform & WinUI 3](../uno/)
 - [Concepts](../concepts/)
 - [Guides](../guides/)
 - [Advanced](../advanced/)

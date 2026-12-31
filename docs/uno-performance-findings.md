@@ -97,7 +97,7 @@ Unlike the removed prototype it does not reproduce `TextBlock` exactly (simple s
 character ellipsis, no editing), and it uses no Uno internals.
 
 Paired against Avalonia on macOS (3 AB/BA pairs, 40 iterations; `PARITY_UNO_CELLS=skia`
-switches the Uno host to these cells; Avalonia's own medians vary between runs):
+switches the Uno host to these cells; the Avalonia medians vary between runs):
 
 | Operation | Uno template cells ms | Uno custom cells ms | Custom ÷ Avalonia | Allocation ratio |
 | --- | ---: | ---: | ---: | ---: |
@@ -152,7 +152,7 @@ six-character string, does all of the following:
   boundaries (`GetWords`).
 
 `UnicodeText.Draw` then allocates two dictionaries and lists per draw to group glyphs by
-colour and font. Avalonia's text cell measures and draws from a `TextLayout` without most
+colour and font. The Avalonia text cell measures and draws from a `TextLayout` without most
 of these steps for plain text.
 
 **TreeDataGrid.** Uses `TextBlock` (`PART_Text`), as the Avalonia template does. The removed
@@ -346,7 +346,7 @@ internal Matrix4x4 TotalMatrix =>
 ## 6. Each scroll step re-anchors the content and schedules an arrange
 
 **Measured.** With timers around the host's calls, `ScrollViewer.ChangeView` averaged about
-0.4 ms per step on macOS and the following layout pass about 0.7 ms. Avalonia's whole
+0.4 ms per step on macOS and the following layout pass about 0.7 ms. The entire Avalonia
 horizontal step is 0.23–0.5 ms. TreeDataGrid code is under 5% of `ChangeView` samples.
 
 **Uno.** `ScrollViewer.ChangeView` → `ScrollContentPresenter.Set` →
@@ -554,13 +554,13 @@ public readonly struct FormattedLine
 
 **Measured.** The parity workload measures 25 iterations after 5 warm-up iterations per
 operation. In 200-iteration runs, Uno's vertical scroll median fell from about 2.0 ms to
-0.7 ms after about 50 iterations, and Avalonia's from about 3.0 ms to 0.48 ms. The early
+0.7 ms after about 50 iterations, and the Avalonia median fell from about 3.0 ms to 0.48 ms. The early
 iterations mostly run tier-0 code. Uno's scroll path executes much more framework code per
 step, so it is more exposed to tier-0 cost. Both frameworks ship IL-only assemblies (checked
 for ReadyToRun headers).
 
 **TreeDataGrid.** Value getters are compiled when a column presentation is created, as
-Avalonia's `ColumnBase` does, instead of compiling an expression tree on each column's first
+the Avalonia `ColumnBase` does, instead of compiling an expression tree on each column's first
 realization while scrolling
 ([`CellColumn.cs`](../src/TreeDataGrid.Uno/Presentation/CellColumn.cs#L136),
 `45021a75`, `5d9984cc`).

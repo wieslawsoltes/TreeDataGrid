@@ -1,0 +1,6 @@
+uno:
+  - {path: readme.md, title: "Uno Platform & WinUI 3"}
+  - {path: installation-and-setup.md, title: "Installation & Setup"}
+  - {path: xaml-and-styling.md, title: "XAML, Themes & Custom Rendering"}
+  - {path: typed-and-custom-columns.md, title: "Typed & Custom Columns"}
+  - {path: winui-and-platforms.md, title: "WinUI 3, Targets & Validation"}

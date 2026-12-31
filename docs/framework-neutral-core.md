@@ -1,10 +1,10 @@
 # Framework-neutral models
 
-`TreeDataGrid.Abstractions` is the primary model API. It uses the `TreeDataGrid.Abstractions` namespace and has no Avalonia® dependency.
+`TreeDataGrid.Abstractions` is the primary model API. It uses the `TreeDataGrid.Abstractions` namespace and has zero UI framework dependencies (no Uno Platform, WinUI, or Avalonia® references).
 
-The control consumes Core rows directly. Each view owns its column layout, cell bindings and input handling. Core models are not converted into legacy sources, rows, columns or selection models. The earlier unpublished `TreeDataGridSourceAdapter` API has been removed.
+Both `TreeDataGrid.Uno` / `TreeDataGrid.WinUI` (`TreeDataGrid.Controls.Uno`) and `TreeDataGrid.A` (`TreeDataGrid.Controls.A`) consume Core rows directly. Each view owns its column layout, cell bindings, and input handling. Core models are not converted into legacy sources, rows, columns, or selection models.
 
-Views should reference `TreeDataGrid.A` (shipping `TreeDataGrid.A.dll` and the `TreeDataGrid.Controls.A` namespaces). Existing applications can continue to bind `Source`; the compatibility presentation connects those sources to the same renderer. Legacy sources retain their model behavior and share keyboard, pointer and search handling with Core. See [Package and assembly identity](package-identity.md).
+Views should reference `TreeDataGrid.Uno` (Uno Platform), `TreeDataGrid.WinUI` (WinUI 3), or `TreeDataGrid.A` (Avalonia® 12.2+). Existing applications can continue to bind `Source`; the presentation connects those sources to the same renderer. See [Package and assembly identity](package-identity.md).
 
 ## ViewModel
 
@@ -35,23 +35,26 @@ VirtualGrid retains its existing grouping, sorting and keyed selection engine an
 
 `ValueColumn<TModel, TValue>.FromDelegate` accepts an existing accessor without building or compiling an expression. Its default view binding observes `INotifyPropertyChanged` on the row model; expression-based columns also support observation through nested property paths. Generated consumers such as VirtualGrid can retain their compiled delegates.
 
-`HierarchicalExpanderColumn` accepts child, optional has-children and read/write expansion selectors. Bound expansion observes nested property paths, reconnects when intermediate objects change, and releases those subscriptions when rows are removed or the source is disposed. Bound expansion, `Expand`, `Collapse`, recursive expansion and row selection work without an Avalonia runtime. Core notifications run on the caller's thread. Serialize model updates and marshal changes to the UI thread while a source is displayed.
+`HierarchicalExpanderColumn` accepts child, optional has-children and read/write expansion selectors. Bound expansion observes nested property paths, reconnects when intermediate objects change, and releases those subscriptions when rows are removed or the source is disposed. Bound expansion, `Expand`, `Collapse`, recursive expansion and row selection work without any UI runtime (Uno Platform, WinUI, or Avalonia). Core notifications run on the caller's thread. Serialize model updates and marshal changes to the UI thread while a source is displayed.
 
 ## View
 
-Reference `TreeDataGrid.A` and bind the Core source directly:
+Reference `TreeDataGrid.Uno` (Uno Platform), `TreeDataGrid.WinUI` (WinUI 3), or `TreeDataGrid.A` (Avalonia®) and bind the Core source directly:
 
 ```xml
 <TreeDataGrid Model="{Binding People}" />
 ```
 
-No adapter is required. The control creates view state using typed visitors without reflection. Detachment suspends model subscriptions and preserves view-owned columns; reattachment synchronizes changes and resumes input. Replacing the model or presentation options disposes the old view state. It never disposes the model. Use the Core source's `RowSelection` in new consumers; `TreeDataGrid.Source` and `TreeDataGrid.RowSelection` remain the legacy API and are not populated by a Core model.
+On Uno Platform and WinUI 3, `Source="{Binding People}"` also accepts `TreeDataGrid.Abstractions` sources directly.
 
-Named templates are registered in the view:
+No adapter is required. The control creates view state using typed visitors without reflection. Detachment suspends model subscriptions and preserves view-owned columns; reattachment synchronizes changes and resumes input. Replacing the model or presentation options disposes the old view state. It never disposes the model. Use the Core source's `RowSelection` in new consumers.
+
+Named templates are registered in the view via `TreeDataGridPresentationOptions<TModel>`:
 
 ```csharp
-using TreeDataGrid.Controls.A.Presentation;
-using UiModels = global::TreeDataGrid.Controls.A.Models.TreeDataGrid;
+// Uno Platform / WinUI 3
+using TreeDataGrid.Controls.Uno.Presentation;
+using UiModels = global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid;
 
 var options = new TreeDataGridPresentationOptions<Person>();
 options.Columns["person-card"] = column => new UiModels.TemplateColumn<Person>(
@@ -59,6 +62,8 @@ options.Columns["person-card"] = column => new UiModels.TemplateColumn<Person>(
 grid.PresentationOptions = options;
 grid.Model = viewModel.People;
 ```
+
+For Avalonia®, use `TreeDataGrid.Controls.A.Presentation` and `TreeDataGrid.Controls.A.Models.TreeDataGrid` with the identical API.
 
 The model supplies `new TreeDataGrid.Abstractions.Models.TemplateColumn<Person>("Person", "person-card")`. Set view options before assigning a model that needs custom presentations. Built-in text, checkbox and hierarchy columns need no options.
 
@@ -104,10 +109,11 @@ auto min/max constraints require natural-width measurement.
 
 ## Validation
 
-`build/FrameworkNeutral.targets` rejects Avalonia references in Core. `build/check-neutral-dependencies.py` checks package graphs and exercises the negative reference guard against a real UI DLL. Tests cover legacy behavior, Core rendering/editing, direct row identity, notifications, templates, selection, expansion, accessibility, multiple views and disposal.
+`build/FrameworkNeutral.targets` rejects UI framework references in `TreeDataGrid.Abstractions`. `build/check-neutral-dependencies.py` checks package graphs and exercises the negative reference guard against a real UI DLL. Tests cover Core rendering/editing, direct row identity, notifications, templates, selection, expansion, accessibility, multiple views, and disposal across Uno Platform, WinUI 3, and Avalonia®.
 
 ```sh
 dotnet test tests/TreeDataGrid.Abstractions.Tests -c Release
+dotnet test tests/TreeDataGrid.Uno.Tests -c Release -p:TreeDataGridUnoTargetFrameworks=net10.0
 dotnet test tests/TreeDataGrid.A.Tests -c Release
 python3 build/check-neutral-dependencies.py
 ```

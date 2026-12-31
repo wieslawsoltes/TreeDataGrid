@@ -2,7 +2,7 @@
 
 TreeDataGrid is an independent open-source project maintained by Wiesław Šoltés
 (https://github.com/wieslawsoltes/TreeDataGrid). It is not affiliated with,
-sponsored by, or endorsed by AvaloniaUI OÜ.
+sponsored by, or endorsed by Uno Platform, Microsoft, or AvaloniaUI OÜ.
 
 ## Upstream Attribution
 
