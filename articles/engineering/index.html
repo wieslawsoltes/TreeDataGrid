@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html data-lunet-theme-mode="system" data-lunet-theme-storage-key="lunet-theme" data-lunet-css-prefix="lunet" lang="en" itemscope itemtype="http://schema.org/WebPage">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="lunet 1.0.10.0">
+    <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
+    <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
+    <title>Engineering: Optimizations, Bug Fixes & Framework Findings | TreeDataGrid</title>
+    <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
+    <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wieslawsoltes">
+<meta name="twitter:title" content="Engineering: Optimizations, Bug Fixes & Framework Findings | TreeDataGrid">
+<meta name="twitter:description" content="Engineering: Optimizations, Bug Fixes &amp; Framework Findings This section tracks the engineering history of the independent TreeDataGrid repository after it forked and detached from the archived upstream repository (final upstream commit 914572f49, 2025-10-13; first independent commit 6766c6cdf / PR #1, 2026-03-03). Across 237+ non-merge commits from v11.3.12 through v12.2.0, v1.0.0, and v1.0.1, TreeDataGrid evolved from a single-framework control into a multi-framework, benchmark-verified control suite targeting...">
+<meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta name="twitter:image:alt" content="Engineering: Optimizations, Bug Fixes & Framework Findings | TreeDataGrid">
+<meta property="og:title" content="Engineering: Optimizations, Bug Fixes & Framework Findings | TreeDataGrid">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
+<meta property="og:description" content="Engineering: Optimizations, Bug Fixes &amp; Framework Findings This section tracks the engineering history of the independent TreeDataGrid repository after it forked and detached from the archived upstream repository (final upstream commit 914572f49, 2025-10-13; first independent commit 6766c6cdf / PR #1, 2026-03-03). Across 237+ non-merge commits from v11.3.12 through v12.2.0, v1.0.0, and v1.0.1, TreeDataGrid evolved from a single-framework control into a multi-framework, benchmark-verified control suite targeting...">
+<meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta property="og:image:alt" content="Engineering: Optimizations, Bug Fixes & Framework Findings | TreeDataGrid">
+  </head>
+  <body>
+
+    <div id="lunet" class="container">
+      <nav class="navbar navbar-expand-md sticky-top">
+        <a class="navbar-brand" href="/TreeDataGrid/">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
+          <span class="visually-hidden">Home</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="navbarSupportedContent" class="collapse navbar-collapse justify-content-between">
+<ol id='nav-id-home-0' class='navbar-nav nav-level0 show '>
+  <li id='nav-item-home-1' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/' class='nav-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a></span>  </li>
+  <li id='nav-item-home-2' class='nav-item  active'>
+    <span class='nav-item-row'><a href='/TreeDataGrid/articles/' class='nav-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a></span>  </li>
+  <li id='nav-item-home-3' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/api/' class='nav-link  '><i class='bi bi-braces' aria-hidden='true'></i> API</a></span>  </li>
+</ol>
+          <ol class="navbar-nav flex-grow-1" style="padding-right: 0.5rem;">
+            <li class="nav-item w-100">
+                <div class="lunet-search dropdown w-100">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="search-input" type="search" class="form-control" placeholder="Search... (Alt+s)" aria-label="Search" aria-controls="search-results" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-search-empty-message="Enter words to search..." data-search-no-results-message="No results found.">
+                    <ul id="search-results" class="dropdown-menu w-100 p-0" style="max-height: 50vh;" role="listbox" aria-labelledby="search-input"></ul>
+                  </div>
+                </div>
+            </li>
+          </ol>
+          <div class="d-flex align-items-center gap-2 flex-shrink-0 navbar-right">
+            <div class="dropdown">
+              <button
+                id="theme-mode-toggle"
+                class="btn btn-outline-secondary btn-sm lunet-theme-toggle dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Theme">
+                <i class="bi bi-circle-half" data-lunet-theme-toggle-icon aria-hidden="true"></i>
+                <span
+                  data-lunet-theme-toggle-label
+                  data-theme-system-label="System"
+                  data-theme-light-label="Light"
+                  data-theme-dark-label="Dark">Theme</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="theme-mode-toggle">
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="system"><i class="bi bi-circle-half me-2"></i>System</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="light"><i class="bi bi-sun-fill me-2"></i>Light</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="dark"><i class="bi bi-moon-stars-fill me-2"></i>Dark</button></li>
+              </ul>
+            </div>
+<ol id='nav-id-home2-0' class='navbar-nav nav-level0 show flex-shrink-0'>
+  <li id='nav-item-home2-1' class='nav-item '>
+    <span class='nav-item-row'><a href='https://github.com/wieslawsoltes/TreeDataGrid' class='nav-link  btn btn-info'><i class="bi bi-github"></i> GitHub</a></span>  </li>
+</ol>
+          </div>
+        </div>
+      </nav>
+      <div class="lunet lunet-articles">
+        <section data-prismjs-copy="" data-prismjs-copy-success="" data-prismjs-copy-timeout="1200" data-copy-tooltip="Copy to Clipboard." data-copy-tooltip-success="Copied!" data-copy-tooltip-error="Failed to copy!">
+
+<div class="container-xxl">
+  <div class="row">
+      <!-- Left sidebar - responsive offcanvas (offcanvas on mobile, visible sidebar on md+) -->
+      <nav id="docs-sidebar-menu" class="col-md-3 col-lg-3 col-xl-3 col-xxl-2 offcanvas-md offcanvas-start sticky-md-top menu-sidebar align-self-start order-1 order-md-0" tabindex="-1" aria-labelledby="docs-sidebar-menu-label" aria-expanded="true">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="docs-sidebar-menu-label">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ol id='menu-id-engineering-0' class='menu menu-level0 show '>
+            <li id='menu-item-engineering-1' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/' class='menu-link  '>Engineering: Optimizations & Fixes</a></span>  </li>
+            <li id='menu-item-engineering-2' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/optimizations-virtualization-and-layout/' class='menu-link  '>Optimizations: Virtualization & Layout</a></span>  </li>
+            <li id='menu-item-engineering-3' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/optimizations-cells-bindings-and-core/' class='menu-link  '>Optimizations: Cells, Bindings & Core</a></span>  </li>
+            <li id='menu-item-engineering-4' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/bug-fixes-virtualization-layout-and-templates/' class='menu-link  '>Bug Fixes: Virtualization, Layout & Templates</a></span>  </li>
+            <li id='menu-item-engineering-5' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/bug-fixes-core-selection-and-uno/' class='menu-link  '>Bug Fixes: Core, Selection & Cross-Platform</a></span>  </li>
+            <li id='menu-item-engineering-6' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/framework-issues-avalonia/' class='menu-link  '>Architectural Issues in Avalonia®</a></span>  </li>
+          </ol>
+
+        </div>
+      </nav>
+      <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
+      <aside id="docs-sidebar-toc" class="col-12 col-xxl-2 sticky-xxl-top menu-sidebar align-self-start order-0 order-xxl-2 collapse d-xxl-block" aria-expanded="true">
+        <h3 class="toc-title">On this page</h3>
+        <nav class="js-toc"></nav>
+      </aside>
+      <!-- Main content column -->
+      <div class="col-12 col-md-9 col-lg-9 col-xl-9 col-xxl-8 order-2 order-md-1 js-toc-content">
+        <ol class='breadcrumb'>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/' class='breadcrumb-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/articles/' class='breadcrumb-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a>  </li>
+          <li class='breadcrumb-item  active'>
+            Engineering: Optimizations & Fixes  </li>
+        </ol>
+
+        <p id="lunet-results"></p>
+        <!-- Toggle buttons visible only on small screens -->
+        <div class="d-md-none mb-3">
+          <button
+            class="btn btn-outline-secondary btn-sm me-2"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#docs-sidebar-menu"
+            aria-controls="docs-sidebar-menu"
+            aria-label="Toggle docs menu">
+            Menu
+          </button>
+          <button
+            class="btn btn-outline-secondary btn-sm d-xxl-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#docs-sidebar-toc"
+            aria-controls="docs-sidebar-toc"
+            aria-expanded="false"
+            aria-label="Toggle Table Of Contents">
+            On this page
+          </button>
+        </div>
+<!-- lunet:summarize -->
+<h1 id="engineering-optimizations-bug-fixes--framework-findings">Engineering: Optimizations, Bug Fixes &amp; Framework Findings</h1>
+<p>This section tracks the engineering history of the independent TreeDataGrid repository after it forked and detached from the archived upstream repository (final upstream commit <code>914572f49</code>, 2025-10-13; first independent commit <code>6766c6cdf</code> / PR #1, 2026-03-03).</p>
+<p>Across <strong>237+ non-merge commits</strong> from <code>v11.3.12</code> through <code>v12.2.0</code>, <code>v1.0.0</code>, and <code>v1.0.1</code>, TreeDataGrid evolved from a single-framework control into a multi-framework, benchmark-verified control suite targeting <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.A</code>) over the shared framework-neutral <strong><code>TreeDataGrid.Abstractions</code></strong> core.</p>
+<h2 id="articles-in-this-section">Articles in This Section</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Article</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/TreeDataGrid/articles/engineering/optimizations-virtualization-and-layout">Optimizations: Virtualization &amp; Layout</a></td>
+<td>O(1) recycling pools, retained hidden rows across layout passes, synchronous cell rebinding, vertical/horizontal layout batching, first-layout auto/star column measurement caches, <code>IColumnLayoutBatch</code>, and binary-search column geometry (<code>139×</code> lookup speedup, <code>-56.5%</code> far-column scroll latency).</td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/articles/engineering/optimizations-cells-bindings-and-core">Optimizations: Cells, Bindings &amp; Core</a></td>
+<td>Zero-JIT expression bindings, bounded horizontal <code>CellModelPool</code> (<code>-41%</code> scroll allocations), managed <code>TreeDataGridTemplateCell</code> / <code>TreeDataGridTextCell</code> fast paths, native <code>TreeDataGrid.Abstractions</code> sorting (<code>8.3×</code> faster, <code>-99.9%</code> allocations), and Uno Platform / WinUI 3 hot-path &amp; custom Skia cell optimizations.</td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/articles/engineering/bug-fixes-virtualization-layout-and-templates">Bug Fixes: Virtualization, Layout &amp; Templates</a></td>
+<td>Complete post-fork log of template-cell <code>DataContext</code> &amp; recycling fixes (<code>#20</code>, <code>#27</code>, <code>#61</code>, <code>#68</code>), variable-height <code>BringIntoView</code> &amp; scroll anchoring (<code>#17</code>), logical-tree / <code>DynamicResource</code> membership, Auto/Star column sizing &amp; fitting, Fluent/Fluent2 validation tooltips, automation peers, and declarative binding fixes.</td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/articles/engineering/bug-fixes-core-selection-and-uno">Bug Fixes: Core, Selection &amp; Cross-Platform</a></td>
+<td>Complete post-fork log of re-entrant hierarchical selection (<code>#23</code> / <code>#63</code>), selection path/anchor reconciliation across moves &amp; replacements, September 2026 Core hierarchy/move/aliasing hardening (35+ commits), lazy-subtree move recursion fixes, and Uno Platform / WinUI 3 / WebAssembly fixes (<code>#26</code>).</td>
+</tr>
+<tr>
+<td><a href="/TreeDataGrid/articles/engineering/framework-issues-avalonia">Architectural Issues in Avalonia®</a></td>
+<td>Deep technical analysis of ten structural issues and runtime constraints encountered in the Avalonia® UI framework (<code>ContentPresenter.UpdateChild()</code> clearing <code>DataContext</code>, non-recycling <code>DataTemplate</code>, logical/visual detach cost, skip-measure clipping, shared-width layout coordination, <code>EffectiveViewportChanged</code> deferral, <code>TemplateBinding</code> overhead, <code>Expression.Compile()</code> JIT/AOT friction, <code>WeakEventHandlerManager</code> concurrency, and theme/extensibility fragility).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="post-fork-engineering-timeline">Post-Fork Engineering Timeline</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Period</th>
+<th>Release Track</th>
+<th>Key Engineering Milestones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Bootstrap, Avalonia® 12 &amp; Automation</strong></td>
+<td>Mar–Apr 2026</td>
+<td><code>v11.3.12</code> → <code>v12.0.0</code></td>
+<td>Independent packaging &amp; GitHub Actions CI (<code>#1</code>), DocFX → Lunet docs migration (<code>#2</code>, <code>#4</code>, <code>#9</code>), Avalonia® 12 migration (<code>#3</code>, <code>#10</code>, <code>#14</code>), full UI Automation peer hierarchy (<code>#7</code>), and declarative XAML v12 columns &amp; AOT binding accessors (<code>#11</code>, <code>#13</code>).</td>
+</tr>
+<tr>
+<td><strong>2. Virtualization, Recycling &amp; First-Layout Overhaul</strong></td>
+<td>Aug 2026</td>
+<td><code>v12.0.0.1</code> → <code>v12.0.0.6</code></td>
+<td>BenchmarkDotNet suite, zero-JIT bindings (<code>ef582530b</code>), O(1) <code>RecyclePool</code>, logical-tree preservation, retained hidden rows across layout passes, direct cell rebinding, vertical/horizontal layout batching, <code>INaturalWidthMeasureCache</code> + <code>IColumnLayoutBatch</code>, variable-height <code>BringIntoView</code> anchoring (<code>#17</code>), and template recycling (<code>#20</code>).</td>
+</tr>
+<tr>
+<td><strong>3. Framework-Neutral Core, Geometry &amp; Model Pooling</strong></td>
+<td>Sep 2026</td>
+<td><code>v12.0.0.7</code></td>
+<td>Extracted framework-neutral core (now <code>TreeDataGrid.Abstractions</code>) with zero UI dependencies (<code>#24</code>), native <code>Model</code> rendering without wrappers, binary-search <code>ColumnListBase</code> geometry cache (<code>1d3668d32</code>), bounded horizontal <code>CellModelPool</code> (<code>ff4660db7</code>), and 35+ Core move/selection/replacement invariant hardening commits.</td>
+</tr>
+<tr>
+<td><strong>4. Avalonia® 12.2, Epic #34 &amp; Community Fixes</strong></td>
+<td>Nov–Dec 2026</td>
+<td><code>v12.1.5</code> → <code>v12.2.0</code> → <code>v1.0.0</code></td>
+<td>Avalonia® 12.2 + Fluent2 validation tooltip fix (<code>#30</code>), NuGet Trusted Publishing (<code>#31</code>), independent package/namespace identity (<code>TreeDataGrid.Abstractions</code> + <code>TreeDataGrid.A</code>, <code>#44</code>, <code>#47</code>), Epic <code>#34</code> (<code>#48</code>–<code>#61</code>: declarative metadata, multi-column &amp; tri-state sorting, two-way selection &amp; <code>SourceReset</code>, <code>ScrollIntoView</code>, narrow-viewport fitting, row numbering/activation, themes, high-density cell recycling), and community fixes (<code>#15</code>, <code>#23</code>, <code>#27</code>, <code>#33</code>).</td>
+</tr>
+<tr>
+<td><strong>5. Uno Platform 7.0, WinUI 3 &amp; <code>v1.0.1</code></strong></td>
+<td>Dec 2026</td>
+<td><code>v1.0.0</code> → <code>v1.0.1</code></td>
+<td>Full Uno Platform 7.0 + WinUI 3 port (<code>#26</code>) with paired native parity benchmarks, unified docs &amp; per-package READMEs (<code>#65</code>–<code>#67</code>), <code>TreeDataGridTemplateCell</code> managed presenter <code>DataContext</code> fix (<code>#68</code>), and opt-in <code>buildTransitive</code> global alias targets.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="companion-benchmark-reports--profiling-logs">Companion Benchmark Reports &amp; Profiling Logs</h2>
+<p>Detailed raw measurements and framework-specific profiling writeups live alongside the benchmark suites in the repository:</p>
+<ul>
+<li><a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/benchmarks/SCROLL_RECYCLING_RESULTS.md">Column Geometry &amp; Horizontal Cell Recycling Results</a> — alternating revision runner (<code>baseline</code> vs <code>geometry</code> vs <code>combined</code>) and <code>ColumnGeometryBenchmarks</code></li>
+<li><a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/benchmarks/NATIVE_CORE_RESULTS.md">Native Core API Results</a> — legacy <code>Source</code> vs native <code>Model</code> paired vertical scroll, move burst, detach/reattach, and creation/layout measurements</li>
+<li><a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/benchmarks/MVVM_SPLIT_RESULTS.md">MVVM Split Results</a> — source-only sorting (<code>8.3×</code> speedup) and virtualization regression matrix</li>
+<li><a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/docs/uno-performance-findings.md">Uno Platform Performance Findings</a> — 12 Uno Platform Skia/WinUI architectural performance findings, paired native parity numbers (<code>Uno 7.0.65</code> vs <code>Avalonia® 12.2</code>), and custom <code>SKCanvasElement</code> cell measurements</li>
+</ul>
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="/TreeDataGrid/articles/advanced/performance-virtualization-and-realization">Performance, Virtualization, and Realization</a></li>
+<li><a href="/TreeDataGrid/articles/uno">Uno Platform &amp; WinUI 3</a></li>
+<li><a href="/TreeDataGrid/articles/breaking-changes-v12">Breaking Changes &amp; v1.0 Migration</a></li>
+<li><a href="/TreeDataGrid/articles/advanced/diagnostics-and-testing">Diagnostics and Testing</a></li>
+</ul>
+
+      </div>
+  </div>
+</div>
+
+        </section>
+        <footer>
+          <hr>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+        </footer>
+      </div>
+    </div>
+
+  </body>
+</html>

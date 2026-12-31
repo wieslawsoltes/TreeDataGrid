@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html data-lunet-theme-mode="system" data-lunet-theme-storage-key="lunet-theme" data-lunet-css-prefix="lunet" lang="en" itemscope itemtype="http://schema.org/WebPage">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="lunet 1.0.10.0">
+    <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
+    <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
+    <title>Architectural Issues and Constraints in Avalonia® | TreeDataGrid</title>
+    <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
+    <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wieslawsoltes">
+<meta name="twitter:title" content="Architectural Issues and Constraints in Avalonia® | TreeDataGrid">
+<meta name="twitter:description" content="Architectural Issues and Constraints in Avalonia® While optimizing and maintaining TreeDataGrid.A across Avalonia® 11.x and Avalonia® 12.2+, ten concrete architectural issues and framework constraints in Avalonia® repeatedly surfaced in profiling, bug investigations, and regression suites. This document records each issue objectively—citing the exact Avalonia® types, methods, and lifecycle behaviors observed (verified against Avalonia.Controls 12.2.0)—alongside how TreeDataGrid mitigates it and what upstream changes in Avalonia® would eliminate the friction for all...">
+<meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta name="twitter:image:alt" content="Architectural Issues and Constraints in Avalonia® | TreeDataGrid">
+<meta property="og:title" content="Architectural Issues and Constraints in Avalonia® | TreeDataGrid">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
+<meta property="og:description" content="Architectural Issues and Constraints in Avalonia® While optimizing and maintaining TreeDataGrid.A across Avalonia® 11.x and Avalonia® 12.2+, ten concrete architectural issues and framework constraints in Avalonia® repeatedly surfaced in profiling, bug investigations, and regression suites. This document records each issue objectively—citing the exact Avalonia® types, methods, and lifecycle behaviors observed (verified against Avalonia.Controls 12.2.0)—alongside how TreeDataGrid mitigates it and what upstream changes in Avalonia® would eliminate the friction for all...">
+<meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta property="og:image:alt" content="Architectural Issues and Constraints in Avalonia® | TreeDataGrid">
+  </head>
+  <body>
+
+    <div id="lunet" class="container">
+      <nav class="navbar navbar-expand-md sticky-top">
+        <a class="navbar-brand" href="/TreeDataGrid/">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
+          <span class="visually-hidden">Home</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="navbarSupportedContent" class="collapse navbar-collapse justify-content-between">
+<ol id='nav-id-home-0' class='navbar-nav nav-level0 show '>
+  <li id='nav-item-home-1' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/' class='nav-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a></span>  </li>
+  <li id='nav-item-home-2' class='nav-item  active'>
+    <span class='nav-item-row'><a href='/TreeDataGrid/articles/' class='nav-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a></span>  </li>
+  <li id='nav-item-home-3' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/api/' class='nav-link  '><i class='bi bi-braces' aria-hidden='true'></i> API</a></span>  </li>
+</ol>
+          <ol class="navbar-nav flex-grow-1" style="padding-right: 0.5rem;">
+            <li class="nav-item w-100">
+                <div class="lunet-search dropdown w-100">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="search-input" type="search" class="form-control" placeholder="Search... (Alt+s)" aria-label="Search" aria-controls="search-results" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-search-empty-message="Enter words to search..." data-search-no-results-message="No results found.">
+                    <ul id="search-results" class="dropdown-menu w-100 p-0" style="max-height: 50vh;" role="listbox" aria-labelledby="search-input"></ul>
+                  </div>
+                </div>
+            </li>
+          </ol>
+          <div class="d-flex align-items-center gap-2 flex-shrink-0 navbar-right">
+            <div class="dropdown">
+              <button
+                id="theme-mode-toggle"
+                class="btn btn-outline-secondary btn-sm lunet-theme-toggle dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Theme">
+                <i class="bi bi-circle-half" data-lunet-theme-toggle-icon aria-hidden="true"></i>
+                <span
+                  data-lunet-theme-toggle-label
+                  data-theme-system-label="System"
+                  data-theme-light-label="Light"
+                  data-theme-dark-label="Dark">Theme</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="theme-mode-toggle">
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="system"><i class="bi bi-circle-half me-2"></i>System</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="light"><i class="bi bi-sun-fill me-2"></i>Light</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="dark"><i class="bi bi-moon-stars-fill me-2"></i>Dark</button></li>
+              </ul>
+            </div>
+<ol id='nav-id-home2-0' class='navbar-nav nav-level0 show flex-shrink-0'>
+  <li id='nav-item-home2-1' class='nav-item '>
+    <span class='nav-item-row'><a href='https://github.com/wieslawsoltes/TreeDataGrid' class='nav-link  btn btn-info'><i class="bi bi-github"></i> GitHub</a></span>  </li>
+</ol>
+          </div>
+        </div>
+      </nav>
+      <div class="lunet lunet-articles">
+        <section data-prismjs-copy="" data-prismjs-copy-success="" data-prismjs-copy-timeout="1200" data-copy-tooltip="Copy to Clipboard." data-copy-tooltip-success="Copied!" data-copy-tooltip-error="Failed to copy!">
+
+<div class="container-xxl">
+  <div class="row">
+      <!-- Left sidebar - responsive offcanvas (offcanvas on mobile, visible sidebar on md+) -->
+      <nav id="docs-sidebar-menu" class="col-md-3 col-lg-3 col-xl-3 col-xxl-2 offcanvas-md offcanvas-start sticky-md-top menu-sidebar align-self-start order-1 order-md-0" tabindex="-1" aria-labelledby="docs-sidebar-menu-label" aria-expanded="true">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="docs-sidebar-menu-label">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ol id='menu-id-engineering-0' class='menu menu-level0 show '>
+            <li id='menu-item-engineering-1' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/' class='menu-link  '>Engineering: Optimizations & Fixes</a></span>  </li>
+            <li id='menu-item-engineering-2' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/optimizations-virtualization-and-layout/' class='menu-link  '>Optimizations: Virtualization & Layout</a></span>  </li>
+            <li id='menu-item-engineering-3' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/optimizations-cells-bindings-and-core/' class='menu-link  '>Optimizations: Cells, Bindings & Core</a></span>  </li>
+            <li id='menu-item-engineering-4' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/bug-fixes-virtualization-layout-and-templates/' class='menu-link  '>Bug Fixes: Virtualization, Layout & Templates</a></span>  </li>
+            <li id='menu-item-engineering-5' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/bug-fixes-core-selection-and-uno/' class='menu-link  '>Bug Fixes: Core, Selection & Cross-Platform</a></span>  </li>
+            <li id='menu-item-engineering-6' class='menu-item  active'>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/framework-issues-avalonia/' class='menu-link  '>Architectural Issues in Avalonia®</a></span>  </li>
+          </ol>
+
+        </div>
+      </nav>
+      <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
+      <aside id="docs-sidebar-toc" class="col-12 col-xxl-2 sticky-xxl-top menu-sidebar align-self-start order-0 order-xxl-2 collapse d-xxl-block" aria-expanded="true">
+        <h3 class="toc-title">On this page</h3>
+        <nav class="js-toc"></nav>
+      </aside>
+      <!-- Main content column -->
+      <div class="col-12 col-md-9 col-lg-9 col-xl-9 col-xxl-8 order-2 order-md-1 js-toc-content">
+        <ol class='breadcrumb'>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/' class='breadcrumb-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/articles/' class='breadcrumb-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/articles/engineering/' class='breadcrumb-link  '>Engineering: Optimizations & Fixes</a>  </li>
+          <li class='breadcrumb-item  active'>
+            Architectural Issues in Avalonia®  </li>
+        </ol>
+
+        <p id="lunet-results"></p>
+        <!-- Toggle buttons visible only on small screens -->
+        <div class="d-md-none mb-3">
+          <button
+            class="btn btn-outline-secondary btn-sm me-2"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#docs-sidebar-menu"
+            aria-controls="docs-sidebar-menu"
+            aria-label="Toggle docs menu">
+            Menu
+          </button>
+          <button
+            class="btn btn-outline-secondary btn-sm d-xxl-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#docs-sidebar-toc"
+            aria-controls="docs-sidebar-toc"
+            aria-expanded="false"
+            aria-label="Toggle Table Of Contents">
+            On this page
+          </button>
+        </div>
+<!-- lunet:summarize -->
+<h1 id="architectural-issues-and-constraints-in-avalonia">Architectural Issues and Constraints in Avalonia®</h1>
+<p>While optimizing and maintaining <code>TreeDataGrid.A</code> across Avalonia® 11.x and Avalonia® 12.2+, ten concrete architectural issues and framework constraints in Avalonia® repeatedly surfaced in profiling, bug investigations, and regression suites.</p>
+<p>This document records each issue objectively—citing the exact Avalonia® types, methods, and lifecycle behaviors observed (verified against <code>Avalonia.Controls</code> <code>12.2.0</code>)—alongside how TreeDataGrid mitigates it and what upstream changes in Avalonia® would eliminate the friction for all virtualized controls.</p>
+<blockquote class="blockquote">
+<p><strong>Companion Cross-Framework Report:</strong> For the equivalent 12-item architectural analysis of <strong>Uno Platform</strong> (<code>UnicodeText</code> shaping, <code>TextBlock.ArrangeOverride</code> re-parsing, <code>Visual.InvalidatePaint</code> / <code>SetMatrixDirty</code>, <code>ScrollViewer.ChangeView</code>, macOS accessibility, <code>VisualTreeHelper.GetChild</code> O(n²), etc.), see <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/docs/uno-performance-findings.md">Uno Platform Performance Findings</a>.</p>
+</blockquote>
+<h2 id="summary-matrix">Summary Matrix</h2>
+<table class="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Architectural Issue in Avalonia®</th>
+<th>Framework Surface</th>
+<th>Impact on Virtualized Grids</th>
+<th>TreeDataGrid Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>ContentPresenter.UpdateChild()</code> clears <code>DataContext</code> when <code>ContentTemplate == null &amp;&amp; Content is Control</code> and resets <code>_createdChild</code> on logical attach</td>
+<td><code>ContentPresenter.UpdateChild</code>, <code>OnAttachedToLogicalTree</code>, <code>ApplyTemplate</code> (<code>sealed</code>), <code>internal SetContentWithDataContext</code></td>
+<td>Broke managed template-cell recycling on initial layout, tab switches, and edit round-trips (<code>v1.0.0</code> → fixed in <code>v1.0.1</code> PR #68).</td>
+<td>Mount recycled child through per-cell <code>ManagedChildDataTemplate : IRecyclingDataTemplate</code> with <code>presenter.Content = rowValue</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>XAML <code>DataTemplate</code> does not implement <code>IRecyclingDataTemplate</code></td>
+<td><code>Avalonia.Markup.Xaml.Templates.DataTemplate</code>, <code>ContentPresenter.CreateChild</code></td>
+<td>Destroys and rebuilds entire template visual subtrees on every scroll recycle when bound via <code>ContentTemplate</code>.</td>
+<td>Managed <code>TreeDataGridTemplateCell</code> fast path caches built XAML <code>DataTemplate</code> child and reuses it in place (<code>#56</code>, <code>#61</code>, <code>#68</code>).</td>
+</tr>
+<tr>
+<td>3</td>
+<td>No lightweight &quot;parked / hidden visual slot&quot; primitive without full logical/style teardown</td>
+<td><code>Visual.VisualChildren</code>, <code>LogicalChildren</code>, <code>DynamicResource</code>, <code>ControlTheme</code> styling</td>
+<td>Detaching recycled rows/cells tears down <code>DynamicResource</code> and reapplies all styles on reuse; omitting <code>LogicalChildren</code> breaks <code>DynamicResource</code>.</td>
+<td>Keep recycled rows/cells parented in both <code>LogicalChildren</code> and <code>VisualChildren</code> with <code>IsVisible = false</code>; finalize deferred models separately (<code>a96ac8809</code>, <code>304fff1de</code>, <code>eb4603963</code>).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Skip-measure optimization can clip text on reused nested template children</td>
+<td><code>Layoutable.Measure</code>, <code>TreeDataGridExpanderCell</code> → <code>TreeDataGridTemplateCell</code></td>
+<td>Longer text after a shorter recycled occupant remains clipped to the prior arrange rect inside expander cells (<code>#27</code>).</td>
+<td>Call <code>_recycledChild.InvalidateMeasure()</code> explicitly on every template reuse path (<code>f1594eb42</code>).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>No multi-pass shared-column-width coordination protocol across sibling presenters</td>
+<td><code>Layoutable.MeasureOverride</code>, <code>ColumnHeadersPresenter</code>, sibling <code>CellsPresenter</code>s</td>
+<td>Per-row <code>CommitActualWidths()</code> causes quadratic re-measurement; Auto/Star interaction risks <code>NaN</code> layout cycles and double probes on fixed columns.</td>
+<td>Custom <code>IColumnMeasurementOptions</code>, <code>INaturalWidthMeasureCache</code>, <code>IFinalMeasureSelector</code>, and <code>IColumnLayoutBatch</code> (<code>577a6847c</code>, <code>241964fc8</code>, <code>c9d8319c4</code>, <code>5cde02e30</code>).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Deferred <code>EffectiveViewportChanged</code> vs variable-height <code>BringIntoView</code></td>
+<td><code>Layoutable.EffectiveViewportChanged</code>, <code>ScrollViewer</code>, <code>BringIntoView</code></td>
+<td>Jumping to unrealized variable-height rows loses anchor accuracy or stalls when desired extent shifts mid-jump (<code>#17</code>).</td>
+<td>Two-phase <code>_isWaitingForViewportUpdate</code> handshake, <code>EstimateDesiredSize</code>, and <code>ValidateStartU</code> anchoring (<code>ddc8b4371</code>, <code>150b33b31</code>, <code>2ee2cc173</code>, <code>a27d393d9</code>).</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Per-property <code>TemplateBinding</code> &amp; <code>StyledProperty</code> event-arg overhead in dense cells</td>
+<td><code>TemplateBinding</code>, <code>AvaloniaObject.SetValue</code>, <code>AvaloniaPropertyChangedEventArgs&lt;T&gt;</code></td>
+<td>High per-cell subscription and allocation cost during 5,000-row / 64-column scrolling.</td>
+<td>Manage <code>PART_TextBlock</code> and <code>PART_ContentPresenter</code> directly in code; skip unused <code>PART_Edit</code> lookups; defer <code>DataContext = null</code> on transient recycle (<code>#56</code>, <code>#61</code>).</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>Expression.Compile()</code> dynamic IL JIT overhead and NativeAOT incompatibility</td>
+<td><code>System.Linq.Expressions.Expression.Compile()</code>, reflection bindings</td>
+<td>Dynamic codegen stalls column startup and breaks under <code>PublishAot=true</code>.</td>
+<td>Use <code>Compile(preferInterpretation: true)</code>, delegate factories (<code>TypedBinding&lt;TIn&gt;.OneWay(Func, Func[])</code>), and explicit binding accessors (<code>ef582530b</code>, <code>#11</code>).</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Global static <code>WeakEventHandlerManager</code> concurrency hazard in parallel test runs</td>
+<td><code>Avalonia.Utilities.WeakEventHandlerManager</code></td>
+<td>Intermittent <code>InvalidOperationException</code> / collection-modified failures across parallel xUnit test collections.</td>
+<td>Set <code>[assembly: CollectionBehavior(DisableTestParallelization = true)]</code> in headless test assemblies (<code>da0aff2e3</code>).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Silent <code>ControlTheme</code> resource key breaks across minor releases &amp; non-extensible <code>ContentPresenter</code></td>
+<td><code>FluentTheme</code> / <code>Fluent2Theme</code> <code>DataValidationErrors</code>, <code>ContentPresenter</code></td>
+<td>Avalonia® 12.2 broke editing validation tooltips by retiring <code>TooltipDataValidationContentTemplate</code> / <code>ErrorTemplate</code> (<code>24c76fb37</code>); <code>sealed ApplyTemplate()</code> blocks clean presenter subclassing.</td>
+<td>Target <code>TooltipDataValidationErrors</code> <code>ControlTheme</code> directly on <code>PART_Edit</code>; rely on public <code>IRecyclingDataTemplate</code> contracts instead of subclassing <code>ContentPresenter</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-contentpresenterupdatechild-unconditionally-clears-datacontext-for-control-content">1. <code>ContentPresenter.UpdateChild()</code> Unconditionally Clears <code>DataContext</code> for <code>Control</code> Content</h2>
+<h3 id="observed-framework-behavior-avaloniacontrols-1220">Observed Framework Behavior (<code>Avalonia.Controls</code> <code>12.2.0</code>)</h3>
+<p>In <code>Avalonia.Controls.Presenters.ContentPresenter</code>:</p>
+<ul>
+<li><code>OnAttachedToLogicalTree</code> unconditionally resets <code>_createdChild = false</code> and calls <code>InvalidateMeasure()</code>.</li>
+<li><code>ApplyTemplate()</code> is <code>public sealed override</code> and calls <code>UpdateChild()</code> whenever <code>!_createdChild &amp;&amp; IsAttachedToLogicalTree</code>.</li>
+<li>Inside <code>UpdateChild(object? content)</code>:
+<pre><code class="language-csharp">if (overrideDataContext.Item1)
+{
+    base.DataContext = overrideDataContext.Item2;
+}
+else if (contentTemplate != null || !(content is Control))
+{
+    base.DataContext = content;
+}
+else
+{
+    ClearValue(StyledElement.DataContextProperty);
+}
+</code></pre>
+</li>
+<li>Furthermore, <code>SetContentWithDataContext(object? content, object? dataContext)</code> is <code>internal</code>—and even if it were public, <code>_overrideDataContext</code> is one-shot and cleared immediately, so the subsequent <code>OnAttachedToLogicalTree()</code> → <code>ApplyTemplate()</code> → <code>UpdateChild()</code> still falls into <code>ClearValue(DataContextProperty)</code>.</li>
+</ul>
+<h3 id="why-this-hurts-virtualized-controls">Why This Hurts Virtualized Controls</h3>
+<p>Any control that pre-builds or pools a <code>Control</code> child and mounts it directly into <code>PART_ContentPresenter.Content</code> (with <code>ContentTemplate = null</code>) while setting <code>presenter.DataContext = rowItem</code> will have <code>presenter.DataContext</code> silently wiped on initial layout, after tab switches, or after exiting edit mode—causing the child to inherit the cell control's own <code>DataContext</code> (<code>TemplateCell</code>) instead of the row model (<code>PR #68</code>, <code>v1.0.1</code>). Setting <code>child.DataContext = rowItem</code> directly is not a safe substitute because it overwrites <code>DataContext=&quot;{Binding ...}&quot;</code> declared on the root element of a user's <code>&lt;DataTemplate&gt;</code>.</p>
+<h3 id="treedatagrid-mitigation--upstream-recommendation">TreeDataGrid Mitigation &amp; Upstream Recommendation</h3>
+<ul>
+<li><strong>Mitigation:</strong> Mount the cached child via a lightweight <code>ManagedChildDataTemplate : IRecyclingDataTemplate</code> while assigning <code>presenter.Content = rowItem</code>, keeping <code>contentTemplate != null</code> so Avalonia® sets and preserves <code>presenter.DataContext = rowItem</code> on every <code>UpdateChild()</code> pass (<code>1600e24b8</code>).</li>
+<li><strong>Upstream Improvement:</strong> Support a persistent explicit <code>DataContext</code> (or public recycling host API) on <code>ContentPresenter</code> that does not clear caller-assigned <code>DataContext</code> on logical re-attachment, or unseal child-hosting extension points.</li>
+</ul>
+<hr />
+<h2 id="2-xaml-datatemplate-does-not-implement-irecyclingdatatemplate">2. XAML <code>DataTemplate</code> Does Not Implement <code>IRecyclingDataTemplate</code></h2>
+<h3 id="observed-framework-behavior">Observed Framework Behavior</h3>
+<p><code>Avalonia.Markup.Xaml.Templates.DataTemplate</code> implements <code>IDataTemplate</code>, not <code>IRecyclingDataTemplate</code>. In <code>ContentPresenter.CreateChild</code>, any template that does not implement <code>IRecyclingDataTemplate</code> unconditionally calls <code>dataTemplate.Build(content)</code> whenever <code>Content</code> changes, detaching the old visual subtree and instantiating a brand-new control tree.</p>
+<h3 id="impact--mitigation">Impact &amp; Mitigation</h3>
+<p>In virtualized lists and grids where a <code>&lt;DataTemplate&gt;</code> contains a <code>StackPanel</code>, icons, badges, or nested <code>Border</code>s, every single recycled scroll row pays full visual construction, style resolution, and binding creation costs. TreeDataGrid works around this in <code>TreeDataGridTemplateCell</code> by inspecting <code>template.GetType() == typeof(DataTemplate)</code> (excluding subclasses with custom <code>Match()</code> overrides), building the XAML subtree once, and reusing it across scroll recycles via <code>ManagedChildDataTemplate</code>.</p>
+<hr />
+<h2 id="3-no-built-in-lightweight-parking-mechanism-for-virtualized-containers">3. No Built-In Lightweight Parking Mechanism for Virtualized Containers</h2>
+<h3 id="observed-framework-behavior-1">Observed Framework Behavior</h3>
+<p>In Avalonia®, removing a recycled row or cell from <code>VisualChildren</code> and <code>LogicalChildren</code> triggers full logical detachment (<code>OnDetachedFromLogicalTree</code>), tears down <code>DynamicResource</code> subscriptions, and forces complete <code>ControlTheme</code> / <code>Style</code> re-matching when re-added. Conversely, removing a control from <code>LogicalChildren</code> while keeping it in <code>VisualChildren</code> breaks <code>DynamicResource</code> propagation and logical-tree lookups (<code>a96ac8809</code>, <code>7cf33bf63</code>).</p>
+<h3 id="impact--mitigation-1">Impact &amp; Mitigation</h3>
+<p>To avoid severe scrolling and tab-switch stalls, <code>TreeDataGridPresenterBase</code> must retain recycled controls in <strong>both</strong> <code>LogicalChildren</code> and <code>VisualChildren</code> with <code>IsVisible = false</code>, then coordinate a separate <code>FinalizeRecycledElement</code> / <code>FinalizeUnrealize</code> phase to release row models without detaching the visual subtree (<code>304fff1de</code>, <code>eb4603963</code>). Downstream control authors also have to trim hidden controls manually when source counts shrink so pooled invisible children do not accumulate indefinitely.</p>
+<hr />
+<h2 id="4-layout-skip-measure-on-reused-nested-template-children">4. Layout Skip-Measure on Reused Nested Template Children</h2>
+<h3 id="observed-framework-behavior-2">Observed Framework Behavior</h3>
+<p>When an already-measured template child (<code>TextBlock</code> or panel inside <code>TreeDataGridTemplateCell</code>, nested inside <code>TreeDataGridExpanderCell</code>) receives a new <code>DataContext</code> whose bound text is longer than the previous occupant, Avalonia® layout can skip re-measuring the reused control hierarchy if the enclosing expander cell's constraint appears unchanged, leaving the new text clipped to the previous occupant's arrange bounds (<code>f1594eb42</code> PR #27).</p>
+<h3 id="mitigation">Mitigation</h3>
+<p>TreeDataGrid explicitly invokes <code>InvalidateMeasure()</code> on every reused template child instance across all three recycling paths (<code>ReattachableRecyclingDataTemplate.Build</code> and both managed fast paths in <code>TreeDataGridTemplateCell</code>).</p>
+<hr />
+<h2 id="5-missing-multi-pass-shared-column-width-protocol-across-sibling-presenters">5. Missing Multi-Pass Shared-Column-Width Protocol Across Sibling Presenters</h2>
+<h3 id="observed-framework-behavior-3">Observed Framework Behavior</h3>
+<p>Avalonia® runs top-down <code>MeasureOverride</code> / <code>ArrangeOverride</code> per control without a built-in shared-column synchronization phase across a header presenter (<code>TreeDataGridColumnHeadersPresenter</code>) and <code>N</code> sibling row presenters (<code>TreeDataGridRowsPresenter</code> → <code>TreeDataGridCellsPresenter</code>).</p>
+<h3 id="impact--mitigation-2">Impact &amp; Mitigation</h3>
+<p>Without extra coordination:</p>
+<ul>
+<li>Every realized row independently calls <code>CommitActualWidths()</code>, causing O(rows × columns) width recomputations and invalidating earlier rows whenever a later row widens an <code>Auto</code> column.</li>
+<li>Unresolved <code>Auto</code> columns remaining <code>NaN</code> can trigger infinite layout cycles, and Star columns measured before Auto columns get starved (<code>5cde02e30</code>, <code>77e2dc003</code>, <code>8ccbfcd56</code>).</li>
+<li>Fixed-pixel and resolved Star columns pay an unnecessary unconstrained probe measure before their constrained pass.</li>
+</ul>
+<p>TreeDataGrid mitigates this with four internal coordination contracts (<code>IColumnMeasurementOptions</code>, <code>INaturalWidthMeasureCache</code>, <code>IFinalMeasureSelector</code>, <code>IColumnLayoutBatch</code>) and zero-allocation dirty tracking in <code>ColumnListBase&lt;TColumn&gt;</code> (<code>577a6847c</code>, <code>241964fc8</code>, <code>c9d8319c4</code>, <code>c555db92c</code>).</p>
+<hr />
+<h2 id="6-deferred-effectiveviewportchanged-handshake-during-variable-height-bringintoview">6. Deferred <code>EffectiveViewportChanged</code> Handshake During Variable-Height <code>BringIntoView</code></h2>
+<h3 id="observed-framework-behavior-4">Observed Framework Behavior</h3>
+<p>In Avalonia®, <code>ScrollViewer</code> delivers <code>EffectiveViewportChanged</code> asynchronously after layout/scroll updates rather than providing synchronous realized-bounds feedback when a virtualized presenter realizes an off-screen variable-height element whose actual height differs from the running estimate.</p>
+<h3 id="impact--mitigation-3">Impact &amp; Mitigation</h3>
+<p>Jumping directly to row <code>N</code> in a variable-height grid can overshoot, undershoot, or leave blank space until a second layout pass occurs. TreeDataGrid implements an explicit <code>_isWaitingForViewportUpdate</code> state machine, <code>EstimateDesiredSize(Orientation, itemCount)</code> during pending viewport updates, and <code>ValidateStartU</code> anchor reconciliation whenever realized row heights change (<code>ddc8b4371</code>, <code>150b33b31</code>, <code>2ee2cc173</code>, <code>a27d393d9</code>).</p>
+<hr />
+<h2 id="7-templatebinding-subscription-and-styledproperty-notification-overhead-in-dense-cells">7. <code>TemplateBinding</code> Subscription and <code>StyledProperty</code> Notification Overhead in Dense Cells</h2>
+<h3 id="observed-framework-behavior-5">Observed Framework Behavior</h3>
+<p>Every <code>TemplateBinding</code> in a <code>ControlTemplate</code> allocates and maintains a property subscription per cell instance, and every <code>StyledProperty</code> mutation allocates an <code>AvaloniaPropertyChangedEventArgs&lt;T&gt;</code> object. In a 5,000-row or 64-column grid, multiplying 4–6 <code>TemplateBinding</code>s per cell across hundreds of realized cells adds measurable memory and CPU overhead during rapid scrolling.</p>
+<h3 id="mitigation-1">Mitigation</h3>
+<p><code>TreeDataGridTextCell</code> and <code>TreeDataGridTemplateCell</code> manage <code>PART_TextBlock</code> and <code>PART_ContentPresenter</code> directly in C# when the default theme leaves those properties unbound, skip <code>PART_Edit</code> resolution until <code>:editing</code>, cache owning presenter references in <code>TreeDataGridCellsPresenter</code>, and defer <code>DataContext = null</code> on transient row recycles (<code>1b482c1e4</code> PR #56, <code>53aaf55ec</code> PR #61).</p>
+<hr />
+<h2 id="8-expressioncompile-runtime-jit-overhead-and-nativeaot-friction">8. <code>Expression.Compile()</code> Runtime JIT Overhead and NativeAOT Friction</h2>
+<h3 id="observed-framework-behavior-6">Observed Framework Behavior</h3>
+<p>Traditional strongly-typed column APIs (<code>Expression&lt;Func&lt;TModel, TValue&gt;&gt;</code>) historically relied on <code>Expression.Compile()</code>, which emits dynamic IL via <code>Reflection.Emit</code> at runtime. This adds cold-start stalls on column construction and fails under NativeAOT (<code>PublishAot=true</code>).</p>
+<h3 id="mitigation-2">Mitigation</h3>
+<p>TreeDataGrid switched expression compilation to <code>Compile(preferInterpretation: true)</code>, added delegate-based <code>TypedBinding&lt;TIn&gt;.OneWay</code> overloads (<code>ef582530b</code>), compiled Core sorting accessors once per column (<code>8.3×</code> faster sorting), and supports explicit/trim-safe binding paths validated in <code>AotSmokeTest</code>.</p>
+<hr />
+<h2 id="9-static-weakeventhandlermanager-concurrency-hazard-in-parallel-tests">9. Static <code>WeakEventHandlerManager</code> Concurrency Hazard in Parallel Tests</h2>
+<h3 id="observed-framework-behavior-7">Observed Framework Behavior</h3>
+<p><code>Avalonia.Utilities.WeakEventHandlerManager</code> maintains process-wide static subscription state that is not safe under concurrent mutations from parallel xUnit test collections running in the same process, causing intermittent <code>InvalidOperationException</code> / collection-modified flakes during headless CI runs.</p>
+<h3 id="mitigation-3">Mitigation</h3>
+<p>Both <code>tests/TreeDataGrid.A.Tests</code> and <code>samples/TreeDataGridDemo.Tests</code> set <code>[assembly: CollectionBehavior(DisableTestParallelization = true)]</code> (<code>da0aff2e3</code>) to serialize headless UI tests within each assembly.</p>
+<hr />
+<h2 id="10-silent-controltheme-resource-key-breaks-across-minor-releases">10. Silent <code>ControlTheme</code> Resource Key Breaks Across Minor Releases</h2>
+<h3 id="observed-framework-behavior-8">Observed Framework Behavior</h3>
+<p>When upgrading to Avalonia® <code>12.2.0</code>, <code>FluentTheme</code> and <code>Fluent2Theme</code> replaced the <code>TooltipDataValidationContentTemplate</code> and <code>TooltipDataValidationErrorTemplate</code> dynamic resource keys with a <code>TooltipDataValidationErrors</code> <code>ControlTheme</code>. Because <code>DynamicResource</code> lookups fail silently when a key is removed, editing cells lost validation tooltips with no compile-time or runtime error (<code>24c76fb37</code>, PR #30).</p>
+<h3 id="mitigation-4">Mitigation</h3>
+<p>TreeDataGrid migrated <code>TextBox#PART_Edit</code> in <code>Generic.axaml</code> to apply <code>Theme=&quot;{DynamicResource TooltipDataValidationErrors}&quot;</code> directly on <code>DataValidationErrors</code> and added automated headless regression tests (<code>TreeDataGridTextCellTests</code>) that assert the validation tooltip theme resolves under live <code>FluentTheme</code> / <code>Fluent2Theme</code>.</p>
+<hr />
+<h2 id="cross-framework-engineering-takeaway">Cross-Framework Engineering Takeaway</h2>
+<p>Comparing the ten Avalonia® architectural findings above with the twelve Uno Platform findings in <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/docs/uno-performance-findings.md">Uno Platform Performance Findings</a> highlights why extracting <strong><code>TreeDataGrid.Abstractions</code></strong> paid off:</p>
+<ul>
+<li><strong>In Avalonia® (<code>TreeDataGrid.A</code>):</strong> Rendering and text layout are already fast, so the primary friction points are container-recycling contracts (<code>ContentPresenter.UpdateChild()</code> clearing <code>DataContext</code>, non-recycling XAML <code>DataTemplate</code>, logical-tree retention vs style reapplication, skip-measure on reused children, and multi-pass width coordination).</li>
+<li><strong>In Uno Platform (<code>TreeDataGrid.Uno</code>):</strong> The primary bottlenecks sit lower in the framework stack (<code>UnicodeText</code> per-value shaping, <code>TextBlock.ArrangeOverride</code> re-parsing, <code>Visual.InvalidatePaint</code> / <code>SetMatrixDirty</code> subtree invalidation on transform changes, <code>ScrollViewer.ChangeView</code> dispatcher locking, and always-on macOS accessibility).</li>
+<li>Keeping sorting, hierarchy, selection, and collection reconciliation inside zero-dependency <strong><code>TreeDataGrid.Abstractions</code></strong> lets every UI backend focus exclusively on its host framework's layout, composition, and recycling constraints.</li>
+</ul>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/TreeDataGrid/articles/engineering">Engineering: Optimizations &amp; Fixes</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/optimizations-virtualization-and-layout">Optimizations: Virtualization &amp; Layout</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/optimizations-cells-bindings-and-core">Optimizations: Cells, Bindings &amp; Core</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/bug-fixes-virtualization-layout-and-templates">Bug Fixes: Virtualization, Layout &amp; Templates</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/bug-fixes-core-selection-and-uno">Bug Fixes: Core, Selection &amp; Cross-Platform</a></li>
+<li><a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/docs/uno-performance-findings.md">Uno Platform Performance Findings</a></li>
+</ul>
+
+      </div>
+  </div>
+</div>
+
+        </section>
+        <footer>
+          <hr>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+        </footer>
+      </div>
+    </div>
+
+  </body>
+</html>

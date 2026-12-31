@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html data-lunet-theme-mode="system" data-lunet-theme-storage-key="lunet-theme" data-lunet-css-prefix="lunet" lang="en" itemscope itemtype="http://schema.org/WebPage">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="lunet 1.0.10.0">
+    <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
+    <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
+    <title>Bug Fixes: Core Data Engine, Selection & Cross-Platform | TreeDataGrid</title>
+    <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
+    <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wieslawsoltes">
+<meta name="twitter:title" content="Bug Fixes: Core Data Engine, Selection & Cross-Platform | TreeDataGrid">
+<meta name="twitter:description" content="Bug Fixes: Core Data Engine, Selection &amp; Cross-Platform This article catalogs all post-fork bug fixes (914572f49..HEAD) in the shared framework-neutral TreeDataGrid.Abstractions data engine, selection models, hierarchical mutation invariants, and the Uno Platform / WinUI 3 (TreeDataGrid.Uno / TreeDataGrid.WinUI) port. 1. Re-Entrant Hierarchical Selection &amp; Event Snapshotting (c3d033a42, Issue #23 / PR #63) Symptom Switching selection between hierarchical tree nodes when a SelectionChanged subscriber mutated selection re-entrantly (or read...">
+<meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta name="twitter:image:alt" content="Bug Fixes: Core Data Engine, Selection & Cross-Platform | TreeDataGrid">
+<meta property="og:title" content="Bug Fixes: Core Data Engine, Selection & Cross-Platform | TreeDataGrid">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
+<meta property="og:description" content="Bug Fixes: Core Data Engine, Selection &amp; Cross-Platform This article catalogs all post-fork bug fixes (914572f49..HEAD) in the shared framework-neutral TreeDataGrid.Abstractions data engine, selection models, hierarchical mutation invariants, and the Uno Platform / WinUI 3 (TreeDataGrid.Uno / TreeDataGrid.WinUI) port. 1. Re-Entrant Hierarchical Selection &amp; Event Snapshotting (c3d033a42, Issue #23 / PR #63) Symptom Switching selection between hierarchical tree nodes when a SelectionChanged subscriber mutated selection re-entrantly (or read...">
+<meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta property="og:image:alt" content="Bug Fixes: Core Data Engine, Selection & Cross-Platform | TreeDataGrid">
+  </head>
+  <body>
+
+    <div id="lunet" class="container">
+      <nav class="navbar navbar-expand-md sticky-top">
+        <a class="navbar-brand" href="/TreeDataGrid/">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
+          <span class="visually-hidden">Home</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="navbarSupportedContent" class="collapse navbar-collapse justify-content-between">
+<ol id='nav-id-home-0' class='navbar-nav nav-level0 show '>
+  <li id='nav-item-home-1' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/' class='nav-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a></span>  </li>
+  <li id='nav-item-home-2' class='nav-item  active'>
+    <span class='nav-item-row'><a href='/TreeDataGrid/articles/' class='nav-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a></span>  </li>
+  <li id='nav-item-home-3' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/api/' class='nav-link  '><i class='bi bi-braces' aria-hidden='true'></i> API</a></span>  </li>
+</ol>
+          <ol class="navbar-nav flex-grow-1" style="padding-right: 0.5rem;">
+            <li class="nav-item w-100">
+                <div class="lunet-search dropdown w-100">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="search-input" type="search" class="form-control" placeholder="Search... (Alt+s)" aria-label="Search" aria-controls="search-results" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-search-empty-message="Enter words to search..." data-search-no-results-message="No results found.">
+                    <ul id="search-results" class="dropdown-menu w-100 p-0" style="max-height: 50vh;" role="listbox" aria-labelledby="search-input"></ul>
+                  </div>
+                </div>
+            </li>
+          </ol>
+          <div class="d-flex align-items-center gap-2 flex-shrink-0 navbar-right">
+            <div class="dropdown">
+              <button
+                id="theme-mode-toggle"
+                class="btn btn-outline-secondary btn-sm lunet-theme-toggle dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Theme">
+                <i class="bi bi-circle-half" data-lunet-theme-toggle-icon aria-hidden="true"></i>
+                <span
+                  data-lunet-theme-toggle-label
+                  data-theme-system-label="System"
+                  data-theme-light-label="Light"
+                  data-theme-dark-label="Dark">Theme</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="theme-mode-toggle">
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="system"><i class="bi bi-circle-half me-2"></i>System</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="light"><i class="bi bi-sun-fill me-2"></i>Light</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="dark"><i class="bi bi-moon-stars-fill me-2"></i>Dark</button></li>
+              </ul>
+            </div>
+<ol id='nav-id-home2-0' class='navbar-nav nav-level0 show flex-shrink-0'>
+  <li id='nav-item-home2-1' class='nav-item '>
+    <span class='nav-item-row'><a href='https://github.com/wieslawsoltes/TreeDataGrid' class='nav-link  btn btn-info'><i class="bi bi-github"></i> GitHub</a></span>  </li>
+</ol>
+          </div>
+        </div>
+      </nav>
+      <div class="lunet lunet-articles">
+        <section data-prismjs-copy="" data-prismjs-copy-success="" data-prismjs-copy-timeout="1200" data-copy-tooltip="Copy to Clipboard." data-copy-tooltip-success="Copied!" data-copy-tooltip-error="Failed to copy!">
+
+<div class="container-xxl">
+  <div class="row">
+      <!-- Left sidebar - responsive offcanvas (offcanvas on mobile, visible sidebar on md+) -->
+      <nav id="docs-sidebar-menu" class="col-md-3 col-lg-3 col-xl-3 col-xxl-2 offcanvas-md offcanvas-start sticky-md-top menu-sidebar align-self-start order-1 order-md-0" tabindex="-1" aria-labelledby="docs-sidebar-menu-label" aria-expanded="true">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="docs-sidebar-menu-label">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ol id='menu-id-engineering-0' class='menu menu-level0 show '>
+            <li id='menu-item-engineering-1' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/' class='menu-link  '>Engineering: Optimizations & Fixes</a></span>  </li>
+            <li id='menu-item-engineering-2' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/optimizations-virtualization-and-layout/' class='menu-link  '>Optimizations: Virtualization & Layout</a></span>  </li>
+            <li id='menu-item-engineering-3' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/optimizations-cells-bindings-and-core/' class='menu-link  '>Optimizations: Cells, Bindings & Core</a></span>  </li>
+            <li id='menu-item-engineering-4' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/bug-fixes-virtualization-layout-and-templates/' class='menu-link  '>Bug Fixes: Virtualization, Layout & Templates</a></span>  </li>
+            <li id='menu-item-engineering-5' class='menu-item  active'>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/bug-fixes-core-selection-and-uno/' class='menu-link  '>Bug Fixes: Core, Selection & Cross-Platform</a></span>  </li>
+            <li id='menu-item-engineering-6' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/framework-issues-avalonia/' class='menu-link  '>Architectural Issues in Avalonia®</a></span>  </li>
+          </ol>
+
+        </div>
+      </nav>
+      <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
+      <aside id="docs-sidebar-toc" class="col-12 col-xxl-2 sticky-xxl-top menu-sidebar align-self-start order-0 order-xxl-2 collapse d-xxl-block" aria-expanded="true">
+        <h3 class="toc-title">On this page</h3>
+        <nav class="js-toc"></nav>
+      </aside>
+      <!-- Main content column -->
+      <div class="col-12 col-md-9 col-lg-9 col-xl-9 col-xxl-8 order-2 order-md-1 js-toc-content">
+        <ol class='breadcrumb'>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/' class='breadcrumb-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/articles/' class='breadcrumb-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/articles/engineering/' class='breadcrumb-link  '>Engineering: Optimizations & Fixes</a>  </li>
+          <li class='breadcrumb-item  active'>
+            Bug Fixes: Core, Selection & Cross-Platform  </li>
+        </ol>
+
+        <p id="lunet-results"></p>
+        <!-- Toggle buttons visible only on small screens -->
+        <div class="d-md-none mb-3">
+          <button
+            class="btn btn-outline-secondary btn-sm me-2"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#docs-sidebar-menu"
+            aria-controls="docs-sidebar-menu"
+            aria-label="Toggle docs menu">
+            Menu
+          </button>
+          <button
+            class="btn btn-outline-secondary btn-sm d-xxl-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#docs-sidebar-toc"
+            aria-controls="docs-sidebar-toc"
+            aria-expanded="false"
+            aria-label="Toggle Table Of Contents">
+            On this page
+          </button>
+        </div>
+<!-- lunet:summarize -->
+<h1 id="bug-fixes-core-data-engine-selection--cross-platform">Bug Fixes: Core Data Engine, Selection &amp; Cross-Platform</h1>
+<p>This article catalogs all post-fork bug fixes (<code>914572f49..HEAD</code>) in the shared framework-neutral <strong><code>TreeDataGrid.Abstractions</code></strong> data engine, selection models, hierarchical mutation invariants, and the <strong>Uno Platform</strong> / <strong>WinUI 3</strong> (<code>TreeDataGrid.Uno</code> / <code>TreeDataGrid.WinUI</code>) port.</p>
+<hr />
+<h2 id="1-re-entrant-hierarchical-selection--event-snapshotting-c3d033a42-issue-23--pr-63">1. Re-Entrant Hierarchical Selection &amp; Event Snapshotting (<code>c3d033a42</code>, Issue #23 / PR #63)</h2>
+<h3 id="symptom">Symptom</h3>
+<p>Switching selection between hierarchical tree nodes when a <code>SelectionChanged</code> subscriber mutated selection re-entrantly (or read <code>DeselectedItems</code> asynchronously after commit) threw <code>ArgumentOutOfRangeException</code> inside <code>TreeSelectionModelBase</code>.</p>
+<h3 id="root-cause">Root Cause</h3>
+<ol>
+<li><code>TreeSelectionModelBase.CommitOperation</code> called <code>_root.PruneEmptyChildren()</code> before nested re-entrant commits unwound, pruning child <code>TreeSelectionNode</code> entries out from under outer <code>SelectionChanged</code> listeners still reading <code>DeselectedItems</code> / <code>SelectedItems</code>.</li>
+<li>In <code>TreeDataGrid.A</code>, invoking typed <code>SelectionChanged</code> before snapshotting untyped selection event args allowed a re-entrant typed handler to mutate selection or source items before untyped subscribers observed the transition.</li>
+<li><code>GetSelectedItemAt</code> indexed directly into child selection nodes without a fallback when a node had already been pruned post-commit.</li>
+</ol>
+<h3 id="fix-applied-to-both-treedatagridabstractions-and-treedatagrida">Fix (Applied to Both <code>TreeDataGrid.Abstractions</code> and <code>TreeDataGrid.A</code>)</h3>
+<ul>
+<li>Tracked <code>_commitDepth</code> in <code>TreeSelectionModelBase.CommitOperation</code> and deferred <code>_root.PruneEmptyChildren()</code> until the outermost commit finishes (<code>_commitDepth == 0</code>).</li>
+<li>Snapshotted untyped selection event args before invoking typed <code>SelectionChanged</code> handlers in <code>TreeDataGrid.A</code>.</li>
+<li>Added a <code>TryGetItemAt</code> fallback in <code>GetSelectedItemAt</code> when a child selection node was already pruned.</li>
+<li>Added full regression coverage (<code>SelectionNodeSwitchRegressionTests</code> in both <code>TreeDataGrid.A.Tests</code> and <code>TreeDataGrid.Abstractions.Tests</code>) covering legacy <code>Source</code>, Core <code>Model</code>, re-entrant restore/cancel, and post-commit <code>DeselectedItems</code> access.</li>
+</ul>
+<hr />
+<h2 id="2-selection-reconciliation-moves-replacements--disabled-mode">2. Selection Reconciliation, Moves, Replacements &amp; Disabled Mode</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Fix</th>
+<th>Commits / PRs</th>
+<th>Root Cause &amp; Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Preserving selection &amp; deep paths across collection moves</strong></td>
+<td><code>de9a3fedb</code>, <code>4b61968be</code>, <code>9849cbd40</code>, <code>b1dd567c8</code>, <code>b37c48856</code></td>
+<td>Collection <code>Move</code> operations (single-item and range moves, flat and hierarchical) previously dropped or mis-indexed selected descendants and primary selection. Fixed index remapping in <code>SelectionNodeBase</code>, <code>TreeSelectionNode</code>, and <code>TreeSelectionModelBase</code> across both single and multi-item moves and deep descendant paths.</td>
+</tr>
+<tr>
+<td><strong>Selection anchors across moves and resets</strong></td>
+<td><code>c32670fa3</code>, <code>12568a90c</code>, <code>83a494608</code></td>
+<td><code>AnchorIndex</code> could point to a stale index after a move or remain non-empty after a reset, corrupting subsequent <code>Shift+Click</code> range selections. Updated move remapping to preserve anchor identity, allowed explicit clearing of anchors, and cleared stale anchors on <code>Reset</code>.</td>
+</tr>
+<tr>
+<td><strong>Selection updates on replacements</strong></td>
+<td><code>f93e335bb</code>, <code>2416bcaf4</code>, <code>5da9dec48</code></td>
+<td>Replacing items in a tree could leave stale child selection subtrees attached to the replaced parent index or fail to shift trailing selections when replacement counts differed (<code>oldCount != newCount</code>). Reset replaced subtrees, shifted trailing selections on unequal replacements, and reconciled replace anchors.</td>
+</tr>
+<tr>
+<td><strong>Explicitly disabled selection (<code>SelectionMode.None</code>)</strong></td>
+<td><code>00ba3aa9d</code></td>
+<td>Setting selection to <code>null</code> / <code>None</code> caused sources to lazily recreate a default selection model on access. Preserved explicit disabled selection state in <code>FlatTreeDataGridSource</code> and <code>HierarchicalTreeDataGridSource</code>.</td>
+</tr>
+<tr>
+<td><strong>Two-way <code>SelectedItem</code>/<code>SelectedItems</code>, <code>Ctrl/Cmd+A</code>, and <code>SourceReset</code> reconciliation</strong></td>
+<td><code>be37a4785</code> (#51), <code>933bf8611</code> (#60)</td>
+<td>Re-binding or resetting a source lost selection or desynchronized two-way bound <code>SelectedItem</code>/<code>SelectedItems</code> collections. Implemented <code>PreserveSelectionOnSourceReset</code> reconciliation, re-entrancy guards, and <code>SelectionReconciliationTests</code> / <code>SelectionScrollLayoutReviewRegressionTests</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-framework-neutral-core-treedatagridabstractions-hierarchy--move-hardening-wave">3. Framework-Neutral Core (<code>TreeDataGrid.Abstractions</code>) Hierarchy &amp; Move Hardening Wave</h2>
+<p>During September 2026 (<code>4af6bc8a3</code> through <code>a981d8b48</code>, 35+ targeted commits), the shared framework-neutral data engine underwent exhaustive edge-case hardening so both Avalonia® (<code>TreeDataGrid.A</code>) and Uno Platform / WinUI 3 (<code>TreeDataGrid.Uno</code>, <code>TreeDataGrid.WinUI</code>) share identical, crash-free collection and hierarchy semantics:</p>
+<h3 id="31-atomic-hierarchical-moves--aliasing-safety">3.1 Atomic Hierarchical Moves &amp; Aliasing Safety</h3>
+<ul>
+<li><strong>Atomic ordered moves (<code>fd33663c0</code>, <code>b93782c67</code>):</strong> Guaranteed multi-row hierarchical moves validate all preconditions before mutating any collection (<code>29f325764</code>) and preserve relative row order.</li>
+<li><strong>Recursive / cyclic move rejection (<code>3474bf535</code>):</strong> Rejected moving a parent row into one of its own descendants before mutating source collections.</li>
+<li><strong>Read-only, empty, and no-op moves (<code>189e7bccf</code>, <code>263884149</code>, <code>49f0cf9cf</code>):</strong> Rejected read-only target/source collections cleanly without partial mutation; made empty and flat no-op moves completely side-effect free.</li>
+<li><strong>Aliased collections &amp; shared row instances (<code>cb8d65da7</code>, <code>ebabeb1ae</code>, <code>f2f2d15cc</code>):</strong> Handled trees where multiple parent nodes reference the same child collection instance or duplicate model references—tracking aliased row identity and rejecting cyclic aliased subtree destinations.</li>
+<li><strong>Unbounded lazy-subtree move recursion (<code>ae07498ce</code> PR #26):</strong> Fixed <code>HierarchicalTreeDataGridSource.MoveRows</code> (<code>ContainsTargetCollection</code>), which previously walked unexpanded lazy child selectors recursively (e.g., an infinite or filesystem tree) and hung indefinitely when dropping <code>Inside</code> a lazy node. Added regression coverage in <code>TreeDataGrid.Abstractions.Tests</code>.</li>
+</ul>
+<h3 id="32-collection-notifications-replacements--observer-lifetimes">3.2 Collection Notifications, Replacements &amp; Observer Lifetimes</h3>
+<ul>
+<li><strong>Indexless <code>NotifyCollectionChangedEventArgs</code> (<code>a981d8b48</code>):</strong> Collections emitting <code>Add</code>/<code>Remove</code>/<code>Replace</code> with <code>-1</code> starting indexes now degrade safely to <code>Reset</code> instead of throwing <code>ArgumentOutOfRangeException</code>.</li>
+<li><strong>Equal-size and unequal-size range replacements (<code>baa106715</code>, <code>cb773ab85</code>, <code>f2656709d</code>):</strong> Forwarded equal-size replacements cleanly, refreshed replacement observers and identity maps, and hardened child collection refresh during range replacements.</li>
+<li><strong>Expander lifecycle &amp; observer disposal (<code>fcf2831ff</code>, <code>92b94a923</code>, <code>8ccba9ded</code>, <code>b1377623a</code>, <code>7e6a829e8</code>, <code>fcef439e5</code>):</strong> Fixed nested expansion observation, ensured expander column disposal detaches child observers, rebound child collections when a row's child collection property changes, rolled back cleanly when an expansion callback throws, and rejected invalid expander column replacements before mutation.</li>
+<li><strong>Row state &amp; presentation recovery (<code>39766f469</code>, <code>7ff873747</code>, <code>4ba48e16a</code>, <code>b26105854</code>, <code>360c5d60a</code>, <code>681fefd30</code>, <code>4af6bc8a3</code>, <code>49da20c69</code>):</strong> Preserved Core row identity and expansion state across moves (including plain <code>IList</code> flat-list moves), hardened projection edge cases, and fixed presentation recovery after rebinding or failed column operations (<code>5da9dec48</code>).</li>
+</ul>
+<hr />
+<h2 id="4-uno-platform-winui-3--webassembly-platform-fixes-ae07498ce-pr-26">4. Uno Platform, WinUI 3 &amp; WebAssembly Platform Fixes (<code>ae07498ce</code> PR #26)</h2>
+<p>Porting TreeDataGrid to Uno Platform 7.0 (<code>net10.0-desktop</code>, <code>net10.0-browserwasm</code>, <code>net10.0-windows10.0.26100</code>) and standalone WinUI 3 (<code>TreeDataGrid.WinUI</code>) surfaced and resolved several platform-specific bugs:</p>
+<ul>
+<li><strong>macOS Trackpad / AppKit Drag-and-Drop:</strong> AppKit can report <code>IsLeftButtonPressed = false</code> during active drag-move pointer events; updated drag initiation to accept <code>IsInContact</code> and pass <code>PressedPoint</code> to <code>StartDragAsync</code> so row drag-and-drop works reliably on macOS desktop.</li>
+<li><strong>Wikipedia Image Decoding &amp; Template Attachment:</strong> Replaced a detached Skia <code>ImageBrush.SetSource</code> workaround in <code>OnThisDayArticle.Uno.cs</code> with unified <code>ImageOpened</code>/<code>ImageFailed</code> + <code>SetSourceAsync</code> handling so live-attached template images decode promptly instead of timing out after 15 seconds, and avoided destructive <code>Source</code> resets in <code>ArticleImage</code>.</li>
+<li><strong>WebAssembly Software Canvas Heap Growth (<code>EmccInitialHeapSize</code>):</strong> Uno's software canvas renderer (used when a browser lacks WebGL) blits through a typed-array view of the WASM linear heap; heap growth mid-frame detaches the buffer and throws <code>InvalidStateError</code> (<code>SoftwareBrowserRenderer.blitSoftware</code>). Configured <code>EmccInitialHeapSize</code> to <code>268435456</code> (256 MB) in WASM sample apps and documented the requirement in <a href="/TreeDataGrid/articles/uno/installation-and-setup">Uno Installation &amp; Setup</a>.</li>
+<li><strong>Trimmed WebAssembly Reflection-Free Sorting &amp; Binding:</strong> Made <code>PropertyPathComparer</code> trim-safe for <code>SortMemberPath</code> under <code>PublishTrimmed=true</code> with <code>TreeDataGrid.Binding.ReflectionEnabled=false</code> (verified by <code>TreeDataGrid.Uno.TrimTests</code> and browser Playwright runs across Chromium, Firefox, and WebKit).</li>
+<li><strong>WinUI / Uno XAML &amp; <code>VisualStateManager</code>:</strong> Moved <code>VisualStateManager.VisualStateGroups</code> to template roots in <code>Themes/Generic.xaml</code> because Uno's <code>VisualStateManager.GoToState</code> only resolves groups declared on the template root; added <code>buildTransitive/TreeDataGrid.Uno.targets</code> (and <code>TreeDataGrid.WinUI.targets</code>) to rewrite unprefixed XAML elements and <code>Style.TargetType</code> values cleanly for WinUI 3 and Uno markup compilers.</li>
+<li><strong>Files Sample &amp; Platform Resilience:</strong> Fixed <code>FilesPageViewModel</code> toggling between <code>CellSelection</code> and <code>FlatList</code> without invalid row-selection casts, kept <code>SelectionChanged</code> attached across mode toggles, disposed prior <code>FileSystemWatcher</code> instances on drive switch, and guarded inaccessible directories cleanly.</li>
+<li><strong>Security &amp; Sample Fixes (<code>7e50241c5</code>, <code>548d5a23a</code>):</strong> Upgraded vulnerable <code>Tmds.DBus.Protocol</code> dependency and restored Wikipedia API sample loading with compliant non-impersonating <code>User-Agent</code> headers.</li>
+</ul>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/TreeDataGrid/articles/engineering/bug-fixes-virtualization-layout-and-templates">Bug Fixes: Virtualization, Layout &amp; Templates</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/optimizations-cells-bindings-and-core">Optimizations: Cells, Bindings &amp; Core</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/framework-issues-avalonia">Architectural Issues in Avalonia®</a></li>
+<li><a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/docs/uno-performance-findings.md">Uno Platform Performance Findings</a></li>
+</ul>
+
+      </div>
+  </div>
+</div>
+
+        </section>
+        <footer>
+          <hr>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+        </footer>
+      </div>
+    </div>
+
+  </body>
+</html>

@@ -194,7 +194,7 @@
 <h2 id="high-density-cell-recycling-optimizations">High-Density Cell Recycling Optimizations</h2>
 <p>For large flat and hierarchical datasets, built-in presenters and cell controls apply several fast paths to eliminate allocation and binding churn while scrolling:</p>
 <ul>
-<li><strong><code>TreeDataGridTemplateCell</code>:</strong> manages <code>PART_ContentPresenter</code> directly when <code>ContentTemplate</code> is unchanged across rebinds—updating <code>Child.DataContext</code> in place instead of tearing down/rebuilding the template child, removing per-cell <code>TemplateBinding</code> overhead, and avoiding intermediate <code>null</code> <code>DataContext</code> cascades during <code>RebindRealizedCells</code>. Full fallback remains active when templates switch, content is a raw <code>Control</code>, or the cell enters <code>:editing</code>.</li>
+<li><strong><code>TreeDataGridTemplateCell</code>:</strong> manages <code>PART_ContentPresenter</code> directly when <code>ContentTemplate</code> is unchanged across rebinds—mounting the cached XAML <code>DataTemplate</code> or <code>IRecyclingDataTemplate</code> child through <code>ManagedChildDataTemplate</code> while assigning <code>PART_ContentPresenter.Content</code> to the row value so Avalonia® 12 preserves <code>DataContext</code> across <code>UpdateChild()</code> and re-attachments without tearing down/rebuilding the template child or clobbering template-root <code>DataContext</code> bindings. Full fallback remains active when templates switch, content is a raw <code>Control</code>, or the cell enters <code>:editing</code>.</li>
 <li><strong><code>TreeDataGridTextCell</code>:</strong> updates the managed <code>PART_TextBlock</code> directly for read-only cells without per-property <code>TemplateBinding</code> subscriptions and skips <code>PART_Edit</code> template lookup until editing begins.</li>
 <li><strong><code>TreeDataGridCell</code>:</strong> tracks synchronous same-column rebinds (<code>IsRebinding</code>) so <code>CellClasses</code> and <code>CellTheme</code> stay intact without repeated string splitting or class-list churn.</li>
 <li><strong><code>TreeDataGridCellsPresenter</code>:</strong> caches the owning <code>TreeDataGrid</code> and parent <code>TreeDataGridRowsPresenter</code> references on attachment instead of walking visual ancestors per cell, and hoists selection model lookup outside <code>RebindRealizedCells</code> loops.</li>
@@ -255,6 +255,10 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
 </ul>
 <h2 id="related">Related</h2>
 <ul>
+<li><a href="/TreeDataGrid/articles/engineering">Engineering: Optimizations &amp; Fixes</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/optimizations-virtualization-and-layout">Optimizations: Virtualization &amp; Layout</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/optimizations-cells-bindings-and-core">Optimizations: Cells, Bindings &amp; Core</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/framework-issues-avalonia">Architectural Issues in Avalonia®</a></li>
 <li><a href="/TreeDataGrid/articles/advanced/primitives-overview">Primitives Overview</a></li>
 <li><a href="/TreeDataGrid/articles/advanced/custom-element-factory">Custom Element Factory</a></li>
 <li><a href="/TreeDataGrid/articles/advanced/diagnostics-and-testing">Diagnostics and Testing</a></li>

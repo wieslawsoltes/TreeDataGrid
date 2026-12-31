@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html data-lunet-theme-mode="system" data-lunet-theme-storage-key="lunet-theme" data-lunet-css-prefix="lunet" lang="en" itemscope itemtype="http://schema.org/WebPage">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="lunet 1.0.10.0">
+    <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
+    <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
+    <title>Optimizations: Cells, Bindings, Core Engine & Cross-Platform | TreeDataGrid</title>
+    <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
+    <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wieslawsoltes">
+<meta name="twitter:title" content="Optimizations: Cells, Bindings, Core Engine & Cross-Platform | TreeDataGrid">
+<meta name="twitter:description" content="Optimizations: Cells, Bindings, Core Engine &amp; Cross-Platform This article documents every binding, cell-model pooling, high-density cell-control recycling, framework-neutral Core (TreeDataGrid.Abstractions), and Uno Platform / WinUI 3 optimization implemented since the independent fork (914572f49..HEAD). Summary Table Area Optimization Key Commits / PRs Primary Impact Bindings / AOT Compile(preferInterpretation: true) &amp; delegate TypedBinding factories ef582530b Eliminated runtime IL JIT emission during binding creation; unblocked NativeAOT &amp; trimmed builds....">
+<meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta name="twitter:image:alt" content="Optimizations: Cells, Bindings, Core Engine & Cross-Platform | TreeDataGrid">
+<meta property="og:title" content="Optimizations: Cells, Bindings, Core Engine & Cross-Platform | TreeDataGrid">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
+<meta property="og:description" content="Optimizations: Cells, Bindings, Core Engine &amp; Cross-Platform This article documents every binding, cell-model pooling, high-density cell-control recycling, framework-neutral Core (TreeDataGrid.Abstractions), and Uno Platform / WinUI 3 optimization implemented since the independent fork (914572f49..HEAD). Summary Table Area Optimization Key Commits / PRs Primary Impact Bindings / AOT Compile(preferInterpretation: true) &amp; delegate TypedBinding factories ef582530b Eliminated runtime IL JIT emission during binding creation; unblocked NativeAOT &amp; trimmed builds....">
+<meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta property="og:image:alt" content="Optimizations: Cells, Bindings, Core Engine & Cross-Platform | TreeDataGrid">
+  </head>
+  <body>
+
+    <div id="lunet" class="container">
+      <nav class="navbar navbar-expand-md sticky-top">
+        <a class="navbar-brand" href="/TreeDataGrid/">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
+          <span class="visually-hidden">Home</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="navbarSupportedContent" class="collapse navbar-collapse justify-content-between">
+<ol id='nav-id-home-0' class='navbar-nav nav-level0 show '>
+  <li id='nav-item-home-1' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/' class='nav-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a></span>  </li>
+  <li id='nav-item-home-2' class='nav-item  active'>
+    <span class='nav-item-row'><a href='/TreeDataGrid/articles/' class='nav-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a></span>  </li>
+  <li id='nav-item-home-3' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/api/' class='nav-link  '><i class='bi bi-braces' aria-hidden='true'></i> API</a></span>  </li>
+</ol>
+          <ol class="navbar-nav flex-grow-1" style="padding-right: 0.5rem;">
+            <li class="nav-item w-100">
+                <div class="lunet-search dropdown w-100">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="search-input" type="search" class="form-control" placeholder="Search... (Alt+s)" aria-label="Search" aria-controls="search-results" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-search-empty-message="Enter words to search..." data-search-no-results-message="No results found.">
+                    <ul id="search-results" class="dropdown-menu w-100 p-0" style="max-height: 50vh;" role="listbox" aria-labelledby="search-input"></ul>
+                  </div>
+                </div>
+            </li>
+          </ol>
+          <div class="d-flex align-items-center gap-2 flex-shrink-0 navbar-right">
+            <div class="dropdown">
+              <button
+                id="theme-mode-toggle"
+                class="btn btn-outline-secondary btn-sm lunet-theme-toggle dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Theme">
+                <i class="bi bi-circle-half" data-lunet-theme-toggle-icon aria-hidden="true"></i>
+                <span
+                  data-lunet-theme-toggle-label
+                  data-theme-system-label="System"
+                  data-theme-light-label="Light"
+                  data-theme-dark-label="Dark">Theme</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="theme-mode-toggle">
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="system"><i class="bi bi-circle-half me-2"></i>System</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="light"><i class="bi bi-sun-fill me-2"></i>Light</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="dark"><i class="bi bi-moon-stars-fill me-2"></i>Dark</button></li>
+              </ul>
+            </div>
+<ol id='nav-id-home2-0' class='navbar-nav nav-level0 show flex-shrink-0'>
+  <li id='nav-item-home2-1' class='nav-item '>
+    <span class='nav-item-row'><a href='https://github.com/wieslawsoltes/TreeDataGrid' class='nav-link  btn btn-info'><i class="bi bi-github"></i> GitHub</a></span>  </li>
+</ol>
+          </div>
+        </div>
+      </nav>
+      <div class="lunet lunet-articles">
+        <section data-prismjs-copy="" data-prismjs-copy-success="" data-prismjs-copy-timeout="1200" data-copy-tooltip="Copy to Clipboard." data-copy-tooltip-success="Copied!" data-copy-tooltip-error="Failed to copy!">
+
+<div class="container-xxl">
+  <div class="row">
+      <!-- Left sidebar - responsive offcanvas (offcanvas on mobile, visible sidebar on md+) -->
+      <nav id="docs-sidebar-menu" class="col-md-3 col-lg-3 col-xl-3 col-xxl-2 offcanvas-md offcanvas-start sticky-md-top menu-sidebar align-self-start order-1 order-md-0" tabindex="-1" aria-labelledby="docs-sidebar-menu-label" aria-expanded="true">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="docs-sidebar-menu-label">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ol id='menu-id-engineering-0' class='menu menu-level0 show '>
+            <li id='menu-item-engineering-1' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/' class='menu-link  '>Engineering: Optimizations & Fixes</a></span>  </li>
+            <li id='menu-item-engineering-2' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/optimizations-virtualization-and-layout/' class='menu-link  '>Optimizations: Virtualization & Layout</a></span>  </li>
+            <li id='menu-item-engineering-3' class='menu-item  active'>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/optimizations-cells-bindings-and-core/' class='menu-link  '>Optimizations: Cells, Bindings & Core</a></span>  </li>
+            <li id='menu-item-engineering-4' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/bug-fixes-virtualization-layout-and-templates/' class='menu-link  '>Bug Fixes: Virtualization, Layout & Templates</a></span>  </li>
+            <li id='menu-item-engineering-5' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/bug-fixes-core-selection-and-uno/' class='menu-link  '>Bug Fixes: Core, Selection & Cross-Platform</a></span>  </li>
+            <li id='menu-item-engineering-6' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/engineering/framework-issues-avalonia/' class='menu-link  '>Architectural Issues in Avalonia®</a></span>  </li>
+          </ol>
+
+        </div>
+      </nav>
+      <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
+      <aside id="docs-sidebar-toc" class="col-12 col-xxl-2 sticky-xxl-top menu-sidebar align-self-start order-0 order-xxl-2 collapse d-xxl-block" aria-expanded="true">
+        <h3 class="toc-title">On this page</h3>
+        <nav class="js-toc"></nav>
+      </aside>
+      <!-- Main content column -->
+      <div class="col-12 col-md-9 col-lg-9 col-xl-9 col-xxl-8 order-2 order-md-1 js-toc-content">
+        <ol class='breadcrumb'>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/' class='breadcrumb-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/articles/' class='breadcrumb-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/articles/engineering/' class='breadcrumb-link  '>Engineering: Optimizations & Fixes</a>  </li>
+          <li class='breadcrumb-item  active'>
+            Optimizations: Cells, Bindings & Core  </li>
+        </ol>
+
+        <p id="lunet-results"></p>
+        <!-- Toggle buttons visible only on small screens -->
+        <div class="d-md-none mb-3">
+          <button
+            class="btn btn-outline-secondary btn-sm me-2"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#docs-sidebar-menu"
+            aria-controls="docs-sidebar-menu"
+            aria-label="Toggle docs menu">
+            Menu
+          </button>
+          <button
+            class="btn btn-outline-secondary btn-sm d-xxl-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#docs-sidebar-toc"
+            aria-controls="docs-sidebar-toc"
+            aria-expanded="false"
+            aria-label="Toggle Table Of Contents">
+            On this page
+          </button>
+        </div>
+<!-- lunet:summarize -->
+<h1 id="optimizations-cells-bindings-core-engine--cross-platform">Optimizations: Cells, Bindings, Core Engine &amp; Cross-Platform</h1>
+<p>This article documents every binding, cell-model pooling, high-density cell-control recycling, framework-neutral Core (<code>TreeDataGrid.Abstractions</code>), and Uno Platform / WinUI 3 optimization implemented since the independent fork (<code>914572f49..HEAD</code>).</p>
+<h2 id="summary-table">Summary Table</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Area</th>
+<th>Optimization</th>
+<th>Key Commits / PRs</th>
+<th>Primary Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bindings / AOT</td>
+<td><code>Compile(preferInterpretation: true)</code> &amp; delegate <code>TypedBinding</code> factories</td>
+<td><code>ef582530b</code></td>
+<td>Eliminated runtime IL JIT emission during binding creation; unblocked NativeAOT &amp; trimmed builds.</td>
+</tr>
+<tr>
+<td>Horizontal Scrolling</td>
+<td>Bounded <code>CellModelPool</code> (256 models, 32 LRU column buckets)</td>
+<td><code>ff4660db7</code> (#24)</td>
+<td>Additional <strong>-15.2% / -13.8%</strong> latency on top of geometry cache (<strong>-20.7% / -62.5%</strong> combined); <strong>-38.9% / -41.0%</strong> managed allocations.</td>
+</tr>
+<tr>
+<td>High-Density Cells (Avalonia®)</td>
+<td>Managed <code>TreeDataGridTemplateCell</code> (<code>ManagedChildDataTemplate</code>), direct <code>TreeDataGridTextCell</code>, cached presenter refs, deferred <code>TreeDataGridRow</code> clear</td>
+<td><code>1b482c1e4</code> (#56), <code>53aaf55ec</code> (#61), <code>1600e24b8</code> (#68)</td>
+<td>Zero XAML <code>DataTemplate</code> rebuilds &amp; zero null <code>DataContext</code> cascades during scroll; <code>5,000</code>-row mixed scroll at <code>312.0 μs</code> / <code>163.95 KB</code>.</td>
+</tr>
+<tr>
+<td>Core Engine (<code>TreeDataGrid.Abstractions</code>)</td>
+<td>Compiled Core sorting accessors, retained view-owned columns across detach, <code>PropertyPathSubscription</code> &amp; same-list move fast paths</td>
+<td><code>c7e35c21b</code>, <code>7db684b14</code>, <code>8a270d5b3</code>, <code>173891b94</code></td>
+<td>1,000-row sort <strong><code>683.8 μs</code> / <code>3,145.9 KiB</code> → <code>82.61 μs</code> / <code>4.16 KiB</code> (8.3× faster, -99.87% allocs)</strong>; detach/reattach regression eliminated (<code>1,099 μs</code> → <code>867 μs</code>).</td>
+</tr>
+<tr>
+<td>Uno Platform &amp; WinUI 3</td>
+<td>Uno 7.0.65 hot-path caching, <code>TreeDataGridCellContentPanel</code>, deferred reset visibility, <code>SkiaTextCell</code>, trim-safe binding plans</td>
+<td><code>ae07498ce</code> (#26)</td>
+<td><code>CollectionMoveBurst</code> <strong>-41%</strong> (<code>103.3 μs</code> → <code>60.7 μs</code>); Uno sorting <strong>1.5–1.8×</strong> faster; custom <code>SkiaTextCell</code> up to <strong>5×</strong> faster vertical scroll on auto-height rows.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-eliminating-runtime-expression-jit-in-bindings-ef582530b">1. Eliminating Runtime Expression JIT in Bindings (<code>ef582530b</code>)</h2>
+<h3 id="bottleneck-before-the-change">Bottleneck Before the Change</h3>
+<p><code>TypedBinding&lt;TIn&gt;</code>, <code>ExpressionChainVisitor&lt;TIn&gt;</code>, <code>ColumnBase&lt;TModel, TValue&gt;</code>, <code>CheckBoxColumn</code>, and <code>TreeDataGridExpressionHelper</code> compiled lambda expressions via <code>Expression.Compile()</code>. That invoked <code>System.Reflection.Emit</code> dynamic IL generation on the UI thread at startup / column creation and failed under NativeAOT (<code>PublishAot=true</code>) where dynamic codegen is unavailable.</p>
+<h3 id="implementation">Implementation</h3>
+<ul>
+<li>Switched expression compilation across <code>TypedBinding&lt;TIn&gt;</code>, <code>ExpressionChainVisitor&lt;TIn&gt;</code>, <code>CheckBoxColumn</code>, <code>ColumnBase&lt;TModel, TValue&gt;</code>, and <code>TreeDataGridExpressionHelper</code> to <code>Compile(preferInterpretation: true)</code>.</li>
+<li>Added <code>TypedBinding&lt;TIn&gt;.OneWay&lt;TOut&gt;(Func&lt;TIn, TOut&gt; read, Func&lt;TIn, object&gt;[] links)</code> so generated or hand-written delegate factories bypass expression trees altogether.</li>
+<li>Validated with <code>samples/TreeDataGridDemo/AotSmokeTest.cs</code> and <code>TypedBindingTests</code>.</li>
+</ul>
+<hr />
+<h2 id="2-bounded-horizontal-cell-model-pooling-ff4660db7">2. Bounded Horizontal Cell-Model Pooling (<code>ff4660db7</code>)</h2>
+<h3 id="bottleneck-before-the-change-1">Bottleneck Before the Change</h3>
+<p>Even with O(log C) column geometry caching, scrolling horizontally across wide grids (200–1,000 columns) created and disposed a new <code>TextCell</code> or <code>CheckBoxCell</code> model—and its entire <code>TypedBindingExpression</code> subscription graph—for every realized row every time a column entered or left the horizontal viewport.</p>
+<h3 id="implementation-1">Implementation</h3>
+<ul>
+<li>Added <code>CellModelPool</code> and <code>IRecyclableCell</code> in <code>TreeDataGrid.Controls.A.Presentation</code> (native <code>Model</code> presentation path).</li>
+<li>Pools suspended <code>TextCell</code> and <code>CheckBoxCell</code> models per view, keyed by <strong>column identity</strong> (not column index, so insertions and reorders stay isolated).</li>
+<li>Enforces strict bounds: at most <strong>256 pooled models</strong> across at most <strong>32 column buckets</strong>, evicting least-recently-used buckets automatically and clearing the pool on presentation suspension, disposal, or column removal.</li>
+<li>While idle in the pool, <code>IRecyclableCell</code> disconnects property-path subscriptions and clears row/value references so removed rows are never pinned in memory; retargeting reuses the existing <code>TypedBindingExpression</code> and subscription objects.</li>
+</ul>
+<h3 id="measured-benchmark-results">Measured Benchmark Results</h3>
+<p>From <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/benchmarks/SCROLL_RECYCLING_RESULTS.md">SCROLL_RECYCLING_RESULTS.md</a> (Apple M4, <code>.NET 8.0.19</code> ARM64):</p>
+<table class="table">
+<thead>
+<tr>
+<th>Workload</th>
+<th style="text-align: right;">Baseline</th>
+<th style="text-align: right;">Geometry Only</th>
+<th style="text-align: right;">Geometry + <code>CellModelPool</code></th>
+<th style="text-align: right;">Combined Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horizontal scroll, 200 cols (time)</td>
+<td style="text-align: right;"><code>231.54 ± 4.73 μs</code></td>
+<td style="text-align: right;"><code>216.49 ± 11.20 μs</code></td>
+<td style="text-align: right;"><code>183.67 ± 3.22 μs</code></td>
+<td style="text-align: right;"><strong>-20.7%</strong></td>
+</tr>
+<tr>
+<td>Horizontal scroll, 200 cols (alloc)</td>
+<td style="text-align: right;"><code>168.19 KiB</code></td>
+<td style="text-align: right;"><code>167.37 KiB</code></td>
+<td style="text-align: right;"><code>102.69 KiB</code></td>
+<td style="text-align: right;"><strong>-38.9%</strong></td>
+</tr>
+<tr>
+<td>Far-column scroll near col 900 (time)</td>
+<td style="text-align: right;"><code>425.02 ± 8.63 μs</code></td>
+<td style="text-align: right;"><code>185.00 ± 2.41 μs</code></td>
+<td style="text-align: right;"><code>159.48 ± 1.44 μs</code></td>
+<td style="text-align: right;"><strong>-62.5%</strong></td>
+</tr>
+<tr>
+<td>Far-column scroll near col 900 (alloc)</td>
+<td style="text-align: right;"><code>159.90 KiB</code></td>
+<td style="text-align: right;"><code>159.08 KiB</code></td>
+<td style="text-align: right;"><code>94.29 KiB</code></td>
+<td style="text-align: right;"><strong>-41.0%</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-high-density-cell-recycling-fast-paths-1b482c1e4-pr-56-53aaf55ec-pr-61-1600e24b8-pr-68">3. High-Density Cell Recycling Fast Paths (<code>1b482c1e4</code> PR #56, <code>53aaf55ec</code> PR #61, <code>1600e24b8</code> PR #68)</h2>
+<h3 id="bottleneck-before-the-change-2">Bottleneck Before the Change</h3>
+<p>Under dense grids mixing text, row-number, checkbox, and template columns, four hot-path costs dominated scroll frames in Avalonia®:</p>
+<ol>
+<li>Avalonia® XAML <code>&lt;DataTemplate&gt;</code> does not implement <code>IRecyclingDataTemplate</code>, so <code>ContentPresenter</code> tore down and reconstructed template cell visual subtrees on every scroll recycle.</li>
+<li><code>TreeDataGridTextCell</code> wired multiple <code>TemplateBinding</code> subscriptions (<code>Text</code>, <code>TextTrimming</code>, <code>TextWrapping</code>, <code>TextAlignment</code>) on <code>PART_TextBlock</code> and looked up <code>PART_Edit</code> even on non-editing cells.</li>
+<li><code>TreeDataGridCell</code> re-parsed <code>CellClasses</code> strings and toggled CSS classes during synchronous same-column rebinds, while <code>TreeDataGridCellsPresenter</code> walked the visual tree to locate the owning <code>TreeDataGrid</code> and parent <code>TreeDataGridRowsPresenter</code> per cell.</li>
+<li><code>TreeDataGridRow.Unrealize()</code> cleared <code>DataContext = null</code> eagerly during transient recycle, firing an unnecessary <code>null</code> <code>DataContext</code> cascade right before the row was re-realized on the next line.</li>
+</ol>
+<h3 id="implementation-2">Implementation</h3>
+<ul>
+<li><strong><code>TreeDataGridTemplateCell</code> (<code>ManagedChildDataTemplate</code> in <code>v1.0.1</code>):</strong>
+<ul>
+<li>Removes default <code>Content</code>/<code>ContentTemplate</code> <code>TemplateBinding</code>s in <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/src/TreeDataGrid.A/Themes/Generic.axaml">Generic.axaml</a> so <code>TreeDataGridTemplateCell</code> manages <code>PART_ContentPresenter</code> directly (while automatically opting out if a custom <code>ControlTheme</code> sets <code>Content</code> explicitly).</li>
+<li>Builds XAML <code>DataTemplate</code> and <code>IRecyclingDataTemplate</code> controls once, caches <code>_recycledChild</code>, and mounts it through a lightweight per-cell <code>ManagedChildDataTemplate : IRecyclingDataTemplate</code> while assigning <code>PART_ContentPresenter.Content = value</code>.</li>
+<li>On scroll recycle, updating <code>presenter.Content = newValue</code> updates <code>presenter.DataContext</code> directly with <strong>zero template rebuilds</strong>, <strong>zero visual/logical tree detach/reattach</strong>, <strong>zero null <code>DataContext</code> cascades</strong>, and <strong>full immunity</strong> to Avalonia® 12 <code>ContentPresenter.UpdateChild()</code> clearing <code>DataContext</code>.</li>
+<li>Preserves full fallback behavior for non-matching <code>DataType</code> predicates, <code>DataTemplate</code> subclasses with custom <code>Match()</code>, raw <code>Control</code> values, and <code>:editing</code> mode.</li>
+</ul>
+</li>
+<li><strong><code>TreeDataGridTextCell</code>:</strong> Updates <code>PART_TextBlock</code> directly from <code>TreeDataGridTextCell</code> without per-property <code>TemplateBinding</code> subscriptions and resolves <code>PART_Edit</code> lazily only when entering <code>:editing</code>.</li>
+<li><strong><code>TreeDataGridCell</code>:</strong> Uses <code>IsRebinding</code> (bracketed by <code>BeginRebind()</code> / <code>EndRebind()</code>) to avoid redundant <code>CellClasses</code> string splitting/class toggling and <code>CellTheme</code> churn on same-column rebinds.</li>
+<li><strong><code>TreeDataGridCellsPresenter</code>:</strong> Caches owning <code>TreeDataGrid</code> and parent <code>TreeDataGridRowsPresenter</code> references on tree attachment and hoists selection model lookup outside <code>RebindRealizedCells</code> loops.</li>
+<li><strong><code>TreeDataGridRow</code>:</strong> Defers <code>DataContext = null</code> on transient <code>Unrealize()</code> until <code>FinalizeUnrealize()</code> or <code>UnrealizeOnItemRemoved()</code>.</li>
+</ul>
+<h3 id="measured-benchmark-results-v101-apple-m3-pro-net-8033-arm64">Measured Benchmark Results (<code>v1.0.1</code>, Apple M3 Pro, <code>.NET 8.0.33</code> ARM64)</h3>
+<ul>
+<li><strong><code>HighDensityScrollingBenchmarks.Scroll_5000_Mixed_Rows</code></strong> (5,000 rows, 5 mixed columns including <code>RowNumberColumn</code>, <code>TextColumn</code>, <code>TemplateColumn</code>, <code>CheckBoxColumn</code>, 40 scroll steps): <strong><code>312.0 μs/step</code></strong>, <strong><code>163.95 KB</code></strong>, <code>Gen0 19.9219</code>, <code>Gen1 6.2500</code>.</li>
+<li><strong><code>TemplateCellRecyclingBenchmarks</code></strong>: <code>SameTemplateProvider</code> <strong><code>3.25 KB/op</code></strong> (<code>Gen0 0.3906</code>), <code>AlternatingTemplateProviders</code> <strong><code>3.36 KB/op</code></strong> (<code>Gen0 0.4063</code>).</li>
+</ul>
+<hr />
+<h2 id="4-framework-neutral-core-treedatagridabstractions--native-model-optimizations-c7e35c21b-7db684b14-8a270d5b3-173891b94">4. Framework-Neutral Core (<code>TreeDataGrid.Abstractions</code>) &amp; Native <code>Model</code> Optimizations (<code>c7e35c21b</code>, <code>7db684b14</code>, <code>8a270d5b3</code>, <code>173891b94</code>)</h2>
+<h3 id="key-optimizations">Key Optimizations</h3>
+<ol>
+<li><strong>Compiled Core Sorting Accessors (<code>c7e35c21b</code>, <code>7db684b14</code>):</strong>
+<ul>
+<li>Replaced interpreted reflection/expression per-comparison overhead with cached compiled Core accessors inside <code>TreeDataGrid.Abstractions</code>.</li>
+<li>Measured in <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/benchmarks/MVVM_SPLIT_RESULTS.md">MVVM_SPLIT_RESULTS.md</a> (<code>NeutralSourceBenchmarks.SortThousandRows</code>):
+<ul>
+<li>Legacy source sort (1,000 rows): <strong><code>683.8 μs</code> / <code>3,145.9 KiB</code></strong></li>
+<li>Neutral Core sort (1,000 rows): <strong><code>82.61 μs</code> / <code>4.16 KiB</code></strong> — <strong>8.3× faster</strong> and <strong>99.87% less memory allocated</strong>!</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Retained View-Owned Columns &amp; Cached Delegates Across Detach/Reattach (<code>7db684b14</code>):</strong>
+<ul>
+<li>The initial native <code>Model</code> prototype recreated UI column presentations and binding delegates on every detach/reattach (<code>1,099 μs</code> / <code>908.75 KB</code> vs <code>858 μs</code> / <code>724.5 KB</code> legacy).</li>
+<li>Caching compiled expression delegates reduced this to <code>944 μs</code> / <code>762.44 KB</code>; retaining view-owned column/layout objects across detach while suspending and resynchronizing Core subscriptions brought detach/reattach to parity (<strong><code>867 μs</code> vs <code>863 μs</code> (+0.4%)</strong>, <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/benchmarks/NATIVE_CORE_RESULTS.md">NATIVE_CORE_RESULTS.md</a>).</li>
+<li>Paired single-process vertical scroll confirmed steady-state parity (<code>34.977 μs</code> native vs <code>34.527 μs</code> legacy, identical <code>7,368.4 B</code> allocations).</li>
+</ul>
+</li>
+<li><strong>Subscription Overhead &amp; Same-List Move Short-Circuit (<code>8a270d5b3</code>, <code>173891b94</code>):</strong>
+<ul>
+<li>Streamlined <code>PropertyPathSubscription</code> in <code>TreeDataGrid.Abstractions</code> to reduce per-cell subscription allocations and detach overhead.</li>
+<li>Short-circuited same-list hierarchical row moves in <code>HierarchicalTreeDataGridSource</code> to avoid full subtree scans when moving rows within the same parent collection.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="5-uno-platform--winui-3-optimizations-ae07498ce-pr-26">5. Uno Platform &amp; WinUI 3 Optimizations (<code>ae07498ce</code> PR #26)</h2>
+<p>Bringing the full control surface to <strong>Uno Platform 7.0</strong> (<code>Uno.WinUI 7.0.65</code>, <code>SkiaSharp 4.156.0</code>) and <strong>WinUI 3</strong> (<code>Windows App SDK 1.7+</code>) required dedicated UI-framework optimizations verified by both <code>benchmarks/TreeDataGrid.Uno.Benchmarks</code> and the paired <code>build/run-native-parity.py</code> harness:</p>
+<ul>
+<li><strong><code>TreeDataGridCellContentPanel</code>:</strong> Stretches <code>PART_Text</code> to its measured size and centers it directly in arrange so Uno <code>TextBlock.ArrangeOverride</code> does not re-parse <code>UnicodeText</code> on every vertically centered cell (avoiding double text layout on every recycled cell).</li>
+<li><strong>Deferred Row Visibility Collapse on <code>Reset</code>/<code>Replace</code> (<code>_deferResetVisibility</code>):</strong> Keeping visible rows uncollapsed until layout rebinds them avoided Uno compositor damage-path (<code>SKPath.Op</code>) and <code>Visual</code> opacity/visibility invalidation cascades, speeding up Uno sorting by <strong>1.5–1.8×</strong>.</li>
+<li><strong>Hot-Path Caching &amp; Header Sync Guard:</strong> Cached hot visual, selection, and text <code>DependencyProperty</code> values, fast-pathed <code>VisualStateManager.GoToState</code> transitions, skipped redundant collapsed header <code>ScrollViewer.ChangeView</code> calls during vertical scrolls, and added <code>EmptyStackPool</code> to <code>TreeDataGridElementFactory</code>.</li>
+<li><strong>Eager Column Getter Compilation &amp; Trim-Safe Binding Plans:</strong> Compiles value getters when column presentations are created (reducing cold-JIT stalls during first scrolls) and supports zero-reflection trimmed WebAssembly builds (<code>TreeDataGrid.Binding.ReflectionEnabled = false</code>, trim-safe <code>PropertyPathComparer</code>).</li>
+<li><strong>Opt-In Custom Skia Cell Rendering (<code>SkiaTextCell</code>):</strong> Demonstrated through the public <code>TreeDataGridElementFactory</code> extension point (<code>samples/TreeDataGridUnoShared/SkiaTextCells.cs</code>), reducing Uno vertical scroll time from <code>1.587 ms</code> → <code>0.738 ms</code> (allocation ratio <code>0.14×</code> vs Avalonia®) on fixed-height parity workloads, and up to <code>0.19×</code> template-cell time on auto-height rows.</li>
+</ul>
+<p>For the full 12-item Uno Platform profiling report and suggested upstream Uno fixes, see <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/docs/uno-performance-findings.md">Uno Platform Performance Findings</a>.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/TreeDataGrid/articles/engineering/optimizations-virtualization-and-layout">Optimizations: Virtualization &amp; Layout</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/bug-fixes-virtualization-layout-and-templates">Bug Fixes: Virtualization, Layout &amp; Templates</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/bug-fixes-core-selection-and-uno">Bug Fixes: Core, Selection &amp; Cross-Platform</a></li>
+<li><a href="/TreeDataGrid/articles/engineering/framework-issues-avalonia">Architectural Issues in Avalonia®</a></li>
+</ul>
+
+      </div>
+  </div>
+</div>
+
+        </section>
+        <footer>
+          <hr>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+        </footer>
+      </div>
+    </div>
+
+  </body>
+</html>
