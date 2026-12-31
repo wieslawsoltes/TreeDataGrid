@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Theme Usage | TreeDataGrid">
-<meta name="twitter:description" content="Theme Usage TreeDataGrid ships with two theme entry files: Themes/Generic.axaml Themes/Fluent.axaml Include Pattern Include the TreeDataGrid Fluent styles after your app theme. This example uses Fluent2, the default for new Avalonia 12.2 projects. &lt;Application.Styles> &lt;Fluent2Theme/> &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/> &lt;/Application.Styles> If your project uses Avalonia.Themes.Fluent, use &lt;FluentTheme/> with the same StyleInclude. Fluent vs Generic...">
+<meta name="twitter:description" content="Theme Usage TreeDataGrid ships ready-to-use themes for both Uno Platform / WinUI 3 and Avalonia®: Uno Platform &amp; WinUI 3 (TreeDataGrid.Uno, TreeDataGrid.WinUI): Themes/Generic.xaml is loaded automatically with Light and Dark theme dictionaries, control templates, visual states, and TreeDataGrid*Brush resources (no manual include required). See Uno XAML, Themes &amp; Custom Rendering. Avalonia® 12.2+ (TreeDataGrid.A): ships Themes/Generic.axaml and Themes/Fluent.axaml. Avalonia® Include Pattern...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Theme Usage | TreeDataGrid">
 <meta property="og:title" content="Theme Usage | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Theme Usage TreeDataGrid ships with two theme entry files: Themes/Generic.axaml Themes/Fluent.axaml Include Pattern Include the TreeDataGrid Fluent styles after your app theme. This example uses Fluent2, the default for new Avalonia 12.2 projects. &lt;Application.Styles> &lt;Fluent2Theme/> &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/> &lt;/Application.Styles> If your project uses Avalonia.Themes.Fluent, use &lt;FluentTheme/> with the same StyleInclude. Fluent vs Generic...">
+<meta property="og:description" content="Theme Usage TreeDataGrid ships ready-to-use themes for both Uno Platform / WinUI 3 and Avalonia®: Uno Platform &amp; WinUI 3 (TreeDataGrid.Uno, TreeDataGrid.WinUI): Themes/Generic.xaml is loaded automatically with Light and Dark theme dictionaries, control templates, visual states, and TreeDataGrid*Brush resources (no manual include required). See Uno XAML, Themes &amp; Custom Rendering. Avalonia® 12.2+ (TreeDataGrid.A): ships Themes/Generic.axaml and Themes/Fluent.axaml. Avalonia® Include Pattern...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Theme Usage | TreeDataGrid">
   </head>
@@ -164,13 +164,13 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="theme-usage">Theme Usage</h1>
-<p>TreeDataGrid ships with two theme entry files:</p>
+<p>TreeDataGrid ships ready-to-use themes for both <strong>Uno Platform / WinUI 3</strong> and <strong>Avalonia®</strong>:</p>
 <ul>
-<li><code>Themes/Generic.axaml</code></li>
-<li><code>Themes/Fluent.axaml</code></li>
+<li><strong>Uno Platform &amp; WinUI 3</strong> (<code>TreeDataGrid.Uno</code>, <code>TreeDataGrid.WinUI</code>): <code>Themes/Generic.xaml</code> is loaded automatically with <code>Light</code> and <code>Dark</code> theme dictionaries, control templates, visual states, and <code>TreeDataGrid*Brush</code> resources (no manual include required). See <a href="/TreeDataGrid/articles/uno/xaml-and-styling">Uno XAML, Themes &amp; Custom Rendering</a>.</li>
+<li><strong>Avalonia® 12.2+</strong> (<code>TreeDataGrid.A</code>): ships <code>Themes/Generic.axaml</code> and <code>Themes/Fluent.axaml</code>.</li>
 </ul>
-<h2 id="include-pattern">Include Pattern</h2>
-<p>Include the TreeDataGrid Fluent styles after your app theme. This example uses Fluent2, the default for new Avalonia 12.2 projects.</p>
+<h2 id="avalonia-include-pattern">Avalonia® Include Pattern</h2>
+<p>Include the TreeDataGrid Fluent styles after your app theme in <code>App.axaml</code>. This example uses Fluent2, the default for new Avalonia 12.2 projects.</p>
 <pre><code class="language-xml">&lt;Application.Styles&gt;
   &lt;Fluent2Theme/&gt;
   &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/&gt;

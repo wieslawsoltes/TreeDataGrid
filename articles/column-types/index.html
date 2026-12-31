@@ -6,21 +6,21 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>Article Moved | TreeDataGrid</title>
+    <title>Column Types | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="Article Moved | TreeDataGrid">
-<meta name="twitter:description" content="Column Types The v12-style API exposes non-generic column types in TreeDataGrid.Controls.A. Available Columns TreeDataGridTextColumn: text display and editing through a binding TreeDataGridCheckBoxColumn: boolean or nullable-boolean values TreeDataGridTemplateColumn: custom cell templates, either inline or by resource key TreeDataGridHierarchicalExpanderColumn: the tree expander wrapper for hierarchical data TreeDataGridRowHeaderColumn: row headers and custom row-header content TreeDataGridRowNumberColumn (model: RowNumberColumn&lt;TModel>): lightweight live-updating 1-based row numbers formatted directly from the realized cell's row index (...">
+<meta name="twitter:title" content="Column Types | TreeDataGrid">
+<meta name="twitter:description" content="Column Types Both TreeDataGrid.Controls.Uno (Uno Platform and WinUI 3) and TreeDataGrid.Controls.A (Avalonia®) expose the same non-generic declarative column types in XAML and fluent builders in code. Available Columns TreeDataGridTextColumn: text display and editing through a binding TreeDataGridCheckBoxColumn: boolean or nullable-boolean values TreeDataGridTemplateColumn: custom cell templates, either inline or by resource key TreeDataGridHierarchicalExpanderColumn: the tree expander wrapper for hierarchical data TreeDataGridRowHeaderColumn: row headers and custom row-header content...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="Article Moved | TreeDataGrid">
-<meta property="og:title" content="Article Moved | TreeDataGrid">
+<meta name="twitter:image:alt" content="Column Types | TreeDataGrid">
+<meta property="og:title" content="Column Types | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Column Types The v12-style API exposes non-generic column types in TreeDataGrid.Controls.A. Available Columns TreeDataGridTextColumn: text display and editing through a binding TreeDataGridCheckBoxColumn: boolean or nullable-boolean values TreeDataGridTemplateColumn: custom cell templates, either inline or by resource key TreeDataGridHierarchicalExpanderColumn: the tree expander wrapper for hierarchical data TreeDataGridRowHeaderColumn: row headers and custom row-header content TreeDataGridRowNumberColumn (model: RowNumberColumn&lt;TModel>): lightweight live-updating 1-based row numbers formatted directly from the realized cell's row index (...">
+<meta property="og:description" content="Column Types Both TreeDataGrid.Controls.Uno (Uno Platform and WinUI 3) and TreeDataGrid.Controls.A (Avalonia®) expose the same non-generic declarative column types in XAML and fluent builders in code. Available Columns TreeDataGridTextColumn: text display and editing through a binding TreeDataGridCheckBoxColumn: boolean or nullable-boolean values TreeDataGridTemplateColumn: custom cell templates, either inline or by resource key TreeDataGridHierarchicalExpanderColumn: the tree expander wrapper for hierarchical data TreeDataGridRowHeaderColumn: row headers and custom row-header content...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="Article Moved | TreeDataGrid">
+<meta property="og:image:alt" content="Column Types | TreeDataGrid">
   </head>
   <body>
 
@@ -98,7 +98,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-articles.9463335367198cb7dbb770508e29724a.html' data-lunet-menu-open='menu-id-articles-0' data-lunet-menu-active='menu-item-articles-9,menu-item-articles-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-articles.78898344a80eac17bfa15415edd31630.html' data-lunet-menu-open='menu-id-articles-0' data-lunet-menu-active='menu-item-articles-15,menu-item-articles-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
         </div>
       </nav>
       <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
@@ -142,7 +142,7 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="column-types">Column Types</h1>
-<p>The v12-style API exposes non-generic column types in <code>TreeDataGrid.Controls.A</code>.</p>
+<p>Both <code>TreeDataGrid.Controls.Uno</code> (<strong>Uno Platform</strong> and <strong>WinUI 3</strong>) and <code>TreeDataGrid.Controls.A</code> (<strong>Avalonia®</strong>) expose the same non-generic declarative column types in XAML and fluent builders in code.</p>
 <h2 id="available-columns">Available Columns</h2>
 <ul>
 <li><code>TreeDataGridTextColumn</code>: text display and editing through a binding</li>
@@ -153,14 +153,14 @@
 <li><code>TreeDataGridRowNumberColumn</code> (model: <code>RowNumberColumn&lt;TModel&gt;</code>): lightweight live-updating 1-based row numbers formatted directly from the realized cell's row index (<code>RowIndex + StartIndex</code>, default <code>1</code>) without visual-tree traversal</li>
 </ul>
 <h2 id="dynamic-column-metadata-and-bindings">Dynamic Column Metadata and Bindings</h2>
-<p><code>TreeDataGridColumn</code> derives from <code>StyledElement</code> and is parented to the owning <code>TreeDataGrid</code> logical tree, so column properties inherit <code>DataContext</code> and support live bindings and dynamic updates without rebuilding the generated source:</p>
+<p><code>TreeDataGridColumn</code> inherits <code>DataContext</code> from the owning <code>TreeDataGrid</code> (<code>DependencyObject</code> on Uno Platform / WinUI 3, <code>StyledElement</code> on Avalonia®) and supports live bindings and dynamic updates without rebuilding the generated source:</p>
 <ul>
 <li><code>Header</code>, <code>HeaderTemplate</code></li>
 <li><code>Width</code>, <code>MinWidth</code>, <code>MaxWidth</code>, <code>CanUserResize</code></li>
 <li><code>IsVisible</code> (toggles visibility in place without rebuilding the source or dropping selection; hiding the sole actively-sorted column without a visible shared-<code>SortMemberPath</code> peer clears the sort)</li>
 <li><code>CanUserSortColumn</code>, <code>AllowTriStateSorting</code>, <code>SortMemberPath</code></li>
-<li><code>BeginEditGestures</code></li>
-<li><code>CellClasses</code> (whitespace-delimited style classes applied to realized cells) and <code>CellTheme</code></li>
+<li><code>BeginEditGestures</code> and <code>IsEnabledBinding</code></li>
+<li><code>CellStyle</code> (Uno Platform / WinUI 3) or <code>CellClasses</code> / <code>CellTheme</code> (Avalonia®)</li>
 <li><code>AutomationProperties.AutomationId</code> (propagated to realized <code>TreeDataGridColumnHeader</code> controls)</li>
 </ul>
 <p>User-resized column widths are preserved across <code>ItemsSource</code> refreshes as long as the column definition remains in place.</p>
@@ -209,6 +209,13 @@
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.TreeDataGridColumn/" title="TreeDataGridColumn">TreeDataGridColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.TreeDataGridTextColumn/" title="TreeDataGridTextColumn">TreeDataGridTextColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.TreeDataGridCheckBoxColumn/" title="TreeDataGridCheckBoxColumn">TreeDataGridCheckBoxColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.TreeDataGridTemplateColumn/" title="TreeDataGridTemplateColumn">TreeDataGridTemplateColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.TreeDataGridHierarchicalExpanderColumn/" title="TreeDataGridHierarchicalExpanderColumn">TreeDataGridHierarchicalExpanderColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.TreeDataGridRowHeaderColumn/" title="TreeDataGridRowHeaderColumn">TreeDataGridRowHeaderColumn</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.TreeDataGridRowNumberColumn/" title="TreeDataGridRowNumberColumn">TreeDataGridRowNumberColumn</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridColumn/" title="TreeDataGridColumn">TreeDataGridColumn</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridColumns/" title="TreeDataGridColumns">TreeDataGridColumns</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGridTextColumn/" title="TreeDataGridTextColumn">TreeDataGridTextColumn</a></li>

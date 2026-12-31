@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html data-lunet-theme-mode="system" data-lunet-theme-storage-key="lunet-theme" data-lunet-css-prefix="lunet" lang="en" itemscope itemtype="http://schema.org/WebPage">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="lunet 1.0.10.0">
+    <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
+    <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
+    <title>Uno Platform Typed & Custom Columns | TreeDataGrid</title>
+    <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
+    <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wieslawsoltes">
+<meta name="twitter:title" content="Uno Platform Typed & Custom Columns | TreeDataGrid">
+<meta name="twitter:description" content="Uno Platform Typed &amp; Custom Columns TreeDataGrid.Uno and TreeDataGrid.WinUI run directly over TreeDataGrid.Abstractions sources while giving UI code strongly typed column classes and custom presentation hooks in TreeDataGrid.Controls.Uno.Models.TreeDataGrid and TreeDataGrid.Controls.Uno.Presentation. Core vs. UI-Typed Columns You can build sources in three ways: Framework-neutral ViewModels (TreeDataGrid.Abstractions.Models): construct TextColumn&lt;TModel, TValue>, CheckBoxColumn&lt;TModel>, TemplateColumn&lt;TModel>, and...">
+<meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta name="twitter:image:alt" content="Uno Platform Typed & Custom Columns | TreeDataGrid">
+<meta property="og:title" content="Uno Platform Typed & Custom Columns | TreeDataGrid">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
+<meta property="og:description" content="Uno Platform Typed &amp; Custom Columns TreeDataGrid.Uno and TreeDataGrid.WinUI run directly over TreeDataGrid.Abstractions sources while giving UI code strongly typed column classes and custom presentation hooks in TreeDataGrid.Controls.Uno.Models.TreeDataGrid and TreeDataGrid.Controls.Uno.Presentation. Core vs. UI-Typed Columns You can build sources in three ways: Framework-neutral ViewModels (TreeDataGrid.Abstractions.Models): construct TextColumn&lt;TModel, TValue>, CheckBoxColumn&lt;TModel>, TemplateColumn&lt;TModel>, and...">
+<meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta property="og:image:alt" content="Uno Platform Typed & Custom Columns | TreeDataGrid">
+  </head>
+  <body>
+
+    <div id="lunet" class="container">
+      <nav class="navbar navbar-expand-md sticky-top">
+        <a class="navbar-brand" href="/TreeDataGrid/">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
+          <span class="visually-hidden">Home</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="navbarSupportedContent" class="collapse navbar-collapse justify-content-between">
+<ol id='nav-id-home-0' class='navbar-nav nav-level0 show '>
+  <li id='nav-item-home-1' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/' class='nav-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a></span>  </li>
+  <li id='nav-item-home-2' class='nav-item  active'>
+    <span class='nav-item-row'><a href='/TreeDataGrid/articles/' class='nav-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a></span>  </li>
+  <li id='nav-item-home-3' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/api/' class='nav-link  '><i class='bi bi-braces' aria-hidden='true'></i> API</a></span>  </li>
+</ol>
+          <ol class="navbar-nav flex-grow-1" style="padding-right: 0.5rem;">
+            <li class="nav-item w-100">
+                <div class="lunet-search dropdown w-100">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="search-input" type="search" class="form-control" placeholder="Search... (Alt+s)" aria-label="Search" aria-controls="search-results" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-search-empty-message="Enter words to search..." data-search-no-results-message="No results found.">
+                    <ul id="search-results" class="dropdown-menu w-100 p-0" style="max-height: 50vh;" role="listbox" aria-labelledby="search-input"></ul>
+                  </div>
+                </div>
+            </li>
+          </ol>
+          <div class="d-flex align-items-center gap-2 flex-shrink-0 navbar-right">
+            <div class="dropdown">
+              <button
+                id="theme-mode-toggle"
+                class="btn btn-outline-secondary btn-sm lunet-theme-toggle dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Theme">
+                <i class="bi bi-circle-half" data-lunet-theme-toggle-icon aria-hidden="true"></i>
+                <span
+                  data-lunet-theme-toggle-label
+                  data-theme-system-label="System"
+                  data-theme-light-label="Light"
+                  data-theme-dark-label="Dark">Theme</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="theme-mode-toggle">
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="system"><i class="bi bi-circle-half me-2"></i>System</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="light"><i class="bi bi-sun-fill me-2"></i>Light</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="dark"><i class="bi bi-moon-stars-fill me-2"></i>Dark</button></li>
+              </ul>
+            </div>
+<ol id='nav-id-home2-0' class='navbar-nav nav-level0 show flex-shrink-0'>
+  <li id='nav-item-home2-1' class='nav-item '>
+    <span class='nav-item-row'><a href='https://github.com/wieslawsoltes/TreeDataGrid' class='nav-link  btn btn-info'><i class="bi bi-github"></i> GitHub</a></span>  </li>
+</ol>
+          </div>
+        </div>
+      </nav>
+      <div class="lunet lunet-articles">
+        <section data-prismjs-copy="" data-prismjs-copy-success="" data-prismjs-copy-timeout="1200" data-copy-tooltip="Copy to Clipboard." data-copy-tooltip-success="Copied!" data-copy-tooltip-error="Failed to copy!">
+
+<div class="container-xxl">
+  <div class="row">
+      <!-- Left sidebar - responsive offcanvas (offcanvas on mobile, visible sidebar on md+) -->
+      <nav id="docs-sidebar-menu" class="col-md-3 col-lg-3 col-xl-3 col-xxl-2 offcanvas-md offcanvas-start sticky-md-top menu-sidebar align-self-start order-1 order-md-0" tabindex="-1" aria-labelledby="docs-sidebar-menu-label" aria-expanded="true">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="docs-sidebar-menu-label">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ol id='menu-id-uno-0' class='menu menu-level0 show '>
+            <li id='menu-item-uno-1' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/uno/' class='menu-link  '>Uno Platform & WinUI 3</a></span>  </li>
+            <li id='menu-item-uno-2' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/uno/installation-and-setup/' class='menu-link  '>Installation & Setup</a></span>  </li>
+            <li id='menu-item-uno-3' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/uno/xaml-and-styling/' class='menu-link  '>XAML, Themes & Custom Rendering</a></span>  </li>
+            <li id='menu-item-uno-4' class='menu-item  active'>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/uno/typed-and-custom-columns/' class='menu-link  '>Typed & Custom Columns</a></span>  </li>
+            <li id='menu-item-uno-5' class='menu-item '>
+              <span class='menu-item-row'><a href='/TreeDataGrid/articles/uno/winui-and-platforms/' class='menu-link  '>WinUI 3, Targets & Validation</a></span>  </li>
+          </ol>
+
+        </div>
+      </nav>
+      <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
+      <aside id="docs-sidebar-toc" class="col-12 col-xxl-2 sticky-xxl-top menu-sidebar align-self-start order-0 order-xxl-2 collapse d-xxl-block" aria-expanded="true">
+        <h3 class="toc-title">On this page</h3>
+        <nav class="js-toc"></nav>
+      </aside>
+      <!-- Main content column -->
+      <div class="col-12 col-md-9 col-lg-9 col-xl-9 col-xxl-8 order-2 order-md-1 js-toc-content">
+        <ol class='breadcrumb'>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/' class='breadcrumb-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/articles/' class='breadcrumb-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/articles/uno/' class='breadcrumb-link  '>Uno Platform & WinUI 3</a>  </li>
+          <li class='breadcrumb-item  active'>
+            Typed & Custom Columns  </li>
+        </ol>
+
+        <p id="lunet-results"></p>
+        <!-- Toggle buttons visible only on small screens -->
+        <div class="d-md-none mb-3">
+          <button
+            class="btn btn-outline-secondary btn-sm me-2"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#docs-sidebar-menu"
+            aria-controls="docs-sidebar-menu"
+            aria-label="Toggle docs menu">
+            Menu
+          </button>
+          <button
+            class="btn btn-outline-secondary btn-sm d-xxl-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#docs-sidebar-toc"
+            aria-controls="docs-sidebar-toc"
+            aria-expanded="false"
+            aria-label="Toggle Table Of Contents">
+            On this page
+          </button>
+        </div>
+<!-- lunet:summarize -->
+<h1 id="uno-platform-typed--custom-columns">Uno Platform Typed &amp; Custom Columns</h1>
+<p><code>TreeDataGrid.Uno</code> and <code>TreeDataGrid.WinUI</code> run directly over <code>TreeDataGrid.Abstractions</code> sources while giving UI code strongly typed column classes and custom presentation hooks in <code>TreeDataGrid.Controls.Uno.Models.TreeDataGrid</code> and <code>TreeDataGrid.Controls.Uno.Presentation</code>.</p>
+<h2 id="core-vs-ui-typed-columns">Core vs. UI-Typed Columns</h2>
+<p>You can build sources in three ways:</p>
+<ol>
+<li><strong>Framework-neutral ViewModels (<code>TreeDataGrid.Abstractions.Models</code>)</strong>: construct <code>TextColumn&lt;TModel, TValue&gt;</code>, <code>CheckBoxColumn&lt;TModel&gt;</code>, <code>TemplateColumn&lt;TModel&gt;</code>, and <code>HierarchicalExpanderColumn&lt;TModel&gt;</code> with zero UI references and bind to <code>&lt;TreeDataGrid Model=&quot;{Binding Source}&quot; /&gt;</code> (or <code>Source=&quot;{Binding Source}&quot;</code>).</li>
+<li><strong>Fluent UI builders (<code>TreeDataGrid.Controls.Uno</code>)</strong>: call <code>.WithTextColumn(...)</code>, <code>.WithCheckBoxColumn(...)</code>, <code>.WithTemplateColumn(...)</code>, <code>.WithTemplateColumnFromResourceKeys(...)</code>, <code>.WithRowHeaderColumn(...)</code>, <code>.WithRowNumberColumn(...)</code>, and <code>.WithHierarchicalExpanderTextColumn(...)</code> on <code>FlatTreeDataGridSource&lt;TModel&gt;</code> or <code>HierarchicalTreeDataGridSource&lt;TModel&gt;</code>.</li>
+<li><strong>UI-typed column classes (<code>TreeDataGrid.Controls.Uno.Models.TreeDataGrid</code>)</strong>: instantiate <code>TextColumn&lt;TModel, TValue&gt;</code>, <code>CheckBoxColumn&lt;TModel&gt;</code>, <code>TemplateColumn&lt;TModel&gt;</code>, <code>RowNumberColumn&lt;TModel&gt;</code>, or <code>HierarchicalExpanderColumn&lt;TModel&gt;</code> directly when you need Uno/WinUI <code>GridLength</code>, <code>TextAlignment</code>, <code>TextWrapping</code>, <code>DataTemplate</code>, or <code>Binding</code> options.</li>
+</ol>
+<pre><code class="language-csharp">using Microsoft.UI.Xaml;
+using TreeDataGrid.Abstractions;
+using TreeDataGrid.Controls.Uno.Models.TreeDataGrid;
+using GridLength = Microsoft.UI.Xaml.GridLength;
+using GridUnitType = Microsoft.UI.Xaml.GridUnitType;
+
+var source = new FlatTreeDataGridSource&lt;Article&gt;(articles)
+{
+    Columns =
+    {
+        new TemplateColumn&lt;Article&gt;(&quot;Image&quot;, &quot;ArticleImageCell&quot;),
+        new TextColumn&lt;Article, string?&gt;(&quot;Title&quot;, x =&gt; x.Title),
+        new TextColumn&lt;Article, string?&gt;(
+            &quot;Extract&quot;,
+            x =&gt; x.Extract,
+            new GridLength(1, GridUnitType.Star),
+            new TextColumnOptions&lt;Article&gt;
+            {
+                TextWrapping = TextWrapping.Wrap,
+                TextTrimming = TextTrimming.None,
+            }),
+    },
+};
+</code></pre>
+<h2 id="named-presentations-for-framework-neutral-models">Named Presentations for Framework-Neutral Models</h2>
+<p>When your ViewModel uses <code>TreeDataGrid.Abstractions.Models.TemplateColumn&lt;TModel&gt;(&quot;Header&quot;, &quot;card-key&quot;)</code>, register the visual template on the view with <code>TreeDataGridPresentationOptions&lt;TModel&gt;</code>:</p>
+<pre><code class="language-csharp">using TreeDataGrid.Controls.Uno.Presentation;
+using UnoModels = global::TreeDataGrid.Controls.Uno.Models.TreeDataGrid;
+
+var options = new TreeDataGridPresentationOptions&lt;Person&gt;();
+options.Columns[&quot;card-key&quot;] = column =&gt;
+    new UnoModels.TemplateColumn&lt;Person&gt;(column.Header, personDataTemplate);
+
+grid.PresentationOptions = options;
+grid.Model = viewModel.People;
+</code></pre>
+<h2 id="custom-value-columns-cellcolumnbasetmodel-and-valuecellcolumntmodel-tvalue">Custom Value Columns (<code>CellColumnBase&lt;TModel&gt;</code> and <code>ValueCellColumn&lt;TModel, TValue&gt;</code>)</h2>
+<p>To implement custom formatting, validation, or write-back behavior over <code>TreeDataGrid.Abstractions</code> rows:</p>
+<ul>
+<li>Derive from <code>CellColumnBase&lt;TModel&gt;</code> (<code>TreeDataGrid.Controls.Uno.Presentation</code>) and override <code>CreateCell(TreeDataGrid.Abstractions.Models.IRow&lt;TModel&gt;)</code> for full custom cell creation with pixel, auto, and star sizing preserved automatically.</li>
+<li>Derive from <code>ValueCellColumn&lt;TModel, TValue&gt;</code> (<code>TreeDataGrid.Controls.Uno.Presentation</code>) when your custom column projects a typed value with optional setter, <code>StringFormat</code>, culture conversion, and edit gestures.</li>
+</ul>
+<p>See the in-repository deep dives for complete contracts:</p>
+<ul>
+<li><code>docs/uno-typed-column-contract.md</code></li>
+<li><code>docs/uno-custom-value-columns.md</code></li>
+</ul>
+<h2 id="tri-state-and-multi-column-sorting">Tri-State and Multi-Column Sorting</h2>
+<p>Header clicks cycle <code>Ascending</code> -&gt; <code>Descending</code> by default, or <code>Ascending</code> -&gt; <code>Descending</code> -&gt; <code>Unsorted</code> when <code>AllowTriStateSorting=&quot;True&quot;</code> is set on <code>TreeDataGrid</code> or a column. Holding <code>Ctrl</code> or <code>Cmd</code> while clicking a header clears the active sort (<code>CanUserResetSort=&quot;True&quot;</code>).</p>
+<p>In code, pass multiple <code>SortDescription</code> entries to <code>source.SortBy(...)</code> or call <code>grid.ClearSort()</code> / <code>source.ClearSort()</code>. See <code>docs/uno-tristate-sorting.md</code> and <a href="/TreeDataGrid/articles/sorting">Sorting</a>.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/TreeDataGrid/articles/uno/installation-and-setup">Installation &amp; Setup</a></li>
+<li><a href="/TreeDataGrid/articles/uno/xaml-and-styling">XAML, Themes &amp; Custom Rendering</a></li>
+<li><a href="/TreeDataGrid/articles/column-types">Column Types</a></li>
+<li><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">Namespace: TreeDataGrid.Controls.Uno</a></li>
+</ul>
+
+      </div>
+  </div>
+</div>
+
+        </section>
+        <footer>
+          <hr>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+        </footer>
+      </div>
+    </div>
+
+  </body>
+</html>

@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Quickstart: Hierarchical TreeDataGrid | TreeDataGrid">
-<meta name="twitter:description" content="Quickstart: Hierarchical TreeDataGrid This quickstart shows both hierarchical setup styles. The key rule is unchanged: a hierarchical grid needs one expander column. Model using System.Collections.ObjectModel; public class Person { public string? Name { get; set; } public int Age { get; set; } public bool IsExpanded { get; set; } public ObservableCollection&lt;Person> Children { get; } = new(); public bool HasChildren => Children.Count > 0; } XAML ItemsSource Setup &lt;TreeDataGrid...">
+<meta name="twitter:description" content="Quickstart: Hierarchical TreeDataGrid This quickstart shows both hierarchical setup styles across Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A). The key rule is identical on every platform: a hierarchical grid needs one expander column. Model using System.Collections.ObjectModel; public class Person { public string? Name { get; set; } public int Age { get; set; } public bool IsExpanded { get; set; } public ObservableCollection&lt;Person> Children { get; } =...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Quickstart: Hierarchical TreeDataGrid | TreeDataGrid">
 <meta property="og:title" content="Quickstart: Hierarchical TreeDataGrid | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Quickstart: Hierarchical TreeDataGrid This quickstart shows both hierarchical setup styles. The key rule is unchanged: a hierarchical grid needs one expander column. Model using System.Collections.ObjectModel; public class Person { public string? Name { get; set; } public int Age { get; set; } public bool IsExpanded { get; set; } public ObservableCollection&lt;Person> Children { get; } = new(); public bool HasChildren => Children.Count > 0; } XAML ItemsSource Setup &lt;TreeDataGrid...">
+<meta property="og:description" content="Quickstart: Hierarchical TreeDataGrid This quickstart shows both hierarchical setup styles across Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A). The key rule is identical on every platform: a hierarchical grid needs one expander column. Model using System.Collections.ObjectModel; public class Person { public string? Name { get; set; } public int Age { get; set; } public bool IsExpanded { get; set; } public ObservableCollection&lt;Person> Children { get; } =...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Quickstart: Hierarchical TreeDataGrid | TreeDataGrid">
   </head>
@@ -156,7 +156,7 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="quickstart-hierarchical-treedatagrid">Quickstart: Hierarchical TreeDataGrid</h1>
-<p>This quickstart shows both hierarchical setup styles. The key rule is unchanged: a hierarchical grid needs one expander column.</p>
+<p>This quickstart shows both hierarchical setup styles across <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.A</code>). The key rule is identical on every platform: a hierarchical grid needs one expander column.</p>
 <h2 id="model">Model</h2>
 <pre><code class="language-csharp">using System.Collections.ObjectModel;
 
@@ -169,21 +169,24 @@ public class Person
     public bool HasChildren =&gt; Children.Count &gt; 0;
 }
 </code></pre>
-<h2 id="xaml-itemssource-setup">XAML <code>ItemsSource</code> Setup</h2>
+<h2 id="xaml-itemssource-setup-uno-platform-winui-3-and-avalonia">XAML <code>ItemsSource</code> Setup (Uno Platform, WinUI 3, and Avalonia®)</h2>
 <pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;&gt;
   &lt;TreeDataGridHierarchicalExpanderColumn Header=&quot;Name&quot;
                                           ChildrenBinding=&quot;{Binding Children}&quot;
                                           HasChildrenBinding=&quot;{Binding HasChildren}&quot;
                                           IsExpandedBinding=&quot;{Binding IsExpanded}&quot;&gt;
-    &lt;TreeDataGridTextColumn Binding=&quot;{Binding Name}&quot;/&gt;
+    &lt;TreeDataGridTextColumn Binding=&quot;{Binding Name}&quot; /&gt;
   &lt;/TreeDataGridHierarchicalExpanderColumn&gt;
   &lt;TreeDataGridTextColumn Header=&quot;Age&quot;
-                          Binding=&quot;{Binding Age}&quot;/&gt;
+                          Binding=&quot;{Binding Age}&quot; /&gt;
 &lt;/TreeDataGrid&gt;
 </code></pre>
 <h2 id="code-source-setup">Code <code>Source</code> Setup</h2>
-<p>Use the fluent source API when you need runtime-only features such as filtering or programmatic expand/collapse:</p>
-<pre><code class="language-csharp">Source = new HierarchicalTreeDataGridSource&lt;Person&gt;(People)
+<p>Use the fluent source API (<code>TreeDataGrid.Abstractions</code> + <code>TreeDataGrid.Controls.Uno</code> or <code>TreeDataGrid.Controls.A</code>) when you need runtime features such as filtering or programmatic expand/collapse:</p>
+<pre><code class="language-csharp">using TreeDataGrid.Abstractions;
+using TreeDataGrid.Controls.Uno; // or TreeDataGrid.Controls.A for Avalonia
+
+Source = new HierarchicalTreeDataGridSource&lt;Person&gt;(People)
     .WithHierarchicalExpanderTextColumn(x =&gt; x.Name, x =&gt; x.Children, o =&gt;
     {
         o.HasChildren = x =&gt; x.HasChildren;
@@ -195,9 +198,10 @@ Source.Expand(new IndexPath(0));
 </code></pre>
 <h2 id="next">Next</h2>
 <ul>
+<li>Explore Uno Platform specifics: <a href="/TreeDataGrid/articles/uno">Uno Platform &amp; WinUI 3</a></li>
 <li>Programmatically expand rows: <a href="/TreeDataGrid/articles/expand-and-collapse">Expand and Collapse</a></li>
 <li>Switch selection behavior: <a href="/TreeDataGrid/articles/selection-modes">Selection Modes</a></li>
-<li>Migrate older expander code: <a href="/TreeDataGrid/articles/breaking-changes-v12">Breaking Changes v12</a></li>
+<li>Migrate older expander code: <a href="/TreeDataGrid/articles/breaking-changes-v12">Breaking Changes &amp; v1.0 Migration</a></li>
 </ul>
 
       </div>

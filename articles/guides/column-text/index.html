@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Text Column Guide | TreeDataGrid">
-<meta name="twitter:description" content="Text Column Guide TextColumn&lt;TModel, TValue> displays typed values as text and optionally supports editing and text search. Constructors Read-only: new TextColumn&lt;Person, string>(&quot;First Name&quot;, x => x.FirstName) Editable: new TextColumn&lt;Person, string>( &quot;First Name&quot;, x => x.FirstName, (m, v) => m.FirstName = v) With width and options: new TextColumn&lt;Person, int>( &quot;Age&quot;, x => x.Age, width: new GridLength(120), options: new TextColumnOptions&lt;Person> { StringFormat = &quot;{0} years&quot;, TextAlignment = Avalonia.Media.TextAlignment.Right, })...">
+<meta name="twitter:description" content="Text Column Guide TextColumn&lt;TModel, TValue> displays typed values as text and optionally supports editing and text search. Constructors Read-only: new TextColumn&lt;Person, string>(&quot;First Name&quot;, x => x.FirstName) Editable: new TextColumn&lt;Person, string>( &quot;First Name&quot;, x => x.FirstName, (m, v) => m.FirstName = v) With width and options (Microsoft.UI.Xaml.TextAlignment on Uno Platform / WinUI 3, or Avalonia.Media.TextAlignment on Avalonia®): new TextColumn&lt;Person, int>( &quot;Age&quot;, x => x.Age, width: new GridLength(120), options: new TextColumnOptions&lt;Person> {...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Text Column Guide | TreeDataGrid">
 <meta property="og:title" content="Text Column Guide | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Text Column Guide TextColumn&lt;TModel, TValue> displays typed values as text and optionally supports editing and text search. Constructors Read-only: new TextColumn&lt;Person, string>(&quot;First Name&quot;, x => x.FirstName) Editable: new TextColumn&lt;Person, string>( &quot;First Name&quot;, x => x.FirstName, (m, v) => m.FirstName = v) With width and options: new TextColumn&lt;Person, int>( &quot;Age&quot;, x => x.Age, width: new GridLength(120), options: new TextColumnOptions&lt;Person> { StringFormat = &quot;{0} years&quot;, TextAlignment = Avalonia.Media.TextAlignment.Right, })...">
+<meta property="og:description" content="Text Column Guide TextColumn&lt;TModel, TValue> displays typed values as text and optionally supports editing and text search. Constructors Read-only: new TextColumn&lt;Person, string>(&quot;First Name&quot;, x => x.FirstName) Editable: new TextColumn&lt;Person, string>( &quot;First Name&quot;, x => x.FirstName, (m, v) => m.FirstName = v) With width and options (Microsoft.UI.Xaml.TextAlignment on Uno Platform / WinUI 3, or Avalonia.Media.TextAlignment on Avalonia®): new TextColumn&lt;Person, int>( &quot;Age&quot;, x => x.Age, width: new GridLength(120), options: new TextColumnOptions&lt;Person> {...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Text Column Guide | TreeDataGrid">
   </head>
@@ -155,7 +155,7 @@
     x =&gt; x.FirstName,
     (m, v) =&gt; m.FirstName = v)
 </code></pre>
-<p>With width and options:</p>
+<p>With width and options (<code>Microsoft.UI.Xaml.TextAlignment</code> on Uno Platform / WinUI 3, or <code>Avalonia.Media.TextAlignment</code> on Avalonia®):</p>
 <pre><code class="language-csharp">new TextColumn&lt;Person, int&gt;(
     &quot;Age&quot;,
     x =&gt; x.Age,
@@ -163,7 +163,7 @@
     options: new TextColumnOptions&lt;Person&gt;
     {
         StringFormat = &quot;{0} years&quot;,
-        TextAlignment = Avalonia.Media.TextAlignment.Right,
+        TextAlignment = TextAlignment.Right,
     })
 </code></pre>
 <h2 id="column-options">Column Options</h2>
@@ -208,25 +208,25 @@
 <p><code>StringFormat</code> is applied via <code>string.Format(Culture, StringFormat, value)</code>.</p>
 <p>For nullable values, ensure format handles null cases gracefully.</p>
 <h2 id="common-patterns">Common Patterns</h2>
-<p>Numeric with right alignment:</p>
+<p>Numeric with right alignment (<code>TextAlignment.Right</code> from <code>Microsoft.UI.Xaml</code> on Uno Platform / WinUI 3 or <code>Avalonia.Media</code> on Avalonia®):</p>
 <pre><code class="language-csharp">new TextColumn&lt;Order, decimal&gt;(
     &quot;Total&quot;,
     x =&gt; x.Total,
     options: new TextColumnOptions&lt;Order&gt;
     {
         StringFormat = &quot;{0:N2}&quot;,
-        TextAlignment = Avalonia.Media.TextAlignment.Right,
+        TextAlignment = TextAlignment.Right,
     })
 </code></pre>
-<p>Long text wrapping:</p>
+<p>Long text wrapping (<code>TextWrapping.Wrap</code> / <code>TextTrimming.None</code> from <code>Microsoft.UI.Xaml</code> on Uno Platform / WinUI 3 or <code>Avalonia.Media</code> on Avalonia®):</p>
 <pre><code class="language-csharp">new TextColumn&lt;Article, string?&gt;(
     &quot;Extract&quot;,
     x =&gt; x.Extract,
     width: GridLength.Star,
     options: new TextColumnOptions&lt;Article&gt;
     {
-        TextWrapping = Avalonia.Media.TextWrapping.Wrap,
-        TextTrimming = Avalonia.Media.TextTrimming.None,
+        TextWrapping = TextWrapping.Wrap,
+        TextTrimming = TextTrimming.None,
     })
 </code></pre>
 <h2 id="troubleshooting">Troubleshooting</h2>

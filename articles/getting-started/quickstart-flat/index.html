@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Quickstart: Flat TreeDataGrid | TreeDataGrid">
-<meta name="twitter:description" content="Quickstart: Flat TreeDataGrid This quickstart shows the simplest v12-style setup: bind a collection to ItemsSource and declare columns directly in XAML. Model public class Person { public string? FirstName { get; set; } public string? LastName { get; set; } public int Age { get; set; } public bool IsActive { get; set; } } View Model using System.Collections.ObjectModel; public class MainWindowViewModel { public ObservableCollection&lt;Person> People { get; } =...">
+<meta name="twitter:description" content="Quickstart: Flat TreeDataGrid This quickstart works identically on Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A): bind a collection to ItemsSource and declare columns directly in XAML, or build a shared FlatTreeDataGridSource&lt;TModel> in code. Model public class Person { public string? FirstName { get; set; } public string? LastName { get; set; } public int Age { get; set; } public bool IsActive { get; set; } } View...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Quickstart: Flat TreeDataGrid | TreeDataGrid">
 <meta property="og:title" content="Quickstart: Flat TreeDataGrid | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Quickstart: Flat TreeDataGrid This quickstart shows the simplest v12-style setup: bind a collection to ItemsSource and declare columns directly in XAML. Model public class Person { public string? FirstName { get; set; } public string? LastName { get; set; } public int Age { get; set; } public bool IsActive { get; set; } } View Model using System.Collections.ObjectModel; public class MainWindowViewModel { public ObservableCollection&lt;Person> People { get; } =...">
+<meta property="og:description" content="Quickstart: Flat TreeDataGrid This quickstart works identically on Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A): bind a collection to ItemsSource and declare columns directly in XAML, or build a shared FlatTreeDataGridSource&lt;TModel> in code. Model public class Person { public string? FirstName { get; set; } public string? LastName { get; set; } public int Age { get; set; } public bool IsActive { get; set; } } View...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Quickstart: Flat TreeDataGrid | TreeDataGrid">
   </head>
@@ -156,7 +156,7 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="quickstart-flat-treedatagrid">Quickstart: Flat TreeDataGrid</h1>
-<p>This quickstart shows the simplest v12-style setup: bind a collection to <code>ItemsSource</code> and declare columns directly in XAML.</p>
+<p>This quickstart works identically on <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.A</code>): bind a collection to <code>ItemsSource</code> and declare columns directly in XAML, or build a shared <code>FlatTreeDataGridSource&lt;TModel&gt;</code> in code.</p>
 <h2 id="model">Model</h2>
 <pre><code class="language-csharp">public class Person
 {
@@ -169,7 +169,7 @@
 <h2 id="view-model">View Model</h2>
 <pre><code class="language-csharp">using System.Collections.ObjectModel;
 
-public class MainWindowViewModel
+public class MainViewModel
 {
     public ObservableCollection&lt;Person&gt; People { get; } = new()
     {
@@ -179,29 +179,36 @@ public class MainWindowViewModel
     };
 }
 </code></pre>
-<h2 id="xaml">XAML</h2>
+<h2 id="xaml-uno-platform-winui-3-and-avalonia">XAML (Uno Platform, WinUI 3, and Avalonia®)</h2>
 <pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;
-              SelectionMode=&quot;Row,Multiple&quot;&gt;
+              SelectionMode=&quot;Row,Multiple&quot;
+              AreAlternatingRowsEnabled=&quot;True&quot;
+              GridLinesVisibility=&quot;Horizontal&quot;&gt;
   &lt;TreeDataGridTextColumn Header=&quot;First Name&quot;
-                          Binding=&quot;{Binding FirstName}&quot;/&gt;
+                          Binding=&quot;{Binding FirstName}&quot; /&gt;
   &lt;TreeDataGridTextColumn Header=&quot;Last Name&quot;
-                          Binding=&quot;{Binding LastName}&quot;/&gt;
+                          Binding=&quot;{Binding LastName}&quot; /&gt;
   &lt;TreeDataGridTextColumn Header=&quot;Age&quot;
-                          Binding=&quot;{Binding Age}&quot;/&gt;
+                          Binding=&quot;{Binding Age}&quot; /&gt;
   &lt;TreeDataGridCheckBoxColumn Header=&quot;Active&quot;
-                              Binding=&quot;{Binding IsActive}&quot;/&gt;
+                              Binding=&quot;{Binding IsActive}&quot; /&gt;
 &lt;/TreeDataGrid&gt;
 </code></pre>
 <h2 id="code-behind-alternative">Code-Behind Alternative</h2>
-<p>If you prefer to build the grid in code, create a <code>FlatTreeDataGridSource&lt;Person&gt;</code> and use the fluent helpers:</p>
-<pre><code class="language-csharp">Source = new FlatTreeDataGridSource&lt;Person&gt;(People)
+<p>If you prefer to build the grid in code, create a <code>FlatTreeDataGridSource&lt;Person&gt;</code> from <code>TreeDataGrid.Abstractions</code> and use the fluent helpers from <code>TreeDataGrid.Controls.Uno</code> (Uno Platform / WinUI 3) or <code>TreeDataGrid.Controls.A</code> (Avalonia®):</p>
+<pre><code class="language-csharp">using TreeDataGrid.Abstractions;
+using TreeDataGrid.Controls.Uno; // or TreeDataGrid.Controls.A for Avalonia
+
+Source = new FlatTreeDataGridSource&lt;Person&gt;(People)
     .WithTextColumn(&quot;First Name&quot;, x =&gt; x.FirstName)
     .WithTextColumn(&quot;Last Name&quot;, x =&gt; x.LastName)
     .WithTextColumn(x =&gt; x.Age)
     .WithCheckBoxColumn(&quot;Active&quot;, x =&gt; x.IsActive);
 </code></pre>
+<p>Or keep the ViewModel completely framework-neutral with <code>TreeDataGrid.Abstractions.Models</code> only and bind <code>&lt;TreeDataGrid Model=&quot;{Binding Source}&quot; /&gt;</code> (or <code>Source=&quot;{Binding Source}&quot;</code> on Uno Platform / WinUI 3).</p>
 <h2 id="next">Next</h2>
 <ul>
+<li>Explore Uno Platform specifics: <a href="/TreeDataGrid/articles/uno">Uno Platform &amp; WinUI 3</a></li>
 <li>Add a template column: <a href="/TreeDataGrid/articles/column-types">Column Types</a></li>
 <li>Switch to cell selection: <a href="/TreeDataGrid/articles/selection-modes">Selection Modes</a></li>
 <li>Add filtering: <a href="/TreeDataGrid/articles/filtering">Filtering</a></li>

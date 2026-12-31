@@ -159,12 +159,13 @@ performance issues quickly.</p>
 <h2 id="control-renders-but-looks-unstyled">Control Renders But Looks Unstyled</h2>
 <p>Likely cause:</p>
 <ul>
-<li>missing TreeDataGrid theme include</li>
+<li>On <strong>Uno Platform / WinUI 3</strong>: custom <code>ControlTemplate</code> override declared <code>VisualStateManager.VisualStateGroups</code> below the template root (Uno requires <code>VisualStateGroups</code> on the template root). Default <code>Themes/Generic.xaml</code> loads automatically without a manual <code>StyleInclude</code>.</li>
+<li>On <strong>Avalonia®</strong>: missing TreeDataGrid theme include in <code>App.axaml</code>.</li>
 </ul>
 <p>Fix:</p>
 <ul>
-<li>add <code>avares://TreeDataGrid.A/Themes/Fluent.axaml</code> or <code>Generic.axaml</code></li>
-<li>ensure include is loaded before window containing <code>TreeDataGrid</code></li>
+<li><strong>Uno Platform / WinUI 3</strong>: verify custom control templates place <code>VisualStateGroups</code> on the root panel and reference standard <code>TreeDataGrid*Brush</code> keys.</li>
+<li><strong>Avalonia®</strong>: add <code>&lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot; /&gt;</code> (or <code>Generic.axaml</code>) after your app theme in <code>App.axaml</code>.</li>
 </ul>
 <h2 id="rows-do-not-appear">Rows Do Not Appear</h2>
 <p>Likely causes:</p>

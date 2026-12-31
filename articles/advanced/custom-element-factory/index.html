@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Custom Element Factory | TreeDataGrid">
-<meta name="twitter:description" content="Custom Element Factory Use TreeDataGridElementFactory when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled. When to Customize Customize the factory when you need one of these: specialized cell controls with extra behavior custom recycling strategy (for expensive visuals) different control choice for custom ICell or IRow implementations For standard scenarios, keep the default factory. How the Factory Pipeline...">
+<meta name="twitter:description" content="Custom Element Factory Use TreeDataGridElementFactory (Uno Platform / WinUI 3) or TreeDataGridElementFactory (Avalonia®) when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled. Uno Platform Skia example: See samples/TreeDataGridUnoShared/SkiaTextCells.cs and the Custom Cell Rendering tab in samples/TreeDataGridUnoSample for a real-world custom TreeDataGridElementFactory drawing cells with SKCanvasElement. When to Customize Customize the factory when you need one of these:...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Custom Element Factory | TreeDataGrid">
 <meta property="og:title" content="Custom Element Factory | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Custom Element Factory Use TreeDataGridElementFactory when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled. When to Customize Customize the factory when you need one of these: specialized cell controls with extra behavior custom recycling strategy (for expensive visuals) different control choice for custom ICell or IRow implementations For standard scenarios, keep the default factory. How the Factory Pipeline...">
+<meta property="og:description" content="Custom Element Factory Use TreeDataGridElementFactory (Uno Platform / WinUI 3) or TreeDataGridElementFactory (Avalonia®) when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled. Uno Platform Skia example: See samples/TreeDataGridUnoShared/SkiaTextCells.cs and the Custom Cell Rendering tab in samples/TreeDataGridUnoSample for a real-world custom TreeDataGridElementFactory drawing cells with SKCanvasElement. When to Customize Customize the factory when you need one of these:...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Custom Element Factory | TreeDataGrid">
   </head>
@@ -164,7 +164,10 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="custom-element-factory">Custom Element Factory</h1>
-<p>Use <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory/">TreeDataGridElementFactory</a> when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled.</p>
+<p>Use <a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Primitives.TreeDataGridElementFactory/">TreeDataGridElementFactory</a> (<strong>Uno Platform / WinUI 3</strong>) or <a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory/">TreeDataGridElementFactory</a> (<strong>Avalonia®</strong>) when you need to control which visual controls are created for rows, cells, and headers, and how those controls are recycled.</p>
+<blockquote class="blockquote">
+<p><strong>Uno Platform Skia example:</strong> See <code>samples/TreeDataGridUnoShared/SkiaTextCells.cs</code> and the <strong>Custom Cell Rendering</strong> tab in <code>samples/TreeDataGridUnoSample</code> for a real-world custom <code>TreeDataGridElementFactory</code> drawing cells with <code>SKCanvasElement</code>.</p>
+</blockquote>
 <h2 id="when-to-customize">When to Customize</h2>
 <p>Customize the factory when you need one of these:</p>
 <ul>
@@ -255,6 +258,7 @@ Cause: recycle key prevents effective pooling.</p>
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Primitives.TreeDataGridElementFactory/" title="TreeDataGridElementFactory">TreeDataGridElementFactory</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridElementFactory/" title="TreeDataGridElementFactory">TreeDataGridElementFactory</a></li>
 </ul>
 <h2 id="troubleshooting">Troubleshooting</h2>

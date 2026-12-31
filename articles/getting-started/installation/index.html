@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Installation | TreeDataGrid">
-<meta name="twitter:description" content="Installation This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly. 1. Add NuGet Package dotnet add package TreeDataGrid.A If you use PackageReference directly: &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;*&quot; /> &lt;/ItemGroup> The UI package uses these distribution identities: NuGet package: TreeDataGrid.A (depends on TreeDataGrid.Abstractions for framework-neutral models) runtime assembly: TreeDataGrid.A.dll root namespace: TreeDataGrid.Controls.A XAML namespaces:...">
+<meta name="twitter:description" content="Installation This guide configures TreeDataGrid in Uno Platform, WinUI 3, and Avalonia® projects and verifies that the control renders correctly. 1. Uno Platform (TreeDataGrid.Uno) Install the Uno Platform UI package (targets net10.0, net10.0-desktop, and net10.0-windows10.0.26100): dotnet add package TreeDataGrid.Uno &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.Uno&quot; Version=&quot;1.0.0&quot; /> &lt;/ItemGroup> Distribution identity: NuGet package: TreeDataGrid.Uno (depends on TreeDataGrid.Abstractions...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Installation | TreeDataGrid">
 <meta property="og:title" content="Installation | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Installation This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly. 1. Add NuGet Package dotnet add package TreeDataGrid.A If you use PackageReference directly: &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;*&quot; /> &lt;/ItemGroup> The UI package uses these distribution identities: NuGet package: TreeDataGrid.A (depends on TreeDataGrid.Abstractions for framework-neutral models) runtime assembly: TreeDataGrid.A.dll root namespace: TreeDataGrid.Controls.A XAML namespaces:...">
+<meta property="og:description" content="Installation This guide configures TreeDataGrid in Uno Platform, WinUI 3, and Avalonia® projects and verifies that the control renders correctly. 1. Uno Platform (TreeDataGrid.Uno) Install the Uno Platform UI package (targets net10.0, net10.0-desktop, and net10.0-windows10.0.26100): dotnet add package TreeDataGrid.Uno &lt;ItemGroup> &lt;PackageReference Include=&quot;TreeDataGrid.Uno&quot; Version=&quot;1.0.0&quot; /> &lt;/ItemGroup> Distribution identity: NuGet package: TreeDataGrid.Uno (depends on TreeDataGrid.Abstractions...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Installation | TreeDataGrid">
   </head>
@@ -156,46 +156,72 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="installation">Installation</h1>
-<p>This guide configures TreeDataGrid in an Avalonia® project and verifies that it renders correctly.</p>
-<h2 id="1-add-nuget-package">1. Add NuGet Package</h2>
-<pre><code class="language-bash">dotnet add package TreeDataGrid.A
+<p>This guide configures TreeDataGrid in <strong>Uno Platform</strong>, <strong>WinUI 3</strong>, and <strong>Avalonia®</strong> projects and verifies that the control renders correctly.</p>
+<h2 id="1-uno-platform-treedatagriduno">1. Uno Platform (<code>TreeDataGrid.Uno</code>)</h2>
+<p>Install the Uno Platform UI package (targets <code>net10.0</code>, <code>net10.0-desktop</code>, and <code>net10.0-windows10.0.26100</code>):</p>
+<pre><code class="language-bash">dotnet add package TreeDataGrid.Uno
 </code></pre>
-<p>If you use <code>PackageReference</code> directly:</p>
 <pre><code class="language-xml">&lt;ItemGroup&gt;
-  &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;*&quot; /&gt;
+  &lt;PackageReference Include=&quot;TreeDataGrid.Uno&quot; Version=&quot;1.0.0&quot; /&gt;
 &lt;/ItemGroup&gt;
 </code></pre>
-<p>The UI package uses these distribution identities:</p>
+<p>Distribution identity:</p>
 <ul>
-<li>NuGet package: <code>TreeDataGrid.A</code> (depends on <code>TreeDataGrid.Abstractions</code> for framework-neutral models)</li>
-<li>runtime assembly: <code>TreeDataGrid.A.dll</code></li>
-<li>root namespace: <code>TreeDataGrid.Controls.A</code></li>
-<li>XAML namespaces: <code>https://github.com/wieslawsoltes/TreeDataGrid</code> (<code>tdg</code>) and <code>https://github.com/avaloniaui</code></li>
-<li>theme URI root: <code>avares://TreeDataGrid.A/</code></li>
+<li>NuGet package: <code>TreeDataGrid.Uno</code> (depends on <code>TreeDataGrid.Abstractions</code>)</li>
+<li>Runtime assembly: <code>TreeDataGrid.Uno.dll</code></li>
+<li>Root namespace: <code>TreeDataGrid.Controls.Uno</code></li>
+<li>Default theme: bundled automatically in <code>Themes/Generic.xaml</code> (no manual <code>StyleInclude</code> needed)</li>
+<li>XAML namespaces: unprefixed <code>&lt;TreeDataGrid&gt;</code> and column elements work out of the box via <code>[XmlnsDefinition]</code> and <code>buildTransitive/TreeDataGrid.Uno.targets</code> (explicit <code>xmlns:tdg=&quot;using:TreeDataGrid.Controls.Uno&quot;</code> also works)</li>
 </ul>
-<p>In C#, because <code>TreeDataGrid</code> is also the top-level namespace segment, alias the control class when referencing it directly:</p>
+<p>In C#, alias the control class when referencing it directly:</p>
+<pre><code class="language-csharp">using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;
+</code></pre>
+<p>See <a href="/TreeDataGrid/articles/uno/installation-and-setup">Uno Installation &amp; Setup</a> for WebAssembly trimming and <code>EmccInitialHeapSize</code> guidance.</p>
+<h2 id="2-winui-3-treedatagridwinui">2. WinUI 3 (<code>TreeDataGrid.WinUI</code>)</h2>
+<p>For standalone WinUI 3 (Windows App SDK) projects without Uno.Sdk:</p>
+<pre><code class="language-bash">dotnet add package TreeDataGrid.WinUI
+</code></pre>
+<p><code>TreeDataGrid.WinUI</code> links the same sources, <code>TreeDataGrid.Controls.Uno</code> namespaces, <code>Themes/Generic.xaml</code>, and unprefixed XAML build targets as <code>TreeDataGrid.Uno</code>. See <a href="/TreeDataGrid/articles/uno/winui-and-platforms">WinUI 3, Targets &amp; Validation</a>.</p>
+<h2 id="3-avalonia-122-treedatagrida">3. Avalonia® 12.2+ (<code>TreeDataGrid.A</code>)</h2>
+<p>Install the Avalonia® UI package:</p>
+<pre><code class="language-bash">dotnet add package TreeDataGrid.A
+</code></pre>
+<pre><code class="language-xml">&lt;ItemGroup&gt;
+  &lt;PackageReference Include=&quot;TreeDataGrid.A&quot; Version=&quot;1.0.0&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p>Distribution identity:</p>
+<ul>
+<li>NuGet package: <code>TreeDataGrid.A</code> (depends on <code>TreeDataGrid.Abstractions</code>)</li>
+<li>Runtime assembly: <code>TreeDataGrid.A.dll</code></li>
+<li>Root namespace: <code>TreeDataGrid.Controls.A</code></li>
+<li>XAML namespaces: <code>https://github.com/wieslawsoltes/TreeDataGrid</code> (<code>tdg</code>) and <code>https://github.com/avaloniaui</code></li>
+<li>Theme URI root: <code>avares://TreeDataGrid.A/</code></li>
+</ul>
+<p>In C#, alias the control class when referencing it directly:</p>
 <pre><code class="language-csharp">using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
 </code></pre>
-<h2 id="2-add-treedatagrid-theme">2. Add TreeDataGrid Theme</h2>
-<p>Add the style include after your app theme in <code>App.axaml</code>. New Avalonia 12.2 projects use Fluent2 by default.</p>
+<p>Add the style include after your app theme in <code>App.axaml</code>. New Avalonia 12.2 projects use Fluent2 by default:</p>
 <pre><code class="language-xml">&lt;Application xmlns=&quot;https://github.com/avaloniaui&quot;
              xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;
-             x:Class=&quot;AvaloniaApplication.App&quot;&gt;
+             x:Class=&quot;MyApp.App&quot;&gt;
   &lt;Application.Styles&gt;
-    &lt;Fluent2Theme/&gt;
-    &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/&gt;
+    &lt;Fluent2Theme /&gt;
+    &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot; /&gt;
   &lt;/Application.Styles&gt;
 &lt;/Application&gt;
 </code></pre>
-<p>If your project uses <code>Avalonia.Themes.Fluent</code>, use <code>&lt;FluentTheme/&gt;</code> with the same <code>StyleInclude</code>.</p>
-<p>See <a href="/TreeDataGrid/articles/reference/package-and-assembly">Package and Assembly</a> for full package and namespace details.</p>
-<h2 id="3-verify-rendering">3. Verify Rendering</h2>
-<p>Add a minimal control instance to any window:</p>
+<p>If your project uses <code>Avalonia.Themes.Fluent</code>, use <code>&lt;FluentTheme /&gt;</code> with the same <code>StyleInclude</code>.</p>
+<h2 id="4-shared-framework-neutral-viewmodels-treedatagridabstractions">4. Shared Framework-Neutral ViewModels (<code>TreeDataGrid.Abstractions</code>)</h2>
+<p>In class libraries that own ViewModels without a UI framework dependency, reference only <code>TreeDataGrid.Abstractions</code>:</p>
+<pre><code class="language-bash">dotnet add package TreeDataGrid.Abstractions
+</code></pre>
+<p>See <a href="/TreeDataGrid/articles/reference/package-and-assembly">Package and Assembly</a> for the complete package and namespace map.</p>
+<h2 id="5-verify-rendering">5. Verify Rendering</h2>
+<p>Add a minimal control instance to any page or window:</p>
 <pre><code class="language-xml">&lt;TreeDataGrid /&gt;
 </code></pre>
-<p>Run the app. If styling is loaded correctly, the control template is applied (not a plain empty rectangle).</p>
-<h2 id="4-verify-with-a-bound-source">4. Verify with a Bound Source</h2>
-<p>When available, bind <code>Source</code> to your view model:</p>
+<p>Or bind a source / collection:</p>
 <pre><code class="language-xml">&lt;TreeDataGrid Source=&quot;{Binding Source}&quot; /&gt;
 </code></pre>
 <p>Then proceed to:</p>
@@ -204,26 +230,21 @@
 <li><a href="/TreeDataGrid/articles/getting-started/quickstart-hierarchical">Quickstart: Hierarchical TreeDataGrid</a></li>
 </ul>
 <h2 id="troubleshooting">Troubleshooting</h2>
-<p>If setup still fails after installation, use the checks below.</p>
-<h3 id="control-appears-unstyled">Control appears unstyled</h3>
+<h3 id="control-appears-unstyled-on-avalonia">Control appears unstyled on Avalonia®</h3>
 <p>Cause: missing <code>StyleInclude</code> in <code>App.axaml</code>.</p>
-<p>Fix: ensure this exists:</p>
-<pre><code class="language-xml">&lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/&gt;
-</code></pre>
-<h3 id="build-succeeds-but-control-does-not-appear">Build succeeds but control does not appear</h3>
-<p>Cause: <code>DataContext</code> or <code>Source</code> binding is null.</p>
-<p>Fix: verify:</p>
-<ul>
-<li>view <code>DataContext</code> is set</li>
-<li><code>Source</code> property exists and is initialized</li>
-<li><code>TreeDataGrid Source=&quot;{Binding Source}&quot;</code> path matches property name</li>
-</ul>
+<p>Fix: ensure <code>&lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot; /&gt;</code> appears after your app theme in <code>App.axaml</code>. (On Uno Platform and WinUI 3, <code>Themes/Generic.xaml</code> is loaded automatically.)</p>
+<h3 id="build-succeeds-but-rows-do-not-appear">Build succeeds but rows do not appear</h3>
+<p>Cause: <code>DataContext</code>, <code>ItemsSource</code>, or <code>Source</code>/<code>Model</code> binding is null.</p>
+<p>Fix: verify that <code>DataContext</code> is assigned, the bound property is initialized, and at least one column is configured.</p>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Abstractions.ITreeDataGridSource/" title="ITreeDataGridSource">ITreeDataGridSource</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
+<li><a href="/TreeDataGrid/articles/uno/installation-and-setup">Uno Installation &amp; Setup</a></li>
 <li><a href="/TreeDataGrid/articles/getting-started/quickstart-flat">Quickstart: Flat TreeDataGrid</a></li>
 <li><a href="/TreeDataGrid/articles/getting-started/quickstart-hierarchical">Quickstart: Hierarchical TreeDataGrid</a></li>
 <li><a href="/TreeDataGrid/articles/guides/validation-snippets">Validation Snippets</a></li>

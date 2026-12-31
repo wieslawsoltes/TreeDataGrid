@@ -98,7 +98,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-articles.9463335367198cb7dbb770508e29724a.html' data-lunet-menu-open='menu-id-articles-0' data-lunet-menu-active='menu-item-articles-10,menu-item-articles-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-articles.78898344a80eac17bfa15415edd31630.html' data-lunet-menu-open='menu-id-articles-0' data-lunet-menu-active='menu-item-articles-16,menu-item-articles-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
         </div>
       </nav>
       <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
@@ -162,7 +162,7 @@
 <li><code>SelectedItem</code>: synchronizes the active selected model item in both directions (including finding collapsed hierarchical descendants via <code>FindModelIndex</code>).</li>
 <li><code>SelectedItems</code>: accepts an <code>IList</code> (including <code>ObservableCollection&lt;T&gt;</code>), observes <code>INotifyCollectionChanged</code>, applies changes atomically inside a batch update, and updates bound collections in place when the user changes selection.</li>
 <li><strong>Select All (<code>Ctrl+A</code> / <code>Cmd+A</code>):</strong> selects all displayed rows when multi-row selection is active; ignored in single-select mode.</li>
-<li><strong>Selection reconciliation on reset:</strong> set <code>PreserveSelectionOnSourceReset = true</code> on <code>TreeSelectionModelBase&lt;T&gt;</code> (enabled automatically on declarative sources and available on both <code>TreeDataGrid.Abstractions</code> and <code>TreeDataGrid.Controls.A</code> selection models) to retain matching selected items across <code>CollectionChangedAction.Reset</code> and filter refreshes.</li>
+<li><strong>Selection reconciliation on reset:</strong> set <code>PreserveSelectionOnSourceReset = true</code> on <code>TreeSelectionModelBase&lt;T&gt;</code> (enabled automatically on declarative sources and available on <code>TreeDataGrid.Abstractions</code>, <code>TreeDataGrid.Controls.Uno</code>, and <code>TreeDataGrid.Controls.A</code> selection models) to retain matching selected items across <code>CollectionChangedAction.Reset</code> and filter refreshes.</li>
 </ul>
 <h2 id="control-level-event">Control-Level Event</h2>
 <p>You can listen to <code>TreeDataGrid.SelectionChanged</code> without reaching into the source selection model:</p>

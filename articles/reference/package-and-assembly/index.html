@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Package and Assembly | TreeDataGrid">
-<meta name="twitter:description" content="Package and Assembly TreeDataGrid ships a framework-neutral abstractions package (TreeDataGrid.Abstractions) and the UI package (TreeDataGrid.A) for Avalonia® 12.2+. This page maps the install identities, assembly names, theme/resource URI root, and generated API route. Distribution Identity UI NuGet package: TreeDataGrid.A UI runtime assembly: TreeDataGrid.A.dll UI root namespace: TreeDataGrid.Controls.A UI XAML namespaces: https://github.com/wieslawsoltes/TreeDataGrid (tdg) and https://github.com/avaloniaui...">
+<meta name="twitter:description" content="Package and Assembly TreeDataGrid ships independent UI packages for Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® 12.2+ (TreeDataGrid.A), built on top of the shared framework-neutral TreeDataGrid.Abstractions package. This page maps the install identities, assembly names, namespaces, theme roots, and generated API routes. Distribution Identity Package Assembly Root Namespace Platform / Role TreeDataGrid.Uno TreeDataGrid.Uno.dll TreeDataGrid.Controls.Uno Uno Platform 7.0+ (net10.0...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Package and Assembly | TreeDataGrid">
 <meta property="og:title" content="Package and Assembly | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Package and Assembly TreeDataGrid ships a framework-neutral abstractions package (TreeDataGrid.Abstractions) and the UI package (TreeDataGrid.A) for Avalonia® 12.2+. This page maps the install identities, assembly names, theme/resource URI root, and generated API route. Distribution Identity UI NuGet package: TreeDataGrid.A UI runtime assembly: TreeDataGrid.A.dll UI root namespace: TreeDataGrid.Controls.A UI XAML namespaces: https://github.com/wieslawsoltes/TreeDataGrid (tdg) and https://github.com/avaloniaui...">
+<meta property="og:description" content="Package and Assembly TreeDataGrid ships independent UI packages for Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® 12.2+ (TreeDataGrid.A), built on top of the shared framework-neutral TreeDataGrid.Abstractions package. This page maps the install identities, assembly names, namespaces, theme roots, and generated API routes. Distribution Identity Package Assembly Root Namespace Platform / Role TreeDataGrid.Uno TreeDataGrid.Uno.dll TreeDataGrid.Controls.Uno Uno Platform 7.0+ (net10.0...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Package and Assembly | TreeDataGrid">
   </head>
@@ -98,7 +98,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-reference.b304b9cab22cafc0a1f115112f7d9628.html' data-lunet-menu-open='menu-id-reference-0' data-lunet-menu-active='menu-item-reference-2,menu-item-reference-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-reference.aed24dd4c5581cce67d52ea310d51639.html' data-lunet-menu-open='menu-id-reference-0' data-lunet-menu-active='menu-item-reference-2,menu-item-reference-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
         </div>
       </nav>
       <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
@@ -144,19 +144,143 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="package-and-assembly">Package and Assembly</h1>
-<p>TreeDataGrid ships a framework-neutral abstractions package (<code>TreeDataGrid.Abstractions</code>) and the UI package (<code>TreeDataGrid.A</code>) for Avalonia® 12.2+. This page maps the install identities, assembly names, theme/resource URI root, and generated API route.</p>
+<p>TreeDataGrid ships independent UI packages for <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia® 12.2+</strong> (<code>TreeDataGrid.A</code>), built on top of the shared framework-neutral <strong><code>TreeDataGrid.Abstractions</code></strong> package. This page maps the install identities, assembly names, namespaces, theme roots, and generated API routes.</p>
 <h2 id="distribution-identity">Distribution Identity</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Package</th>
+<th>Assembly</th>
+<th>Root Namespace</th>
+<th>Platform / Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TreeDataGrid.Uno</code></td>
+<td><code>TreeDataGrid.Uno.dll</code></td>
+<td><code>TreeDataGrid.Controls.Uno</code></td>
+<td><strong>Uno Platform</strong> 7.0+ (<code>net10.0</code> Skia WebAssembly, <code>net10.0-desktop</code> Skia Desktop, <code>net10.0-windows10.0.26100</code> Windows App SDK); bundled <code>Themes/Generic.xaml</code> and implicit unprefixed XAML namespaces</td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.WinUI</code></td>
+<td><code>TreeDataGrid.WinUI.dll</code></td>
+<td><code>TreeDataGrid.Controls.Uno</code></td>
+<td><strong>WinUI 3</strong> (Windows App SDK), compiled from the same sources, <code>Themes/Generic.xaml</code>, and unprefixed XAML build targets as <code>TreeDataGrid.Uno</code></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.A</code></td>
+<td><code>TreeDataGrid.A.dll</code></td>
+<td><code>TreeDataGrid.Controls.A</code></td>
+<td><strong>Avalonia®</strong> 12.2+ (<code>net8.0</code>); theme URI root <code>avares://TreeDataGrid.A/</code>; XAML namespaces <code>https://github.com/wieslawsoltes/TreeDataGrid</code> and <code>https://github.com/avaloniaui</code></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Abstractions</code></td>
+<td><code>TreeDataGrid.Abstractions.dll</code></td>
+<td><code>TreeDataGrid.Abstractions</code></td>
+<td>Shared framework-neutral sources, columns, sorting, filtering, selection, and expansion (<code>net8.0</code>, zero UI framework dependencies)</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li>UI NuGet package: <code>TreeDataGrid.A</code></li>
-<li>UI runtime assembly: <code>TreeDataGrid.A.dll</code></li>
-<li>UI root namespace: <code>TreeDataGrid.Controls.A</code></li>
-<li>UI XAML namespaces: <code>https://github.com/wieslawsoltes/TreeDataGrid</code> (<code>tdg</code>) and <code>https://github.com/avaloniaui</code></li>
-<li>Theme resource URI root: <code>avares://TreeDataGrid.A/</code></li>
-<li>Framework-neutral package/assembly: <code>TreeDataGrid.Abstractions</code> (<code>TreeDataGrid.Abstractions</code> root namespace)</li>
-<li>Generated API route: <code>/api</code></li>
+<li>Generated API route: <code>/api</code> (covering <code>TreeDataGrid.Uno</code>, <code>TreeDataGrid.Abstractions</code>, and <code>TreeDataGrid.A</code>)</li>
 </ul>
 <h2 id="what-the-packages-contain">What the Packages Contain</h2>
-<p>The generated API exposes <code>14</code> public namespaces and <code>210</code> public types across both packages (<code>11</code> namespaces / <code>150</code> types in <code>TreeDataGrid.A</code>, and <code>3</code> namespaces / <code>60</code> types in <code>TreeDataGrid.Abstractions</code>).</p>
+<p>The generated API documentation exposes <strong><code>25</code></strong> public namespaces and <strong><code>352</code></strong> public types across <code>TreeDataGrid.Uno</code>, <code>TreeDataGrid.Abstractions</code>, and <code>TreeDataGrid.A</code>.</p>
+<h3 id="treedatagriduno--treedatagridwinui-11-namespaces-132-public-types"><code>TreeDataGrid.Uno</code> / <code>TreeDataGrid.WinUI</code> (<code>11</code> namespaces, <code>132</code> public types)</h3>
+<table class="table">
+<thead>
+<tr>
+<th>Namespace</th>
+<th style="text-align: right;">Public Types</th>
+<th>Reference Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno</code></td>
+<td style="text-align: right;">45</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno.Models.TreeDataGrid</code></td>
+<td style="text-align: right;">35</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno.Primitives</code></td>
+<td style="text-align: right;">18</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno.Presentation</code></td>
+<td style="text-align: right;">15</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno.Automation.Peers</code></td>
+<td style="text-align: right;">6</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno.Data</code></td>
+<td style="text-align: right;">4</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno.Selection</code></td>
+<td style="text-align: right;">3</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno.Experimental.Data</code></td>
+<td style="text-align: right;">2</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno.Experimental.Data.Core</code></td>
+<td style="text-align: right;">2</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno.Converters</code></td>
+<td style="text-align: right;">1</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Controls.Uno.Data.Core.Parsers</code></td>
+<td style="text-align: right;">1</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-controls-uno">namespace-controls-uno.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="treedatagridabstractions-3-namespaces-70-public-types"><code>TreeDataGrid.Abstractions</code> (<code>3</code> namespaces, <code>70</code> public types)</h3>
+<table class="table">
+<thead>
+<tr>
+<th>Namespace</th>
+<th style="text-align: right;">Public Types</th>
+<th>Reference Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TreeDataGrid.Abstractions</code></td>
+<td style="text-align: right;">14</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-abstractions">namespace-abstractions.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Abstractions.Models</code></td>
+<td style="text-align: right;">31</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-abstractions-models">namespace-abstractions-models.md</a></td>
+</tr>
+<tr>
+<td><code>TreeDataGrid.Abstractions.Selection</code></td>
+<td style="text-align: right;">25</td>
+<td><a href="/TreeDataGrid/articles/reference/namespace-abstractions-selection">namespace-abstractions-selection.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="treedatagrida-11-namespaces-150-public-types"><code>TreeDataGrid.A</code> (<code>11</code> namespaces, <code>150</code> public types)</h3>
 <table class="table">
 <thead>
@@ -224,49 +348,25 @@
 </tr>
 </tbody>
 </table>
-<h3 id="treedatagridabstractions-3-namespaces-60-public-types"><code>TreeDataGrid.Abstractions</code> (<code>3</code> namespaces, <code>60</code> public types)</h3>
-<table class="table">
-<thead>
-<tr>
-<th>Namespace</th>
-<th style="text-align: right;">Public Types</th>
-<th>Reference Page</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>TreeDataGrid.Abstractions</code></td>
-<td style="text-align: right;">14</td>
-<td><a href="/TreeDataGrid/articles/reference/namespace-abstractions">namespace-abstractions.md</a></td>
-</tr>
-<tr>
-<td><code>TreeDataGrid.Abstractions.Models</code></td>
-<td style="text-align: right;">29</td>
-<td><a href="/TreeDataGrid/articles/reference/namespace-abstractions-models">namespace-abstractions-models.md</a></td>
-</tr>
-<tr>
-<td><code>TreeDataGrid.Abstractions.Selection</code></td>
-<td style="text-align: right;">17</td>
-<td><a href="/TreeDataGrid/articles/reference/namespace-abstractions-selection">namespace-abstractions-selection.md</a></td>
-</tr>
-</tbody>
-</table>
 <h2 id="source-and-docs-layout">Source and Docs Layout</h2>
 <ul>
-<li>UI package source project: <code>src/TreeDataGrid.A/TreeDataGrid.A.csproj</code></li>
-<li>Abstractions package source project: <code>src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj</code></li>
-<li>authored guides and concepts: <code>site/articles/**</code></li>
-<li>merged API namespace/type docs: <code>src/TreeDataGrid.A/apidocs/**</code> and <code>src/TreeDataGrid.Abstractions/apidocs/**</code></li>
-<li>generated API reference: <code>site/.lunet/build/www/api/**</code></li>
+<li>Uno Platform package project: <code>src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj</code></li>
+<li>WinUI 3 package project: <code>src/TreeDataGrid.WinUI/TreeDataGrid.WinUI.csproj</code></li>
+<li>Avalonia® package project: <code>src/TreeDataGrid.A/TreeDataGrid.A.csproj</code></li>
+<li>Shared Abstractions project: <code>src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj</code></li>
+<li>Authored guides and concepts: <code>site/articles/**</code></li>
+<li>Merged API namespace/type overlays: <code>src/TreeDataGrid.Uno/apidocs/**</code>, <code>src/TreeDataGrid.Abstractions/apidocs/**</code>, and <code>src/TreeDataGrid.A/apidocs/**</code></li>
+<li>Generated API reference: <code>site/.lunet/build/www/api/**</code></li>
 </ul>
 <h2 id="guidance">Guidance</h2>
 <ul>
-<li>Use <a href="/TreeDataGrid/articles/getting-started/installation">Getting Started: Installation</a> for package installation and theme setup.</li>
-<li>Use the generated <a href="/TreeDataGrid/api">API Documentation</a> for member-level reference.</li>
+<li>Use <a href="/TreeDataGrid/articles/uno/installation-and-setup">Uno Installation &amp; Setup</a> or <a href="/TreeDataGrid/articles/getting-started/installation">Getting Started: Installation</a> for package installation and theme setup.</li>
+<li>Use the generated <a href="/TreeDataGrid/api">API Documentation</a> for member-level reference across all packages.</li>
 <li>Use the namespace pages in this section when you want the public surface grouped by responsibility rather than by type name.</li>
 </ul>
 <h2 id="related">Related</h2>
 <ul>
+<li><a href="/TreeDataGrid/articles/uno">Uno Platform &amp; WinUI 3</a></li>
 <li><a href="/TreeDataGrid/articles/reference/api-coverage-index">API Coverage Index</a></li>
 <li><a href="/TreeDataGrid/articles/reference/lunet-docs-pipeline">Lunet Docs Pipeline</a></li>
 <li><a href="/TreeDataGrid/articles/build-and-package">Compatibility page: Build and Package</a></li>

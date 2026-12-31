@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Architecture and Data Flow | TreeDataGrid">
-<meta name="twitter:description" content="Architecture and Data Flow TreeDataGrid is designed around a model-first architecture: Sources define data behavior and interactions Row/column/cell models represent visible state Presenters and primitives realize models into UI Architecture Layers Use these layers to map responsibilities from data source to visual output. 1. Source Layer Primary contracts: ITreeDataGridSource FlatTreeDataGridSource&lt;TModel> HierarchicalTreeDataGridSource&lt;TModel> Responsibilities: expose Columns, Rows, and Selection maintain Items input collection apply sorting (...">
+<meta name="twitter:description" content="Architecture and Data Flow TreeDataGrid is designed around a shared, framework-neutral model-first architecture (TreeDataGrid.Abstractions) rendered by native UI controls for Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A): Sources define data behavior and interactions (TreeDataGrid.Abstractions) Row/column/cell models represent visible state (TreeDataGrid.Abstractions.Models) Presenters and primitives realize models into native UI (TreeDataGrid.Controls.Uno and TreeDataGrid.Controls.A) Architecture Layers...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Architecture and Data Flow | TreeDataGrid">
 <meta property="og:title" content="Architecture and Data Flow | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Architecture and Data Flow TreeDataGrid is designed around a model-first architecture: Sources define data behavior and interactions Row/column/cell models represent visible state Presenters and primitives realize models into UI Architecture Layers Use these layers to map responsibilities from data source to visual output. 1. Source Layer Primary contracts: ITreeDataGridSource FlatTreeDataGridSource&lt;TModel> HierarchicalTreeDataGridSource&lt;TModel> Responsibilities: expose Columns, Rows, and Selection maintain Items input collection apply sorting (...">
+<meta property="og:description" content="Architecture and Data Flow TreeDataGrid is designed around a shared, framework-neutral model-first architecture (TreeDataGrid.Abstractions) rendered by native UI controls for Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A): Sources define data behavior and interactions (TreeDataGrid.Abstractions) Row/column/cell models represent visible state (TreeDataGrid.Abstractions.Models) Presenters and primitives realize models into native UI (TreeDataGrid.Controls.Uno and TreeDataGrid.Controls.A) Architecture Layers...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Architecture and Data Flow | TreeDataGrid">
   </head>
@@ -158,11 +158,11 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="architecture-and-data-flow">Architecture and Data Flow</h1>
-<p>TreeDataGrid is designed around a model-first architecture:</p>
+<p>TreeDataGrid is designed around a shared, framework-neutral model-first architecture (<code>TreeDataGrid.Abstractions</code>) rendered by native UI controls for <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.A</code>):</p>
 <ul>
-<li>Sources define data behavior and interactions</li>
-<li>Row/column/cell models represent visible state</li>
-<li>Presenters and primitives realize models into UI</li>
+<li>Sources define data behavior and interactions (<code>TreeDataGrid.Abstractions</code>)</li>
+<li>Row/column/cell models represent visible state (<code>TreeDataGrid.Abstractions.Models</code>)</li>
+<li>Presenters and primitives realize models into native UI (<code>TreeDataGrid.Controls.Uno</code> and <code>TreeDataGrid.Controls.A</code>)</li>
 </ul>
 <h2 id="architecture-layers">Architecture Layers</h2>
 <p>Use these layers to map responsibilities from data source to visual output.</p>
@@ -248,6 +248,8 @@ Fix: ensure <code>INotifyPropertyChanged</code>/<code>INotifyCollectionChanged</
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Abstractions.ITreeDataGridSource/" title="ITreeDataGridSource">ITreeDataGridSource</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.ITreeDataGridSource/" title="ITreeDataGridSource">ITreeDataGridSource</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.TreeDataGrid/" title="TreeDataGrid">TreeDataGrid</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumns/" title="IColumns">IColumns</a></li>

@@ -200,7 +200,7 @@
 <li><strong><code>TreeDataGridCellsPresenter</code>:</strong> caches the owning <code>TreeDataGrid</code> and parent <code>TreeDataGridRowsPresenter</code> references on attachment instead of walking visual ancestors per cell, and hoists selection model lookup outside <code>RebindRealizedCells</code> loops.</li>
 <li><strong><code>TreeDataGridRow</code>:</strong> defers <code>DataContext = null</code> on transient recycle (<code>Unrealize()</code>) until final pool retirement or detachment (<code>FinalizeUnrealize()</code> / <code>UnrealizeOnItemRemoved()</code>), avoiding wasted binding detach/reattach cycles when a row is immediately reused.</li>
 </ul>
-<p>See <code>benchmarks/TreeDataGrid.A.Benchmarks/HighDensityScrollingBenchmarks.cs</code> for steady-state scrolling benchmark coverage across mixed text, checkbox, and template columns.</p>
+<p>See <code>benchmarks/TreeDataGrid.Uno.Benchmarks/HighDensityScrollingBenchmarks.cs</code> (Uno Platform) and <code>benchmarks/TreeDataGrid.A.Benchmarks/HighDensityScrollingBenchmarks.cs</code> (Avalonia®) for steady-state scrolling benchmark coverage across mixed text, checkbox, and template columns.</p>
 <h2 id="practical-optimization-rules">Practical Optimization Rules</h2>
 <ul>
 <li>Prefer built-in source and column types unless profiling shows a bottleneck.</li>
@@ -231,6 +231,11 @@ Cause: custom column implementation does not correctly implement layout update c
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Primitives.TreeDataGridPresenterBase-1/" title="TreeDataGridPresenterBase&lt;TItem&gt;">TreeDataGridPresenterBase&lt;TItem&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Primitives.TreeDataGridColumnarPresenterBase-1/" title="TreeDataGridColumnarPresenterBase&lt;TItem&gt;">TreeDataGridColumnarPresenterBase&lt;TItem&gt;</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Primitives.TreeDataGridRowsPresenter/" title="TreeDataGridRowsPresenter">TreeDataGridRowsPresenter</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Primitives.TreeDataGridCellsPresenter/" title="TreeDataGridCellsPresenter">TreeDataGridCellsPresenter</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Primitives.TreeDataGridColumnHeadersPresenter/" title="TreeDataGridColumnHeadersPresenter">TreeDataGridColumnHeadersPresenter</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridPresenterBase-1/" title="TreeDataGridPresenterBase&lt;TItem&gt;">TreeDataGridPresenterBase&lt;TItem&gt;</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridColumnarPresenterBase-1/" title="TreeDataGridColumnarPresenterBase&lt;TItem&gt;">TreeDataGridColumnarPresenterBase&lt;TItem&gt;</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Primitives.TreeDataGridRowsPresenter/" title="TreeDataGridRowsPresenter">TreeDataGridRowsPresenter</a></li>

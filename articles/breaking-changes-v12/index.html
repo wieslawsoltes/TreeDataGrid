@@ -6,21 +6,21 @@
     <meta name="generator" content="lunet 1.0.10.0">
     <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
     <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
-    <title>TreeDataGrid v12 Breaking Changes | TreeDataGrid</title>
+    <title>Breaking Changes & v1.0 Migration | TreeDataGrid</title>
     <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
     <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
-<meta name="twitter:title" content="TreeDataGrid v12 Breaking Changes | TreeDataGrid">
-<meta name="twitter:description" content="TreeDataGrid v12 Breaking Changes TreeDataGrid v12 introduces a new XAML-first workflow and a new fluent source API. The most important changes are: Generic column types were replaced by non-generic TreeDataGrid*Column types. ItemsSource plus declarative columns is now a first-class setup path. Code-based sources now use fluent builders such as WithTextColumn and WithHierarchicalExpanderColumn. Column option classes moved to top-level *CreateOptions types and CanUserResizeColumn became CanUserResize...">
+<meta name="twitter:title" content="Breaking Changes & v1.0 Migration | TreeDataGrid">
+<meta name="twitter:description" content="Breaking Changes &amp; v1.0 Migration TreeDataGrid 1.0.0 unifies Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A) over the shared framework-neutral TreeDataGrid.Abstractions core, introducing a XAML-first workflow and fluent source builders. Package &amp; Namespace Changes Uno Platform 7.0+: install TreeDataGrid.Uno (TreeDataGrid.Controls.Uno root namespace). WinUI 3 (Windows App SDK): install TreeDataGrid.WinUI (TreeDataGrid.Controls.Uno root namespace). Avalonia® 12.2+...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta name="twitter:image:alt" content="TreeDataGrid v12 Breaking Changes | TreeDataGrid">
-<meta property="og:title" content="TreeDataGrid v12 Breaking Changes | TreeDataGrid">
+<meta name="twitter:image:alt" content="Breaking Changes & v1.0 Migration | TreeDataGrid">
+<meta property="og:title" content="Breaking Changes & v1.0 Migration | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="TreeDataGrid v12 Breaking Changes TreeDataGrid v12 introduces a new XAML-first workflow and a new fluent source API. The most important changes are: Generic column types were replaced by non-generic TreeDataGrid*Column types. ItemsSource plus declarative columns is now a first-class setup path. Code-based sources now use fluent builders such as WithTextColumn and WithHierarchicalExpanderColumn. Column option classes moved to top-level *CreateOptions types and CanUserResizeColumn became CanUserResize...">
+<meta property="og:description" content="Breaking Changes &amp; v1.0 Migration TreeDataGrid 1.0.0 unifies Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A) over the shared framework-neutral TreeDataGrid.Abstractions core, introducing a XAML-first workflow and fluent source builders. Package &amp; Namespace Changes Uno Platform 7.0+: install TreeDataGrid.Uno (TreeDataGrid.Controls.Uno root namespace). WinUI 3 (Windows App SDK): install TreeDataGrid.WinUI (TreeDataGrid.Controls.Uno root namespace). Avalonia® 12.2+...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
-<meta property="og:image:alt" content="TreeDataGrid v12 Breaking Changes | TreeDataGrid">
+<meta property="og:image:alt" content="Breaking Changes & v1.0 Migration | TreeDataGrid">
   </head>
   <body>
 
@@ -98,7 +98,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-articles.9463335367198cb7dbb770508e29724a.html' data-lunet-menu-open='menu-id-articles-0' data-lunet-menu-active='menu-item-articles-8,menu-item-articles-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-articles.78898344a80eac17bfa15415edd31630.html' data-lunet-menu-open='menu-id-articles-0' data-lunet-menu-active='menu-item-articles-14,menu-item-articles-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
         </div>
       </nav>
       <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
@@ -114,7 +114,7 @@
           <li class='breadcrumb-item '>
             <a href='/TreeDataGrid/articles/' class='breadcrumb-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a>  </li>
           <li class='breadcrumb-item  active'>
-            Breaking Changes v12  </li>
+            Breaking Changes & v1.0 Migration  </li>
         </ol>
 
         <p id="lunet-results"></p>
@@ -141,18 +141,25 @@
           </button>
         </div>
 <!-- lunet:summarize -->
-<h1 id="treedatagrid-v12-breaking-changes">TreeDataGrid v12 Breaking Changes</h1>
-<p>TreeDataGrid v12 introduces a new XAML-first workflow and a new fluent source API. The most important changes are:</p>
+<h1 id="breaking-changes--v10-migration">Breaking Changes &amp; v1.0 Migration</h1>
+<p>TreeDataGrid <code>1.0.0</code> unifies <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.A</code>) over the shared framework-neutral <strong><code>TreeDataGrid.Abstractions</code></strong> core, introducing a XAML-first workflow and fluent source builders.</p>
+<h2 id="package--namespace-changes">Package &amp; Namespace Changes</h2>
 <ul>
-<li>Generic column types were replaced by non-generic <code>TreeDataGrid*Column</code> types.</li>
-<li><code>ItemsSource</code> plus declarative columns is now a first-class setup path.</li>
-<li>Code-based sources now use fluent builders such as <code>WithTextColumn</code> and <code>WithHierarchicalExpanderColumn</code>.</li>
+<li><strong>Uno Platform 7.0+</strong>: install <code>TreeDataGrid.Uno</code> (<code>TreeDataGrid.Controls.Uno</code> root namespace).</li>
+<li><strong>WinUI 3 (Windows App SDK)</strong>: install <code>TreeDataGrid.WinUI</code> (<code>TreeDataGrid.Controls.Uno</code> root namespace).</li>
+<li><strong>Avalonia® 12.2+</strong>: replace legacy <code>11.x</code> / <code>12.x</code> packages with <code>TreeDataGrid.A</code> (<code>TreeDataGrid.Controls.A</code> root namespace, <code>avares://TreeDataGrid.A/Themes/Fluent.axaml</code>).</li>
+<li><strong>Shared Core</strong>: replace the legacy <code>TreeDataGrid.Core</code> package with <code>TreeDataGrid.Abstractions</code> (<code>TreeDataGrid.Abstractions</code> namespace).</li>
+</ul>
+<h2 id="api-changes">API Changes</h2>
+<ul>
+<li>Generic XAML column types were replaced by non-generic <code>TreeDataGrid*Column</code> types across both <code>TreeDataGrid.Controls.Uno</code> and <code>TreeDataGrid.Controls.A</code>.</li>
+<li><code>ItemsSource</code> plus declarative columns is now a first-class setup path on Uno Platform, WinUI 3, and Avalonia®.</li>
+<li>Code-based sources support fluent builders such as <code>WithTextColumn</code>, <code>WithCheckBoxColumn</code>, <code>WithTemplateColumnFromResourceKeys</code>, and <code>WithHierarchicalExpanderTextColumn</code>.</li>
 <li>Column option classes moved to top-level <code>*CreateOptions</code> types and <code>CanUserResizeColumn</code> became <code>CanUserResize</code>.</li>
-<li>Text-column text search now defaults to <code>true</code>.</li>
-<li><code>SelectionMode</code> and control-level <code>SelectionChanged</code> were added to <code>TreeDataGrid</code>.</li>
-<li>Hierarchical row events now use <code>TreeDataGridRowModelEventArgs</code>.</li>
-<li>Template-column text search now uses <code>TextSearchBinding</code>.</li>
-<li><code>FlatTreeDataGridSource&lt;TModel&gt;</code> and <code>HierarchicalTreeDataGridSource&lt;TModel&gt;</code> are sealed.</li>
+<li>Text-column text search defaults to <code>true</code>.</li>
+<li><code>SelectionMode</code>, two-way <code>SelectedItem</code>/<code>SelectedItems</code>, and control-level <code>SelectionChanged</code> were added directly on <code>TreeDataGrid</code>.</li>
+<li>Hierarchical row events use <code>TreeDataGridRowModelEventArgs</code>.</li>
+<li>Template-column text search uses <code>TextSearchBinding</code>.</li>
 </ul>
 <h2 id="typical-migrations">Typical Migrations</h2>
 <h3 id="text-columns">Text columns</h3>
@@ -162,7 +169,14 @@
 <pre><code class="language-csharp">source.WithCheckBoxColumn(&quot;Active&quot;, x =&gt; x.IsActive);
 </code></pre>
 <h3 id="template-columns">Template columns</h3>
-<pre><code class="language-csharp">source.WithTemplateColumnFromResourceKeys(&quot;Status&quot;, &quot;StatusCell&quot;, &quot;StatusEditCell&quot;, o =&gt;
+<pre><code class="language-csharp">// Uno Platform / WinUI 3
+source.WithTemplateColumnFromResourceKeys(&quot;Status&quot;, &quot;StatusCell&quot;, &quot;StatusEditCell&quot;, o =&gt;
+{
+    o.TextSearchBinding = new Microsoft.UI.Xaml.Data.Binding { Path = new Microsoft.UI.Xaml.PropertyPath(&quot;Name&quot;) };
+});
+
+// Avalonia
+source.WithTemplateColumnFromResourceKeys(&quot;Status&quot;, &quot;StatusCell&quot;, &quot;StatusEditCell&quot;, o =&gt;
 {
     o.TextSearchBinding = new Avalonia.Data.Binding(&quot;Name&quot;);
 });
@@ -175,14 +189,16 @@
 });
 </code></pre>
 <h2 id="xaml-migration">XAML Migration</h2>
-<p>Older code typically bound only <code>Source</code>. In v12-style code you can declare columns directly on the control:</p>
+<p>Declare columns directly on the control on Uno Platform, WinUI 3, and Avalonia®:</p>
 <pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;&gt;
   &lt;TreeDataGridTextColumn Header=&quot;Name&quot;
-                          Binding=&quot;{Binding Name}&quot;/&gt;
+                          Binding=&quot;{Binding Name}&quot; /&gt;
 &lt;/TreeDataGrid&gt;
 </code></pre>
 <h2 id="related">Related</h2>
 <ul>
+<li><a href="/TreeDataGrid/articles/uno">Uno Platform &amp; WinUI 3</a></li>
+<li><a href="/TreeDataGrid/articles/reference/package-and-assembly">Package and Assembly</a></li>
 <li><a href="/TreeDataGrid/articles/getting-started/overview">Getting Started Overview</a></li>
 <li><a href="/TreeDataGrid/articles/column-types">Column Types</a></li>
 <li><a href="/TreeDataGrid/articles/selection-modes">Selection Modes</a></li>

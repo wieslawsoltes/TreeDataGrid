@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Templates and Styling | TreeDataGrid">
-<meta name="twitter:description" content="Templates and Styling TreeDataGrid supports standard Avalonia styling and templating patterns. Data Templates for TemplateColumn Define templates in TreeDataGrid.Resources and reference by key. &lt;TreeDataGrid Source=&quot;{Binding Source}&quot;> &lt;TreeDataGrid.Resources> &lt;DataTemplate x:Key=&quot;RegionCell&quot; DataType=&quot;m:Country&quot;> &lt;TextBlock Text=&quot;{Binding Region}&quot;/> &lt;/DataTemplate> &lt;DataTemplate x:Key=&quot;RegionEditCell&quot; DataType=&quot;m:Country&quot;> &lt;ComboBox ItemsSource=&quot;{x:Static m:Countries.Regions}&quot; SelectedItem=&quot;{Binding Region}&quot;/> &lt;/DataTemplate> &lt;/TreeDataGrid.Resources> &lt;/TreeDataGrid>...">
+<meta name="twitter:description" content="Templates and Styling TreeDataGrid supports native styling and templating across Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A). Data Templates for TemplateColumn Define templates in TreeDataGrid.Resources and reference by key. Uno Platform &amp; WinUI 3: &lt;TreeDataGrid Source=&quot;{Binding Source}&quot;> &lt;TreeDataGrid.Resources> &lt;DataTemplate x:Key=&quot;RegionCell&quot;> &lt;TextBlock Text=&quot;{Binding Region}&quot; VerticalAlignment=&quot;Center&quot; /> &lt;/DataTemplate> &lt;DataTemplate x:Key=&quot;RegionEditCell&quot;> &lt;ComboBox ItemsSource=&quot;{StaticResource CountryRegions}&quot; SelectedItem=&quot;{Binding Region, Mode=TwoWay}&quot; /> &lt;/DataTemplate> &lt;/TreeDataGrid.Resources> &lt;/TreeDataGrid>...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Templates and Styling | TreeDataGrid">
 <meta property="og:title" content="Templates and Styling | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Templates and Styling TreeDataGrid supports standard Avalonia styling and templating patterns. Data Templates for TemplateColumn Define templates in TreeDataGrid.Resources and reference by key. &lt;TreeDataGrid Source=&quot;{Binding Source}&quot;> &lt;TreeDataGrid.Resources> &lt;DataTemplate x:Key=&quot;RegionCell&quot; DataType=&quot;m:Country&quot;> &lt;TextBlock Text=&quot;{Binding Region}&quot;/> &lt;/DataTemplate> &lt;DataTemplate x:Key=&quot;RegionEditCell&quot; DataType=&quot;m:Country&quot;> &lt;ComboBox ItemsSource=&quot;{x:Static m:Countries.Regions}&quot; SelectedItem=&quot;{Binding Region}&quot;/> &lt;/DataTemplate> &lt;/TreeDataGrid.Resources> &lt;/TreeDataGrid>...">
+<meta property="og:description" content="Templates and Styling TreeDataGrid supports native styling and templating across Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A). Data Templates for TemplateColumn Define templates in TreeDataGrid.Resources and reference by key. Uno Platform &amp; WinUI 3: &lt;TreeDataGrid Source=&quot;{Binding Source}&quot;> &lt;TreeDataGrid.Resources> &lt;DataTemplate x:Key=&quot;RegionCell&quot;> &lt;TextBlock Text=&quot;{Binding Region}&quot; VerticalAlignment=&quot;Center&quot; /> &lt;/DataTemplate> &lt;DataTemplate x:Key=&quot;RegionEditCell&quot;> &lt;ComboBox ItemsSource=&quot;{StaticResource CountryRegions}&quot; SelectedItem=&quot;{Binding Region, Mode=TwoWay}&quot; /> &lt;/DataTemplate> &lt;/TreeDataGrid.Resources> &lt;/TreeDataGrid>...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Templates and Styling | TreeDataGrid">
   </head>
@@ -144,36 +144,54 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="templates-and-styling">Templates and Styling</h1>
-<p>TreeDataGrid supports standard Avalonia styling and templating patterns.</p>
+<p>TreeDataGrid supports native styling and templating across <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.A</code>).</p>
 <h2 id="data-templates-for-templatecolumn">Data Templates for <code>TemplateColumn</code></h2>
 <p>Define templates in <code>TreeDataGrid.Resources</code> and reference by key.</p>
+<p><strong>Uno Platform &amp; WinUI 3:</strong></p>
+<pre><code class="language-xml">&lt;TreeDataGrid Source=&quot;{Binding Source}&quot;&gt;
+  &lt;TreeDataGrid.Resources&gt;
+    &lt;DataTemplate x:Key=&quot;RegionCell&quot;&gt;
+      &lt;TextBlock Text=&quot;{Binding Region}&quot; VerticalAlignment=&quot;Center&quot; /&gt;
+    &lt;/DataTemplate&gt;
+
+    &lt;DataTemplate x:Key=&quot;RegionEditCell&quot;&gt;
+      &lt;ComboBox ItemsSource=&quot;{StaticResource CountryRegions}&quot;
+                SelectedItem=&quot;{Binding Region, Mode=TwoWay}&quot; /&gt;
+    &lt;/DataTemplate&gt;
+  &lt;/TreeDataGrid.Resources&gt;
+&lt;/TreeDataGrid&gt;
+</code></pre>
+<p><strong>Avalonia®:</strong></p>
 <pre><code class="language-xml">&lt;TreeDataGrid Source=&quot;{Binding Source}&quot;&gt;
   &lt;TreeDataGrid.Resources&gt;
     &lt;DataTemplate x:Key=&quot;RegionCell&quot; DataType=&quot;m:Country&quot;&gt;
-      &lt;TextBlock Text=&quot;{Binding Region}&quot;/&gt;
+      &lt;TextBlock Text=&quot;{Binding Region}&quot; /&gt;
     &lt;/DataTemplate&gt;
 
     &lt;DataTemplate x:Key=&quot;RegionEditCell&quot; DataType=&quot;m:Country&quot;&gt;
       &lt;ComboBox ItemsSource=&quot;{x:Static m:Countries.Regions}&quot;
-                SelectedItem=&quot;{Binding Region}&quot;/&gt;
+                SelectedItem=&quot;{Binding Region}&quot; /&gt;
     &lt;/DataTemplate&gt;
   &lt;/TreeDataGrid.Resources&gt;
 &lt;/TreeDataGrid&gt;
 </code></pre>
 <h2 id="built-in-visual-options-alternating-rows-gridlines-selection">Built-In Visual Options (Alternating Rows, Gridlines, Selection)</h2>
-<p>Both <code>Generic.axaml</code> and <code>Fluent.axaml</code> provide built-in styling hooks controlled directly via <code>TreeDataGrid</code> properties:</p>
+<p>Both Uno Platform / WinUI 3 (<code>Themes/Generic.xaml</code>) and Avalonia® (<code>Generic.axaml</code> / <code>Fluent.axaml</code>) provide built-in styling hooks controlled directly via <code>TreeDataGrid</code> properties:</p>
 <pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;
               AreAlternatingRowsEnabled=&quot;True&quot;
               GridLinesVisibility=&quot;Horizontal&quot;
-              ShowSelectionHighlight=&quot;True&quot;/&gt;
+              ShowSelectionHighlight=&quot;True&quot; /&gt;
 </code></pre>
 <ul>
-<li><code>AreAlternatingRowsEnabled</code>: toggles virtualization-safe alternating row striping backed by <code>:odd</code> / <code>:even</code> pseudo-classes driven by the logical <code>RowIndex</code> (never breaks under row recycling like <code>:nth-child</code>).</li>
+<li><code>AreAlternatingRowsEnabled</code>: toggles virtualization-safe alternating row striping driven by the logical <code>RowIndex</code> (backed by <code>AlternatingRowBackground</code> on Uno Platform / WinUI 3 and <code>:odd</code> / <code>:even</code> pseudo-classes on Avalonia® — never breaks under row recycling).</li>
 <li><code>GridLinesVisibility</code> (<code>TreeDataGridGridLinesVisibility</code>): <code>None</code>, <code>Horizontal</code>, <code>Vertical</code>, or <code>All</code>.</li>
 <li><code>ShowSelectionHighlight</code>: enables or suppresses the default selected row/cell highlight fill while keeping selection state active.</li>
 </ul>
 <h2 id="styling-rows-cells-and-headers">Styling Rows, Cells, and Headers</h2>
-<p>Declarative columns also expose <code>HeaderTemplate</code>, <code>CellClasses</code>, and <code>CellTheme</code> for targeted styling without replacing control themes:</p>
+<ul>
+<li>On <strong>Uno Platform / WinUI 3</strong>, override <code>TreeDataGrid*Brush</code> theme resources, set <code>CellStyle</code> on declarative columns, or define implicit <code>Style</code> resources (<code>&lt;Style TargetType=&quot;TreeDataGridRow&quot;&gt;</code>). See <a href="/TreeDataGrid/articles/uno/xaml-and-styling">Uno XAML, Themes &amp; Custom Rendering</a>.</li>
+<li>On <strong>Avalonia®</strong>, declarative columns expose <code>HeaderTemplate</code>, <code>CellClasses</code>, and <code>CellTheme</code> alongside CSS-style selectors:</li>
+</ul>
 <pre><code class="language-xml">&lt;TreeDataGrid.Styles&gt;
   &lt;Style Selector=&quot;:is(TreeDataGridCell).numeric-cell&quot;&gt;
     &lt;Setter Property=&quot;FontFamily&quot; Value=&quot;Consolas, Menlo, monospace&quot;/&gt;
@@ -203,7 +221,10 @@
 <h2 id="indentation-and-hierarchy-visuals">Indentation and Hierarchy Visuals</h2>
 <p><code>TreeDataGrid.Controls.A.Converters.IndentConverter</code> can be used when creating custom hierarchical templates that need indentation thickness from depth.</p>
 <h2 id="theme-requirement">Theme Requirement</h2>
-<p>TreeDataGrid style include must be present in <code>App.axaml</code>:</p>
+<ul>
+<li><strong>Uno Platform &amp; WinUI 3</strong>: default templates and brushes load automatically from <code>Themes/Generic.xaml</code> inside <code>TreeDataGrid.Uno</code> / <code>TreeDataGrid.WinUI</code>.</li>
+<li><strong>Avalonia®</strong>: include the TreeDataGrid style in <code>App.axaml</code>:</li>
+</ul>
 <pre><code class="language-xml">&lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/&gt;
 </code></pre>
 <h2 id="performance-tips">Performance Tips</h2>

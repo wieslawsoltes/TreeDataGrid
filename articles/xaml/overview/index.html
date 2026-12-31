@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="XAML Usage Overview | TreeDataGrid">
-<meta name="twitter:description" content="XAML Usage Overview TreeDataGrid can now be configured directly in XAML with ItemsSource and declarative columns. This is the recommended path when your columns, templates, and bindings naturally belong in markup. Theme Setup &lt;Application xmlns=&quot;https://github.com/avaloniaui&quot; xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot; x:Class=&quot;MyApp.App&quot;> &lt;Application.Styles> &lt;FluentTheme/> &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/> &lt;/Application.Styles> &lt;/Application>...">
+<meta name="twitter:description" content="XAML Usage Overview TreeDataGrid can be configured directly in XAML with ItemsSource and declarative columns across Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A). This is the recommended path when your columns, templates, and bindings naturally belong in markup. Theme Setup Uno Platform &amp; WinUI 3 Default styles and brushes (Themes/Generic.xaml) are loaded automatically, and &lt;TreeDataGrid> plus declarative column elements work without an explicit XAML prefix via...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="XAML Usage Overview | TreeDataGrid">
 <meta property="og:title" content="XAML Usage Overview | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="XAML Usage Overview TreeDataGrid can now be configured directly in XAML with ItemsSource and declarative columns. This is the recommended path when your columns, templates, and bindings naturally belong in markup. Theme Setup &lt;Application xmlns=&quot;https://github.com/avaloniaui&quot; xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot; x:Class=&quot;MyApp.App&quot;> &lt;Application.Styles> &lt;FluentTheme/> &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/> &lt;/Application.Styles> &lt;/Application>...">
+<meta property="og:description" content="XAML Usage Overview TreeDataGrid can be configured directly in XAML with ItemsSource and declarative columns across Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A). This is the recommended path when your columns, templates, and bindings naturally belong in markup. Theme Setup Uno Platform &amp; WinUI 3 Default styles and brushes (Themes/Generic.xaml) are loaded automatically, and &lt;TreeDataGrid> plus declarative column elements work without an explicit XAML prefix via...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="XAML Usage Overview | TreeDataGrid">
   </head>
@@ -164,33 +164,50 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="xaml-usage-overview">XAML Usage Overview</h1>
-<p>TreeDataGrid can now be configured directly in XAML with <code>ItemsSource</code> and declarative columns. This is the recommended path when your columns, templates, and bindings naturally belong in markup.</p>
+<p>TreeDataGrid can be configured directly in XAML with <code>ItemsSource</code> and declarative columns across <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.A</code>). This is the recommended path when your columns, templates, and bindings naturally belong in markup.</p>
 <h2 id="theme-setup">Theme Setup</h2>
+<h3 id="uno-platform--winui-3">Uno Platform &amp; WinUI 3</h3>
+<p>Default styles and brushes (<code>Themes/Generic.xaml</code>) are loaded automatically, and <code>&lt;TreeDataGrid&gt;</code> plus declarative column elements work without an explicit XAML prefix via <code>[XmlnsDefinition]</code> and <code>buildTransitive/TreeDataGrid.Uno.targets</code>. See <a href="/TreeDataGrid/articles/uno/xaml-and-styling">Uno XAML, Themes &amp; Custom Rendering</a>.</p>
+<pre><code class="language-xml">&lt;Page x:Class=&quot;MyApp.MainPage&quot;
+      xmlns=&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;
+      xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;&gt;
+  &lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;&gt;
+    &lt;TreeDataGridTextColumn Header=&quot;First Name&quot;
+                            Binding=&quot;{Binding FirstName}&quot; /&gt;
+    &lt;TreeDataGridTextColumn Header=&quot;Last Name&quot;
+                            Binding=&quot;{Binding LastName}&quot; /&gt;
+  &lt;/TreeDataGrid&gt;
+&lt;/Page&gt;
+</code></pre>
+<h3 id="avalonia-122">Avalonia® 12.2+</h3>
+<p>Include <code>TreeDataGrid.A</code>'s theme in <code>App.axaml</code> after your application theme:</p>
 <pre><code class="language-xml">&lt;Application xmlns=&quot;https://github.com/avaloniaui&quot;
              xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;
              x:Class=&quot;MyApp.App&quot;&gt;
   &lt;Application.Styles&gt;
-    &lt;FluentTheme/&gt;
-    &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot;/&gt;
+    &lt;Fluent2Theme /&gt;
+    &lt;StyleInclude Source=&quot;avares://TreeDataGrid.A/Themes/Fluent.axaml&quot; /&gt;
   &lt;/Application.Styles&gt;
 &lt;/Application&gt;
 </code></pre>
 <pre><code class="language-xml">&lt;TreeDataGrid ItemsSource=&quot;{Binding People}&quot;&gt;
   &lt;TreeDataGridTextColumn Header=&quot;First Name&quot;
-                          Binding=&quot;{Binding FirstName}&quot;/&gt;
+                          Binding=&quot;{Binding FirstName}&quot; /&gt;
   &lt;TreeDataGridTextColumn Header=&quot;Last Name&quot;
-                          Binding=&quot;{Binding LastName}&quot;/&gt;
+                          Binding=&quot;{Binding LastName}&quot; /&gt;
 &lt;/TreeDataGrid&gt;
 </code></pre>
-<h2 id="when-to-use-source-instead">When to Use <code>Source</code> Instead</h2>
-<p>Use the code-behind <code>Source</code> approach when you need:</p>
+<h2 id="when-to-use-source-or-model-instead">When to Use <code>Source</code> or <code>Model</code> Instead</h2>
+<p>Use the code-behind <code>Source</code> or framework-neutral <code>Model</code> approach when you need:</p>
 <ul>
 <li><code>Filter</code> and <code>RefreshFilter</code></li>
 <li><code>Expand</code>, <code>Collapse</code>, <code>ExpandAll</code>, and <code>CollapseAll</code></li>
-<li>more complex runtime composition of columns</li>
+<li>shared cross-framework ViewModels (<code>TreeDataGrid.Abstractions</code>)</li>
+<li>dynamic runtime composition of columns</li>
 </ul>
 <h2 id="article-map">Article Map</h2>
 <ul>
+<li><a href="/TreeDataGrid/articles/uno/xaml-and-styling">Uno Platform XAML, Themes &amp; Custom Rendering</a></li>
 <li><a href="/TreeDataGrid/articles/getting-started/overview">Getting Started Overview</a></li>
 <li><a href="/TreeDataGrid/articles/column-types">Column Types</a></li>
 <li><a href="/TreeDataGrid/articles/selection-modes">Selection Modes</a></li>

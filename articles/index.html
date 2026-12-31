@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Documentation | TreeDataGrid">
-<meta name="twitter:description" content="Documentation TreeDataGrid now supports two first-class setup styles: ItemsSource plus declarative columns in XAML Source plus fluent column builders in code Use the XAML path when you want the control definition to live in markup. Use the Source path when you need features such as filtering or programmatic expand/collapse. Start Here Getting Started Breaking Changes v12 Column Types Selection Modes Sorting Filtering Expand and Collapse Common Tasks Build a flat...">
+<meta name="twitter:description" content="Documentation TreeDataGrid targets Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A) on top of the shared framework-neutral TreeDataGrid.Abstractions core. All UI packages support three complementary setup styles: ItemsSource plus declarative columns in XAML Source plus fluent column builders in code Model bound directly to a framework-neutral TreeDataGrid.Abstractions source (also accepted by Source on Uno Platform and WinUI 3) Use the declarative XAML path when you want column definitions to...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Documentation | TreeDataGrid">
 <meta property="og:title" content="Documentation | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Documentation TreeDataGrid now supports two first-class setup styles: ItemsSource plus declarative columns in XAML Source plus fluent column builders in code Use the XAML path when you want the control definition to live in markup. Use the Source path when you need features such as filtering or programmatic expand/collapse. Start Here Getting Started Breaking Changes v12 Column Types Selection Modes Sorting Filtering Expand and Collapse Common Tasks Build a flat...">
+<meta property="og:description" content="Documentation TreeDataGrid targets Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A) on top of the shared framework-neutral TreeDataGrid.Abstractions core. All UI packages support three complementary setup styles: ItemsSource plus declarative columns in XAML Source plus fluent column builders in code Model bound directly to a framework-neutral TreeDataGrid.Abstractions source (also accepted by Source on Uno Platform and WinUI 3) Use the declarative XAML path when you want column definitions to...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Documentation | TreeDataGrid">
   </head>
@@ -98,7 +98,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-articles.9463335367198cb7dbb770508e29724a.html' data-lunet-menu-open='menu-id-articles-0' data-lunet-menu-active='menu-item-articles-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-articles.78898344a80eac17bfa15415edd31630.html' data-lunet-menu-open='menu-id-articles-0' data-lunet-menu-active='menu-item-articles-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
         </div>
       </nav>
       <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
@@ -140,16 +140,19 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="documentation">Documentation</h1>
-<p>TreeDataGrid now supports two first-class setup styles:</p>
+<p>TreeDataGrid targets <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.A</code>) on top of the shared framework-neutral <strong><code>TreeDataGrid.Abstractions</code></strong> core.</p>
+<p>All UI packages support three complementary setup styles:</p>
 <ul>
 <li><code>ItemsSource</code> plus declarative columns in XAML</li>
 <li><code>Source</code> plus fluent column builders in code</li>
+<li><code>Model</code> bound directly to a framework-neutral <code>TreeDataGrid.Abstractions</code> source (also accepted by <code>Source</code> on Uno Platform and WinUI 3)</li>
 </ul>
-<p>Use the XAML path when you want the control definition to live in markup. Use the <code>Source</code> path when you need features such as filtering or programmatic expand/collapse.</p>
+<p>Use the declarative XAML path when you want column definitions to live in markup. Use the <code>Source</code> or <code>Model</code> path when you need filtering, programmatic expand/collapse, or shared cross-framework ViewModels.</p>
 <h2 id="start-here">Start Here</h2>
 <ol>
+<li><a href="/TreeDataGrid/articles/uno">Uno Platform &amp; WinUI 3</a></li>
 <li><a href="/TreeDataGrid/articles/getting-started">Getting Started</a></li>
-<li><a href="/TreeDataGrid/articles/breaking-changes-v12">Breaking Changes v12</a></li>
+<li><a href="/TreeDataGrid/articles/breaking-changes-v12">Breaking Changes &amp; v1.0 Migration</a></li>
 <li><a href="/TreeDataGrid/articles/column-types">Column Types</a></li>
 <li><a href="/TreeDataGrid/articles/selection-modes">Selection Modes</a></li>
 <li><a href="/TreeDataGrid/articles/sorting">Sorting</a></li>
@@ -158,10 +161,12 @@
 </ol>
 <h2 id="common-tasks">Common Tasks</h2>
 <ul>
+<li>Set up Uno Platform or WinUI 3: <a href="/TreeDataGrid/articles/uno/installation-and-setup">Uno Installation &amp; Setup</a></li>
+<li>Install for Uno Platform, WinUI 3, or Avalonia®: <a href="/TreeDataGrid/articles/getting-started/installation">Installation</a></li>
 <li>Build a flat grid: <a href="/TreeDataGrid/articles/getting-started/quickstart-flat">Quickstart: Flat</a></li>
 <li>Build a hierarchical grid: <a href="/TreeDataGrid/articles/getting-started/quickstart-hierarchical">Quickstart: Hierarchical</a></li>
 <li>Learn declarative XAML usage: <a href="/TreeDataGrid/articles/xaml/overview">XAML Overview</a></li>
-<li>Learn the older internal model: <a href="/TreeDataGrid/articles/concepts">Concepts</a></li>
+<li>Learn the shared architecture: <a href="/TreeDataGrid/articles/concepts">Concepts</a></li>
 <li>Troubleshoot runtime behavior: <a href="/TreeDataGrid/articles/guides">Guides</a></li>
 </ul>
 

@@ -177,10 +177,10 @@
 </code></pre>
 <p>Works similarly for <code>TemplateColumnOptions&lt;TModel&gt;</code> and <code>CheckBoxColumnOptions&lt;TModel&gt;</code>.</p>
 <h2 id="disabling-individual-cells">Disabling Individual Cells</h2>
-<p>Individual cells can be conditionally disabled per row without custom templates or ViewModel setter interception:</p>
+<p>Individual cells can be conditionally disabled per row without custom templates or ViewModel setter interception across <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.A</code>):</p>
 <ul>
-<li><code>ColumnOptions&lt;TModel&gt;.IsEnabledSelector</code> (<code>Func&lt;TModel, bool&gt;</code>, available in both <code>TreeDataGrid.Abstractions</code> and <code>TreeDataGrid.A</code>): evaluated on realize/recycle and reactively re-evaluated when the row model raises <code>INotifyPropertyChanged</code>.</li>
-<li><code>ColumnOptions&lt;TModel&gt;.IsEnabledBinding</code> (<code>BindingBase</code>, <code>TreeDataGrid.A</code>): standard Avalonia <code>Binding</code> / <code>CompiledBinding</code> evaluated against the row model.</li>
+<li><code>ColumnOptions&lt;TModel&gt;.IsEnabledSelector</code> (<code>Func&lt;TModel, bool&gt;</code>, available in <code>TreeDataGrid.Abstractions</code>, <code>TreeDataGrid.Uno</code>, <code>TreeDataGrid.WinUI</code>, and <code>TreeDataGrid.A</code>): evaluated on realize/recycle and reactively re-evaluated when the row model raises <code>INotifyPropertyChanged</code>.</li>
+<li><code>ColumnOptions&lt;TModel&gt;.IsEnabledBinding</code>: <code>Microsoft.UI.Xaml.Data.Binding</code> (<code>TreeDataGrid.Uno</code> / <code>TreeDataGrid.WinUI</code>) or <code>BindingBase</code> (<code>TreeDataGrid.A</code>) evaluated against the row model.</li>
 <li>Declarative XAML <code>TreeDataGridColumn.IsEnabledBinding</code>: works on <code>TreeDataGridTextColumn</code>, <code>TreeDataGridCheckBoxColumn</code>, <code>TreeDataGridTemplateColumn</code>, and <code>TreeDataGridHierarchicalExpanderColumn</code> (disabling the inner cell while keeping the expand/collapse chevron interactive).</li>
 </ul>
 <pre><code class="language-csharp">new TextColumn&lt;AssaySample, string&gt;(
@@ -190,14 +190,16 @@
     options: new TextColumnOptions&lt;AssaySample&gt;
     {
         IsEnabledSelector = x =&gt; x.CanEditMarker,
-        // or: IsEnabledBinding = new Binding(nameof(AssaySample.CanEditMarker)),
+        // Uno Platform / WinUI 3: IsEnabledBinding = new Binding { Path = new PropertyPath(nameof(AssaySample.CanEditMarker)) },
+        // Avalonia:               IsEnabledBinding = new Binding(nameof(AssaySample.CanEditMarker)),
     })
 </code></pre>
-<pre><code class="language-xml">&lt;TreeDataGridTextColumn Header=&quot;Marker&quot;
-                        Binding=&quot;{CompiledBinding Marker, Mode=TwoWay, DataType={x:Type m:AssaySample}}&quot;
-                        IsEnabledBinding=&quot;{CompiledBinding CanEditMarker, DataType={x:Type m:AssaySample}}&quot; /&gt;
+<pre><code class="language-xml">&lt;!-- Uno Platform / WinUI 3 (and Avalonia) --&gt;
+&lt;TreeDataGridTextColumn Header=&quot;Marker&quot;
+                        Binding=&quot;{Binding Marker, Mode=TwoWay}&quot;
+                        IsEnabledBinding=&quot;{Binding CanEditMarker}&quot; /&gt;
 </code></pre>
-<p>When disabled, <code>TreeDataGridCell.IsEnabled</code> is set to <code>false</code> (applying the <code>:disabled</code> pseudo-class and <code>TreeDataGridCellDisabledOpacity</code>), blocking hit-testing, checkbox toggles, and edit gestures, and canceling any active edit if the cell becomes disabled live. Recycled cells automatically restore <code>IsEnabled</code> and release previous row listeners.</p>
+<p>When disabled, <code>TreeDataGridCell.IsEnabled</code> is set to <code>false</code> (entering the <code>Disabled</code> visual state on Uno Platform / WinUI 3 or applying <code>:disabled</code> and <code>TreeDataGridCellDisabledOpacity</code> on Avalonia®), blocking hit-testing, checkbox toggles, and edit gestures, and canceling any active edit if the cell becomes disabled live. Recycled cells automatically restore <code>IsEnabled</code> and release previous row listeners.</p>
 <h2 id="editing-lifecycle">Editing Lifecycle</h2>
 <p>For editable cells:</p>
 <ol>

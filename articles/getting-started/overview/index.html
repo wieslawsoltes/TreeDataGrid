@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Getting Started with TreeDataGrid | TreeDataGrid">
-<meta name="twitter:description" content="Getting Started with TreeDataGrid TreeDataGrid combines tree navigation and tabular columns in a single control. In the v12-style API there are two supported ways to configure it: ItemsSource plus declarative TreeDataGrid*Column elements in XAML Source plus a FlatTreeDataGridSource&lt;TModel> or HierarchicalTreeDataGridSource&lt;TModel> built in code Choose an Approach Use ItemsSource when you want the control definition to stay in XAML and you do not need advanced source-only features....">
+<meta name="twitter:description" content="Getting Started with TreeDataGrid TreeDataGrid combines tree navigation and tabular columns in a single virtualized control for Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A), sharing the framework-neutral TreeDataGrid.Abstractions core. There are three supported ways to configure the control: ItemsSource plus declarative TreeDataGrid*Column elements in XAML — keep column definitions, templates, sorting, and selection bindings in markup. Source plus a FlatTreeDataGridSource&lt;TModel> or...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Getting Started with TreeDataGrid | TreeDataGrid">
 <meta property="og:title" content="Getting Started with TreeDataGrid | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Getting Started with TreeDataGrid TreeDataGrid combines tree navigation and tabular columns in a single control. In the v12-style API there are two supported ways to configure it: ItemsSource plus declarative TreeDataGrid*Column elements in XAML Source plus a FlatTreeDataGridSource&lt;TModel> or HierarchicalTreeDataGridSource&lt;TModel> built in code Choose an Approach Use ItemsSource when you want the control definition to stay in XAML and you do not need advanced source-only features....">
+<meta property="og:description" content="Getting Started with TreeDataGrid TreeDataGrid combines tree navigation and tabular columns in a single virtualized control for Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.A), sharing the framework-neutral TreeDataGrid.Abstractions core. There are three supported ways to configure the control: ItemsSource plus declarative TreeDataGrid*Column elements in XAML — keep column definitions, templates, sorting, and selection bindings in markup. Source plus a FlatTreeDataGridSource&lt;TModel> or...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Getting Started with TreeDataGrid | TreeDataGrid">
   </head>
@@ -156,36 +156,68 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="getting-started-with-treedatagrid">Getting Started with TreeDataGrid</h1>
-<p>TreeDataGrid combines tree navigation and tabular columns in a single control. In the v12-style API there are two supported ways to configure it:</p>
+<p>TreeDataGrid combines tree navigation and tabular columns in a single virtualized control for <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.A</code>), sharing the framework-neutral <strong><code>TreeDataGrid.Abstractions</code></strong> core.</p>
+<p>There are three supported ways to configure the control:</p>
 <ul>
-<li><code>ItemsSource</code> plus declarative <code>TreeDataGrid*Column</code> elements in XAML</li>
-<li><code>Source</code> plus a <code>FlatTreeDataGridSource&lt;TModel&gt;</code> or <code>HierarchicalTreeDataGridSource&lt;TModel&gt;</code> built in code</li>
+<li><strong><code>ItemsSource</code> plus declarative <code>TreeDataGrid*Column</code> elements in XAML</strong> — keep column definitions, templates, sorting, and selection bindings in markup.</li>
+<li><strong><code>Source</code> plus a <code>FlatTreeDataGridSource&lt;TModel&gt;</code> or <code>HierarchicalTreeDataGridSource&lt;TModel&gt;</code> built in code</strong> — use fluent builders (<code>WithTextColumn</code>, <code>WithCheckBoxColumn</code>, <code>WithHierarchicalExpanderTextColumn</code>) when you need filtering, programmatic expand/collapse, or dynamic composition.</li>
+<li><strong><code>Model</code> bound to a framework-neutral <code>TreeDataGrid.Abstractions</code> source</strong> — share one ViewModel library across Uno Platform, WinUI 3, and Avalonia® with zero UI dependencies (on Uno Platform and WinUI 3, <code>Source</code> accepts <code>TreeDataGrid.Abstractions</code> sources directly too).</li>
 </ul>
-<h2 id="choose-an-approach">Choose an Approach</h2>
-<ul>
-<li>Use <code>ItemsSource</code> when you want the control definition to stay in XAML and you do not need advanced source-only features.</li>
-<li>Use <code>Source</code> when you need filtering, programmatic expand/collapse, or more involved runtime composition.</li>
-</ul>
+<h2 id="choose-a-package">Choose a Package</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Target Framework</th>
+<th>Package</th>
+<th>Root Namespace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Uno Platform 7.0+</strong> (Skia Desktop, WebAssembly, Windows App SDK)</td>
+<td><code>TreeDataGrid.Uno</code></td>
+<td><code>TreeDataGrid.Controls.Uno</code></td>
+</tr>
+<tr>
+<td><strong>WinUI 3</strong> (Windows App SDK)</td>
+<td><code>TreeDataGrid.WinUI</code></td>
+<td><code>TreeDataGrid.Controls.Uno</code></td>
+</tr>
+<tr>
+<td><strong>Avalonia® 12.2+</strong></td>
+<td><code>TreeDataGrid.A</code></td>
+<td><code>TreeDataGrid.Controls.A</code></td>
+</tr>
+<tr>
+<td><strong>Shared ViewModels / Core</strong></td>
+<td><code>TreeDataGrid.Abstractions</code></td>
+<td><code>TreeDataGrid.Abstractions</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="useful-properties">Useful Properties</h2>
 <ul>
 <li><code>ItemsSource</code>: binds a collection for declarative XAML columns</li>
-<li><code>Source</code>: binds a <code>FlatTreeDataGridSource&lt;TModel&gt;</code> or <code>HierarchicalTreeDataGridSource&lt;TModel&gt;</code></li>
+<li><code>Source</code> / <code>Model</code>: binds a <code>FlatTreeDataGridSource&lt;TModel&gt;</code> or <code>HierarchicalTreeDataGridSource&lt;TModel&gt;</code></li>
 <li><code>SelectionMode</code>: chooses row or cell selection, with optional multiple selection</li>
-<li><code>CanUserResizeColumns</code>: controls column resizing, default <code>false</code></li>
-<li><code>CanUserSortColumns</code>: controls header-click sorting, default <code>true</code></li>
+<li><code>SelectedItem</code> / <code>SelectedItems</code>: two-way selection bindings directly on the control</li>
+<li><code>CanUserResizeColumns</code>: controls column resizing</li>
+<li><code>CanUserSortColumns</code> / <code>AllowTriStateSorting</code>: controls header-click sorting and tri-state sort cycling</li>
+<li><code>AreAlternatingRowsEnabled</code> / <code>GridLinesVisibility</code> / <code>ColumnFittingMode</code>: built-in presentation options</li>
 </ul>
 <h2 id="recommended-path">Recommended Path</h2>
 <ol>
+<li><a href="/TreeDataGrid/articles/uno">Uno Platform &amp; WinUI 3</a> <em>(for Uno Platform / WinUI 3 apps)</em></li>
 <li><a href="/TreeDataGrid/articles/getting-started/installation">Installation</a></li>
 <li><a href="/TreeDataGrid/articles/getting-started/quickstart-flat">Quickstart: Flat</a></li>
 <li><a href="/TreeDataGrid/articles/getting-started/quickstart-hierarchical">Quickstart: Hierarchical</a></li>
-<li><a href="/TreeDataGrid/articles/breaking-changes-v12">Breaking Changes v12</a></li>
+<li><a href="/TreeDataGrid/articles/breaking-changes-v12">Breaking Changes &amp; v1.0 Migration</a></li>
 <li><a href="/TreeDataGrid/articles/column-types">Column Types</a></li>
 </ol>
 <h2 id="next">Next</h2>
 <ul>
-<li>If you are migrating older code, read <a href="/TreeDataGrid/articles/breaking-changes-v12">Breaking Changes v12</a> before changing your view models.</li>
-<li>If you are starting from markup, continue with <a href="/TreeDataGrid/articles/xaml/overview">XAML Overview</a>.</li>
+<li>If you are building for Uno Platform or WinUI 3, read <a href="/TreeDataGrid/articles/uno/installation-and-setup">Uno Installation &amp; Setup</a>.</li>
+<li>If you are migrating older <code>11.x</code>/<code>12.x</code> packages, read <a href="/TreeDataGrid/articles/breaking-changes-v12">Breaking Changes &amp; v1.0 Migration</a> and <a href="/TreeDataGrid/articles/reference/package-and-assembly">Package and Assembly</a>.</li>
 <li>If you need filtering or programmatic tree operations, continue with <a href="/TreeDataGrid/articles/filtering">Filtering</a> and <a href="/TreeDataGrid/articles/expand-and-collapse">Expand and Collapse</a>.</li>
 </ul>
 

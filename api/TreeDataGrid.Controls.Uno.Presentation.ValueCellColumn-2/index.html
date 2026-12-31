@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html data-lunet-theme-mode="system" data-lunet-theme-storage-key="lunet-theme" data-lunet-css-prefix="lunet" lang="en" itemscope itemtype="http://schema.org/WebPage">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="lunet 1.0.10.0">
+    <script>(function(){const root=document.documentElement;const key=root.getAttribute("data-lunet-theme-storage-key")||"lunet-theme";const fallback=root.getAttribute("data-lunet-theme-mode")||"system";let stored=null;try{stored=localStorage.getItem(key);}catch(_){stored=null;}const mode=(stored==="light"||stored==="dark"||stored==="system")?stored:fallback;const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;const resolved=mode==="system"?(prefersDark?"dark":"light"):mode;root.setAttribute("data-lunet-theme-mode",mode);root.setAttribute("data-bs-theme",resolved);}());</script>
+    <link rel='icon' href='/TreeDataGrid/favicon.ico' sizes='32x32'>
+    <title>ValueCellColumn<TModel, TValue> Class | TreeDataGrid</title>
+    <link rel="stylesheet" href="/TreeDataGrid/css/lite.css">
+    <script src="/TreeDataGrid/js/lite-defer.js" defer></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wieslawsoltes">
+<meta name="twitter:title" content="ValueCellColumn<TModel, TValue> Class | TreeDataGrid">
+<meta name="twitter:description" content="ValueCellColumn&lt;TModel, TValue> Class Definition Namespace TreeDataGrid.Controls.Uno.Presentation Assembly TreeDataGrid.Uno.dll Inherits Object → NotifyingBase → CellColumn Derived TreeDataGrid.Controls.Uno.Models.TreeDataGrid.CheckBoxColumn&lt;TModel>, TreeDataGrid.Controls.Uno.Models.TreeDataGrid.TemplateColumn&lt;TModel>, TreeDataGrid.Controls.Uno.Models.TreeDataGrid.TextColumn&lt;TModel, TValue> Implements IDisposable, IColumnMeasurementOptions, ICellColumn&lt;TModel>, IUpdateColumnLayout, IColumn&lt;TModel>, IColumn, INotifyPropertyChanged View source Show inherited members (35) TreeDataGrid.Controls.Uno.Presentation.CellColumn.MeasuredWidth TreeDataGrid.Controls.Uno.Presentation.CellColumn.Model...">
+<meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta name="twitter:image:alt" content="ValueCellColumn<TModel, TValue> Class | TreeDataGrid">
+<meta property="og:title" content="ValueCellColumn<TModel, TValue> Class | TreeDataGrid">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
+<meta property="og:description" content="ValueCellColumn&lt;TModel, TValue> Class Definition Namespace TreeDataGrid.Controls.Uno.Presentation Assembly TreeDataGrid.Uno.dll Inherits Object → NotifyingBase → CellColumn Derived TreeDataGrid.Controls.Uno.Models.TreeDataGrid.CheckBoxColumn&lt;TModel>, TreeDataGrid.Controls.Uno.Models.TreeDataGrid.TemplateColumn&lt;TModel>, TreeDataGrid.Controls.Uno.Models.TreeDataGrid.TextColumn&lt;TModel, TValue> Implements IDisposable, IColumnMeasurementOptions, ICellColumn&lt;TModel>, IUpdateColumnLayout, IColumn&lt;TModel>, IColumn, INotifyPropertyChanged View source Show inherited members (35) TreeDataGrid.Controls.Uno.Presentation.CellColumn.MeasuredWidth TreeDataGrid.Controls.Uno.Presentation.CellColumn.Model...">
+<meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
+<meta property="og:image:alt" content="ValueCellColumn<TModel, TValue> Class | TreeDataGrid">
+  </head>
+  <body>
+
+    <div id="lunet" class="container">
+      <nav class="navbar navbar-expand-md sticky-top">
+        <a class="navbar-brand" href="/TreeDataGrid/">
+          <img class="lunet-logo" src="/TreeDataGrid/images/logo.svg" alt="TreeDataGrid" width="96" height="96">
+          <span class="visually-hidden">Home</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="navbarSupportedContent" class="collapse navbar-collapse justify-content-between">
+<ol id='nav-id-home-0' class='navbar-nav nav-level0 show '>
+  <li id='nav-item-home-1' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/' class='nav-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a></span>  </li>
+  <li id='nav-item-home-2' class='nav-item '>
+    <span class='nav-item-row'><a href='/TreeDataGrid/articles/' class='nav-link  '><i class='bi bi-book' aria-hidden='true'></i> Docs</a></span>  </li>
+  <li id='nav-item-home-3' class='nav-item  active'>
+    <span class='nav-item-row'><a href='/TreeDataGrid/api/' class='nav-link  '><i class='bi bi-braces' aria-hidden='true'></i> API</a></span>  </li>
+</ol>
+          <ol class="navbar-nav flex-grow-1" style="padding-right: 0.5rem;">
+            <li class="nav-item w-100">
+                <div class="lunet-search dropdown w-100">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="search-input" type="search" class="form-control" placeholder="Search... (Alt+s)" aria-label="Search" aria-controls="search-results" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-search-empty-message="Enter words to search..." data-search-no-results-message="No results found.">
+                    <ul id="search-results" class="dropdown-menu w-100 p-0" style="max-height: 50vh;" role="listbox" aria-labelledby="search-input"></ul>
+                  </div>
+                </div>
+            </li>
+          </ol>
+          <div class="d-flex align-items-center gap-2 flex-shrink-0 navbar-right">
+            <div class="dropdown">
+              <button
+                id="theme-mode-toggle"
+                class="btn btn-outline-secondary btn-sm lunet-theme-toggle dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Theme">
+                <i class="bi bi-circle-half" data-lunet-theme-toggle-icon aria-hidden="true"></i>
+                <span
+                  data-lunet-theme-toggle-label
+                  data-theme-system-label="System"
+                  data-theme-light-label="Light"
+                  data-theme-dark-label="Dark">Theme</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="theme-mode-toggle">
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="system"><i class="bi bi-circle-half me-2"></i>System</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="light"><i class="bi bi-sun-fill me-2"></i>Light</button></li>
+                <li><button class="dropdown-item" type="button" data-lunet-theme-choice="dark"><i class="bi bi-moon-stars-fill me-2"></i>Dark</button></li>
+              </ul>
+            </div>
+<ol id='nav-id-home2-0' class='navbar-nav nav-level0 show flex-shrink-0'>
+  <li id='nav-item-home2-1' class='nav-item '>
+    <span class='nav-item-row'><a href='https://github.com/wieslawsoltes/TreeDataGrid' class='nav-link  btn btn-info'><i class="bi bi-github"></i> GitHub</a></span>  </li>
+</ol>
+          </div>
+        </div>
+      </nav>
+      <div class="lunet lunet-api">
+        <section data-prismjs-copy="" data-prismjs-copy-success="" data-prismjs-copy-timeout="1200" data-copy-tooltip="Copy to Clipboard." data-copy-tooltip-success="Copied!" data-copy-tooltip-error="Failed to copy!">
+
+<div class="container-xxl">
+  <div class="row">
+      <!-- Left sidebar - responsive offcanvas (offcanvas on mobile, visible sidebar on md+) -->
+      <nav id="docs-sidebar-menu" class="col-md-3 col-lg-3 col-xl-3 col-xxl-3 offcanvas-md offcanvas-start sticky-md-top menu-sidebar align-self-start order-1 order-md-0" tabindex="-1" aria-labelledby="docs-sidebar-menu-label" aria-expanded="true">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="docs-sidebar-menu-label">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-sidebar-menu" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <div class='lunet-menu-async' data-lunet-menu-partial='/TreeDataGrid/partials/menus/menu-menu.84f8ac4833329b856dd7bac128a8c078.html' data-lunet-menu-open='menu-id-menu-0,menu-id-menu-3898,menu-id-menu-3665' data-lunet-menu-active='menu-item-menu-3898,menu-item-menu-3665,menu-item-menu-0'><div class='menu-loading text-body-secondary small'>Loading menu…</div></div>
+        </div>
+      </nav>
+      <!-- Right sidebar (TOC) - collapsible on mobile, visible sidebar on xxl+ -->
+      <aside id="docs-sidebar-toc" class="col-12 col-xxl-2 sticky-xxl-top menu-sidebar align-self-start order-0 order-xxl-2 collapse d-xxl-block" aria-expanded="true">
+        <h3 class="toc-title">On this page</h3>
+        <nav class="js-toc"></nav>
+      </aside>
+      <!-- Main content column -->
+      <div class="col-12 col-md-9 col-lg-9 col-xl-9 col-xxl-7 order-2 order-md-1 js-toc-content">
+        <ol class='breadcrumb'>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/' class='breadcrumb-link  '><i class='bi bi-house-door' aria-hidden='true'></i> Home</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/api/' class='breadcrumb-link  '><i class='bi bi-braces' aria-hidden='true'></i> API</a>  </li>
+          <li class='breadcrumb-item '>
+            <a href='/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation/' class='breadcrumb-link  '><i class='bi bi-diagram-3' aria-hidden='true'></i> TreeDataGrid.Controls.Uno.Presentation</a>  </li>
+          <li class='breadcrumb-item  active'>
+            <i class='bi bi-box' aria-hidden='true'></i> ValueCellColumn<TModel, TValue>  </li>
+        </ol>
+
+        <p id="lunet-results"></p>
+        <!-- Toggle buttons visible only on small screens -->
+        <div class="d-md-none mb-3">
+          <button
+            class="btn btn-outline-secondary btn-sm me-2"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#docs-sidebar-menu"
+            aria-controls="docs-sidebar-menu"
+            aria-label="Toggle docs menu">
+            Menu
+          </button>
+          <button
+            class="btn btn-outline-secondary btn-sm d-xxl-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#docs-sidebar-toc"
+            aria-controls="docs-sidebar-toc"
+            aria-expanded="false"
+            aria-label="Toggle Table Of Contents">
+            On this page
+          </button>
+        </div>
+<!-- lunet:summarize -->
+<div class="api-dotnet">
+<h1 id="valuecellcolumntmodel-tvalue-class">ValueCellColumn&lt;TModel, TValue&gt; Class</h1>
+<h2 id="definition" class="heading-anchor-hidden">Definition</h2>
+<div class="api-dotnet-definition">
+<div class="api-dotnet-definition-header">
+<div class="api-dotnet-definition-meta">
+<div><span class="api-dotnet-label">Namespace</span> <a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation/">TreeDataGrid.Controls.Uno.Presentation</a></div>
+<div><span class="api-dotnet-label">Assembly</span> TreeDataGrid.Uno.dll</div>
+<div><span class="api-dotnet-label">Inherits</span> <span class="api-dotnet-inline-list"><a href="https://docs.microsoft.com/en-us/dotnet/api/System.Object">Object</a> &#x2192; <a href="/TreeDataGrid/api/TreeDataGrid.Abstractions.Models.NotifyingBase/">NotifyingBase</a> &#x2192; <a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn/">CellColumn</a></span></div>
+<div><span class="api-dotnet-label">Derived</span> <span class="api-dotnet-inline-list"><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Models.TreeDataGrid.CheckBoxColumn-1/">TreeDataGrid.Controls.Uno.Models.TreeDataGrid.CheckBoxColumn&lt;TModel&gt;</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Models.TreeDataGrid.TemplateColumn-1/">TreeDataGrid.Controls.Uno.Models.TreeDataGrid.TemplateColumn&lt;TModel&gt;</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Models.TreeDataGrid.TextColumn-2/">TreeDataGrid.Controls.Uno.Models.TreeDataGrid.TextColumn&lt;TModel, TValue&gt;</a></span></div>
+<div><span class="api-dotnet-label">Implements</span> <span class="api-dotnet-inline-list"><a href="https://docs.microsoft.com/en-us/dotnet/api/System.IDisposable">IDisposable</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumnMeasurementOptions/">IColumnMeasurementOptions</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ICellColumn-1/">ICellColumn&lt;TModel&gt;</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IUpdateColumnLayout/">IUpdateColumnLayout</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumn-1/">IColumn&lt;TModel&gt;</a>, <a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Models.TreeDataGrid.IColumn/">IColumn</a>, <a href="https://docs.microsoft.com/en-us/dotnet/api/System.ComponentModel.INotifyPropertyChanged">INotifyPropertyChanged</a></span></div>
+</div>
+<div class="api-dotnet-definition-actions">
+<a class="api-dotnet-action" href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/src/TreeDataGrid.Uno/Presentation/ValueCellColumn.TypedContract.cs#L8" target="_blank" rel="noopener">View source</a>
+</div>
+</div>
+<details class="api-dotnet-inherited">
+<summary>Show inherited members (35)</summary>
+<ul>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.MeasuredWidth/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.MeasuredWidth</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.Model/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.Model</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.ContentKind/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.ContentKind</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.IsVisible/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.IsVisible</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.HeaderTemplateSelector/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.HeaderTemplateSelector</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.BeginEditGestures/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.BeginEditGestures</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.EditGestures/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.EditGestures</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.TextSearchValueSelector/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.TextSearchValueSelector</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.FormatValue-System.Object/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.FormatValue(System.Object?)</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.GetCellTemplate-Microsoft.UI.Xaml-0ac2a8802073/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.GetCellTemplate(Microsoft.UI.Xaml.Controls.Control)</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.GetCellEditingTemplate-Microsoft-b64013ddee33/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.GetCellEditingTemplate(Microsoft.UI.Xaml.Controls.Control)</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.Dispose/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.Dispose()</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.Header/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.Header</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.Width/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.Width</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.SortDirection/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.SortDirection</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.Tag/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.Tag</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.MinActualWidth/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.MinActualWidth</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.MaxActualWidth/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.MaxActualWidth</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.StarWidthWasConstrained/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.StarWidthWasConstrained</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.CellMeasured-System.Double-System.Int32/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.CellMeasured(System.Double, System.Int32)</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.CalculateStarWidth-System.Double-System.Double/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.CalculateStarWidth(System.Double, System.Double)</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.CommitActualWidth/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.CommitActualWidth()</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.CommitActualWidth-System.Double/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.CommitActualWidth(System.Double)</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.CellColumn.SetWidth-Microsoft.UI.Xaml.GridLength/">TreeDataGrid.Controls.Uno.Presentation.CellColumn.SetWidth(Microsoft.UI.Xaml.GridLength)</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Abstractions.Models.NotifyingBase.RaiseAndSetIfChanged--1---0----0-System.String/">TreeDataGrid.Abstractions.Models.NotifyingBase.RaiseAndSetIfChanged&lt;T&gt;(ref T, T, System.String?)</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Abstractions.Models.NotifyingBase.RaisePropertyChanged-System.String/">TreeDataGrid.Abstractions.Models.NotifyingBase.RaisePropertyChanged(System.String?)</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Abstractions.Models.NotifyingBase.RaisePropertyChanged-System.Componen-068acf2c5141/">TreeDataGrid.Abstractions.Models.NotifyingBase.RaisePropertyChanged(System.ComponentModel.PropertyChangedEventArgs)</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Abstractions.Models.NotifyingBase.PropertyChanged/">TreeDataGrid.Abstractions.Models.NotifyingBase.PropertyChanged</a></li>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.Object.Equals-System.Object">System.Object.Equals(System.Object?)</a></li>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.Object.Equals-System.Object-System.Object">System.Object.Equals(System.Object?, System.Object?)</a></li>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.Object.GetHashCode">System.Object.GetHashCode()</a></li>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.Object.GetType">System.Object.GetType()</a></li>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.Object.MemberwiseClone">System.Object.MemberwiseClone()</a></li>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.Object.ReferenceEquals-System.Object-System.Object">System.Object.ReferenceEquals(System.Object?, System.Object?)</a></li>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/api/System.Object.ToString">System.Object.ToString()</a></li>
+</ul>
+</details>
+</div>
+<pre><code class="language-csharp">public class ValueCellColumn&lt;TModel, TValue&gt; : CellColumn, IDisposable, IColumnMeasurementOptions, ICellColumn&lt;TModel&gt;, IUpdateColumnLayout, IColumnCellEnabledProvider, IColumn&lt;TModel&gt;, IColumn, INotifyPropertyChanged where TModel : class
+</code></pre>
+<h3 id="type-parameters">Type parameters</h3>
+<div class="api-dotnet-parameter">
+<dl class="api-dotnet-parameter-list"><dt>TModel</dt><dd></dd></dl>
+</div>
+<div class="api-dotnet-parameter">
+<dl class="api-dotnet-parameter-list"><dt>TValue</dt><dd></dd></dl>
+</div>
+<div class="api-dotnet-member-filter" data-api-dotnet-filter>
+<div class="api-dotnet-member-filter-row">
+<label class="api-dotnet-member-filter-label" for="api-dotnet-member-filter-treedatagrid-controls-uno-presentation-valuecellcolumn-2">Filter members:</label>
+<input id="api-dotnet-member-filter-treedatagrid-controls-uno-presentation-valuecellcolumn-2" class="form-control form-control-sm api-dotnet-member-filter-input" type="search" placeholder="name, kind, summary (e.g. kind:method)" autocomplete="off" spellcheck="false" />
+<div class="api-dotnet-member-filter-status" aria-live="polite"></div>
+</div>
+<div class="form-text api-dotnet-member-filter-help">Tip: use <code>kind:method</code>, <code>kind:property</code>, <code>kind:ctor</code>. Press <kbd>Esc</kbd> to clear.</div>
+</div>
+<h2 id="constructors">Constructors <span class="api-dotnet-count">(1)</span></h2>
+<div class="api-dotnet-members list-group list-group-flush" data-api-dotnet-members="constructors">
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Constructor"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.-ctor-TreeDataGrid.Abstrac-1876c5f541a3/"><i class="bi bi-hammer api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">ValueCellColumn(ValueColumn&lt;TModel, TValue&gt;, CellKind, TextCellOptions?, ColumnOptions&lt;TModel&gt;?)</code></a></div>
+</div>
+<h2 id="properties">Properties <span class="api-dotnet-count">(17)</span></h2>
+<div class="api-dotnet-members list-group list-group-flush" data-api-dotnet-members="properties">
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.ActualWidth/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">ActualWidth</code></a><span class="api-dotnet-member-summary">Gets the committed width, or the configured pixel width before first layout.</span></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.AllowTriStateSorting/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">AllowTriStateSorting</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.AutomationId/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">AutomationId</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.Binding/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">Binding</code></a><span class="api-dotnet-member-summary">Gets the mutable descriptor used when creating subsequent cells.</span></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.CanUserResize/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">CanUserResize</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.CanUserSort/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">CanUserSort</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.CellStyle/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">CellStyle</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.HeaderTemplate/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">HeaderTemplate</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.IsTextSearchEnabled/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">IsTextSearchEnabled</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.IsThreeState/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">IsThreeState</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.Kind/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">Kind</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.MaximumWidth/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">MaximumWidth</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.MinimumWidth/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">MinimumWidth</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.RequiresUnconstrainedWidthMeasurement/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">RequiresUnconstrainedWidthMeasurement</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.SortMemberPath/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">SortMemberPath</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.TextOptions/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">TextOptions</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Property"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.ValueSelector/"><i class="bi bi-sliders api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">ValueSelector</code></a><span class="api-dotnet-member-summary">Gets the original shared Core definition&apos;s cached value selector.</span></div>
+</div>
+<h2 id="methods">Methods <span class="api-dotnet-count">(6)</span></h2>
+<div class="api-dotnet-members list-group list-group-flush" data-api-dotnet-members="methods">
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Method"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.CreateBindingExpression--0/"><i class="bi bi-gear api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">CreateBindingExpression(TModel)</code></a><span class="api-dotnet-member-summary">Creates an independently observed snapshot of this column&apos;s binding for a row.</span></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Method"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.CreateCell-TreeDataGrid.Ab-80206caf451a/"><i class="bi bi-gear api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">CreateCell(IRow)</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Method"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.CreateCell-TreeDataGrid.Ab-36f82a813ad7/"><i class="bi bi-gear api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">CreateCell(IRow&lt;TModel&gt;)</code></a><span class="api-dotnet-member-summary">Creates a native value for the supplied shared Core row.</span></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Method"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.GetComparison-System.Compo-63896e356d8d/"><i class="bi bi-gear api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">GetComparison(ListSortDirection)</code></a><span class="api-dotnet-member-summary">Gets this value view&apos;s live comparison policy.</span></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Method"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.GetSearchText-System.Object/"><i class="bi bi-gear api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">GetSearchText(Object?)</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="Method"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.TryReuseCell-TreeDataGrid-ca6695a450e2/"><i class="bi bi-gear api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">TryReuseCell(ICell, IRow&lt;TModel&gt;)</code></a></div>
+</div>
+<h2 id="explicit-interface-implementation-methods">Explicit Interface Implementation Methods <span class="api-dotnet-count">(3)</span></h2>
+<div class="api-dotnet-members list-group list-group-flush" data-api-dotnet-members="explicit-interface-implementation-methods">
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="EiiMethod"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.TreeDataGrid-Controls-Uno-63469b6807d9/"><i class="bi bi-link-45deg api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">IColumn&lt;TModel&gt;.CreateCell(IRow&lt;TModel&gt;)</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="EiiMethod"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.TreeDataGrid-Controls-Uno-ea516694f20d/"><i class="bi bi-link-45deg api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">IColumn&lt;TModel&gt;.GetComparison(ListSortDirection)</code></a></div>
+<div class="api-dotnet-member-item list-group-item api-dotnet-member-item-has-link" data-api-kind="EiiMethod"><a class="api-dotnet-member-title api-dotnet-member-title-link" href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Presentation.ValueCellColumn-2.TreeDataGrid-Controls-Uno-7c1dad0c97c4/"><i class="bi bi-link-45deg api-dotnet-kind-icon" aria-hidden="true"></i><code class="api-dotnet-member-name">ICellColumn&lt;TModel&gt;.CreateCell(IRow&lt;TModel&gt;)</code></a></div>
+</div>
+</div>
+
+      </div>
+  </div>
+</div>
+
+        </section>
+        <footer>
+          <hr>
+          <p>Copyright &copy; 2026, Wieslaw Soltes aka <a href="https://github.com/wieslawsoltes">wieslawsoltes</a> - Content licensed under the <a href="https://github.com/wieslawsoltes/TreeDataGrid/blob/master/licence.md">MIT license</a>. Independent project; Avalonia is a registered trademark of AvaloniaUI OÜ. | Site generated by <a href="https://github.com/lunet-io/lunet">lunet</a> hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+        </footer>
+      </div>
+    </div>
+
+  </body>
+</html>

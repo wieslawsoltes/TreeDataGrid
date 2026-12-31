@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Accessibility and UI Automation | TreeDataGrid">
-<meta name="twitter:description" content="Accessibility and UI Automation TreeDataGrid exposes a full Avalonia automation surface for the grid root, rows, cells, and headers. Use this layer when you need: screen-reader friendly selection and focus behavior reliable UI automation for tests or tooling custom control derivations that must preserve accessibility contracts Automation Peer Namespace The public automation peer types live in Namespace: TreeDataGrid.Controls.A.Automation.Peers. Root Control Automation TreeDataGridAutomationPeer represents the grid itself....">
+<meta name="twitter:description" content="Accessibility and UI Automation TreeDataGrid exposes a full UI Automation surface for the grid root, rows, cells, and headers across Uno Platform (TreeDataGrid.Controls.Uno.Automation.Peers), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.Controls.A.Automation.Peers). Use this layer when you need: screen-reader friendly selection and focus behavior reliable UI automation for tests or tooling custom control derivations that must preserve accessibility contracts Automation Peer Namespaces Uno Platform &amp; WinUI 3...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Accessibility and UI Automation | TreeDataGrid">
 <meta property="og:title" content="Accessibility and UI Automation | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Accessibility and UI Automation TreeDataGrid exposes a full Avalonia automation surface for the grid root, rows, cells, and headers. Use this layer when you need: screen-reader friendly selection and focus behavior reliable UI automation for tests or tooling custom control derivations that must preserve accessibility contracts Automation Peer Namespace The public automation peer types live in Namespace: TreeDataGrid.Controls.A.Automation.Peers. Root Control Automation TreeDataGridAutomationPeer represents the grid itself....">
+<meta property="og:description" content="Accessibility and UI Automation TreeDataGrid exposes a full UI Automation surface for the grid root, rows, cells, and headers across Uno Platform (TreeDataGrid.Controls.Uno.Automation.Peers), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® (TreeDataGrid.Controls.A.Automation.Peers). Use this layer when you need: screen-reader friendly selection and focus behavior reliable UI automation for tests or tooling custom control derivations that must preserve accessibility contracts Automation Peer Namespaces Uno Platform &amp; WinUI 3...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Accessibility and UI Automation | TreeDataGrid">
   </head>
@@ -164,15 +164,18 @@
         </div>
 <!-- lunet:summarize -->
 <h1 id="accessibility-and-ui-automation">Accessibility and UI Automation</h1>
-<p>TreeDataGrid exposes a full Avalonia automation surface for the grid root, rows, cells, and headers.</p>
+<p>TreeDataGrid exposes a full UI Automation surface for the grid root, rows, cells, and headers across <strong>Uno Platform</strong> (<code>TreeDataGrid.Controls.Uno.Automation.Peers</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia®</strong> (<code>TreeDataGrid.Controls.A.Automation.Peers</code>).</p>
 <p>Use this layer when you need:</p>
 <ul>
 <li>screen-reader friendly selection and focus behavior</li>
 <li>reliable UI automation for tests or tooling</li>
 <li>custom control derivations that must preserve accessibility contracts</li>
 </ul>
-<h2 id="automation-peer-namespace">Automation Peer Namespace</h2>
-<p>The public automation peer types live in <a href="/TreeDataGrid/articles/reference/namespace-automation-peers">Namespace: TreeDataGrid.Controls.A.Automation.Peers</a>.</p>
+<h2 id="automation-peer-namespaces">Automation Peer Namespaces</h2>
+<ul>
+<li><strong>Uno Platform &amp; WinUI 3</strong>: <a href="/TreeDataGrid/articles/reference/namespace-controls-uno">Namespace: TreeDataGrid.Controls.Uno</a> (<code>TreeDataGrid.Controls.Uno.Automation.Peers</code>)</li>
+<li><strong>Avalonia®</strong>: <a href="/TreeDataGrid/articles/reference/namespace-automation-peers">Namespace: TreeDataGrid.Controls.A.Automation.Peers</a></li>
+</ul>
 <h2 id="root-control-automation">Root Control Automation</h2>
 <p><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridAutomationPeer/">TreeDataGridAutomationPeer</a> represents the grid itself.</p>
 <p>It exposes:</p>
@@ -217,6 +220,12 @@
 </ul>
 <h2 id="api-coverage-checklist">API Coverage Checklist</h2>
 <ul>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridAutomationPeer/" title="TreeDataGridAutomationPeer">TreeDataGridAutomationPeer</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridRowAutomationPeer/" title="TreeDataGridRowAutomationPeer">TreeDataGridRowAutomationPeer</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridCellAutomationPeer/" title="TreeDataGridCellAutomationPeer">TreeDataGridCellAutomationPeer</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer/" title="TreeDataGridCheckBoxCellAutomationPeer">TreeDataGridCheckBoxCellAutomationPeer</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer/" title="TreeDataGridColumnHeaderAutomationPeer">TreeDataGridColumnHeaderAutomationPeer</a></li>
+<li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer/" title="TreeDataGridColumnHeadersPresenterAutomationPeer">TreeDataGridColumnHeadersPresenterAutomationPeer</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridAutomationPeer/" title="TreeDataGridAutomationPeer">TreeDataGridAutomationPeer</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridRowAutomationPeer/" title="TreeDataGridRowAutomationPeer">TreeDataGridRowAutomationPeer</a></li>
 <li><a href="/TreeDataGrid/api/TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCellAutomationPeer/" title="TreeDataGridCellAutomationPeer">TreeDataGridCellAutomationPeer</a></li>
