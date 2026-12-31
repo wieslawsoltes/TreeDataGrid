@@ -1,0 +1,7 @@
+engineering:
+  - {path: readme.md, title: "Engineering: Optimizations & Fixes"}
+  - {path: optimizations-virtualization-and-layout.md, title: "Optimizations: Virtualization & Layout"}
+  - {path: optimizations-cells-bindings-and-core.md, title: "Optimizations: Cells, Bindings & Core"}
+  - {path: bug-fixes-virtualization-layout-and-templates.md, title: "Bug Fixes: Virtualization, Layout & Templates"}
+  - {path: bug-fixes-core-selection-and-uno.md, title: "Bug Fixes: Core, Selection & Cross-Platform"}
+  - {path: framework-issues-avalonia.md, title: "Architectural Issues in Avalonia®"}

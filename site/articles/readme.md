@@ -33,4 +33,5 @@ Use the declarative XAML path when you want column definitions to live in markup
 - Build a hierarchical grid: [Quickstart: Hierarchical](getting-started/quickstart-hierarchical/)
 - Learn declarative XAML usage: [XAML Overview](xaml/overview.md)
 - Learn the shared architecture: [Concepts](concepts/)
+- Read post-fork optimizations, bug fixes & Avalonia® architectural findings: [Engineering: Optimizations & Fixes](engineering/)
 - Troubleshoot runtime behavior: [Guides](guides/)

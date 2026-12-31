@@ -312,6 +312,8 @@ Browse the online documentation at **[wieslawsoltes.github.io/TreeDataGrid](http
 - [Quickstart: Hierarchical](site/articles/getting-started/quickstart-hierarchical.md)
 - [Columns, Cells, and Rows](site/articles/concepts/columns-cells-rows.md)
 - [Selection Models](site/articles/concepts/selection-models.md)
+- [Engineering: Post-Fork Optimizations, Bug Fixes & Avalonia® Architectural Findings](site/articles/engineering/readme.md)
+- [Uno Platform Performance Findings](docs/uno-performance-findings.md)
 - [Troubleshooting](site/articles/guides/troubleshooting.md)
 
 ### Build Documentation Locally

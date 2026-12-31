@@ -73,6 +73,10 @@ TreeDataGrid uses independent semantic versioning (`1.0.x`), separate from Uno P
     <span class="tdg-link-card-title"><i class="bi bi-speedometer2" aria-hidden="true"></i> Advanced</span>
     <p>Performance, virtualization, custom element factories, diagnostics, and typed binding patterns.</p>
   </a>
+  <a class="tdg-link-card" href="articles/engineering">
+    <span class="tdg-link-card-title"><i class="bi bi-wrench-adjustable-circle" aria-hidden="true"></i> Engineering: Optimizations &amp; Fixes</span>
+    <p>Complete post-fork history of optimizations, bug fixes, benchmark results, and architectural issues in Avalonia®.</p>
+  </a>
   <a class="tdg-link-card" href="articles/reference">
     <span class="tdg-link-card-title"><i class="bi bi-collection" aria-hidden="true"></i> Reference</span>
     <p>Package identities, Uno Platform, Abstractions, and Avalonia® namespace maps, and licensing.</p>
