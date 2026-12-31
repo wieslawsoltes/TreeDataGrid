@@ -13,10 +13,9 @@ full notice is in `LICENSE-AVALONIA`, which accompanies every package.
 ## Avalonia 12.0.0 selection and observable contracts
 
 The shared Core flat-selection port and native experimental contract ports contain
-code adapted from Avalonia. The source inputs, Git blob identities and adaptation
-scope are recorded in `docs/uno-contract-materialization.json` and
-`build/uno-parity-inputs/upstream/`. This notice accompanies those portions and
-does not change the license of other repository components.
+code adapted from Avalonia (`AvaloniaUI/Avalonia` tag `12.0.0`). This notice
+accompanies those portions and does not change the license of other repository
+components.
 
 Source license: `AvaloniaUI/Avalonia`, tag `12.0.0`, `licence.md`,
 Git blob `41951805ac6a5cdb91373db7725fbaa9c004d912`.

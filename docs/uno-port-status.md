@@ -170,11 +170,10 @@ one DIP per pixel.
 
 ## Remaining parity work
 
-**Public API shape.** The compiled API audit (`tools/TreeDataGrid.ApiAudit`, run by the
-validation report job) compares `TreeDataGrid.A` and `TreeDataGrid.Uno` declarations after
-namespace normalization: **1,202** of **2,043** declarations match exactly (including all
-627 shared `TreeDataGrid.Abstractions` declarations, 0 normalization collisions). Most of
-the remaining differences have three causes:
+**Public API shape.** The compiled API audit (`tools/TreeDataGrid.ApiAudit`) compares
+`TreeDataGrid.A` and `TreeDataGrid.Uno` declarations after namespace normalization: **1,202** of
+**2,043** declarations match exactly (including all 627 shared `TreeDataGrid.Abstractions`
+declarations, 0 normalization collisions). Most of the remaining differences have three causes:
 
 - Avalonia exposes Core-equivalent types in its own namespaces (sources, `IndexPath`,
   `CellIndex`, rows, selection models and their event args: 42 types); Uno uses the
@@ -222,6 +221,7 @@ All of these run in `.github/workflows/uno.yml` on every pull request.
 dotnet test tests/TreeDataGrid.Abstractions.Tests -c Release
 dotnet test tests/TreeDataGrid.Uno.Tests -c Release -p:TreeDataGridUnoTargetFrameworks=net10.0
 dotnet test samples/TreeDataGridUnoSample.Tests -c Release
+dotnet test tests/TreeDataGrid.Parity.Tests -c Release -p:TreeDataGridUnoTargetFrameworks=net10.0
 
 # Native suites (each in a fresh process) and one native suite on its own
 python3 build/run-uno-native-suites.py --jobs 3
@@ -233,9 +233,3 @@ python3 build/run-uno-browser.py --showcase <wwwroot> --monitor <wwwroot> --brow
 # Paired performance against Avalonia (add --local on a desktop session)
 python3 build/run-native-parity.py --pairs 2 --columns 64 --iterations 25 --max-ratio 1.10 --report-only
 ```
-
-The validation report job (`build/validate-uno-linux.py`) runs all .NET tests, the native
-suites, the canonical stages and the API regression gate (`build/check-uno-api-regression.py`)
-over a committed-source snapshot. The contract job regenerates
-`docs/uno-contract-materialization.json` from `build/uno-parity-inputs/` and requires it to be
-unchanged.

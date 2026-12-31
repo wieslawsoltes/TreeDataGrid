@@ -4,8 +4,7 @@
   <UserControl.Resources>
     <!-- Preserve the pre-flattening Border/Grid layout and every visual setter.
          Attach its state groups to the template root so the reference actually
-         exercises them; Uno's GoToState does not search descendant groups.
-         verify-flat-text-template.py checks this single explicit correction. -->
+         exercises them; Uno's GoToState does not search descendant groups. -->
     <SolidColorBrush x:Key="TreeDataGridSelectedCellBackgroundBrush" Color="#708025DC" />
     <SolidColorBrush x:Key="TreeDataGridSelectedCellForegroundBrush" Color="#FFE2F4B1" />
     <SolidColorBrush x:Key="TreeDataGridCurrentCellBorderBrush" Color="#803098D0" />
