@@ -1,8 +1,13 @@
+#if TREEDATAGRID_UNO_SAMPLE
+using SampleModelBase = TreeDataGridUnoShared.ObservableSampleModel;
+#else
 using ReactiveUI;
+using SampleModelBase = ReactiveUI.ReactiveObject;
+#endif
 
 namespace TreeDataGridDemo.Models
 {
-    internal sealed class ShowcaseCategoryInfo
+    public sealed partial class ShowcaseCategoryInfo
     {
         public ShowcaseCategoryInfo(string name, int priority)
         {
@@ -14,7 +19,7 @@ namespace TreeDataGridDemo.Models
         public int Priority { get; }
     }
 
-    internal sealed class ShowcaseTaskItem : ReactiveObject
+    public sealed partial class ShowcaseTaskItem : SampleModelBase
     {
         private bool _isPinned;
         private int _progress;

@@ -21,8 +21,13 @@ namespace TreeDataGrid.Controls.A
         public BindingBase? IsEnabledBinding { get; set; }
     }
 
+    internal interface IModelColumnCreateOptions<TModel>
+    {
+        Func<TModel, bool>? IsEnabledSelector { get; set; }
+    }
+
     public class ColumnCreateOptions<TModel>
-        : ColumnCreateOptions
+        : ColumnCreateOptions, IModelColumnCreateOptions<TModel>
     {
         public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
@@ -38,8 +43,9 @@ namespace TreeDataGrid.Controls.A
         public Avalonia.Media.TextWrapping TextWrapping { get; set; } = Avalonia.Media.TextWrapping.NoWrap;
     }
 
-    public class TextColumnCreateOptions<TModel> : TextColumnCreateOptions
+    public class TextColumnCreateOptions<TModel> : TextColumnCreateOptions, IModelColumnCreateOptions<TModel>
     {
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public class CheckBoxColumnCreateOptions : ColumnCreateOptions
@@ -47,8 +53,9 @@ namespace TreeDataGrid.Controls.A
         public bool IsReadOnly { get; set; }
     }
 
-    public class CheckBoxColumnCreateOptions<TModel> : CheckBoxColumnCreateOptions
+    public class CheckBoxColumnCreateOptions<TModel> : CheckBoxColumnCreateOptions, IModelColumnCreateOptions<TModel>
     {
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public class TemplateColumnCreateOptions : ColumnCreateOptions
@@ -56,18 +63,20 @@ namespace TreeDataGrid.Controls.A
         public BindingBase? TextSearchBinding { get; set; }
     }
 
-    public class TemplateColumnCreateOptions<TModel> : TemplateColumnCreateOptions
+    public class TemplateColumnCreateOptions<TModel> : TemplateColumnCreateOptions, IModelColumnCreateOptions<TModel>
     {
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public class HierarchicalExpanderColumnCreateOptions : ColumnCreateOptions
     {
     }
 
-    public class HierarchicalExpanderColumnCreateOptions<TModel> : HierarchicalExpanderColumnCreateOptions
+    public class HierarchicalExpanderColumnCreateOptions<TModel> : HierarchicalExpanderColumnCreateOptions, IModelColumnCreateOptions<TModel>
     {
         public Expression<Func<TModel, bool>>? HasChildren { get; set; }
         public Expression<Func<TModel, bool>>? IsExpanded { get; set; }
+        public Func<TModel, bool>? IsEnabledSelector { get; set; }
     }
 
     public static class TreeDataGridSourceExtensions
@@ -447,7 +456,7 @@ namespace TreeDataGrid.Controls.A
             target.MaxWidth = source.MaxWidth;
             target.BeginEditGestures = source.BeginEditGestures;
             target.IsEnabledBinding = source.IsEnabledBinding;
-            if (source is ColumnCreateOptions<TModel> typedSource)
+            if (source is IModelColumnCreateOptions<TModel> typedSource)
                 target.IsEnabledSelector = typedSource.IsEnabledSelector;
             var compareAsc = source.CompareAscending;
             var compareDesc = source.CompareDescending;

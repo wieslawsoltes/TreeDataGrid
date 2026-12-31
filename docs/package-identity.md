@@ -1,11 +1,13 @@
 # Package and Assembly Identity
 
-Starting with `1.0.0` (targeting Avalonia® 12.2+), TreeDataGrid ships two packages:
+Starting with `1.0.0`, TreeDataGrid ships a shared framework-neutral abstractions package alongside independent UI packages:
 
 | Package | Assembly | Root Namespace | Purpose |
 |---|---|---|---|
 | `TreeDataGrid.Abstractions` | `TreeDataGrid.Abstractions.dll` | `TreeDataGrid.Abstractions` | Framework-neutral models, columns, sorting, selection and expansion |
 | `TreeDataGrid.A` | `TreeDataGrid.A.dll` | `TreeDataGrid.Controls.A` | Independent UI controls, presentation, input and themes for Avalonia® 12.2+ |
+| `TreeDataGrid.Uno` | `TreeDataGrid.Uno.dll` | `TreeDataGrid.Controls.Uno` | Independent UI controls, presentation, input and themes for Uno Platform 7.0+ |
+| `TreeDataGrid.WinUI` | `TreeDataGrid.WinUI.dll` | `TreeDataGrid.Controls.Uno` | Independent UI controls, presentation, input and themes for WinUI 3 (Windows App SDK) |
 
 ## Installation
 

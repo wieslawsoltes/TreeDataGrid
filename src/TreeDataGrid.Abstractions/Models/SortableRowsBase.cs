@@ -90,7 +90,6 @@ namespace TreeDataGrid.Abstractions.Models
                 else
                     _sortedIndexes = null;
 
-                var foo = this.ToArray();
                 CollectionChanged?.Invoke(this, CollectionExtensions.ResetEvent);
             }
         }
@@ -144,16 +143,26 @@ namespace TreeDataGrid.Abstractions.Models
             return _unsortedRows;
         }
 
-        private void ResetRows()
+        private void ResetRows(NotifyCollectionChangedEventArgs change)
         {
-            if (_unsortedRows is not null)
-            {
-                foreach (var row in _unsortedRows)
-                    row.Dispose();
-            }
-
+            var retiredRows = _unsortedRows;
             _unsortedRows = null;
             _sortedIndexes = null;
+            List<Exception>? failures = null;
+            if (retiredRows is not null)
+            {
+                foreach (var row in retiredRows)
+                {
+                    try { row.Dispose(); }
+                    catch (Exception error) { (failures ??= new()).Add(error); }
+                }
+            }
+            try { CollectionChanged?.Invoke(this, change); }
+            catch (Exception error) { (failures ??= new()).Add(error); }
+            if (failures is { Count: 1 })
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failures[0]).Throw();
+            if (failures is not null)
+                throw new AggregateException(failures);
         }
 
         private List<TRow> MoveRows(int oldIndex, int newIndex, int count)
@@ -276,8 +285,7 @@ namespace TreeDataGrid.Abstractions.Models
                             e.OldStartingIndex));
                     break;
                 case NotifyCollectionChangedAction.Reset:
-                    ResetRows();
-                    CollectionChanged?.Invoke(this, e);
+                    ResetRows(e);
                     break;
                 default:
                     throw new NotSupportedException();
@@ -381,8 +389,7 @@ namespace TreeDataGrid.Abstractions.Models
                     CollectionChanged?.Invoke(this, CollectionExtensions.ResetEvent);
                     break;
                 case NotifyCollectionChangedAction.Reset:
-                    ResetRows();
-                    CollectionChanged?.Invoke(this, e);
+                    ResetRows(e);
                     break;
                 default:
                     throw new NotSupportedException();

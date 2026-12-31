@@ -158,13 +158,17 @@ namespace TreeDataGrid.Controls.A.Models.TreeDataGrid
             if (Options.CanUserSortColumn == false)
                 return null;
 
-            var custom = direction == ListSortDirection.Ascending
-                ? Options.CompareAscending
-                : Options.CompareDescending;
+            var custom = direction switch
+            {
+                ListSortDirection.Ascending => Options.CompareAscending,
+                ListSortDirection.Descending => Options.CompareDescending,
+                _ => null,
+            };
             if (custom is not null)
                 return custom;
 
-            if (!string.IsNullOrWhiteSpace(Options.SortMemberPath))
+            if (!string.IsNullOrWhiteSpace(Options.SortMemberPath) &&
+                (direction == ListSortDirection.Ascending || direction == ListSortDirection.Descending))
                 return global::TreeDataGrid.Abstractions.Utils.PropertyPathComparer.Create<TModel>(Options.SortMemberPath!, direction);
 
             return direction switch

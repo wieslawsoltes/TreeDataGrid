@@ -20,6 +20,7 @@
     <None Include="$(MSBuildThisFileDirectory)/../licence.md" Pack="true" PackagePath="" Visible="false" />
     <None Include="$(MSBuildThisFileDirectory)/../LICENSE-AVALONIA" Pack="true" PackagePath="" Visible="false" />
     <None Include="$(MSBuildThisFileDirectory)/../NOTICE.md" Pack="true" PackagePath="" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)/../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" Visible="false" />
     <None Include="$(MSBuildThisFileDirectory)/Assets/Icon.png" Pack="true" PackagePath="" Visible="false" />
   </ItemGroup>
 </Project>

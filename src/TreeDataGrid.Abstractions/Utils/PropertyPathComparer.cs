@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -44,6 +45,7 @@ namespace TreeDataGrid.Abstractions.Utils
             return accessor(instance);
         }
 
+        [UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "Fallback generic IComparable<T> lookup on already-instantiated runtime values.")]
         internal static int CompareValues(object? a, object? b)
         {
             if (ReferenceEquals(a, b))
@@ -189,6 +191,8 @@ namespace TreeDataGrid.Abstractions.Utils
             }
         }
 
+        [DynamicDependency(DynamicallyAccessedMemberTypes.NonPublicMethods, typeof(PropertyPathComparer))]
+        [UnconditionalSuppressMessage("Trimming", "IL2060", Justification = "SortMemberPath creates a typed comparer for the resolved property type and falls back to object comparison on failure.")]
         private static Comparison<object> BuildComparer(Type rootType, string path)
         {
             var members = ResolveMembers(rootType, path, out var leafType);
@@ -325,7 +329,7 @@ namespace TreeDataGrid.Abstractions.Utils
                             Expression.Block(
                                 Expression.Assign(valueParam, Expression.Default(typeof(TProp))),
                                 Expression.Return(returnLabel, Expression.Constant(false)))));
-                        current = Expression.Property(temp, "Value");
+                        current = Expression.Convert(temp, underlying);
                     }
                     else
                     {
@@ -348,6 +352,7 @@ namespace TreeDataGrid.Abstractions.Utils
             return Expression.Lambda<TryGetValueDelegate<TProp>>(body, instanceParam, valueParam).Compile();
         }
 
+        [UnconditionalSuppressMessage("Trimming", "IL2070", Justification = "SortMemberPath resolves model members dynamically by string path; trimmed applications preserve model members or supply custom comparison delegates.")]
         private static MemberInfo? FindMember(Type type, string name)
         {
             const BindingFlags DeclaredFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly;
@@ -376,6 +381,7 @@ namespace TreeDataGrid.Abstractions.Utils
             return null;
         }
 
+        [UnconditionalSuppressMessage("Trimming", "IL2070", Justification = "SortMemberPath resolves public non-indexed properties dynamically by string path; trimmed applications preserve model properties or supply custom comparison delegates.")]
         private static PropertyInfo? FindPublicNonIndexedProperty(Type type, string name, BindingFlags flags)
         {
             var properties = type.GetProperties(flags);
@@ -432,7 +438,7 @@ namespace TreeDataGrid.Abstractions.Utils
                         statements.Add(Expression.IfThen(
                             Expression.Equal(temp, Expression.Constant(null, temp.Type)),
                             Expression.Return(returnLabel, Expression.Constant(null, typeof(object)))));
-                        current = Expression.Property(temp, "Value");
+                        current = Expression.Convert(temp, underlying);
                     }
                     else
                     {
