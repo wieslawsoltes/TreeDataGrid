@@ -5,8 +5,12 @@
     <PackageId>TreeDataGrid.A</PackageId>
     <AssemblyName>TreeDataGrid.A</AssemblyName>
     <RootNamespace>TreeDataGrid.Controls.A</RootNamespace>
-    <Description>An independent TreeDataGrid control for Avalonia® 12.2+ combining hierarchical tree and tabular data grid views.</Description>
+    <Description>Independent TreeDataGrid control for Avalonia® 12.2+ (.NET 8+) over shared TreeDataGrid.Abstractions combining hierarchical tree and tabular data grid views.</Description>
   </PropertyGroup>
+  <ItemGroup>
+    <None Remove="README.md" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageReference Include="System.Reactive" Version="5.0.0" />

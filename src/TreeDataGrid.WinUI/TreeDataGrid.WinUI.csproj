@@ -8,7 +8,8 @@
     <IsPackable>true</IsPackable>
     <GenerateLibraryLayout>true</GenerateLibraryLayout>
     <DefineConstants>$(DefineConstants);TREEDATAGRID_WINUI_PACKAGE</DefineConstants>
-    <Description>WinUI 3 (Windows App SDK) presentation of framework-neutral TreeDataGrid Core sources, built from the same sources as TreeDataGrid.Uno.</Description>
+    <Description>Independent TreeDataGrid control for WinUI 3 / Windows App SDK 1.7+ (Windows SDK 10.0.26100, .NET 10), built from the same sources as TreeDataGrid.Uno over shared TreeDataGrid.Abstractions.</Description>
+    <PackageTags>$(PackageTags);winui;winui3;windows-app-sdk;wasdk</PackageTags>
   </PropertyGroup>
   <Import Project="../../build/WinUI.props" />
   <PropertyGroup>
@@ -24,7 +25,9 @@
     <InternalsVisibleTo Include="TreeDataGrid.WinUI.Tests" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Prefixless TreeDataGrid XAML for consumers, as in the Uno package. -->
+    <!-- Package-specific README and prefixless TreeDataGrid XAML for consumers, as in the Uno package. -->
+    <None Remove="README.md" />
+    <None Include="README.md" Pack="true" PackagePath="" />
     <None Include="$(UnoControlsSources)buildTransitive/TreeDataGrid.Uno.targets" Link="buildTransitive/TreeDataGrid.Uno.targets" Pack="true" PackagePath="buildTransitive/" />
     <None Include="$(UnoControlsSources)buildTransitive/TreeDataGridImplicitXaml.cs" Link="buildTransitive/TreeDataGridImplicitXaml.cs" Pack="true" PackagePath="buildTransitive/" />
     <None Include="buildTransitive/TreeDataGrid.WinUI.targets" Pack="true" PackagePath="buildTransitive/" />

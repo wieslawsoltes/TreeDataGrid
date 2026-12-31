@@ -43,10 +43,15 @@ def main() -> None:
             fail(f"{package.name} contains {len(nuspecs)} nuspec files")
         metadata = next(item for item in ET.fromstring(archive.read(nuspecs[0])).iter()
                         if local_name(item.tag) == "metadata")
+        readme_text = archive.read("README.md").decode("utf-8") if "README.md" in names else ""
 
     values = {local_name(item.tag): (item.text or "").strip() for item in metadata}
     if values.get("id") != PACKAGE_ID or values.get("version") != args.version:
         fail(f"unexpected identity {values.get('id')} {values.get('version')}")
+    if values.get("readme") != "README.md" or not readme_text.startswith(f"# `{PACKAGE_ID}`"):
+        fail(f"{package.name} is missing its package-specific README.md")
+    if "readme.md" in names:
+        fail(f"{package.name} packed root lowercase readme.md instead of package README.md")
     libraries = {entry.split("/")[1] for entry in names if entry.startswith("lib/")}
     if len(libraries) != 1 or not any(entry.startswith(FRAMEWORK) and entry.endswith("/" + ASSEMBLY) for entry in names):
         fail(f"expected only the Windows App SDK build ({FRAMEWORK}*), found {sorted(libraries)}")

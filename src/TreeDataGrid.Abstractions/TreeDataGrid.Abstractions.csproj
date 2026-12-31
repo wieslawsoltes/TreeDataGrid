@@ -5,8 +5,13 @@
     <PackageId>TreeDataGrid.Abstractions</PackageId>
     <AssemblyName>TreeDataGrid.Abstractions</AssemblyName>
     <RootNamespace>TreeDataGrid.Abstractions</RootNamespace>
-    <Description>Framework-neutral TreeDataGrid sources, column definitions, sorting, selection and expansion state.</Description>
+    <Description>Shared framework-neutral TreeDataGrid core (.NET 8+, zero UI dependencies) for TreeDataGrid.Uno (Uno Platform 7.0+), TreeDataGrid.WinUI (WinUI 3 / Windows App SDK 1.7+), and TreeDataGrid.A (Avalonia® 12.2+).</Description>
+    <PackageTags>$(PackageTags);uno;uno-platform;winui;winui3;abstractions;core</PackageTags>
   </PropertyGroup>
+  <ItemGroup>
+    <None Remove="README.md" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="TreeDataGrid.A" />
     <InternalsVisibleTo Include="TreeDataGrid.Uno" />

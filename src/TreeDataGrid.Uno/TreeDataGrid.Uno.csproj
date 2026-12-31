@@ -8,7 +8,8 @@
     <AssemblyName>TreeDataGrid.Uno</AssemblyName>
     <IsPackable>true</IsPackable>
     <GenerateLibraryLayout>true</GenerateLibraryLayout>
-    <Description>Uno Platform presentation of framework-neutral TreeDataGrid Core sources.</Description>
+    <Description>Independent TreeDataGrid control for Uno Platform 7.0+ (Uno.Sdk 7.0.22 / Uno.WinUI 7.0.65, .NET 10 — Skia Desktop, WebAssembly, Windows App SDK 1.7+) over shared TreeDataGrid.Abstractions.</Description>
+    <PackageTags>$(PackageTags);uno;uno-platform;unoplatform;winui;winui3;skia;wasm</PackageTags>
   </PropertyGroup>
   <!-- Windows/ holds Windows App SDK-only XAML metadata (see Windows/XamlMetadata.xaml). -->
   <PropertyGroup Condition="!$(TargetFramework.Contains('-windows'))">
@@ -20,7 +21,9 @@
     <InternalsVisibleTo Include="TreeDataGrid.Uno.Benchmarks" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Unprefixed TreeDataGrid XAML on Windows App SDK heads (see the file for details). -->
+    <!-- Package-specific README and unprefixed TreeDataGrid XAML on Windows App SDK heads. -->
+    <None Remove="README.md" />
+    <None Include="README.md" Pack="true" PackagePath="" />
     <Compile Remove="buildTransitive/**" />
     <None Include="buildTransitive/**" Pack="true" PackagePath="buildTransitive/" />
   </ItemGroup>
