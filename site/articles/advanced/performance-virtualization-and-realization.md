@@ -41,7 +41,7 @@ During steady-state vertical scrolling when committed column widths have not cha
 
 For large flat and hierarchical datasets, built-in presenters and cell controls apply several fast paths to eliminate allocation and binding churn while scrolling:
 
-- **`TreeDataGridTemplateCell`:** manages `PART_ContentPresenter` directly when `ContentTemplate` is unchanged across rebinds—updating `Child.DataContext` in place instead of tearing down/rebuilding the template child, removing per-cell `TemplateBinding` overhead, and avoiding intermediate `null` `DataContext` cascades during `RebindRealizedCells`. Full fallback remains active when templates switch, content is a raw `Control`, or the cell enters `:editing`.
+- **`TreeDataGridTemplateCell`:** manages `PART_ContentPresenter` directly when `ContentTemplate` is unchanged across rebinds—mounting the cached XAML `DataTemplate` or `IRecyclingDataTemplate` child through `ManagedChildDataTemplate` while assigning `PART_ContentPresenter.Content` to the row value so Avalonia® 12 preserves `DataContext` across `UpdateChild()` and re-attachments without tearing down/rebuilding the template child or clobbering template-root `DataContext` bindings. Full fallback remains active when templates switch, content is a raw `Control`, or the cell enters `:editing`.
 - **`TreeDataGridTextCell`:** updates the managed `PART_TextBlock` directly for read-only cells without per-property `TemplateBinding` subscriptions and skips `PART_Edit` template lookup until editing begins.
 - **`TreeDataGridCell`:** tracks synchronous same-column rebinds (`IsRebinding`) so `CellClasses` and `CellTheme` stay intact without repeated string splitting or class-list churn.
 - **`TreeDataGridCellsPresenter`:** caches the owning `TreeDataGrid` and parent `TreeDataGridRowsPresenter` references on attachment instead of walking visual ancestors per cell, and hoists selection model lookup outside `RebindRealizedCells` loops.
@@ -105,6 +105,10 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## Related
 
+- [Engineering: Optimizations & Fixes](../engineering/)
+- [Optimizations: Virtualization & Layout](../engineering/optimizations-virtualization-and-layout.md)
+- [Optimizations: Cells, Bindings & Core](../engineering/optimizations-cells-bindings-and-core.md)
+- [Architectural Issues in Avalonia®](../engineering/framework-issues-avalonia.md)
 - [Primitives Overview](primitives-overview.md)
 - [Custom Element Factory](custom-element-factory.md)
 - [Diagnostics and Testing](diagnostics-and-testing.md)

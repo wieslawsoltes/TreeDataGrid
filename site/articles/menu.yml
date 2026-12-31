@@ -12,4 +12,5 @@ articles:
   - {path: guides/readme.md, title: "Guides", folder: true}
   - {path: xaml/readme.md, title: "XAML Usage", folder: true}
   - {path: advanced/readme.md, title: "Advanced", folder: true}
+  - {path: engineering/readme.md, title: "Engineering: Optimizations & Fixes", folder: true}
   - {path: reference/readme.md, title: "Reference", folder: true}
