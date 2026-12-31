@@ -64,8 +64,9 @@ def main() -> None:
     if any(entry.endswith("/Avalonia.Controls.TreeDataGrid.dll") or entry.endswith("/TreeDataGrid.Avalonia.dll") or entry.endswith("/TreeDataGrid.A.dll")
            for entry in names):
         fail("the Uno package contains an Avalonia assembly")
-    if "THIRD-PARTY-NOTICES.md" not in names:
-        fail("THIRD-PARTY-NOTICES.md is not packed")
+    for legal_asset in ("NOTICE.md", "licence.md", "LICENSE-AVALONIA", "THIRD-PARTY-NOTICES.md", "Icon.png"):
+        if legal_asset not in names:
+            fail(f"{legal_asset} is not packed")
     # Prefixless XAML for Windows App SDK heads and Style TargetType values on Uno heads.
     for entry in BUILD_TRANSITIVE:
         if entry not in names:

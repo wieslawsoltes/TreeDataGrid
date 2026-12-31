@@ -60,7 +60,7 @@ def main() -> None:
         fail(f"no {PACKAGE_ID}.pri")
     if any(entry.endswith("/TreeDataGrid.Uno.dll") or "Avalonia" in entry.rsplit("/", 1)[-1] for entry in names):
         fail("the WinUI package contains an Uno or Avalonia assembly")
-    for entry in ("THIRD-PARTY-NOTICES.md",) + BUILD_TRANSITIVE:
+    for entry in ("NOTICE.md", "licence.md", "LICENSE-AVALONIA", "THIRD-PARTY-NOTICES.md", "Icon.png") + BUILD_TRANSITIVE:
         if entry not in names:
             fail(f"{entry} is not packed")
 

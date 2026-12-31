@@ -83,8 +83,6 @@ the package with `build/verify-winui-package.py`.
 
 ## Open issues
 
-- **Release.** `TreeDataGrid.WinUI` is packed and verified in CI but is not part of
-  `.github/workflows/release.yml`, so it is not published to NuGet.
 - **Not verified.** Packaged (MSIX) applications, x64 on real hardware, screen readers, and
   physical keyboard, pointer and touch input.
 - **Timing-dependent checks.** Differences #15–#17 make several runtime checks wait for a
