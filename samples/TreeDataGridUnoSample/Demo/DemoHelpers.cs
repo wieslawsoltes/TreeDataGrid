@@ -150,10 +150,7 @@ namespace TreeDataGridUnoSample.Demo
                 return;
             await article.ImageLoadingTask;
             if (ReferenceEquals(GetArticle(image), article))
-            {
-                image.Source = null;
-                image.Source = bitmap;
-            }
+                image.InvalidateMeasure();
         }
     }
 

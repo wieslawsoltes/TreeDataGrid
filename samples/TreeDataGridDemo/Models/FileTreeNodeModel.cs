@@ -28,6 +28,7 @@ namespace TreeDataGridDemo.Models
         private bool _disposed;
         private readonly Action<Action> _dispatch;
         private readonly bool _watchChanges;
+        private readonly bool _isRoot;
 
         public FileTreeNodeModel(
             string path,
@@ -38,6 +39,7 @@ namespace TreeDataGridDemo.Models
         {
             _dispatch = dispatch ?? CreateDispatcher();
             _watchChanges = watchChanges && !OperatingSystem.IsBrowser();
+            _isRoot = isRoot;
             _path = path;
             _name = isRoot ? path : System.IO.Path.GetFileName(Path);
             _isExpanded = isRoot;
@@ -102,34 +104,65 @@ namespace TreeDataGridDemo.Models
                 throw new NotSupportedException();
             }
 
+            if (_isRoot && !Directory.Exists(Path))
+            {
+                throw new DirectoryNotFoundException($"Could not find directory '{Path}'.");
+            }
+
             var options = new EnumerationOptions { IgnoreInaccessible = true };
             var result = new ObservableCollection<FileTreeNodeModel>();
 
-            foreach (var d in Directory.EnumerateDirectories(Path, "*", options))
+            try
             {
-                result.Add(new FileTreeNodeModel(d, true, dispatch: _dispatch, watchChanges: _watchChanges));
+                foreach (var d in Directory.EnumerateDirectories(Path, "*", options))
+                {
+                    result.Add(new FileTreeNodeModel(d, true, dispatch: _dispatch, watchChanges: _watchChanges));
+                }
             }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
 
-            foreach (var f in Directory.EnumerateFiles(Path, "*", options))
+            try
             {
-                try { result.Add(new FileTreeNodeModel(f, false, dispatch: _dispatch, watchChanges: _watchChanges)); }
-                catch (IOException) { } // A directory entry may disappear during enumeration.
-                catch (UnauthorizedAccessException) { }
+                foreach (var f in Directory.EnumerateFiles(Path, "*", options))
+                {
+                    try { result.Add(new FileTreeNodeModel(f, false, dispatch: _dispatch, watchChanges: _watchChanges)); }
+                    catch (IOException) { } // A directory entry may disappear during enumeration.
+                    catch (UnauthorizedAccessException) { }
+                }
             }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
 
             _children = result;
             if (_watchChanges && !OperatingSystem.IsBrowser())
             {
-                _watcher = new FileSystemWatcher
+                FileSystemWatcher? watcher = null;
+                try
                 {
-                    Path = Path,
-                    NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.Size | NotifyFilters.LastWrite,
-                };
-                _watcher.Changed += OnChanged;
-                _watcher.Created += OnCreated;
-                _watcher.Deleted += OnDeleted;
-                _watcher.Renamed += OnRenamed;
-                _watcher.EnableRaisingEvents = true;
+                    watcher = new FileSystemWatcher
+                    {
+                        Path = Path,
+                        NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.Size | NotifyFilters.LastWrite,
+                    };
+                    watcher.Changed += OnChanged;
+                    watcher.Created += OnCreated;
+                    watcher.Deleted += OnDeleted;
+                    watcher.Renamed += OnRenamed;
+                    watcher.EnableRaisingEvents = true;
+                    _watcher = watcher;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+                {
+                    if (watcher is not null)
+                    {
+                        watcher.Changed -= OnChanged;
+                        watcher.Created -= OnCreated;
+                        watcher.Deleted -= OnDeleted;
+                        watcher.Renamed -= OnRenamed;
+                        watcher.Dispose();
+                    }
+                }
             }
 
             if (result.Count == 0)
@@ -253,7 +286,11 @@ namespace TreeDataGridDemo.Models
         {
             Path = path;
             Name = System.IO.Path.GetFileName(path);
-            if (_watcher is not null) _watcher.Path = path;
+            if (_watcher is not null)
+            {
+                try { _watcher.Path = path; }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException) { }
+            }
             if (_children is not null)
                 foreach (var child in _children) child.Relocate(System.IO.Path.Combine(path, child.Name));
         }

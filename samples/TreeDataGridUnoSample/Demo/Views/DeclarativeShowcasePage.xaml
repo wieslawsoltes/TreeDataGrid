@@ -118,13 +118,14 @@
                               Binding="{Binding Progress}" />
 
       <TreeDataGridTemplateColumn Header="Actions"
-                                  Width="112"
-                                  MinWidth="92"
+                                  Width="128"
+                                  MinWidth="104"
                                   CanUserSortColumn="False">
         <TreeDataGridTemplateColumn.CellTemplate>
           <DataTemplate>
             <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
               <Button Content="Pin"
+                      MinWidth="0"
                       Padding="6,2"
                       FontSize="11"
                       Click="TogglePinRowButtonClick" />

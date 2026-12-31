@@ -50,10 +50,7 @@ namespace TreeDataGridUnoSample.Demo.ViewModels
                 if (_cellSelection != value)
                 {
                     _cellSelection = value;
-                    if (_cellSelection)
-                        Source.Selection = new TreeDataGridCellSelectionModel<FileTreeNodeModel>(Source) { SingleSelect = false };
-                    else
-                        Source.Selection = new TreeDataGridRowSelectionModel<FileTreeNodeModel>(Source) { SingleSelect = false };
+                    ApplySelectionModel(Source);
                     RaisePropertyChanged();
                 }
             }
@@ -68,7 +65,9 @@ namespace TreeDataGridUnoSample.Demo.ViewModels
             {
                 if (value != FlatList)
                 {
-                    Source = value ? _flatSource ??= CreateFlatSource() : _treeSource!;
+                    var next = value ? (ITreeDataGridSource<FileTreeNodeModel>)(_flatSource ??= CreateFlatSource()) : _treeSource!;
+                    ApplySelectionModel(next);
+                    Source = next;
                     RaisePropertyChanged();
                 }
             }
@@ -98,12 +97,15 @@ namespace TreeDataGridUnoSample.Demo.ViewModels
 
         private void OnSelectedDriveChanged()
         {
+            var previousRoot = _root;
             _root = new FileTreeNodeModel(_selectedDrive, isDirectory: true, isRoot: true);
 
             if (_treeSource is not null)
                 _treeSource.Items = new[] { _root };
             if (_flatSource is not null)
                 _flatSource.Items = _root.Children;
+
+            previousRoot?.Dispose();
         }
 
         private FlatTreeDataGridSource<FileTreeNodeModel> CreateFlatSource()
@@ -131,8 +133,7 @@ namespace TreeDataGridUnoSample.Demo.ViewModels
                     o.CompareDescending = Compare(FileTreeNodeModel.SortDescending(x => x.Modified));
                 });
 
-            result.RowSelection!.SingleSelect = false;
-            result.RowSelection.SelectionChanged += SelectionChanged;
+            ApplySelectionModel(result);
             return result;
         }
 
@@ -169,8 +170,7 @@ namespace TreeDataGridUnoSample.Demo.ViewModels
                     o.CompareDescending = Compare(FileTreeNodeModel.SortDescending(x => x.Modified));
                 });
 
-            result.RowSelection!.SingleSelect = false;
-            result.RowSelection.SelectionChanged += SelectionChanged;
+            ApplySelectionModel(result);
             return result;
         }
 
@@ -178,7 +178,25 @@ namespace TreeDataGridUnoSample.Demo.ViewModels
         {
             if (string.IsNullOrEmpty(value))
             {
-                GetRowSelection(Source).Clear();
+                ClearSelection(Source);
+                return;
+            }
+
+            if (FlatList)
+            {
+                if (_root is not null)
+                {
+                    var children = _root.Children;
+                    for (var i = 0; i < children.Count; ++i)
+                    {
+                        if (string.Equals(children[i].Path, value, StringComparison.OrdinalIgnoreCase))
+                        {
+                            SelectModelIndex(Source, new IndexPath(i));
+                            return;
+                        }
+                    }
+                }
+                ClearSelection(Source);
                 return;
             }
 
@@ -227,24 +245,72 @@ namespace TreeDataGridUnoSample.Demo.ViewModels
                 }
             }
 
-            GetRowSelection(Source).SelectedIndex = index;
+            SelectModelIndex(Source, index);
         }
 
-        private ITreeDataGridRowSelectionModel<FileTreeNodeModel> GetRowSelection(ITreeDataGridSource source)
+        private void ApplySelectionModel(ITreeDataGridSource<FileTreeNodeModel> source)
         {
-            return source.Selection as ITreeDataGridRowSelectionModel<FileTreeNodeModel> ??
-                throw new InvalidOperationException("Expected a row selection model.");
+            if (source.Selection is ITreeDataGridRowSelectionModel<FileTreeNodeModel> oldRow)
+                oldRow.SelectionChanged -= SelectionChanged;
+            else if (source.Selection is ITreeDataGridCellSelectionModel<FileTreeNodeModel> oldCell)
+                oldCell.SelectionChanged -= CellSelectionChanged;
+
+            if (_cellSelection)
+            {
+                var selection = new TreeDataGridCellSelectionModel<FileTreeNodeModel>(source) { SingleSelect = false };
+                selection.SelectionChanged += CellSelectionChanged;
+                source.Selection = selection;
+            }
+            else
+            {
+                var selection = new TreeDataGridRowSelectionModel<FileTreeNodeModel>(source) { SingleSelect = false };
+                selection.SelectionChanged += SelectionChanged;
+                source.Selection = selection;
+            }
+        }
+
+        private static void ClearSelection(ITreeDataGridSource source)
+        {
+            if (source.Selection is ITreeDataGridRowSelectionModel<FileTreeNodeModel> row)
+                row.Clear();
+            else if (source.Selection is ITreeDataGridCellSelectionModel<FileTreeNodeModel> cell)
+                cell.Clear();
+        }
+
+        private static void SelectModelIndex(ITreeDataGridSource source, IndexPath index)
+        {
+            if (source.Selection is ITreeDataGridRowSelectionModel<FileTreeNodeModel> row)
+                row.SelectedIndex = index;
+            else if (source.Selection is ITreeDataGridCellSelectionModel<FileTreeNodeModel> cell)
+            {
+                if (index == IndexPath.Unselected)
+                    cell.Clear();
+                else
+                    cell.SelectedIndex = new CellIndex(1, index);
+            }
         }
 
         private void SelectionChanged(object? sender, TreeSelectionModelSelectionChangedEventArgs<FileTreeNodeModel> e)
         {
-            var selectedPath = GetRowSelection(Source).SelectedItem?.Path;
+            if (Source.Selection is not ITreeDataGridRowSelectionModel<FileTreeNodeModel> rowSelection)
+                return;
+            var selectedPath = rowSelection.SelectedItem?.Path;
             RaiseAndSetIfChanged(ref _selectedPath, selectedPath, nameof(SelectedPath));
 
             foreach (var i in e.DeselectedItems)
                 System.Diagnostics.Trace.WriteLine($"Deselected '{i?.Path}'");
             foreach (var i in e.SelectedItems)
                 System.Diagnostics.Trace.WriteLine($"Selected '{i?.Path}'");
+        }
+
+        private void CellSelectionChanged(object? sender, TreeDataGridCellSelectionChangedEventArgs e)
+        {
+            if (Source.Selection is not ITreeDataGridCellSelectionModel<FileTreeNodeModel> cellSelection)
+                return;
+            var rowIndex = cellSelection.SelectedIndex.RowIndex;
+            var displayed = rowIndex == IndexPath.Unselected ? -1 : Source.Rows.ModelIndexToRowIndex(rowIndex);
+            var selectedPath = displayed >= 0 ? (Source.Rows[displayed].Model as FileTreeNodeModel)?.Path : null;
+            RaiseAndSetIfChanged(ref _selectedPath, selectedPath, nameof(SelectedPath));
         }
 
         private static Comparison<object?> Compare(Comparison<FileTreeNodeModel?> comparison)

@@ -145,6 +145,7 @@
         </Grid.RowDefinitions>
         <ListView x:Name="bringIntoViewList"
                   ItemsSource="{Binding BringIntoViewNonUniformRows.Source.Items}"
+                  DisplayMemberPath="Name"
                   SelectionChanged="BringIntoViewNonUniformRows_SelectionChanged" />
         <Grid Grid.Row="1">
           <Grid.RowDefinitions>
@@ -247,7 +248,8 @@
         </Grid.RowDefinitions>
         <TextBlock Text="{Binding Wikipedia.LoadError}"
                    Margin="4"
-                   TextWrapping="Wrap" />
+                   TextWrapping="Wrap"
+                   Visibility="{Binding Wikipedia.HasLoadError, Converter={StaticResource BooleanToVisibility}}" />
         <TreeDataGrid x:Name="wikipedia" Grid.Row="1" Source="{Binding Wikipedia.Source}">
           <TreeDataGrid.Resources>
             <DataTemplate x:Key="WikipediaImageCell">

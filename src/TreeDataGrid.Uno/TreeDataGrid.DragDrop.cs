@@ -72,7 +72,7 @@ public partial class TreeDataGrid
             ? point.Properties.IsLeftButtonPressed : e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen && point.Properties.IsRightButtonPressed;
         if (!dragButton || IsDragInteractive(e.OriginalSource as DependencyObject, cell)) return;
         if ((uint)cell.RowIndex >= (uint)source.Rows.Count || cell.RowModel is not { } model) return;
-        _rowDragCandidate = new(source, source.Rows.RowIndexToModelIndex(cell.RowIndex), model, point.Position, e.Pointer.PointerId);
+        _rowDragCandidate = new(source, source.Rows.RowIndexToModelIndex(cell.RowIndex), model, point.Position, e.Pointer.PointerId, point);
     }
     private static bool IsDragInteractive(DependencyObject? current, Primitives.TreeDataGridCell cell)
     {
@@ -90,14 +90,18 @@ public partial class TreeDataGrid
         if (e.Handled || _rowDragCandidate is not { } candidate || e.Pointer.PointerId != candidate.PointerId) return;
         var point = e.GetCurrentPoint(this);
         var dragButton = e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Mouse
-            ? point.Properties.IsLeftButtonPressed : e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen && point.Properties.IsRightButtonPressed;
+            ? (point.Properties.IsLeftButtonPressed || point.IsInContact)
+            : e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen && point.Properties.IsRightButtonPressed;
         if (!dragButton) { _rowDragCandidate = null; return; }
         if (Math.Abs(point.Position.X - candidate.Point.X) <= 3 && Math.Abs(point.Position.Y - candidate.Point.Y) <= 3) return;
         _rowDragCandidate = null;
         _pressedPoint = null;
         _tapAllowed = false;
         e.Handled = true;
-        _ = StartRowDragAsync(candidate, point);
+        var dragPoint = e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Mouse && !point.Properties.IsLeftButtonPressed
+            ? candidate.PressedPoint
+            : point;
+        _ = StartRowDragAsync(candidate, dragPoint);
     }
     private async Task StartRowDragAsync(RowDragCandidate candidate, PointerPoint point)
     {
@@ -346,7 +350,7 @@ public partial class TreeDataGrid
         }
         return result;
     }
-    private readonly record struct RowDragCandidate(ITreeDataGridSource Source, IndexPath Index, object Model, Point Point, uint PointerId);
+    private readonly record struct RowDragCandidate(ITreeDataGridSource Source, IndexPath Index, object Model, Point Point, uint PointerId, PointerPoint PressedPoint);
     private sealed class RowDragSession(ITreeDataGridSource source, IndexPath[] indexes, object[] models)
         : Presentation.RowDragState(source, indexes, models)
     {

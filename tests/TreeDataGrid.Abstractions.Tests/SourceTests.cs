@@ -1199,6 +1199,37 @@ namespace TreeDataGrid.Abstractions.Tests
         }
 
         [Fact]
+        public void Hierarchical_move_inside_does_not_recursively_materialize_lazy_unexpanded_subtrees()
+        {
+            var first = new InfiniteLazyNode("First");
+            var second = new InfiniteLazyNode("Second");
+            var items = new ObservableCollection<InfiniteLazyNode> { first, second };
+            using var source = new HierarchicalTreeDataGridSource<InfiniteLazyNode>(items);
+            source.Columns.Add(new HierarchicalExpanderColumn<InfiniteLazyNode>(
+                new TextColumn<InfiniteLazyNode, string>("Name", x => x.Name),
+                x => x.Children));
+
+            source.MoveRows(source, new[] { new IndexPath(0) }, new IndexPath(1),
+                RowDropPosition.Inside, RowMoveEffects.Move);
+
+            Assert.Single(items);
+            Assert.Same(second, items[0]);
+            Assert.Contains(first, second.Children);
+        }
+
+        private sealed class InfiniteLazyNode(string name)
+        {
+            private ObservableCollection<InfiniteLazyNode>? _children;
+            public string Name { get; } = name;
+            public ObservableCollection<InfiniteLazyNode> Children =>
+                _children ??= new ObservableCollection<InfiniteLazyNode>
+                {
+                    new($"{Name}.A"),
+                    new($"{Name}.B"),
+                };
+        }
+
+        [Fact]
         public void Hierarchical_move_refreshes_materialized_rows_for_a_plain_list()
         {
             var first = new Node("First");

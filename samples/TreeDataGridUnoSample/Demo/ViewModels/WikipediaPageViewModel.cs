@@ -51,8 +51,14 @@ namespace TreeDataGridUnoSample.Demo.ViewModels
         public string? LoadError
         {
             get => _loadError;
-            private set => RaiseAndSetIfChanged(ref _loadError, value);
+            private set
+            {
+                if (RaiseAndSetIfChanged(ref _loadError, value))
+                    RaisePropertyChanged(nameof(HasLoadError));
+            }
         }
+
+        public bool HasLoadError => !string.IsNullOrEmpty(_loadError);
 
         public FlatTreeDataGridSource<OnThisDayArticle> Source { get; }
 

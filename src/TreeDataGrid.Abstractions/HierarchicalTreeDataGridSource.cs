@@ -480,28 +480,36 @@ namespace TreeDataGrid.Abstractions
                 throw new ArgumentException("Duplicate physical source index.", nameof(indexes));
             }
 
-            bool ContainsTargetCollection(TModel root)
+            var targetAncestors = new HashSet<TModel>(ReferenceEqualityComparer.Instance);
+            for (var depth = 1; depth <= originalTargetParentPath.Count; ++depth)
+            {
+                if (TryGetModelAt(originalTargetParentPath.Slice(0, depth), out var ancestor))
+                    targetAncestors.Add(ancestor);
+            }
+
+            bool ContainsTargetCollection(IndexPath rootPath, TModel root)
             {
                 if (_expanderColumn is null)
                     return false;
 
-                var pending = new Stack<TModel>();
-                var visited = new HashSet<TModel>(ReferenceEqualityComparer.Instance);
-                pending.Push(root);
+                if (targetAncestors.Contains(root))
+                    return true;
 
-                while (pending.Count > 0)
+                // Check direct children without recursively materializing unexpanded lazy
+                // subtrees, which may be unbounded (such as lazy-generated or filesystem trees).
+                if (ReferenceEquals(GetModelChildren(root), targetItems))
+                    return true;
+
+                if (_rows is not null && _rows.TryGetRowIndex(rootPath, out var rowIndex))
                 {
-                    var model = pending.Pop();
-                    if (!visited.Add(model))
-                        continue;
-
-                    var children = GetModelChildren(model);
-                    if (ReferenceEquals(children, targetItems))
-                        return true;
-                    if (children is not null)
+                    for (var i = rowIndex + 1; i < _rows.Count; ++i)
                     {
-                        foreach (var child in children)
-                            pending.Push(child);
+                        var descendant = _rows[i];
+                        if (!rootPath.IsAncestorOf(descendant.ModelIndex))
+                            break;
+                        if (targetAncestors.Contains(descendant.Model) ||
+                            (descendant.IsExpanded && ReferenceEquals(GetModelChildren(descendant.Model), targetItems)))
+                            return true;
                     }
                 }
 
@@ -509,7 +517,7 @@ namespace TreeDataGrid.Abstractions
             }
 
             if (sourceItems.Any(x =>
-                !ReferenceEquals(x.Items, targetItems) && ContainsTargetCollection(x.Item)))
+                !ReferenceEquals(x.Items, targetItems) && ContainsTargetCollection(x.Path, x.Item)))
             {
                 throw new InvalidOperationException(
                     "A row cannot be moved into a collection in its own subtree.");
