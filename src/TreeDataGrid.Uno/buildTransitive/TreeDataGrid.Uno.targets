@@ -112,4 +112,17 @@
       <_TreeDataGridUnoXaml Remove="@(_TreeDataGridUnoXaml)" />
     </ItemGroup>
   </Target>
+
+  <!--
+    Optional project-wide global using alias for the TreeDataGrid control type so C# files
+    can avoid CS0118 with the top-level TreeDataGrid namespace without repeating per-file
+    aliases. Opt-in by default so existing per-file or global TreeDataGridControl aliases
+    never trigger CS1537.
+  -->
+  <ItemGroup Condition="'$(TreeDataGridControlAlias)' != ''">
+    <Using Include="TreeDataGrid.Controls.Uno.TreeDataGrid" Alias="$(TreeDataGridControlAlias)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TreeDataGridControlAlias)' == '' and '$(TreeDataGridImplicitControlAlias)' == 'true'">
+    <Using Include="TreeDataGrid.Controls.Uno.TreeDataGrid" Alias="TreeDataGridControl" />
+  </ItemGroup>
 </Project>

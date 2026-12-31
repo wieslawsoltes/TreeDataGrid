@@ -10,6 +10,7 @@
   <ItemGroup>
     <None Remove="README.md" />
     <None Include="README.md" Pack="true" PackagePath="" />
+    <None Include="buildTransitive/TreeDataGrid.A.targets" Pack="true" PackagePath="buildTransitive/TreeDataGrid.A.targets" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />

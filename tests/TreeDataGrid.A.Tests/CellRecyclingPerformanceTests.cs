@@ -25,6 +25,7 @@ namespace TreeDataGrid.A.Tests
         {
             var buildCount = 0;
             var nullDataContextTransitions = 0;
+            var templateCellDataContextTransitions = 0;
             var dataContextTransitions = 0;
 
             var template = new CountingDataTemplate(() =>
@@ -37,6 +38,8 @@ namespace TreeDataGrid.A.Tests
                     ++dataContextTransitions;
                     if (tb.DataContext is null)
                         ++nullDataContextTransitions;
+                    else if (tb.DataContext is TemplateCell)
+                        ++templateCellDataContextTransitions;
                 };
                 return tb;
             });
@@ -77,6 +80,25 @@ namespace TreeDataGrid.A.Tests
 
                 var initialBuilds = buildCount;
                 Assert.True(initialBuilds > 0);
+                Assert.Equal(0, templateCellDataContextTransitions);
+
+                // Initial visible cells (before any scrolling) must already bind against row models,
+                // never inheriting TemplateCell after ContentPresenter.UpdateChild().
+                foreach (var row in grid.RowsPresenter!.GetRealizedElements().OfType<TreeDataGridRow>())
+                {
+                    if (row.RowIndex < 0)
+                        continue;
+
+                    var expected = items[row.RowIndex];
+                    var templateCell = Assert.IsType<TreeDataGridTemplateCell>(row.TryGetCell(1));
+                    var presenter = templateCell.GetVisualDescendants().OfType<ContentPresenter>().Single(p => p.Name == "PART_ContentPresenter");
+                    var childText = Assert.IsType<TextBlock>(presenter.Child);
+                    Assert.Same(expected, presenter.Content);
+                    Assert.Same(expected, presenter.DataContext);
+                    Assert.Same(expected, childText.DataContext);
+                    Assert.Equal(expected.Name, childText.Text);
+                }
+
                 nullDataContextTransitions = 0;
                 dataContextTransitions = 0;
 
@@ -88,9 +110,10 @@ namespace TreeDataGrid.A.Tests
                     Dispatcher.UIThread.RunJobs();
                 }
 
-                // Scrolling through recycled rows must NOT rebuild template controls or fire intermediate null cascades.
+                // Scrolling through recycled rows must NOT rebuild template controls or fire intermediate null/TemplateCell cascades.
                 Assert.True(buildCount <= initialBuilds + 4, $"Unexpected template rebuilds: initial={initialBuilds}, final={buildCount}");
                 Assert.Equal(0, nullDataContextTransitions);
+                Assert.Equal(0, templateCellDataContextTransitions);
                 Assert.True(dataContextTransitions > 0);
 
                 // Verify visible recycled cells reflect their exact current row models.
@@ -108,9 +131,11 @@ namespace TreeDataGrid.A.Tests
                     Assert.Same(expected, templateCell.Content);
                     var presenter = templateCell.GetVisualDescendants().OfType<ContentPresenter>().Single(p => p.Name == "PART_ContentPresenter");
                     var childText = Assert.IsType<TextBlock>(presenter.Child);
+                    Assert.Same(expected, presenter.Content);
+                    Assert.Same(expected, presenter.DataContext);
                     Assert.Same(expected, childText.DataContext);
                     Assert.Equal(expected.Name, childText.Text);
-                    // ContentPresenter.Content must host the Control child, NOT pin an earlier row model (items[0]).
+                    // ContentPresenter.Content must track the current row model, NOT pin an earlier row model (items[0]).
                     Assert.NotSame(items[0], presenter.Content);
                 }
             }

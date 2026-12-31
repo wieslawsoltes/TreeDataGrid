@@ -133,6 +133,8 @@ def main() -> None:
                 fail(f"{package_id} does not require TreeDataGrid.Abstractions {version}")
             if "Avalonia" not in dependencies:
                 fail(f"{package_id} does not depend on Avalonia")
+            if "buildTransitive/TreeDataGrid.A.targets" not in payload:
+                fail(f"{path.name} is missing buildTransitive/TreeDataGrid.A.targets")
 
     print(
         f"Verified TreeDataGrid.Abstractions and TreeDataGrid.A {version}: "
