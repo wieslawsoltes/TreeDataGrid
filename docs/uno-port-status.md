@@ -5,7 +5,7 @@ parallel to `TreeDataGrid.A` (`TreeDataGrid.Controls.A`). Both use the same
 `TreeDataGrid.Abstractions` package: sources, rows, columns, sorting, filtering, expansion
 and row/cell selection are the Core objects themselves, not copies.
 
-The port's goal is functional parity with the Avalonia control. This page records what is
+The port's goal is functional parity with the Avalonia® control. This page records what is
 done, how it is validated, and what remains.
 
 ## Packages and namespaces
@@ -115,7 +115,7 @@ walkthrough as the Avalonia demo. `samples/TreeDataGridUnoActivityMonitor` is a 
 larger consumer.
 
 The Uno demo has one extra tab, **Custom Cell Rendering**: the same element-factory
-extension point as Avalonia's `TreeDataGridElementFactory` creates `SkiaTextCell`, a
+extension point as the Avalonia `TreeDataGridElementFactory` creates `SkiaTextCell`, a
 `TreeDataGridTextCell` whose text is drawn by an Uno `SKCanvasElement`
 (`samples/TreeDataGridUnoShared/SkiaTextCells.cs`, public APIs only). The tab switches
 between template and custom cells and compares scrolling (`TDG_CUSTOM_CELLS=skia`,
@@ -137,7 +137,7 @@ custom cells draw current text.
 
 | Platform | Status |
 | --- | --- |
-| Skia desktop (macOS, Linux X11) | Runs; all native validation suites, smoke and package consumers pass in CI (Linux X11) and locally (macOS) |
+| Skia desktop (macOS, Linux X11) | Runs; all 70 native validation suites (including end-to-end `demo-tabs`), smoke, and package consumers pass in CI (Linux X11) and locally (macOS) |
 | Skia WebAssembly | Runs; trimmed consumers pass smoke validation and real browser input on Chromium, Firefox and WebKit |
 | Windows App SDK | Builds, packs and publishes as a package consumer in CI. The same sources run as plain WinUI 3 projects: unit tests and all native suites pass ([WinUI port status](winui-port-status.md)) |
 | Android, iOS | Not targeted |
@@ -171,7 +171,7 @@ one DIP per pixel.
 ## Remaining parity work
 
 **Public API shape.** The compiled API audit (`tools/TreeDataGrid.ApiAudit`) compares
-`TreeDataGrid.A` and `TreeDataGrid.Uno` declarations after namespace normalization: **1,202** of
+`TreeDataGrid.Uno` and `TreeDataGrid.A` declarations after namespace normalization: **1,202** of
 **2,043** declarations match exactly (including all 627 shared `TreeDataGrid.Abstractions`
 declarations, 0 normalization collisions). Most of the remaining differences have three causes:
 

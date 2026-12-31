@@ -55,6 +55,11 @@ $requiredFiles = @(
     (Join-Path $docRoot 'index.html'),
     (Join-Path $docRoot 'api/index.html'),
     (Join-Path $docRoot 'articles/index.html'),
+    (Join-Path $docRoot 'articles/uno/index.html'),
+    (Join-Path $docRoot 'articles/uno/installation-and-setup/index.html'),
+    (Join-Path $docRoot 'articles/uno/xaml-and-styling/index.html'),
+    (Join-Path $docRoot 'articles/uno/typed-and-custom-columns/index.html'),
+    (Join-Path $docRoot 'articles/uno/winui-and-platforms/index.html'),
     (Join-Path $docRoot 'articles/getting-started/index.html'),
     (Join-Path $docRoot 'articles/concepts/index.html'),
     (Join-Path $docRoot 'articles/guides/index.html'),
@@ -70,6 +75,7 @@ $requiredFiles = @(
     (Join-Path $docRoot 'articles/advanced/diagnostics-and-testing/index.html'),
     (Join-Path $docRoot 'articles/reference/package-and-assembly/index.html'),
     (Join-Path $docRoot 'articles/reference/api-coverage-index/index.html'),
+    (Join-Path $docRoot 'articles/reference/namespace-controls-uno/index.html'),
     (Join-Path $docRoot 'articles/reference/namespace-controls-a/index.html'),
     (Join-Path $docRoot 'articles/reference/namespace-presentation/index.html'),
     (Join-Path $docRoot 'articles/reference/namespace-abstractions/index.html'),
@@ -136,10 +142,20 @@ if (-not $missingTrademarkLegend) {
     throw 'Generated site footer is missing the Avalonia trademark legend.'
 }
 
-$stalePreMigrationRefs = Find-GeneratedHtmlMatches -Pattern 'TreeDataGrid\.Controls\.Avalonia|avares://Avalonia\.Controls\.TreeDataGrid|TreeDataGridCore' -Paths $htmlFiles
+$stalePreMigrationRefs = Find-GeneratedHtmlMatches -Pattern 'TreeDataGrid\.Controls\.Avalonia|avares://Avalonia\.Controls\.TreeDataGrid|TreeDataGridCore([^A-Za-z0-9_]|$)' -Paths $htmlFiles
 if ($stalePreMigrationRefs) {
     $joinedStaleRefs = $stalePreMigrationRefs -join "`n"
     throw "Generated docs contain stale pre-migration package, namespace, or theme URI references.`n$joinedStaleRefs"
+}
+
+$unoTreeDataGridApiPage = Join-Path $docRoot 'api/TreeDataGrid.Controls.Uno.TreeDataGrid/index.html'
+if (-not (Test-Path $unoTreeDataGridApiPage)) {
+    throw "Expected Uno TreeDataGrid API page is missing: $unoTreeDataGridApiPage"
+}
+
+$unoPresentationApiPage = Join-Path $docRoot 'api/TreeDataGrid.Controls.Uno.Presentation/index.html'
+if (-not (Test-Path $unoPresentationApiPage)) {
+    throw "Expected TreeDataGrid.Controls.Uno.Presentation API page is missing: $unoPresentationApiPage"
 }
 
 $treeDataGridApiPage = Join-Path $docRoot 'api/TreeDataGrid.Controls.A.TreeDataGrid/index.html'

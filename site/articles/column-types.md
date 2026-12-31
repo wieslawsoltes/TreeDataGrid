@@ -1,10 +1,10 @@
 ---
-title: "Article Moved"
+title: "Column Types"
 ---
 
 # Column Types
 
-The v12-style API exposes non-generic column types in `TreeDataGrid.Controls.A`.
+Both `TreeDataGrid.Controls.Uno` (**Uno Platform** and **WinUI 3**) and `TreeDataGrid.Controls.A` (**Avalonia®**) expose the same non-generic declarative column types in XAML and fluent builders in code.
 
 ## Available Columns
 
@@ -17,14 +17,14 @@ The v12-style API exposes non-generic column types in `TreeDataGrid.Controls.A`.
 
 ## Dynamic Column Metadata and Bindings
 
-`TreeDataGridColumn` derives from `StyledElement` and is parented to the owning `TreeDataGrid` logical tree, so column properties inherit `DataContext` and support live bindings and dynamic updates without rebuilding the generated source:
+`TreeDataGridColumn` inherits `DataContext` from the owning `TreeDataGrid` (`DependencyObject` on Uno Platform / WinUI 3, `StyledElement` on Avalonia®) and supports live bindings and dynamic updates without rebuilding the generated source:
 
 - `Header`, `HeaderTemplate`
 - `Width`, `MinWidth`, `MaxWidth`, `CanUserResize`
 - `IsVisible` (toggles visibility in place without rebuilding the source or dropping selection; hiding the sole actively-sorted column without a visible shared-`SortMemberPath` peer clears the sort)
 - `CanUserSortColumn`, `AllowTriStateSorting`, `SortMemberPath`
-- `BeginEditGestures`
-- `CellClasses` (whitespace-delimited style classes applied to realized cells) and `CellTheme`
+- `BeginEditGestures` and `IsEnabledBinding`
+- `CellStyle` (Uno Platform / WinUI 3) or `CellClasses` / `CellTheme` (Avalonia®)
 - `AutomationProperties.AutomationId` (propagated to realized `TreeDataGridColumnHeader` controls)
 
 User-resized column widths are preserved across `ItemsSource` refreshes as long as the column definition remains in place.
@@ -83,6 +83,13 @@ Source.Columns.Add(new RowNumberColumn<Person>("#", width: new GridLength(48)));
 
 ## API Coverage Checklist
 
+- <xref:TreeDataGrid.Controls.Uno.TreeDataGridColumn>
+- <xref:TreeDataGrid.Controls.Uno.TreeDataGridTextColumn>
+- <xref:TreeDataGrid.Controls.Uno.TreeDataGridCheckBoxColumn>
+- <xref:TreeDataGrid.Controls.Uno.TreeDataGridTemplateColumn>
+- <xref:TreeDataGrid.Controls.Uno.TreeDataGridHierarchicalExpanderColumn>
+- <xref:TreeDataGrid.Controls.Uno.TreeDataGridRowHeaderColumn>
+- <xref:TreeDataGrid.Controls.Uno.TreeDataGridRowNumberColumn>
 - <xref:TreeDataGrid.Controls.A.TreeDataGridColumn>
 - <xref:TreeDataGrid.Controls.A.TreeDataGridColumns>
 - <xref:TreeDataGrid.Controls.A.TreeDataGridTextColumn>

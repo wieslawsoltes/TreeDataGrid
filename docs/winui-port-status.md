@@ -75,7 +75,7 @@ Windows 11 ARM64 VM (Parallels), Build Tools 2026 18.10, .NET 10.0.401.
 | Linked Uno unit tests (`TreeDataGrid.WinUI.Tests`) | 1,130+ pass (`NativeBindingMetadataTests` and `XamlNamespaceTests` are Uno-only and not linked) |
 | Sample tests | Pass |
 | Activity Monitor smoke | Pass |
-| Native suites | 69 of 69 pass |
+| Native suites | 70 of 70 pass |
 
 `build/validate-winui.ps1` reports `WINUI_VALIDATION_PASSED`; the `winui` job in
 `.github/workflows/uno.yml` runs the same script, packs `TreeDataGrid.WinUI` and checks

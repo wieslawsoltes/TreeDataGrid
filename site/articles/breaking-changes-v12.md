@@ -1,20 +1,28 @@
 ---
-title: "TreeDataGrid v12 Breaking Changes"
+title: "Breaking Changes & v1.0 Migration"
 ---
 
-# TreeDataGrid v12 Breaking Changes
+# Breaking Changes & v1.0 Migration
 
-TreeDataGrid v12 introduces a new XAML-first workflow and a new fluent source API. The most important changes are:
+TreeDataGrid `1.0.0` unifies **Uno Platform** (`TreeDataGrid.Uno`), **WinUI 3** (`TreeDataGrid.WinUI`), and **Avalonia®** (`TreeDataGrid.A`) over the shared framework-neutral **`TreeDataGrid.Abstractions`** core, introducing a XAML-first workflow and fluent source builders.
 
-- Generic column types were replaced by non-generic `TreeDataGrid*Column` types.
-- `ItemsSource` plus declarative columns is now a first-class setup path.
-- Code-based sources now use fluent builders such as `WithTextColumn` and `WithHierarchicalExpanderColumn`.
+## Package & Namespace Changes
+
+- **Uno Platform 7.0+**: install `TreeDataGrid.Uno` (`TreeDataGrid.Controls.Uno` root namespace).
+- **WinUI 3 (Windows App SDK)**: install `TreeDataGrid.WinUI` (`TreeDataGrid.Controls.Uno` root namespace).
+- **Avalonia® 12.2+**: replace legacy `11.x` / `12.x` packages with `TreeDataGrid.A` (`TreeDataGrid.Controls.A` root namespace, `avares://TreeDataGrid.A/Themes/Fluent.axaml`).
+- **Shared Core**: replace the legacy `TreeDataGrid.Core` package with `TreeDataGrid.Abstractions` (`TreeDataGrid.Abstractions` namespace).
+
+## API Changes
+
+- Generic XAML column types were replaced by non-generic `TreeDataGrid*Column` types across both `TreeDataGrid.Controls.Uno` and `TreeDataGrid.Controls.A`.
+- `ItemsSource` plus declarative columns is now a first-class setup path on Uno Platform, WinUI 3, and Avalonia®.
+- Code-based sources support fluent builders such as `WithTextColumn`, `WithCheckBoxColumn`, `WithTemplateColumnFromResourceKeys`, and `WithHierarchicalExpanderTextColumn`.
 - Column option classes moved to top-level `*CreateOptions` types and `CanUserResizeColumn` became `CanUserResize`.
-- Text-column text search now defaults to `true`.
-- `SelectionMode` and control-level `SelectionChanged` were added to `TreeDataGrid`.
-- Hierarchical row events now use `TreeDataGridRowModelEventArgs`.
-- Template-column text search now uses `TextSearchBinding`.
-- `FlatTreeDataGridSource<TModel>` and `HierarchicalTreeDataGridSource<TModel>` are sealed.
+- Text-column text search defaults to `true`.
+- `SelectionMode`, two-way `SelectedItem`/`SelectedItems`, and control-level `SelectionChanged` were added directly on `TreeDataGrid`.
+- Hierarchical row events use `TreeDataGridRowModelEventArgs`.
+- Template-column text search uses `TextSearchBinding`.
 
 ## Typical Migrations
 
@@ -33,6 +41,13 @@ source.WithCheckBoxColumn("Active", x => x.IsActive);
 ### Template columns
 
 ```csharp
+// Uno Platform / WinUI 3
+source.WithTemplateColumnFromResourceKeys("Status", "StatusCell", "StatusEditCell", o =>
+{
+    o.TextSearchBinding = new Microsoft.UI.Xaml.Data.Binding { Path = new Microsoft.UI.Xaml.PropertyPath("Name") };
+});
+
+// Avalonia
 source.WithTemplateColumnFromResourceKeys("Status", "StatusCell", "StatusEditCell", o =>
 {
     o.TextSearchBinding = new Avalonia.Data.Binding("Name");
@@ -51,17 +66,19 @@ source.WithHierarchicalExpanderTextColumn(x => x.Name, x => x.Children, o =>
 
 ## XAML Migration
 
-Older code typically bound only `Source`. In v12-style code you can declare columns directly on the control:
+Declare columns directly on the control on Uno Platform, WinUI 3, and Avalonia®:
 
 ```xml
 <TreeDataGrid ItemsSource="{Binding People}">
   <TreeDataGridTextColumn Header="Name"
-                          Binding="{Binding Name}"/>
+                          Binding="{Binding Name}" />
 </TreeDataGrid>
 ```
 
 ## Related
 
+- [Uno Platform & WinUI 3](uno/)
+- [Package and Assembly](reference/package-and-assembly.md)
 - [Getting Started Overview](getting-started/overview.md)
 - [Column Types](column-types.md)
 - [Selection Modes](selection-modes.md)

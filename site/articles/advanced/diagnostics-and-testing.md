@@ -6,10 +6,29 @@ title: "Diagnostics and Testing"
 
 This article covers practical workflows for validating TreeDataGrid behavior in development and CI.
 
-## Run the Sample App
+## Run the Sample Apps
+
+**Uno Platform** (11-tab showcase + Activity Monitor):
+
+```bash
+TreeDataGridUnoSampleTargetFrameworks=net10.0-desktop \
+  dotnet run --project samples/TreeDataGridUnoSample/TreeDataGridUnoSample.csproj -c Release -f net10.0-desktop
+
+TreeDataGridUnoSampleTargetFrameworks=net10.0-desktop \
+  dotnet run --project samples/TreeDataGridUnoActivityMonitor/TreeDataGridUnoActivityMonitor.csproj -c Release -f net10.0-desktop
+```
+
+**WinUI 3** (Windows):
+
+```powershell
+./build/validate-winui.ps1
+```
+
+**Avalonia®**:
 
 ```bash
 dotnet run --project samples/TreeDataGridDemo/TreeDataGridDemo.csproj
+dotnet run --project samples/TreeDataGridCoreDemo/TreeDataGridCoreDemo.csproj
 ```
 
 Use sample scenarios to validate:
@@ -21,16 +40,37 @@ Use sample scenarios to validate:
 
 ## Build, Test, and Docs
 
+**Uno Platform & Shared Core:**
+
+```bash
+TreeDataGridUnoSampleTargetFrameworks=net10.0-desktop \
+  dotnet build solutions/TreeDataGrid.Uno.slnx -c Release
+dotnet test tests/TreeDataGrid.Abstractions.Tests/TreeDataGrid.Abstractions.Tests.csproj -c Release
+dotnet test tests/TreeDataGrid.Uno.Tests/TreeDataGrid.Uno.Tests.csproj -c Release -p:TreeDataGridUnoTargetFrameworks=net10.0
+dotnet test samples/TreeDataGridUnoSample.Tests/TreeDataGridUnoSample.Tests.csproj -c Release
+dotnet test tests/TreeDataGrid.Parity.Tests/TreeDataGrid.Parity.Tests.csproj -c Release -p:TreeDataGridUnoTargetFrameworks=net10.0
+python3 build/run-uno-native-suites.py --local --jobs 3
+```
+
+**Avalonia®, Shared Core, and Docs:**
+
 ```bash
 dotnet restore TreeDataGrid.slnx
 dotnet build TreeDataGrid.slnx -c Release --no-restore
 dotnet test tests/TreeDataGrid.A.Tests/TreeDataGrid.A.Tests.csproj -c Release
+python3 build/check-neutral-dependencies.py
 ./check-docs.sh
 ```
 
 ## Package Validation
 
 ```bash
+# Uno Platform & Shared Core
+dotnet pack src/TreeDataGrid.Abstractions/TreeDataGrid.Abstractions.csproj -c Release -o artifacts/uno-pack
+dotnet pack src/TreeDataGrid.Uno/TreeDataGrid.Uno.csproj -c Release -o artifacts/uno-pack
+python3 build/verify-uno-package.py artifacts/uno-pack 1.0.0 --without-windows
+
+# Avalonia & Shared Core
 dotnet pack TreeDataGrid.slnx -c Release -o artifacts/packages
 python3 build/verify-package-layout.py artifacts/packages
 ```
@@ -75,6 +115,7 @@ Cause: unresolved links or xrefs after API/article refactor.
 
 ## API Coverage Checklist
 
+- <xref:TreeDataGrid.Controls.Uno.TreeDataGrid>
 - <xref:TreeDataGrid.Controls.A.TreeDataGrid>
 - <xref:TreeDataGrid.Controls.A.TreeDataGridCellEventArgs>
 - <xref:TreeDataGrid.Controls.A.TreeDataGridRowEventArgs>

@@ -4,7 +4,7 @@ title: "Accessibility and UI Automation"
 
 # Accessibility and UI Automation
 
-TreeDataGrid exposes a full Avalonia automation surface for the grid root, rows, cells, and headers.
+TreeDataGrid exposes a full UI Automation surface for the grid root, rows, cells, and headers across **Uno Platform** (`TreeDataGrid.Controls.Uno.Automation.Peers`), **WinUI 3** (`TreeDataGrid.WinUI`), and **Avalonia®** (`TreeDataGrid.Controls.A.Automation.Peers`).
 
 Use this layer when you need:
 
@@ -12,9 +12,10 @@ Use this layer when you need:
 - reliable UI automation for tests or tooling
 - custom control derivations that must preserve accessibility contracts
 
-## Automation Peer Namespace
+## Automation Peer Namespaces
 
-The public automation peer types live in [Namespace: TreeDataGrid.Controls.A.Automation.Peers](../reference/namespace-automation-peers.md).
+- **Uno Platform & WinUI 3**: [Namespace: TreeDataGrid.Controls.Uno](../reference/namespace-controls-uno.md) (`TreeDataGrid.Controls.Uno.Automation.Peers`)
+- **Avalonia®**: [Namespace: TreeDataGrid.Controls.A.Automation.Peers](../reference/namespace-automation-peers.md)
 
 ## Root Control Automation
 
@@ -65,6 +66,12 @@ This keeps header navigation and sortable-column discovery visible to automation
 
 ## API Coverage Checklist
 
+- <xref:TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridAutomationPeer>
+- <xref:TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridRowAutomationPeer>
+- <xref:TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridCellAutomationPeer>
+- <xref:TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridCheckBoxCellAutomationPeer>
+- <xref:TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridColumnHeaderAutomationPeer>
+- <xref:TreeDataGrid.Controls.Uno.Automation.Peers.TreeDataGridColumnHeadersPresenterAutomationPeer>
 - <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridAutomationPeer>
 - <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridRowAutomationPeer>
 - <xref:TreeDataGrid.Controls.A.Automation.Peers.TreeDataGridCellAutomationPeer>

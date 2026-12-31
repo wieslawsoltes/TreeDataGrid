@@ -14,13 +14,13 @@ TreeDataGrid supports row drag/drop with automatic data movement and event hooks
 
 With this enabled, grid can perform internal move operations when allowed.
 
-## Routed Events
+## Drag Events
 
 - `RowDragStarted`
 - `RowDragOver`
 - `RowDrop`
 
-Attach in XAML or code-behind.
+These are standard CLR events on Uno Platform / WinUI 3 and routed events on Avalonia®. Attach in XAML or code-behind:
 
 ```xml
 <TreeDataGrid
@@ -44,7 +44,28 @@ Attach in XAML or code-behind.
 
 ## Common Event Logic
 
-Example from sample pattern:
+**Uno Platform & WinUI 3** (`Windows.ApplicationModel.DataTransfer.DataPackageOperation`):
+
+```csharp
+private void DragDrop_RowDragStarted(object? sender, TreeDataGridRowDragStartedEventArgs e)
+{
+    foreach (DragDropItem i in e.Models)
+    {
+        if (!i.AllowDrag)
+            e.AllowedEffects = DataPackageOperation.None;
+    }
+}
+
+private void DragDrop_RowDragOver(object? sender, TreeDataGridRowDragEventArgs e)
+{
+    if (e.Position == TreeDataGridRowDropPosition.Inside &&
+        e.TargetRow?.Model is DragDropItem i &&
+        !i.AllowDrop)
+        e.Inner.AcceptedOperation = DataPackageOperation.None;
+}
+```
+
+**Avalonia®** (`Avalonia.Input.DragDropEffects`):
 
 ```csharp
 private void DragDrop_RowDragStarted(object? sender, TreeDataGridRowDragStartedEventArgs e)

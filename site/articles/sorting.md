@@ -41,17 +41,17 @@ Declare primary and secondary sort criteria directly on `TreeDataGrid.SortDescri
 </TreeDataGrid>
 ```
 
-In code, pass multiple descriptors to `SortBy` using `SortDescription` (`TreeDataGrid.Abstractions`) or `TreeDataGridSortDescription` (`TreeDataGrid.Controls.A`):
+In code, pass multiple descriptors to `SortBy` using `SortDescription` (`TreeDataGrid.Abstractions`, used directly by Uno Platform, WinUI 3, and framework-neutral ViewModels) or `TreeDataGridSortDescription` (`TreeDataGrid.Controls.Uno` / `TreeDataGrid.Controls.A`):
 
 ```csharp
-// TreeDataGrid.Abstractions
+// TreeDataGrid.Abstractions (Uno Platform, WinUI 3, and framework-neutral Core)
 coreSource.SortBy(new[]
 {
     new SortDescription("Region", ListSortDirection.Ascending),
     new SortDescription("Population", ListSortDirection.Descending),
 });
 
-// TreeDataGrid.Controls.A
+// TreeDataGrid.Controls.Uno / TreeDataGrid.Controls.A
 source.SortBy(new[]
 {
     new TreeDataGridSortDescription("Region", ListSortDirection.Ascending),

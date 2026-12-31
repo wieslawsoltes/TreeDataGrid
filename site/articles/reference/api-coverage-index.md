@@ -4,21 +4,25 @@ title: "API Coverage Index"
 
 # API Coverage Index
 
-This index tracks article-layer coverage for the complete public API surface across `TreeDataGrid.A` and `TreeDataGrid.Abstractions`.
+This index tracks article-layer coverage for the public API surface across **`TreeDataGrid.Uno`** (Uno Platform / WinUI 3), **`TreeDataGrid.Abstractions`** (shared Core), and **`TreeDataGrid.A`** (Avalonia®).
 
 ## Coverage Summary
 
-- public API types across both packages: `210` (`150` in `TreeDataGrid.A`, `60` in `TreeDataGrid.Abstractions`)
-- public namespaces across both packages: `14` (`11` in `TreeDataGrid.A`, `3` in `TreeDataGrid.Abstractions`)
-- shipped NuGet packages: `TreeDataGrid.A` and `TreeDataGrid.Abstractions`
-- runtime assemblies: `TreeDataGrid.A.dll` and `TreeDataGrid.Abstractions.dll`
+- public API types across all generated packages: `352` (`132` in `TreeDataGrid.Uno`, `70` in `TreeDataGrid.Abstractions`, `150` in `TreeDataGrid.A`)
+- public namespaces across all generated packages: `25` (`11` in `TreeDataGrid.Uno`, `3` in `TreeDataGrid.Abstractions`, `11` in `TreeDataGrid.A`)
+- UI and core packages: `TreeDataGrid.Uno`, `TreeDataGrid.WinUI`, `TreeDataGrid.A`, and `TreeDataGrid.Abstractions`
+- runtime assemblies: `TreeDataGrid.Uno.dll`, `TreeDataGrid.WinUI.dll`, `TreeDataGrid.A.dll`, and `TreeDataGrid.Abstractions.dll`
 - target: each public type linked and mapped to at least one primary article
 
 ## Namespace Entry Points
 
 - [Package and Assembly](package-and-assembly.md)
-- [Namespace: TreeDataGrid.Controls.A.Automation.Peers](namespace-automation-peers.md)
+- [Namespace: TreeDataGrid.Controls.Uno](namespace-controls-uno.md) *(Uno Platform & WinUI 3)*
+- [Namespace: TreeDataGrid.Abstractions](namespace-abstractions.md)
+- [Namespace: TreeDataGrid.Abstractions.Models](namespace-abstractions-models.md)
+- [Namespace: TreeDataGrid.Abstractions.Selection](namespace-abstractions-selection.md)
 - [Namespace: TreeDataGrid.Controls.A](namespace-controls-a.md)
+- [Namespace: TreeDataGrid.Controls.A.Automation.Peers](namespace-automation-peers.md)
 - [Namespace: TreeDataGrid.Controls.A.Converters](namespace-converters.md)
 - [Namespace: TreeDataGrid.Controls.A.Models](namespace-models.md)
 - [Namespace: TreeDataGrid.Controls.A.Models.TreeDataGrid](namespace-models-treedatagrid.md)
@@ -28,9 +32,6 @@ This index tracks article-layer coverage for the complete public API surface acr
 - [Namespace: TreeDataGrid.Controls.A.Data.Core.Parsers](namespace-data-core-parsers.md)
 - [Namespace: TreeDataGrid.Controls.A.Experimental.Data](namespace-experimental-data.md)
 - [Namespace: TreeDataGrid.Controls.A.Experimental.Data.Core](namespace-experimental-data-core.md)
-- [Namespace: TreeDataGrid.Abstractions](namespace-abstractions.md)
-- [Namespace: TreeDataGrid.Abstractions.Models](namespace-abstractions-models.md)
-- [Namespace: TreeDataGrid.Abstractions.Selection](namespace-abstractions-selection.md)
 
 ## Complete Public Type Mapping
 

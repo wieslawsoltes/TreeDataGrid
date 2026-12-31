@@ -23,7 +23,7 @@ new TextColumn<Person, string>(
     (m, v) => m.FirstName = v)
 ```
 
-With width and options:
+With width and options (`Microsoft.UI.Xaml.TextAlignment` on Uno Platform / WinUI 3, or `Avalonia.Media.TextAlignment` on Avalonia®):
 
 ```csharp
 new TextColumn<Person, int>(
@@ -33,7 +33,7 @@ new TextColumn<Person, int>(
     options: new TextColumnOptions<Person>
     {
         StringFormat = "{0} years",
-        TextAlignment = Avalonia.Media.TextAlignment.Right,
+        TextAlignment = TextAlignment.Right,
     })
 ```
 
@@ -92,7 +92,7 @@ For nullable values, ensure format handles null cases gracefully.
 
 ## Common Patterns
 
-Numeric with right alignment:
+Numeric with right alignment (`TextAlignment.Right` from `Microsoft.UI.Xaml` on Uno Platform / WinUI 3 or `Avalonia.Media` on Avalonia®):
 
 ```csharp
 new TextColumn<Order, decimal>(
@@ -101,11 +101,11 @@ new TextColumn<Order, decimal>(
     options: new TextColumnOptions<Order>
     {
         StringFormat = "{0:N2}",
-        TextAlignment = Avalonia.Media.TextAlignment.Right,
+        TextAlignment = TextAlignment.Right,
     })
 ```
 
-Long text wrapping:
+Long text wrapping (`TextWrapping.Wrap` / `TextTrimming.None` from `Microsoft.UI.Xaml` on Uno Platform / WinUI 3 or `Avalonia.Media` on Avalonia®):
 
 ```csharp
 new TextColumn<Article, string?>(
@@ -114,8 +114,8 @@ new TextColumn<Article, string?>(
     width: GridLength.Star,
     options: new TextColumnOptions<Article>
     {
-        TextWrapping = Avalonia.Media.TextWrapping.Wrap,
-        TextTrimming = Avalonia.Media.TextTrimming.None,
+        TextWrapping = TextWrapping.Wrap,
+        TextTrimming = TextTrimming.None,
     })
 ```
 

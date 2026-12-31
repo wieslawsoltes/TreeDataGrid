@@ -4,9 +4,15 @@ title: "XAML Samples Walkthrough"
 
 # XAML Samples Walkthrough
 
-This article explains the TreeDataGrid XAML patterns used in `samples/TreeDataGridDemo`.
+This article explains the TreeDataGrid XAML patterns used in **`samples/TreeDataGridUnoSample`** (Uno Platform — 11 tabs, linked unchanged by `samples/TreeDataGridWinUISample` for WinUI 3) and **`samples/TreeDataGridDemo`** (Avalonia® — 10 tabs).
 
-## Application-Level Theme Include
+## Uno Platform & WinUI 3 Sample (`samples/TreeDataGridUnoSample`)
+
+`samples/TreeDataGridUnoSample/Demo/MainWindow.xaml` mirrors all 10 tabs of `TreeDataGridDemo` using WinUI/Uno XAML (`TabView`, `Grid`, `ElementName` bindings, `StaticResource` converters, `AlternatingRowBackground`, and `DataPackageOperation` drag/drop) plus an 11th **Custom Cell Rendering** tab demonstrating `SkiaTextCell` (`SKCanvasElement`) via `TreeDataGridElementFactory`. Default styles load automatically from `Themes/Generic.xaml` with unprefixed `<TreeDataGrid>` elements. See [Uno Platform & WinUI 3](../uno/).
+
+## Avalonia® Sample (`samples/TreeDataGridDemo`)
+
+### Application-Level Theme Include
 
 `App.axaml` configures Fluent theme and TreeDataGrid styles:
 

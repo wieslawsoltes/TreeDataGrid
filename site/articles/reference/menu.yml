@@ -2,8 +2,12 @@ reference:
   - {path: readme.md, title: "Reference"}
   - {path: package-and-assembly.md, title: "Package and Assembly"}
   - {path: api-coverage-index.md, title: "API Coverage Index"}
-  - {path: namespace-automation-peers.md, title: "Namespace TreeDataGrid.Controls.A.Automation.Peers"}
+  - {path: namespace-controls-uno.md, title: "Namespace TreeDataGrid.Controls.Uno"}
+  - {path: namespace-abstractions.md, title: "Namespace TreeDataGrid.Abstractions"}
+  - {path: namespace-abstractions-models.md, title: "Namespace TreeDataGrid.Abstractions.Models"}
+  - {path: namespace-abstractions-selection.md, title: "Namespace TreeDataGrid.Abstractions.Selection"}
   - {path: namespace-controls-a.md, title: "Namespace TreeDataGrid.Controls.A"}
+  - {path: namespace-automation-peers.md, title: "Namespace TreeDataGrid.Controls.A.Automation.Peers"}
   - {path: namespace-converters.md, title: "Namespace TreeDataGrid.Controls.A.Converters"}
   - {path: namespace-models.md, title: "Namespace TreeDataGrid.Controls.A.Models"}
   - {path: namespace-models-treedatagrid.md, title: "Namespace TreeDataGrid.Controls.A.Models.TreeDataGrid"}
@@ -13,8 +17,5 @@ reference:
   - {path: namespace-data-core-parsers.md, title: "Namespace TreeDataGrid.Controls.A.Data.Core.Parsers"}
   - {path: namespace-experimental-data.md, title: "Namespace TreeDataGrid.Controls.A.Experimental.Data"}
   - {path: namespace-experimental-data-core.md, title: "Namespace TreeDataGrid.Controls.A.Experimental.Data.Core"}
-  - {path: namespace-abstractions.md, title: "Namespace TreeDataGrid.Abstractions"}
-  - {path: namespace-abstractions-models.md, title: "Namespace TreeDataGrid.Abstractions.Models"}
-  - {path: namespace-abstractions-selection.md, title: "Namespace TreeDataGrid.Abstractions.Selection"}
   - {path: lunet-docs-pipeline.md, title: "Lunet Docs Pipeline"}
   - {path: license.md, title: "License"}

@@ -4,11 +4,11 @@ title: "Architecture and Data Flow"
 
 # Architecture and Data Flow
 
-TreeDataGrid is designed around a model-first architecture:
+TreeDataGrid is designed around a shared, framework-neutral model-first architecture (`TreeDataGrid.Abstractions`) rendered by native UI controls for **Uno Platform** (`TreeDataGrid.Uno`), **WinUI 3** (`TreeDataGrid.WinUI`), and **Avalonia®** (`TreeDataGrid.A`):
 
-- Sources define data behavior and interactions
-- Row/column/cell models represent visible state
-- Presenters and primitives realize models into UI
+- Sources define data behavior and interactions (`TreeDataGrid.Abstractions`)
+- Row/column/cell models represent visible state (`TreeDataGrid.Abstractions.Models`)
+- Presenters and primitives realize models into native UI (`TreeDataGrid.Controls.Uno` and `TreeDataGrid.Controls.A`)
 
 ## Architecture Layers
 
@@ -96,6 +96,8 @@ Fix: ensure `INotifyPropertyChanged`/`INotifyCollectionChanged` flow is active a
 
 ## API Coverage Checklist
 
+- <xref:TreeDataGrid.Abstractions.ITreeDataGridSource>
+- <xref:TreeDataGrid.Controls.Uno.TreeDataGrid>
 - <xref:TreeDataGrid.Controls.A.ITreeDataGridSource>
 - <xref:TreeDataGrid.Controls.A.TreeDataGrid>
 - <xref:TreeDataGrid.Controls.A.Models.TreeDataGrid.IColumns>

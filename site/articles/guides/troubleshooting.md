@@ -23,12 +23,13 @@ performance issues quickly.
 
 Likely cause:
 
-- missing TreeDataGrid theme include
+- On **Uno Platform / WinUI 3**: custom `ControlTemplate` override declared `VisualStateManager.VisualStateGroups` below the template root (Uno requires `VisualStateGroups` on the template root). Default `Themes/Generic.xaml` loads automatically without a manual `StyleInclude`.
+- On **Avalonia®**: missing TreeDataGrid theme include in `App.axaml`.
 
 Fix:
 
-- add `avares://TreeDataGrid.A/Themes/Fluent.axaml` or `Generic.axaml`
-- ensure include is loaded before window containing `TreeDataGrid`
+- **Uno Platform / WinUI 3**: verify custom control templates place `VisualStateGroups` on the root panel and reference standard `TreeDataGrid*Brush` keys.
+- **Avalonia®**: add `<StyleInclude Source="avares://TreeDataGrid.A/Themes/Fluent.axaml" />` (or `Generic.axaml`) after your app theme in `App.axaml`.
 
 ## Rows Do Not Appear
 
