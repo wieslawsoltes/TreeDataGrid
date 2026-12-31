@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="TreeDataGrid | TreeDataGrid">
-<meta name="twitter:description" content="Independent Control Library for Uno Platform, WinUI 3, and Avalonia® TreeDataGrid TreeDataGrid combines DataGrid-style columns with hierarchical row expansion for Uno Platform, WinUI 3, and Avalonia®, backed by a shared framework-neutral core (TreeDataGrid.Abstractions). Designed for large data sets, strong typing, and predictable MVVM workflows. Uno Platform &amp; WinUI 3 Getting Started Browse API GitHub NuGet Packages Package Platform / Target Root Namespace Version Downloads TreeDataGrid.Uno Uno Platform...">
+<meta name="twitter:description" content="Independent Control Library for Uno Platform, WinUI 3, and Avalonia® TreeDataGrid TreeDataGrid combines DataGrid-style columns with hierarchical row expansion for Uno Platform, WinUI 3, and Avalonia®, backed by a shared framework-neutral core (TreeDataGrid.Abstractions). Designed for large data sets, strong typing, and predictable MVVM workflows. Uno Platform &amp; WinUI 3 Getting Started Browse API GitHub NuGet Packages &amp; Version Pairing TreeDataGrid uses independent semantic versioning (1.0.x...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="TreeDataGrid | TreeDataGrid">
 <meta property="og:title" content="TreeDataGrid | TreeDataGrid">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Independent Control Library for Uno Platform, WinUI 3, and Avalonia® TreeDataGrid TreeDataGrid combines DataGrid-style columns with hierarchical row expansion for Uno Platform, WinUI 3, and Avalonia®, backed by a shared framework-neutral core (TreeDataGrid.Abstractions). Designed for large data sets, strong typing, and predictable MVVM workflows. Uno Platform &amp; WinUI 3 Getting Started Browse API GitHub NuGet Packages Package Platform / Target Root Namespace Version Downloads TreeDataGrid.Uno Uno Platform...">
+<meta property="og:description" content="Independent Control Library for Uno Platform, WinUI 3, and Avalonia® TreeDataGrid TreeDataGrid combines DataGrid-style columns with hierarchical row expansion for Uno Platform, WinUI 3, and Avalonia®, backed by a shared framework-neutral core (TreeDataGrid.Abstractions). Designed for large data sets, strong typing, and predictable MVVM workflows. Uno Platform &amp; WinUI 3 Getting Started Browse API GitHub NuGet Packages &amp; Version Pairing TreeDataGrid uses independent semantic versioning (1.0.x...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="TreeDataGrid | TreeDataGrid">
   </head>
@@ -102,13 +102,15 @@
     <a class="btn btn-outline-secondary btn-lg" href="https://github.com/wieslawsoltes/TreeDataGrid"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
   </div>
 </div>
-<h2 id="nuget-packages">NuGet Packages</h2>
+<h2 id="nuget-packages--version-pairing">NuGet Packages &amp; Version Pairing</h2>
+<p>TreeDataGrid uses independent semantic versioning (<code>1.0.x</code>), separate from Uno Platform, Windows App SDK, and Avalonia® release numbers:</p>
 <table class="table">
 <thead>
 <tr>
 <th>Package</th>
-<th>Platform / Target</th>
-<th>Root Namespace</th>
+<th>TreeDataGrid Version</th>
+<th>Targeted Framework Version</th>
+<th>.NET Target(s)</th>
 <th>Version</th>
 <th>Downloads</th>
 </tr>
@@ -116,29 +118,33 @@
 <tbody>
 <tr>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.Uno/"><code>TreeDataGrid.Uno</code></a></td>
-<td><strong>Uno Platform</strong> 7.0+ (Skia Desktop, WebAssembly, Windows App SDK)</td>
-<td><code>TreeDataGrid.Controls.Uno</code></td>
+<td><code>1.0.x</code></td>
+<td><strong>Uno Platform 7.0+</strong> (<code>Uno.Sdk</code> <code>7.0.22</code> / <code>Uno.WinUI</code> <code>7.0.65</code>)</td>
+<td><code>net10.0</code>, <code>net10.0-desktop</code>, <code>net10.0-windows10.0.26100</code></td>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.Uno/"><img src="https://img.shields.io/nuget/v/TreeDataGrid.Uno.svg" class="img-fluid" alt="NuGet" /></a></td>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.Uno/"><img src="https://img.shields.io/nuget/dt/TreeDataGrid.Uno.svg" class="img-fluid" alt="Downloads" /></a></td>
 </tr>
 <tr>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.WinUI/"><code>TreeDataGrid.WinUI</code></a></td>
-<td><strong>WinUI 3</strong> (Windows App SDK)</td>
-<td><code>TreeDataGrid.Controls.Uno</code></td>
+<td><code>1.0.x</code></td>
+<td><strong>WinUI 3 / Windows App SDK 1.7+</strong> (<code>1.7.250909003</code>, SDK <code>10.0.26100</code>)</td>
+<td><code>net10.0-windows10.0.26100.0</code></td>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.WinUI/"><img src="https://img.shields.io/nuget/v/TreeDataGrid.WinUI.svg" class="img-fluid" alt="NuGet" /></a></td>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.WinUI/"><img src="https://img.shields.io/nuget/dt/TreeDataGrid.WinUI.svg" class="img-fluid" alt="Downloads" /></a></td>
 </tr>
 <tr>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.A/"><code>TreeDataGrid.A</code></a></td>
-<td><strong>Avalonia®</strong> 12.2+</td>
-<td><code>TreeDataGrid.Controls.A</code></td>
+<td><code>1.0.x</code></td>
+<td><strong>Avalonia® 12.2+</strong> (<code>Avalonia</code> <code>12.2.0</code>)</td>
+<td><code>net8.0</code></td>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.A/"><img src="https://img.shields.io/nuget/v/TreeDataGrid.A.svg" class="img-fluid" alt="NuGet" /></a></td>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.A/"><img src="https://img.shields.io/nuget/dt/TreeDataGrid.A.svg" class="img-fluid" alt="Downloads" /></a></td>
 </tr>
 <tr>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.Abstractions/"><code>TreeDataGrid.Abstractions</code></a></td>
-<td><strong>Shared Core</strong> (Framework-neutral ViewModels)</td>
-<td><code>TreeDataGrid.Abstractions</code></td>
+<td><code>1.0.x</code></td>
+<td><strong>Shared Core</strong> (zero UI framework dependencies)</td>
+<td><code>net8.0</code></td>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.Abstractions/"><img src="https://img.shields.io/nuget/v/TreeDataGrid.Abstractions.svg" class="img-fluid" alt="NuGet" /></a></td>
 <td><a href="https://www.nuget.org/packages/TreeDataGrid.Abstractions/"><img src="https://img.shields.io/nuget/dt/TreeDataGrid.Abstractions.svg" class="img-fluid" alt="Downloads" /></a></td>
 </tr>

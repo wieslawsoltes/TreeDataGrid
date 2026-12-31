@@ -12,13 +12,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wieslawsoltes">
 <meta name="twitter:title" content="Package and Assembly | TreeDataGrid">
-<meta name="twitter:description" content="Package and Assembly TreeDataGrid ships independent UI packages for Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® 12.2+ (TreeDataGrid.A), built on top of the shared framework-neutral TreeDataGrid.Abstractions package. This page maps the install identities, assembly names, namespaces, theme roots, and generated API routes. Distribution Identity Package Assembly Root Namespace Platform / Role TreeDataGrid.Uno TreeDataGrid.Uno.dll TreeDataGrid.Controls.Uno Uno Platform 7.0+ (net10.0...">
+<meta name="twitter:description" content="Package and Assembly TreeDataGrid ships independent UI packages for Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® 12.2+ (TreeDataGrid.A), built on top of the shared framework-neutral TreeDataGrid.Abstractions package. This page maps the install identities, assembly names, namespaces, theme roots, and generated API routes. Distribution Identity &amp; Version Pairing TreeDataGrid uses independent semantic versioning (1.0.x), separate from Uno Platform, Windows App SDK, and Avalonia® release numbers. Each package embeds its own...">
 <meta name="twitter:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta name="twitter:image:alt" content="Package and Assembly | TreeDataGrid">
 <meta property="og:title" content="Package and Assembly | TreeDataGrid">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wieslawsoltes.github.io/TreeDataGrid">
-<meta property="og:description" content="Package and Assembly TreeDataGrid ships independent UI packages for Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® 12.2+ (TreeDataGrid.A), built on top of the shared framework-neutral TreeDataGrid.Abstractions package. This page maps the install identities, assembly names, namespaces, theme roots, and generated API routes. Distribution Identity Package Assembly Root Namespace Platform / Role TreeDataGrid.Uno TreeDataGrid.Uno.dll TreeDataGrid.Controls.Uno Uno Platform 7.0+ (net10.0...">
+<meta property="og:description" content="Package and Assembly TreeDataGrid ships independent UI packages for Uno Platform (TreeDataGrid.Uno), WinUI 3 (TreeDataGrid.WinUI), and Avalonia® 12.2+ (TreeDataGrid.A), built on top of the shared framework-neutral TreeDataGrid.Abstractions package. This page maps the install identities, assembly names, namespaces, theme roots, and generated API routes. Distribution Identity &amp; Version Pairing TreeDataGrid uses independent semantic versioning (1.0.x), separate from Uno Platform, Windows App SDK, and Avalonia® release numbers. Each package embeds its own...">
 <meta property="og:image" content="https://wieslawsoltes.github.io/TreeDataGrid/images/logo.svg">
 <meta property="og:image:alt" content="Package and Assembly | TreeDataGrid">
   </head>
@@ -145,11 +145,14 @@
 <!-- lunet:summarize -->
 <h1 id="package-and-assembly">Package and Assembly</h1>
 <p>TreeDataGrid ships independent UI packages for <strong>Uno Platform</strong> (<code>TreeDataGrid.Uno</code>), <strong>WinUI 3</strong> (<code>TreeDataGrid.WinUI</code>), and <strong>Avalonia® 12.2+</strong> (<code>TreeDataGrid.A</code>), built on top of the shared framework-neutral <strong><code>TreeDataGrid.Abstractions</code></strong> package. This page maps the install identities, assembly names, namespaces, theme roots, and generated API routes.</p>
-<h2 id="distribution-identity">Distribution Identity</h2>
+<h2 id="distribution-identity--version-pairing">Distribution Identity &amp; Version Pairing</h2>
+<p>TreeDataGrid uses independent semantic versioning (<code>1.0.x</code>), separate from Uno Platform, Windows App SDK, and Avalonia® release numbers. Each package embeds its own tailored <code>README.md</code> with version pairing details.</p>
 <table class="table">
 <thead>
 <tr>
 <th>Package</th>
+<th>TreeDataGrid Version</th>
+<th>Targeted Framework Version</th>
 <th>Assembly</th>
 <th>Root Namespace</th>
 <th>Platform / Role</th>
@@ -158,27 +161,35 @@
 <tbody>
 <tr>
 <td><code>TreeDataGrid.Uno</code></td>
+<td><code>1.0.x</code></td>
+<td><strong>Uno Platform 7.0+</strong> (<code>Uno.Sdk</code> <code>7.0.22</code> / <code>Uno.WinUI</code> <code>7.0.65</code>, Windows App SDK <code>1.7+</code>)</td>
 <td><code>TreeDataGrid.Uno.dll</code></td>
 <td><code>TreeDataGrid.Controls.Uno</code></td>
-<td><strong>Uno Platform</strong> 7.0+ (<code>net10.0</code> Skia WebAssembly, <code>net10.0-desktop</code> Skia Desktop, <code>net10.0-windows10.0.26100</code> Windows App SDK); bundled <code>Themes/Generic.xaml</code> and implicit unprefixed XAML namespaces</td>
+<td><code>net10.0</code> (WebAssembly), <code>net10.0-desktop</code> (Skia Desktop), <code>net10.0-windows10.0.26100</code>; bundled <code>Themes/Generic.xaml</code> and implicit unprefixed XAML namespaces</td>
 </tr>
 <tr>
 <td><code>TreeDataGrid.WinUI</code></td>
+<td><code>1.0.x</code></td>
+<td><strong>WinUI 3 / Windows App SDK 1.7+</strong> (<code>1.7.250909003</code>, SDK <code>10.0.26100</code>)</td>
 <td><code>TreeDataGrid.WinUI.dll</code></td>
 <td><code>TreeDataGrid.Controls.Uno</code></td>
-<td><strong>WinUI 3</strong> (Windows App SDK), compiled from the same sources, <code>Themes/Generic.xaml</code>, and unprefixed XAML build targets as <code>TreeDataGrid.Uno</code></td>
+<td><code>net10.0-windows10.0.26100.0</code>; compiled from the same sources, <code>Themes/Generic.xaml</code>, and unprefixed XAML build targets as <code>TreeDataGrid.Uno</code></td>
 </tr>
 <tr>
 <td><code>TreeDataGrid.A</code></td>
+<td><code>1.0.x</code></td>
+<td><strong>Avalonia® 12.2+</strong> (<code>Avalonia</code> <code>12.2.0</code>)</td>
 <td><code>TreeDataGrid.A.dll</code></td>
 <td><code>TreeDataGrid.Controls.A</code></td>
-<td><strong>Avalonia®</strong> 12.2+ (<code>net8.0</code>); theme URI root <code>avares://TreeDataGrid.A/</code>; XAML namespaces <code>https://github.com/wieslawsoltes/TreeDataGrid</code> and <code>https://github.com/avaloniaui</code></td>
+<td><code>net8.0</code>; theme URI root <code>avares://TreeDataGrid.A/</code>; XAML namespaces <code>https://github.com/wieslawsoltes/TreeDataGrid</code> and <code>https://github.com/avaloniaui</code></td>
 </tr>
 <tr>
 <td><code>TreeDataGrid.Abstractions</code></td>
+<td><code>1.0.x</code></td>
+<td>Framework-neutral (zero UI dependencies)</td>
 <td><code>TreeDataGrid.Abstractions.dll</code></td>
 <td><code>TreeDataGrid.Abstractions</code></td>
-<td>Shared framework-neutral sources, columns, sorting, filtering, selection, and expansion (<code>net8.0</code>, zero UI framework dependencies)</td>
+<td><code>net8.0</code>; shared sources, columns, sorting, filtering, selection, and expansion</td>
 </tr>
 </tbody>
 </table>
