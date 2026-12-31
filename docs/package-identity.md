@@ -25,11 +25,7 @@ Reference `TreeDataGrid.Uno` in your Uno Platform project:
 
 - Default control templates and brushes are bundled automatically in `Themes/Generic.xaml`.
 - Unprefixed `<TreeDataGrid>` and column elements work directly in XAML via `[XmlnsDefinition]` (Uno heads) and `buildTransitive/TreeDataGrid.Uno.targets` (Windows App SDK heads and `Style.TargetType`). Explicit prefixes (`xmlns:tdg="using:TreeDataGrid.Controls.Uno"`) also work.
-- In C#, public UI types live under `TreeDataGrid.Controls.Uno` (and sub-namespaces such as `TreeDataGrid.Controls.Uno.Models.TreeDataGrid`, `TreeDataGrid.Controls.Uno.Primitives`, `TreeDataGrid.Controls.Uno.Selection`, and `TreeDataGrid.Controls.Uno.Presentation`). Alias the control class when referencing it directly in C#:
-
-```csharp
-using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;
-```
+- In C#, public UI types live under `TreeDataGrid.Controls.Uno` (and sub-namespaces such as `TreeDataGrid.Controls.Uno.Models.TreeDataGrid`, `TreeDataGrid.Controls.Uno.Primitives`, `TreeDataGrid.Controls.Uno.Selection`, and `TreeDataGrid.Controls.Uno.Presentation`). To avoid repeating per-file aliases with the top-level `TreeDataGrid` namespace, place `using TreeDataGrid.Controls.Uno;` after your `namespace` declaration (zero aliases in C# 10+), or opt into a project-wide global alias via `<TreeDataGridImplicitControlAlias>true</TreeDataGridImplicitControlAlias>` / `<TreeDataGridControlAlias>MyGrid</TreeDataGridControlAlias>` in `.csproj` or `Directory.Build.props` (or `global using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;`).
 
 ### WinUI 3 (`TreeDataGrid.WinUI`)
 
@@ -57,11 +53,7 @@ Use its assembly name in theme resource URIs:
 
 In XAML, controls are available under both the project XML namespace (`xmlns:tdg="https://github.com/wieslawsoltes/TreeDataGrid"`) and the default Avalonia XML namespace (`https://github.com/avaloniaui`).
 
-In C#, public UI types live under `TreeDataGrid.Controls.A` (and sub-namespaces such as `TreeDataGrid.Controls.A.Models.TreeDataGrid`, `TreeDataGrid.Controls.A.Primitives`, `TreeDataGrid.Controls.A.Selection`, and `TreeDataGrid.Controls.A.Presentation`). Because `TreeDataGrid` is also the top-level namespace segment, alias the control class when referencing it directly in C#:
-
-```csharp
-using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
-```
+In C#, public UI types live under `TreeDataGrid.Controls.A` (and sub-namespaces such as `TreeDataGrid.Controls.A.Models.TreeDataGrid`, `TreeDataGrid.Controls.A.Primitives`, `TreeDataGrid.Controls.A.Selection`, and `TreeDataGrid.Controls.A.Presentation`). Because `TreeDataGrid` is also the top-level namespace segment, avoid repeating per-file aliases by placing `using TreeDataGrid.Controls.A;` after your `namespace` declaration (zero aliases in C# 10+), or opt into a project-wide global alias via `<TreeDataGridImplicitControlAlias>true</TreeDataGridImplicitControlAlias>` / `<TreeDataGridControlAlias>MyGrid</TreeDataGridControlAlias>` in `.csproj` or `Directory.Build.props` (or `global using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;`).
 
 ## Migration from Legacy Packages & 11.x Deprecation
 

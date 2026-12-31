@@ -30,11 +30,15 @@ Distribution identity:
 - Default theme: bundled automatically in `Themes/Generic.xaml` (no manual `StyleInclude` needed)
 - XAML namespaces: unprefixed `<TreeDataGrid>` and column elements work out of the box via `[XmlnsDefinition]` and `buildTransitive/TreeDataGrid.Uno.targets` (explicit `xmlns:tdg="using:TreeDataGrid.Controls.Uno"` also works)
 
-In C#, alias the control class when referencing it directly:
+In C#, avoid repeating per-file aliases for the `TreeDataGrid` control class (which shares a name with the top-level `TreeDataGrid` namespace) by either placing `using TreeDataGrid.Controls.Uno;` after your `namespace` declaration (zero aliases in C# 10+) or enabling the opt-in project-wide alias in `.csproj` / `Directory.Build.props`:
 
-```csharp
-using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;
+```xml
+<PropertyGroup>
+  <TreeDataGridImplicitControlAlias>true</TreeDataGridImplicitControlAlias>
+</PropertyGroup>
 ```
+
+Or define a custom name with `<TreeDataGridControlAlias>MyGrid</TreeDataGridControlAlias>` or `global using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;`.
 
 See [Uno Installation & Setup](../uno/installation-and-setup.md) for WebAssembly trimming and `EmccInitialHeapSize` guidance.
 
@@ -70,11 +74,15 @@ Distribution identity:
 - XAML namespaces: `https://github.com/wieslawsoltes/TreeDataGrid` (`tdg`) and `https://github.com/avaloniaui`
 - Theme URI root: `avares://TreeDataGrid.A/`
 
-In C#, alias the control class when referencing it directly:
+In C#, avoid repeating per-file aliases for the `TreeDataGrid` control class (which shares a name with the top-level `TreeDataGrid` namespace) by either placing `using TreeDataGrid.Controls.A;` after your `namespace` declaration (zero aliases in C# 10+) or enabling the opt-in project-wide alias in `.csproj` / `Directory.Build.props`:
 
-```csharp
-using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
+```xml
+<PropertyGroup>
+  <TreeDataGridImplicitControlAlias>true</TreeDataGridImplicitControlAlias>
+</PropertyGroup>
 ```
+
+Or define a custom name with `<TreeDataGridControlAlias>MyGrid</TreeDataGridControlAlias>` or `global using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;`.
 
 Add the style include after your app theme in `App.axaml`. New Avalonia 12.2 projects use Fluent2 by default:
 

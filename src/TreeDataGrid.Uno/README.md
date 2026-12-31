@@ -53,11 +53,11 @@ var source = new FlatTreeDataGridSource<Person>(people)
 grid.Source = source; // or grid.Model = source;
 ```
 
-In C#, alias the control class when referencing it directly:
+In C#, `TreeDataGrid` is also the top-level namespace segment (`TreeDataGrid.Controls.Uno`). To avoid repeating per-file aliases:
 
-```csharp
-using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;
-```
+- **Zero aliases (C# 10+):** Place `using TreeDataGrid.Controls.Uno;` **after** your `namespace` declaration (or inside `namespace MyApp { ... }`) so `TreeDataGrid` resolves directly to the control class.
+- **One-line project-wide alias (opt-in MSBuild property):** Set `<TreeDataGridImplicitControlAlias>true</TreeDataGridImplicitControlAlias>` (defines global `TreeDataGridControl`) or `<TreeDataGridControlAlias>MyGrid</TreeDataGridControlAlias>` in `.csproj` or `Directory.Build.props`.
+- **Per-file or `GlobalUsings.cs` alias:** `global using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;`
 
 ### WebAssembly Trimming Note
 

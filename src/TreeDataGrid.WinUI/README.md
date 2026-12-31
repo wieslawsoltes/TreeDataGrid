@@ -53,11 +53,11 @@ var source = new FlatTreeDataGridSource<Person>(people)
 grid.Source = source; // or grid.Model = source;
 ```
 
-`TreeDataGrid.WinUI` shares the `TreeDataGrid.Controls.Uno` root namespace with `TreeDataGrid.Uno`, allowing source-level portability between WinUI 3 and Uno Platform. Alias the control class when referencing it directly in C#:
+`TreeDataGrid.WinUI` shares the `TreeDataGrid.Controls.Uno` root namespace with `TreeDataGrid.Uno`, allowing source-level portability between WinUI 3 and Uno Platform. To avoid repeating per-file aliases in C#:
 
-```csharp
-using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;
-```
+- **Zero aliases (C# 10+):** Place `using TreeDataGrid.Controls.Uno;` **after** your `namespace` declaration (or inside `namespace MyApp { ... }`) so `TreeDataGrid` resolves directly to the control class.
+- **One-line project-wide alias (opt-in MSBuild property):** Set `<TreeDataGridImplicitControlAlias>true</TreeDataGridImplicitControlAlias>` (defines global `TreeDataGridControl`) or `<TreeDataGridControlAlias>MyGrid</TreeDataGridControlAlias>` in `.csproj` or `Directory.Build.props`.
+- **Per-file or `GlobalUsings.cs` alias:** `global using TreeDataGridControl = global::TreeDataGrid.Controls.Uno.TreeDataGrid;`
 
 ## Related Packages
 

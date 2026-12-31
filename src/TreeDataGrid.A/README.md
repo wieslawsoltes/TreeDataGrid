@@ -62,11 +62,11 @@ var source = new FlatTreeDataGridSource<Person>(people)
 
 Or bind a framework-neutral `TreeDataGrid.Abstractions` source directly via `<TreeDataGrid Model="{Binding Source}" />`.
 
-In C#, alias the control class when referencing it directly:
+In C#, `TreeDataGrid` is also the top-level namespace segment (`TreeDataGrid.Controls.A`). To avoid repeating per-file aliases:
 
-```csharp
-using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;
-```
+- **Zero aliases (C# 10+):** Place `using TreeDataGrid.Controls.A;` **after** your `namespace` declaration (or inside `namespace MyApp { ... }`) so `TreeDataGrid` resolves directly to the control class.
+- **One-line project-wide alias (opt-in MSBuild property):** Set `<TreeDataGridImplicitControlAlias>true</TreeDataGridImplicitControlAlias>` (defines global `TreeDataGridControl`) or `<TreeDataGridControlAlias>MyGrid</TreeDataGridControlAlias>` in `.csproj` or `Directory.Build.props`.
+- **Per-file or `GlobalUsings.cs` alias:** `global using TreeDataGridControl = global::TreeDataGrid.Controls.A.TreeDataGrid;`
 
 ## Related Packages
 
